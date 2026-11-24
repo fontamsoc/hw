@@ -1,0 +1,157 @@
+// Tang Nano 20K GW2AR-LV18QN88C8/I7
+// Created from:
+// https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sipeed_tang_nano_20k.py
+// https://github.com/sipeed/TangNano-20K-example (the .cst files of its examples)
+// Read alike by nextpnr-himbaechel (yosys/makefile) and by Gowin EDA (gowin/).
+// Each pin is listed once, under its first function; the other functions
+// sharing the pin are named in its comment. The J5/J6 header positions are
+// the indices of the litex connector maps, which leave index 0 unused; they
+// were not checked against the board silkscreen. Uncomment both lines of a
+// pin to use it: each statement takes a line of its own, as nextpnr-himbaechel
+// reads only the first statement of a line, otherwise silently dropping the
+// IO_PORT attributes of the pin. The in-package sdram needs no line: the tools
+// connect the top-level ports named O_sdram_* and IO_sdram_dq to it by name.
+
+// Clocks.
+// 27MHz crystal oscillator.
+IO_LOC "clk27mhz_i" 4;
+IO_PORT "clk27mhz_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+// Clock outputs of the BL616 USB bridge microcontroller.
+//IO_LOC "bl616_clk0" 10;
+//IO_PORT "bl616_clk0" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "bl616_clk1" 11;
+//IO_PORT "bl616_clk1" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "bl616_clk2" 13;
+//IO_PORT "bl616_clk2" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// Buttons; Sipeed's examples read a press as a high level, and they disagree
+// on which of the two buttons is the one labelled S1.
+// Reset, also the button read by dev/ledbtn.sv through lib/rstctrl.sv.
+IO_LOC "rst_i" 88;
+IO_PORT "rst_i" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+//IO_LOC "btn1" 87;
+//IO_PORT "btn1" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+
+// LEDs, lit by driving the pin low; the pins of led_n[0] to led_n[5] are
+// also on header J6, at J6-6, J6-7, J6-15, J6-18, J6-17 and J6-16.
+IO_LOC "led_n[0]" 15;
+IO_PORT "led_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[1]" 16;
+IO_PORT "led_n[1]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[2]" 17;
+IO_PORT "led_n[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[3]" 18;
+IO_PORT "led_n[3]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[4]" 19;
+IO_PORT "led_n[4]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[5]" 20;
+IO_PORT "led_n[5]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// UART to the BL616 USB bridge, which the host sees as a serial port;
+// the rx pull-up idles the line high while the BL616 does not drive it.
+IO_LOC "uart_rx" 70;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "uart_tx" 69;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// WS2812 RGB LED; also on header J5-14.
+//IO_LOC "ws2812" 79;
+//IO_PORT "ws2812" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// microSD slot; the names in parentheses are those of the SPI mode.
+//IO_LOC "sd_clk" 83;
+//IO_PORT "sd_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "sd_cmd" 82;
+//IO_PORT "sd_cmd" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // (mosi)
+//IO_LOC "sd_dat0" 84;
+//IO_PORT "sd_dat0" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // (miso)
+//IO_LOC "sd_dat1" 85;
+//IO_PORT "sd_dat1" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-4
+//IO_LOC "sd_dat2" 80;
+//IO_PORT "sd_dat2" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-4
+//IO_LOC "sd_dat3" 81;
+//IO_PORT "sd_dat3" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // (cs_n)
+
+// SPI flash; litex lists it with the MSPI configuration pins made usable
+// as regular I/O, which gowin_pack --mspi_as_gpio does.
+//IO_LOC "spiflash_clk" 59;
+//IO_PORT "spiflash_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "spiflash_cs_n" 60;
+//IO_PORT "spiflash_cs_n" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "spiflash_mosi" 61;
+//IO_PORT "spiflash_mosi" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "spiflash_miso" 62;
+//IO_PORT "spiflash_miso" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// HDMI; the TMDS pairs are LVDS25 in Sipeed's hdmi example, which declares
+// each pair once, on its positive pin. They share their pins with the RGB
+// LCD connector, named in the comments. litex declares hdmi_cec and hdmi_hpd
+// LVCMOS18, while Sipeed's LCD examples drive the same pins at LVCMOS33.
+//IO_LOC "hdmi_clk_p" 33,34;
+//IO_PORT "hdmi_clk_p" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[4], lcd_g[3]
+//IO_LOC "hdmi_d_p[0]" 35,36;
+//IO_PORT "hdmi_d_p[0]" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[2], lcd_g[1]
+//IO_LOC "hdmi_d_p[1]" 37,38;
+//IO_PORT "hdmi_d_p[1]" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[0], lcd_r[4]
+//IO_LOC "hdmi_d_p[2]" 39,40;
+//IO_PORT "hdmi_d_p[2]" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_r[3], lcd_r[2]
+//IO_LOC "hdmi_cec" 25;
+//IO_PORT "hdmi_cec" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // lcd_hsync, J6-11
+//IO_LOC "hdmi_hpd" 26;
+//IO_PORT "hdmi_hpd" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // lcd_vsync, J6-10
+//IO_LOC "hdmi_scl" 52;
+//IO_PORT "hdmi_scl" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-20
+//IO_LOC "hdmi_sda" 53;
+//IO_PORT "hdmi_sda" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-19
+
+// RGB LCD connector, from Sipeed's rgb_lcd examples; its other pins are in
+// the HDMI section above.
+//IO_LOC "lcd_clk" 77;
+//IO_PORT "lcd_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-5
+//IO_LOC "lcd_de" 48;
+//IO_PORT "lcd_de" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-10
+//IO_LOC "lcd_r[1]" 41;
+//IO_PORT "lcd_r[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-6
+//IO_LOC "lcd_r[0]" 42;
+//IO_PORT "lcd_r[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-5
+//IO_LOC "lcd_g[5]" 32;
+//IO_PORT "lcd_g[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // absent from litex
+//IO_LOC "lcd_b[4]" 27;
+//IO_PORT "lcd_b[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-8
+//IO_LOC "lcd_b[3]" 28;
+//IO_PORT "lcd_b[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-9
+//IO_LOC "lcd_b[2]" 29;
+//IO_PORT "lcd_b[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-12
+//IO_LOC "lcd_b[1]" 30;
+//IO_PORT "lcd_b[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-13
+//IO_LOC "lcd_b[0]" 31;
+//IO_PORT "lcd_b[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-14
+
+// MAX98357A audio amplifier, from Sipeed's audio example: an active-high
+// enable, and the bit clock, word select and data of its serial input.
+//IO_LOC "pa_en" 51;
+//IO_PORT "pa_en" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-9
+//IO_LOC "hp_bck" 56;
+//IO_PORT "hp_bck" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-7
+//IO_LOC "hp_ws" 55;
+//IO_PORT "hp_ws" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-11
+//IO_LOC "hp_din" 54;
+//IO_PORT "hp_din" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-8
+
+// Header pins with no other function on the board.
+//IO_LOC "j5_3" 75;
+//IO_PORT "j5_3" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "j5_12" 49;
+//IO_PORT "j5_12" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "j5_13" 86;
+//IO_PORT "j5_13" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "j5_17" 72;
+//IO_PORT "j5_17" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "j5_18" 71;
+//IO_PORT "j5_18" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "j6_1" 73;
+//IO_PORT "j6_1" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "j6_2" 74;
+//IO_PORT "j6_2" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+//IO_LOC "j6_3" 76;
+//IO_PORT "j6_3" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
