@@ -55,6 +55,8 @@
 
 `include "dev/sram.sv"
 
+`include "dev/sdram_sdr.sv"
+
 `include "dev/dfltdev.sv"
 
 module tangnano20k (
@@ -69,6 +71,20 @@ module tangnano20k (
 
 	// LED signals.
 	,led_n
+
+	// SDRAM signals; Gowin EDA and nextpnr connect the top-level
+	// ports of exactly these names to the in-package sdram, hence
+	// the departure from the "_o" naming.
+	,O_sdram_clk
+	,O_sdram_cke
+	,O_sdram_cs_n
+	,O_sdram_ras_n
+	,O_sdram_cas_n
+	,O_sdram_wen_n
+	,O_sdram_dqm
+	,O_sdram_addr
+	,O_sdram_ba
+	,IO_sdram_dq
 );
 
 `include "lib/clog2.sv"
@@ -88,6 +104,18 @@ output wire uart_tx;
 
 // LED signals.
 output wire [6 -1 : 0] led_n;
+
+// SDRAM signals.
+output wire             O_sdram_clk;
+output wire             O_sdram_cke;
+output wire             O_sdram_cs_n;
+output wire             O_sdram_ras_n;
+output wire             O_sdram_cas_n;
+output wire             O_sdram_wen_n;
+output wire [4 -1 : 0]  O_sdram_dqm;
+output wire [11 -1 : 0] O_sdram_addr;
+output wire [2 -1 : 0]  O_sdram_ba;
+inout  wire [32 -1 : 0] IO_sdram_dq;
 
 localparam CLKFREQ27MHZ  = 27000000;
 localparam CLKFREQ54MHZ  = 54000000;
@@ -124,10 +152,13 @@ localparam LEDBTN_COUNT   = 6; // Count of ledbtn.
 localparam S_WBPI_IRQCTRL = (S_WBPI_LEDBTN + LEDBTN_COUNT);
 localparam S_WBPI_SERIAL  = (S_WBPI_IRQCTRL + 1);
 localparam S_WBPI_SRAM    = (S_WBPI_SERIAL + 1);
-localparam S_WBPI_DEFAULT = (S_WBPI_SRAM + 1);
+localparam S_WBPI_SDRAM   = (S_WBPI_SRAM + 1);
+localparam S_WBPI_DEFAULT = (S_WBPI_SDRAM + 1);
 
 localparam WBPI_MDEVCOUNT = (M_WBPI_LAST + 1);
 localparam WBPI_SDEVCOUNT = (S_WBPI_DEFAULT + 1);
+
+localparam SDRAM_MAPSZ = (8*1024*1024);
 
 localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
 	/* S_WBPI_LEDBTN+0 */ 32'hd80,  32'(WORDBITSZ/8),
@@ -139,14 +170,15 @@ localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
 	/* S_WBPI_IRQCTRL  */ 32'hf00,  32'(WORDBITSZ/8),
 	/* S_WBPI_SERIAL   */ 32'hf80,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_SRAM     */ 32'h1000, 32'(`SRAM_KBSIZE*1024),
+	/* S_WBPI_SDRAM    */ 32'('h1000+(`SRAM_KBSIZE*1024)), 32'(SDRAM_MAPSZ),
 	/* S_WBPI_DEFAULT  */ 32'h0,    32'h0};
 
 localparam WBPI_MAXPENDINGACK     = 32;
-localparam WBPI_DNSIZR            = 10'b0011111111;
+localparam WBPI_DNSIZR            = 11'b01011111111;
 localparam WBPI_WORDBITSZ         = `XWORDBITSZ;
 localparam WBPI_CLOG2WORDBITSZBY8 = clog2(WBPI_WORDBITSZ/8);
 localparam WBPI_ADDRBITSZ         = (WBPI_WORDBITSZ - WBPI_CLOG2WORDBITSZBY8);
-localparam WBPI_ADDRLIMIT         = ('h1000+(`SRAM_KBSIZE*1024));
+localparam WBPI_ADDRLIMIT         = ('h1000+(`SRAM_KBSIZE*1024)+SDRAM_MAPSZ);
 localparam WBPI_CLKFREQ           = CLKFREQ54MHZ;
 wire wbpi_rst_w = rst_w;
 wire wbpi_clk_w = clk54mhz_w;
@@ -236,7 +268,7 @@ ccx #(
 	,.rstaddr_i  ('h1000)
 	,.rstaddr2_i ('h1000)
 
-	,.spval_i ('h1000+(`SRAM_KBSIZE*1024))
+	,.spval_i ('h1000+(`SRAM_KBSIZE*1024)+SDRAM_MAPSZ)
 );
 
 // The board lights an LED by driving its pin low.
@@ -347,6 +379,42 @@ sram #(
 	,.wb_dat_o   (s_wbpi_dati_w[S_WBPI_SRAM])
 );
 
+sdram_sdr #(
+	 .SDRAM_MHZ         (WBPI_CLKFREQ/1000000)
+	,.SDRAM_ROW_W       (11)
+	,.SDRAM_COL_W       (8)
+	,.SDRAM_BANK_W      (2)
+	,.SDRAM_DATA_W      (32)
+	,.SDRAM_REFRESH_CNT (4096)
+	,.SDRAM_CAS_LATENCY (2)
+	,.SDRAM_TARGET      ("GOWIN")
+) sdram (
+
+	 .rst_i (wbpi_rst_w)
+
+	,.clk_i (wbpi_clk_w)
+
+	,.wb_stb_i  (s_wbpi_stb_w[S_WBPI_SDRAM])
+	,.wb_we_i   (s_wbpi_we_w[S_WBPI_SDRAM])
+	,.wb_addr_i (s_wbpi_addr_w[S_WBPI_SDRAM])
+	,.wb_sel_i  (s_wbpi_sel_w[S_WBPI_SDRAM])
+	,.wb_dat_i  (s_wbpi_dato_w[S_WBPI_SDRAM])
+	,.wb_bsy_o  (s_wbpi_bsy_w[S_WBPI_SDRAM])
+	,.wb_ack_o  (s_wbpi_ack_w[S_WBPI_SDRAM])
+	,.wb_dat_o  (s_wbpi_dati_w[S_WBPI_SDRAM])
+
+	,.sdram_clk_o   (O_sdram_clk)
+	,.sdram_cke_o   (O_sdram_cke)
+	,.sdram_cs_o    (O_sdram_cs_n)
+	,.sdram_ras_o   (O_sdram_ras_n)
+	,.sdram_cas_o   (O_sdram_cas_n)
+	,.sdram_we_o    (O_sdram_wen_n)
+	,.sdram_dqm_o   (O_sdram_dqm)
+	,.sdram_addr_o  (O_sdram_addr)
+	,.sdram_ba_o    (O_sdram_ba)
+	,.sdram_data_io (IO_sdram_dq)
+);
+
 // Catch invalid physical address space access.
 dfltdev #(
 	 .WORDBITSZ (WBPI_WORDBITSZ)
@@ -377,7 +445,7 @@ generate for (
 	gen_cpu_dcache_miss_w_idx = gen_cpu_dcache_miss_w_idx + 1) begin :gen_cpu_dcache_miss_w
 	wire [(WBPI_WORDBITSZ-WBPI_MSBSZIGN) -1 : 0] addr_w = cpu_dcache_addr_w[(gen_cpu_dcache_miss_w_idx*(WBPI_WORDBITSZ-WBPI_MSBSZIGN))+:(WBPI_WORDBITSZ-WBPI_MSBSZIGN)];
 assign cpu_dcache_miss_w[gen_cpu_dcache_miss_w_idx] = (
-	(addr_w < 'h1000) || (addr_w >= ('h1000+(`SRAM_KBSIZE*1024))));
+	(addr_w < 'h1000) || (addr_w >= ('h1000+(`SRAM_KBSIZE*1024)+SDRAM_MAPSZ)));
 end endgenerate
 
 endmodule
