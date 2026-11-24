@@ -23,13 +23,17 @@ all: ${TOP}.fs
 
 # read_verilog -defer elaborates each module only with the parameters given by
 # its instantiation, hence the hierarchy pass ahead of the latch check, which
-# covers then the design as built rather than modules at default parameters.
+# covers then the design as built rather than modules at default parameters;
+# the default SDRAM_TARGET of dev/sdram_sdr.sv instantiates xilinx primitives,
+# which hierarchy -check would otherwise fail to find among the gowin cells.
 %.json: ../%.sv
 	yosys -p "verilog_defines -DCPU_COUNT=${CPU_COUNT} -DXWORDBITSZ=${XWORDBITSZ} -DSRAM_KBSIZE=${SRAM_KBSIZE} -DSRAM_INITFILE=\"${SRAM_INITFILE}\"; \
 		read_verilog -defer -sv -I../../ $<; hierarchy -top ${TOP}; proc; select -assert-none t:\$$dlatch t:\$$dlatchsr t:\$$sr; synth_gowin -family gw2a -top ${TOP} -json $@" &>$*.synth.log
 # nextpnr-himbaechel runs without --vopt ioreg_in_iob: the gowin_pack of
 # oss-cad-suite 20261124 leaves unconfigured the input registers which that
-# option packs into the iologic, so that they read 0.
+# option packs into the iologic, so that they read 0, as every sdram read did;
+# dev/sdram_sdr.sv samples the sdram read data on the falling edge instead,
+# which its flops in the fabric make in time.
 %_pnr.json: %.json ../%.cst
 	$(info # Running nextpnr-himbaechel ...)
 	@cntr=0; until \
