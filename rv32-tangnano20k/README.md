@@ -1,0 +1,836 @@
+<div align="center">
+
+# RV32 SoC — Tang Nano 20K
+
+**A single-core RISC-V system-on-chip built around the FonTamPU (`ftpu`) core complex,
+targeting the Sipeed Tang Nano 20K.**
+
+![Board](https://img.shields.io/badge/board-Sipeed%20Tang%20Nano%2020K-8A2BE2)
+![FPGA](https://img.shields.io/badge/FPGA-GW2AR--LV18QN88C8%2FI7-blue)
+![ISA](https://img.shields.io/badge/ISA-RV32IMA-orange)
+![Clock](https://img.shields.io/badge/f__core-54%20MHz-brightgreen)
+![Bus](https://img.shields.io/badge/bus-Wishbone%2032--bit-lightgrey)
+![License](https://img.shields.io/badge/license-GPL--2.0--only-informational)
+
+</div>
+
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Block diagram](#block-diagram)
+- [At a glance](#at-a-glance)
+- [Memory map](#memory-map)
+- [Device registers](#device-registers)
+- [Interrupts](#interrupts)
+- [CPU configuration](#cpu-configuration)
+- [Clocking](#clocking)
+- [Reset behaviour](#reset-behaviour)
+- [Pin assignment](#pin-assignment)
+- [Building the bitstream](#building-the-bitstream)
+- [Loading a program](#loading-a-program)
+- [The shipped program](#the-shipped-program)
+- [Files](#files)
+- [Notes and gotchas](#notes-and-gotchas)
+
+---
+
+## Overview
+
+`tangnano20k.sv` is the top level of a compact RV32 SoC: one `ftpu` hart with a private
+instruction cache and no data cache, a Wishbone peripheral interconnect, an interrupt
+controller, a UART console, six LED/button registers, 32 KB of on-chip RAM, the 8 MB
+SDRAM that shares the FPGA's package and a *default device* that acknowledges and
+reports every access to an address no other device maps.
+
+The program is baked into the on-chip RAM at synthesis time via `$readmemh`, so the SoC
+boots straight into application code at `0x1000` with no bootloader. The SDRAM is
+mapped right above the on-chip RAM and holds the stack and the heap; nothing loads it,
+so it is empty at power-up and the program itself has to fit in the 32 KB.
+
+Two flows build it from the same sources and constraints: the open-source one —
+yosys, nextpnr-himbaechel and gowin_pack — through `yosys/makefile`, and Gowin EDA
+through `gowin/tangnano20k.gprj`.
+
+---
+
+## Block diagram
+
+<p align="center">
+  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, serial_uart, sram, sdram_sdr, dfltdev and six ledbtn slaves; dfltdev and serial_uart raise interrupt sources 0 and 1 at irqctrl; the button on pin 88 feeds both the reset controller and the ledbtn button input; the SDRAM sits in the FPGA package, outside its fabric" width="960">
+</p>
+
+<div align="center">
+<sub>Solid lines are Wishbone, clock/reset and I/O paths · dashed lines are interrupt paths</sub>
+</div>
+
+
+---
+
+## At a glance
+
+| | |
+| :--- | :--- |
+| **Board** | Sipeed Tang Nano 20K |
+| **FPGA** | Gowin GW2AR-18 `GW2AR-LV18QN88C8/I7` |
+| **Harts** | 1 (`CPU_COUNT = 1`) |
+| **ISA** | RV32IMA + Zicsr, Machine and Supervisor privilege |
+| **Pipeline** | 4-stage in-order, single issue, branch / JAL / RET prediction |
+| **Core & bus clock** | 54 MHz |
+| **Bus** | Wishbone, 32-bit data (`XWORDBITSZ = 32`), single master |
+| **Caches** | 8 KB I-cache, direct-mapped · no D-cache |
+| **RAM** | 32 KB on-chip (`SRAM_KBSIZE = 32`) + 8 MB SDRAM in the FPGA package (`SDRAM_MAPSZ`) |
+| **Console** | UART, 115200 8N1 by default, 256 B RX + 256 B TX buffers, over USB through the on-board BL616 bridge |
+| **LEDs** | 6, one 32-bit register each at `0xD80` … `0xDD0` |
+| **Button** | The one on pin 88, read back through the LED registers — it is also the reset button |
+| **Unmapped access** | Acknowledged by `dfltdev`: reads as `nop`, writes dropped, IRQ source 0 raised, address latched at `0xFFFFFFFC` |
+| **Interrupt sources** | 2 — `dfltdev` (0), `serial_uart` (1) |
+| **Reset vector** | `0x00001000` |
+| **Initial `sp`** | `0x00809000` (end of the SDRAM) |
+| **Toolchain** | yosys · nextpnr-himbaechel · gowin_pack · openFPGALoader, or Gowin EDA · `riscv32-unknown-elf` GCC |
+
+---
+
+## Memory map
+
+All bases and sizes below are **byte** addresses. The interconnect table in
+`tangnano20k.sv` (`WBPI_SDEVS`) stores them as byte values and `lib/wb_mux.sv`
+converts them to word indices internally.
+
+| # | Device | Module | Base | Last | Size |
+| :-: | :--- | :--- | :--- | :--- | ---: |
+| 0 | LED 0 / button | `dev/ledbtn.sv` | `0x00000D80` | `0x00000D83` | 4 B (1 word) |
+| 1 | LED 1 / button | `dev/ledbtn.sv` | `0x00000D90` | `0x00000D93` | 4 B (1 word) |
+| 2 | LED 2 / button | `dev/ledbtn.sv` | `0x00000DA0` | `0x00000DA3` | 4 B (1 word) |
+| 3 | LED 3 / button | `dev/ledbtn.sv` | `0x00000DB0` | `0x00000DB3` | 4 B (1 word) |
+| 4 | LED 4 / button | `dev/ledbtn.sv` | `0x00000DC0` | `0x00000DC3` | 4 B (1 word) |
+| 5 | LED 5 / button | `dev/ledbtn.sv` | `0x00000DD0` | `0x00000DD3` | 4 B (1 word) |
+| 6 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
+| 7 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
+| 8 | On-chip RAM | `dev/sram.sv` | `0x00001000` | `0x00008FFF` | 32 KB |
+| 9 | SDRAM | `dev/sdram_sdr.sv` | `0x00009000` | `0x00808FFF` | 8 MB |
+| 10 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
+| ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) |
+
+```
+ 0x00000000        · · · unmapped → dfltdev · · ·    address 0 included
+ 0x00000D7F
+ 0x00000D80 ┌────────────────────────────────────┐
+            │   ledbtn 0 · 4 B                   │   LED 0 · button
+ 0x00000D83 └────────────────────────────────────┘
+ 0x00000D84        · · · unmapped → dfltdev · · ·    the 12 B after each
+ 0x00000D8F                                          LED register
+ 0x00000D90 ┌────────────────────────────────────┐
+            │   ledbtn 1 … 5 · 4 B each          │   16 B apart, 12 B unmapped
+ 0x00000DD3 └────────────────────────────────────┘   after each · ledbtn 5 at 0xDD0
+ 0x00000DD4        · · · unmapped → dfltdev · · ·
+ 0x00000EFF
+ 0x00000F00 ┌────────────────────────────────────┐
+            │   irqctrl · 4 B                    │
+ 0x00000F03 └────────────────────────────────────┘
+ 0x00000F04        · · · unmapped → dfltdev · · ·
+ 0x00000F7F
+ 0x00000F80 ┌────────────────────────────────────┐
+            │   serial_uart · 8 B                │   0xF80 data · 0xF84 command
+ 0x00000F87 └────────────────────────────────────┘
+ 0x00000F88        · · · unmapped → dfltdev · · ·
+ 0x00000FFF
+ 0x00001000 ┌────────────────────────────────────┐   reset vector = 0x00001000
+            │   sram · 32 KB · on-chip           │   .text .data .bss
+ 0x00008FFF └────────────────────────────────────┘
+ 0x00009000 ┌────────────────────────────────────┐
+            │                                    │
+            │   sdram · 8 MB · in package        │   heap, stack
+            │                                    │
+ 0x00808FFF └────────────────────────────────────┘   sp starts at 0x00809000
+ 0x00809000        · · · unmapped → dfltdev · · ·
+ 0xFFFFFFFB
+ 0xFFFFFFFC ┌────────────────────────────────────┐
+            │   dfltdev · fault address · 4 B    │   read OK · write faults
+ 0xFFFFFFFF └────────────────────────────────────┘
+```
+
+### How the decode works
+
+`WBPI_ADDRLIMIT` is `0x1000 + 32 KB + 8 MB = 0x809000`, and the interconnect sizes its
+address bus from that: only bits `[23:2]` of the byte address are carried, with
+bits `[31:24]` OR-reduced into a single extra "out of range" bit so
+**nothing aliases back into a real device** for any access at or above `0x1000000`.
+
+Slave 10 (`dev/dfltdev.sv`), the last of the eleven, is the catch-all for every
+address the table does not claim. It never drives `bsy` and acknowledges every access
+on the following cycle, so **an unmapped access always completes**. A read returns
+the instruction `nop` (`0x00000013`) and a write is dropped. Both are faults: the
+address is latched in the fault address register and interrupt source 0 is raised (see
+[Device registers](#default-device--every-unmapped-address)). The only access to
+unmapped space that is *not* a fault is a read of the fault address register itself,
+at `0xFFFFFFFC`.
+
+Decode is a sequential walk of `WBPI_SDEVS` (`lib/wb_mux.sv`): when an address
+falls outside the currently selected device's range, the interconnect — once any
+outstanding acknowledgements have drained — restarts at entry 0 and advances one
+entry per cycle, holding the bus busy, until it finds the range containing the
+address or exhausts the table (which selects the default device). Reaching entry *j*
+therefore costs at least *j* + 1 stalled cycles: 1 to 6 for the LED registers, 7 for
+the interrupt controller, 8 for the UART, **9 for the on-chip RAM, 10 for the SDRAM**
+and 11 for the default device. Back-to-back accesses within one device cost nothing
+extra; alternating between two devices re-walks the table at every switch. The
+default-device selection is valid only for the address it was walked for: another
+address presented in that cycle restarts the walk, so two consecutive accesses to
+unmapped addresses each pay the full walk — the one exception being the word at
+address 0, which the default entry's own one-word range decodes without a walk.
+
+> [!NOTE]
+> This SoC has no D-cache, so every load and store is a bus transaction and pays
+> that walk whenever it switches device: a stack access in the SDRAM alternating with
+> a global in the on-chip RAM costs 9 + 10 stalled cycles per round trip, before the
+> devices' own latency. The cacheable window `[0x1000, 0x809000)` is still computed in
+> `tangnano20k.sv` (`cpu_dcache_miss_w`) but has nothing left to steer. Instruction
+> fetches, on the other hand, are cached from *any* address: the I-cache has no
+> non-cacheable window, so a fetch from a device register, from the SDRAM or from
+> unmapped space (which returns `nop`) is cached exactly like one from the on-chip RAM.
+
+> [!NOTE]
+> The Verilator simulator (`rv32-sim/`) has no default device, no LED registers and no
+> SDRAM: its default slave never acknowledges, so an access to any of those addresses
+> ends the simulation with a default-slave trap instead of raising an interrupt.
+> Interrupt source 0 is reserved there so that source numbering matches the FPGA tops.
+
+---
+
+## Device registers
+
+### LED and button registers — `0x00000D80` … `0x00000DD0`
+
+Six identical instances of `dev/ledbtn.sv`, one per LED, each a single 32-bit word
+16 bytes apart (`0xD80`, `0xD90`, … `0xDD0`); the 12 bytes after each one are
+unmapped.
+
+| Access | Behaviour |
+| :--- | :--- |
+| write | LED *n* lights when the written word is non-zero and goes dark when it is zero |
+| read | `1` while the button on pin 88 is pressed, `0` otherwise, zero-extended to 32 bits |
+
+The device ignores the address bits and the byte-enable lanes it is handed (the core
+zero-fills the untouched lanes of a byte or half-word store, so a `sb` of 0 or 1 works
+just as well). All six instances read the same button — the design wires up only the
+one on pin 88 — so any of the six registers can be polled. The registers never stall
+the bus and raise no interrupt. The board lights an LED by driving its pin low, which
+`tangnano20k.sv` does by inverting what the registers drive. The LED bit is **not
+reset**: a SoC reset leaves each LED as the previous program set it, and after
+configuration it holds the tool's power-up default until the program writes it.
+
+### Interrupt controller — `0x00000F00`
+
+A single 32-bit register. A **write** submits a command, a subsequent **read**
+retrieves its result; two memory operations are always needed.
+
+| Word | Layout |
+| :--- | :--- |
+| write | `arg[31:2]` · `cmd[1:0]` |
+| read | `resp[31:3]` · `rsvd[2]` · `cmd[1:0]` |
+
+| `cmd` | Name | Purpose |
+| :-: | :--- | :--- |
+| `0b00` | `CMDDEVRDY` | Ready the controller for a new command; clears `resp` |
+| `0b01` | `CMDACKIRQ` | Acknowledge an IRQ for destination `arg[31:3]`; `arg[2]` enables/disables further delivery. Returns `-1` if raised by `CMDINTDST` (served first), otherwise the source index, or `-2` if none pending |
+| `0b10` | `CMDINTDST` | Raise an interrupt at destination `arg[31:3]` (used for IPIs), held pending for it until it acknowledges it; one raised while one is already pending merges with it, hence the command is never refused. The destination `-1` (all ones) requests a system reset instead |
+| `0b11` | `CMDENAIRQ` | Enable (`arg[2] = 1`) or disable a given interrupt source `arg[31:3]` |
+
+The controller has accepted a command only when the `cmd` field read back is
+`CMDDEVRDY`; otherwise resend `CMDDEVRDY`. Any non-`CMDDEVRDY` command written while
+a transaction is in flight is silently dropped, so use an atomic read-modify-write
+to stay thread-safe.
+
+Every source and every destination is **disabled at reset**; no source interrupt is
+delivered until software enables the source with `CMDENAIRQ` and the destination with
+`CMDACKIRQ` (`arg[2] = 1`). An interrupt raised with `CMDINTDST` bypasses both enables.
+
+A `CMDINTDST` targeting the destination `-1` (`arg[31:3]` all ones) is a **system
+reset request**: the controller pulses its `rst_rqst_o` output to the reset
+controller, which restarts its reset pulse, so every CPU, device and cache resets
+and the SoC boots again from `0x1000` with its memory contents intact (see
+[Reset behaviour](#reset-behaviour)). The command's result is `-1`, as for any
+invalid destination; underLineOS exposes it as `_sysreset()`.
+
+### UART console — `0x00000F80`
+
+| Offset | Address | Register | Description |
+| :-: | :--- | :--- | :--- |
+| `+0x0` | `0x00000F80` | Data | Read receives one byte, write transmits one byte |
+| `+0x4` | `0x00000F84` | Command | Write submits a command, read retrieves the result |
+
+| `cmd` | Name | Purpose |
+| :-: | :--- | :--- |
+| `0b00` | `CMDDEVRDY` | Make the device accept a new command |
+| `0b01` | `CMDGETBUFFERUSAGE` | `arg = 0` → RX bytes used, `arg = 1` → TX bytes used |
+| `0b10` | `CMDSETINTERRUPT` | `arg = 0` disables; non-zero enables and sets the RX-usage threshold. Returns the buffer size |
+| `0b11` | `CMDSETSPEED` | `arg = PHYCLKFREQ / bitrate`. Returns `PHYCLKFREQ` |
+
+Reset defaults: **115200 baud**, 256-byte RX and TX buffers (`BUFSZ = 256`),
+**interrupt disabled**. At 54 MHz, `CMDSETSPEED` for 115200 baud takes
+`54000000 / 115200 = 468`, and `CMDSETINTERRUPT` returns 256.
+
+The data register is live only while the device reads back `CMDDEVRDY`: a data write
+issued while a command result is still waiting to be read is dropped, and a data read
+returns that result instead of a byte.
+
+> [!IMPORTANT]
+> Reading the data register while the receive buffer is empty holds `wb_bsy_o` — the
+> read **blocks** until a byte arrives — and so does writing it while the transmit
+> buffer is nearly full (255 of its 256 bytes queued), until a byte has gone out. That
+> is intentional (it makes `getchar()` work and never loses output), but on a
+> multi-hart build a blocked access holds the bus grant, which is why
+> `lib/wb_arbiter.sv` bounds grant duration with `GRANTHELDLIMIT` — moot here, where
+> the single master needs no arbiter.
+
+### SDRAM — `0x00009000`
+
+`dev/sdram_sdr.sv` drives the 2M × 32 SDR SDRAM inside the GW2AR-18 package — 11 row,
+8 column and 2 bank address bits over a 32-bit data bus, 8 MB in all — as plain memory
+with no software-visible register. Each 32-bit Wishbone word is one column: word
+address bits `[7:0]` select the column, `[9:8]` the bank and `[20:10]` the row, so 256
+consecutive words (1 KB) fill a row in one bank. Byte enables drive the chip's data
+masks, so byte and half-word stores work.
+
+Timing at 54 MHz, as the controller's state machine runs it:
+
+| Access | Cost |
+| :--- | :--- |
+| read, row already open | 6 cycles from strobe to acknowledgement |
+| write, row already open | 3 cycles |
+| a different row open in the bank | + 6 cycles (precharge, activate) |
+| no row open in the bank | + 3 cycles (activate) |
+| back-to-back accesses of one kind to an open row | one every 2 cycles (108 MB/s) |
+| turnaround read → write / write → read | 5 / 3 cycles |
+
+Rows are left open until an auto refresh closes them all, every 843 cycles (15.6 µs —
+the 4096 refreshes in 64 ms which this chip requires for its 2048 rows, hence
+`SDRAM_REFRESH_CNT`); a refresh costs about 8 cycles and delays an access that
+collides with it by 8 to 11 cycles.
+
+After a reset the controller runs the chip's initialisation sequence for about 105 µs
+(5660 cycles) and holds `wb_bsy_o` for the whole of it, so the first access to the
+SDRAM — with the shipped program, `crt0`'s copy of `.data` to the stack — simply waits.
+The chip's clock is the SoC clock forwarded 180° out of phase through an `ODDR`
+register in the I/O logic; the data pads are the tristates the tools infer. The read
+data is sampled on the falling edge of the SoC clock, by flops in the fabric. They
+cannot sit in the I/O logic: the `gowin_pack` of oss-cad-suite 20261124 leaves
+unconfigured the input registers which nextpnr's `--vopt ioreg_in_iob` packs there,
+and every read returned 0. From the fabric, the data of the farthest pads arrives
+too late at 54 MHz for the rising edge, half a period after the chip's clock edge;
+the falling edge, half a period later, still catches it, at no cost in latency.
+Sharing the FPGA's package, the chip takes no pin constraint: the tools connect to
+it the top-level ports named `O_sdram_*` and `IO_sdram_dq`, by those names.
+
+Nothing initialises the SDRAM: `$readmemh` fills only the on-chip RAM, and there is no
+loader, so **a program has to fit in the 32 KB**. Its `.bss` may spill into the SDRAM,
+since `crt0` zeroes it at start-up; the stack lives there by construction (`spval_i`),
+and the heap, which runs from the image's end up to the stack, always reaches into it.
+The initialisation sequence only loads the mode register, precharges and refreshes the
+array, so SDRAM contents ordinarily survive a reset by the button — which the warm-boot
+restore of `.data` in `crt0` counts on.
+
+### Default device — every unmapped address
+
+`dev/dfltdev.sv` owns every address the table does not claim. It has one register,
+the **fault address register**, read from the last word of the address space:
+
+| Address | Access | Behaviour |
+| :--- | :-: | :--- |
+| `0xFFFFFFFC` | read | Returns the address of the **first** fault since the register was last read. Not a fault. |
+| any other unmapped address | read | Returns `0x00000013` (`nop`); **fault** |
+| any unmapped address, `0xFFFFFFFC` included | write | Dropped; **fault** |
+
+A fault raises interrupt source 0 and, if no earlier fault is still waiting to be
+read, latches its address. The request is held until it is acknowledged through
+`irqctrl` (`CMDACKIRQ`); faults meanwhile keep it raised but are not reported
+separately, save one landing in the very cycle of the acknowledgement, which raises
+a fresh request. The register can also simply be polled — the address is latched
+whether or not source 0 is enabled — although there is no status bit, so only a
+change of value is detectable that way.
+
+The value read is the address **as seen on the bus**, sign-extended: bits `[23:2]`
+are exact, bit `24` is the OR of bits `[31:24]` of the faulting address and is
+replicated into bits `[31:25]`, and bits `[1:0]` always read zero (the bus carries
+word addresses, so the byte offset of the access is lost). Hence:
+
+| Faulting address | Reads back as |
+| :--- | :--- |
+| below `0x01000000` (fits the address bus) | exactly |
+| `0xFF000000` – `0xFFFFFFFF` (a small negative pointer) | exactly |
+| anything else | a negative value whose bits `[23:2]` are the faulting address's — the exact address is not recoverable |
+
+Two details worth knowing:
+
+- The register is **not cleared** by the read: it keeps the last latched address
+  (`0` after reset) until the next fault overwrites it.
+- Because only bits `[23:2]` and the OR bit travel on the bus, `0xFFFFFFFC` is the
+  canonical address of the register but not the only one that reaches it: any
+  address whose bits `[23:2]` are all ones and whose bits `[31:24]` are not all zero
+  does — 255 addresses in all. Use `(uintptr_t)-4`.
+
+---
+
+## Interrupts
+
+The SoC instantiates `IRQSRCCOUNT = 2` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
+destination.
+
+### Sources
+
+| Index | Source | Constant | Raised when |
+| :-: | :--- | :--- | :--- |
+| 0 | `dfltdev` | `IRQ_DFLTDEV` | Any access to an unmapped address, other than a read of the fault address register |
+| 1 | `serial_uart` | `IRQ_SERIAL` | RX buffer usage reaches the threshold set by `CMDSETINTERRUPT` |
+
+Source 0 is reserved for the default device by convention on every top in the
+repository, including `rv32-sim/` where it never fires. Neither the LED/button
+registers nor the SDRAM controller has an interrupt line: the button is polled.
+
+### Destinations
+
+| Index | Destination |
+| :-: | :--- |
+| 0 | hart 0 |
+
+### Delivery
+
+`irqctrl` dispatches to destinations round-robin, preferring any whose
+`irq_dst_pri_i` is high (driven by each hart's `halted_o`, so halted harts are
+favoured); the lowest index wins ties. At the core, a dispatched interrupt arrives
+as a **machine external interrupt (MEI)**, or as **SEI** when the corresponding
+`MIDELEG` bit is set.
+
+| Mechanism | Where it lives |
+| :--- | :--- |
+| External interrupt (MEI / SEI) | `dev/irqctrl.sv`, memory-mapped at `0x00000F00` |
+| Timer interrupt (MTI / STI) | CSRs `mtimecmp` `0x34D` and `mtimecmph` `0x35D` for MTI, or, while `MIDELEG` delegates the timer interrupt, `stimecmp` `0x14D` and `stimecmph` `0x15D` for STI — **not** memory-mapped |
+| Software interrupt (MSIP / SSIP) | **not implemented**; use `CMDINTDST` for IPIs |
+
+> [!NOTE]
+> There is no CLINT and no PLIC. The timer compare registers are ordinary CSRs, and
+> `time`/`cycle` are read from the same counter. Vectored interrupts are not
+> supported. Simultaneous interrupts are taken in the order MEI, SEI, MTI, STI.
+
+Three behaviours worth coding around:
+
+- **Acknowledge promptly.** `irqctrl` dispatches source interrupts one at a time for
+  all destinations; until the current one is acknowledged with `CMDACKIRQ` it cannot
+  dispatch another. Interrupts raised with `CMDINTDST` are held per destination instead.
+- **The UART interrupt disarms itself.** It is disabled at reset (so no spurious
+  interrupt can fire immediately after release) and disabled again each time a
+  raised interrupt is acknowledged, so the handler must re-enable it.
+- **The fault interrupt is imprecise.** It arrives as an ordinary external
+  interrupt, several instructions after the access that caused it, and that access
+  has already completed — a load has consumed the word `0x00000013`, a store has
+  been dropped, a fetch has executed a `nop`. The core has no
+  instruction-access-fault, so a *speculative* instruction fetch of an unmapped
+  address — a wrong-path fetch launched before the redirect that cancels it — also
+  reaches `dfltdev` and reports a fault that never happened architecturally. Read
+  the fault address register in the handler to find out what was touched.
+
+---
+
+## CPU configuration
+
+Selected in the header of `tangnano20k.sv`:
+
+| Feature | Setting | Effect |
+| :--- | :-: | :--- |
+| `PURV32M` | on | `M` extension — `mul` / `div` / `rem` |
+| `PUIMULDSP` | on | Multiplies with one inferred multiply, mapped onto the FPGA's embedded 18×18 multipliers, instead of iterative radix-4 shift-add |
+| `PUIDIVDSP` | off | Divide uses the default radix-4 digit-recurrence, 16 steps per divide |
+| `PUPREDICTJAL` | on | JAL prediction |
+| `PUPREDICTBRANCH` | on | Branch prediction, BHT 4096 entries |
+| `PUPREDICTRET` | on | Return prediction, RAS 8 entries |
+| `PUEARLYREDIRECTFETCH` | off | Carried commented out — would fetch a mispredicted branch target one cycle earlier (one lost slot instead of two) |
+| `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly, one slot fewer of the eight an I-cache miss costs here (see [Clocking](#clocking)) |
+| `PUDCACHEREGRQST` | on | Only half of it applies without a D-cache: the registered near-full flag on the load request FIFO, which costs no latency |
+| `PUDCACHEREGRESP` | on | Inert without a D-cache |
+| `PUAMOREGWB` | off | AMO write-back computed from the live memory response |
+| `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
+| `PURV32ZFINX` | off | No FPU — software floating point |
+| `PUFDIVDSP2` / `PUFSQRTDSP2` | on | Pre-selects correctly-rounded DSP Newton-Raphson `fdiv` / `fsqrt` for a Zfinx build; inert while `PURV32ZFINX` is off |
+
+Atomics (`lr` / `sc` / `amo*`) are always present, so the effective ISA string is
+**RV32IMA**. The instruction cache is `ICACHESZ = 8` KB with `ICACHEWAYCNT = 1`
+(direct-mapped, 2048 one-word lines); `DCACHESZ = 0`, so no data cache is built and
+`cpu/dcache.pu.sv` wires the load/store path straight to the bus through a 32-entry
+skid buffer. `IMULCNT` is left at the `ccx` default of 1 — the pipelined multiplier
+accepts a new multiply while results queue for write-back, so a second instance would
+buy no cycles — and `IDIVCNT` at its default of 2. The clock frequency is readable by
+software as `CLKFREQ = 54000000` in the non-standard CSR `0xCC0`, which the
+underLineOS time macros use.
+
+The core is reset with `rstaddr_i = rstaddr2_i = 0x1000` and `spval_i = 0x809000`, so
+execution starts at the bottom of the on-chip RAM with the stack pointer at the top
+of the SDRAM.
+
+---
+
+## Clocking
+
+`lib/gw2apll_27_to_27_54_108.sv` — a Gowin `rPLL` and a `CLKDIV` — turns the 27 MHz
+board oscillator into 27, 54 and 108 MHz. The whole SoC — CPU, interconnect, UART
+PHY, SDRAM controller — runs in the **54 MHz** domain, and the SDRAM chip receives
+that clock inverted through an `ODDR` register in the I/O logic.
+
+`USEMEMCLKDOM` evaluates to 1 here (it is `!DCACHESZ || CPU_COUNT > 1`, and there is no
+D-cache), so `cpu/ccx.sv` does instantiate `lib/wb_cdc.sv` between the core and the
+bus — but both of its clock inputs are the same 54 MHz net, so it is a pair of
+synchronous 32-deep FIFOs rather than a clock-domain crossing. It costs two cycles on
+the request path and two on the response path of every bus access: an I-cache miss
+served by the on-chip RAM costs about eight lost fetch slots, and a load from it
+returns five cycles after issue at best.
+
+> [!NOTE]
+> The 27 MHz and 108 MHz outputs and the PLL `locked` signal are generated but not
+> currently consumed. The `rPLL` multiplies the 27 MHz reference by 4 at a 27 MHz
+> phase-detector frequency, its VCO running at 864 MHz, into the 108 MHz of its
+> `CLKOUT`, which its `CLKOUTD` halves into the 54 MHz of the SoC; its only other
+> divided output, `CLKOUTD3`, divides by 3, hence the `CLKDIV` quartering `CLKOUT`
+> into 27 MHz. nextpnr takes the SoC clock frequency from `FREQ` in
+> `yosys/makefile`, while Gowin EDA derives the clocks of the PLL outputs from the
+> `create_clock` on `clk27mhz_i` in `tangnano20k.sdc`.
+
+---
+
+## Reset behaviour
+
+`lib/rstctrl.sv` is instantiated with `RSTDURATION = 54` cycles (1 µs) and
+`RSTTHRESH = 216000000` cycles (**4 s**) off `rst_i`, the button on pin 88.
+Its behaviour is deliberate and surprising the first time:
+
+| Event | Result |
+| :--- | :--- |
+| Power-on / after configuration | SoC is **held in reset** — it does not start on its own |
+| First press of the button | Releases reset after a 1 µs pulse; the SoC begins executing |
+| Short press afterwards | **Ignored** by the reset logic (but seen by software, below) |
+| Press held ≥ 4 s | Asserts a fresh 1 µs reset pulse |
+| Software request (`_sysreset()`, ie: `CMDINTDST` with the destination `-1`) | Asserts a fresh 1 µs reset pulse at once, no button hold needed |
+
+> [!TIP]
+> If the board appears dead after programming, press the button once — that is the
+> intended way to start it. To reset a running system, hold the button for four
+> seconds, or have the program request it with `_sysreset()`.
+
+The button is also the user button. `rstctrl` passes the raw button level out on
+`pt_o` (no debouncer is generated, `DBNCRTHRESH` being 0), and that is what the six
+LED/button registers read as `1` while the button is held. A short press is therefore
+seen by software but ignored by the reset logic; a press held for four seconds is seen
+by both and restarts the SoC. The LED registers are not reset and the SDRAM keeps its
+contents through the controller's re-initialisation, so the program restarts with its
+LEDs as they were and, thanks to `crt0`'s warm-boot handling, with its initialised data
+restored. The cycle counter, though, is cleared by the reset, so the shipped program's
+uptime clock restarts from zero.
+
+---
+
+## Pin assignment
+
+From `tangnano20k.cst`, which both flows read (the clock constraint is in
+`tangnano20k.sdc` for Gowin EDA, and `FREQ` in `yosys/makefile` for nextpnr):
+
+| Signal | Pin | Board net |
+| :--- | :--- | :--- |
+| `clk27mhz_i` | `4` | 27 MHz crystal oscillator |
+| `rst_i` | `88` | user button, read high while pressed (pull-down enabled) |
+| `led_n[0]` … `led_n[5]` | `15` `16` `17` `18` `19` `20` | user LEDs, lit by driving the pin low |
+| `uart_rx` | `70` | serial output of the BL616 USB bridge (pull-up enabled) |
+| `uart_tx` | `69` | serial input of the BL616 USB bridge |
+| `O_sdram_*`, `IO_sdram_dq` | — | the SDRAM inside the FPGA package, connected by port name |
+
+Every pin is LVCMOS33. The `.cst` also lists, commented out, the pins of the board's
+other features — the second button, the HDMI connector, the RGB LCD connector, the
+microSD slot, the SPI flash, the WS2812 LED, the audio amplifier and the J5/J6 header
+pins — each pin once, with the other functions sharing it named in its comment. Sipeed's own examples disagree on which of the two buttons is labelled S1,
+hence the button is named here by its pin.
+
+### Console
+
+The board needs no USB-serial dongle: its BL616 microcontroller bridges `uart_tx` and
+`uart_rx` to the USB-C connector, besides serving as the JTAG programmer, so a single
+USB cable carries both the console and the bitstream.
+
+---
+
+## Building the bitstream
+
+The design instantiates three Gowin primitives — the `rPLL` and the `CLKDIV` in
+`lib/gw2apll_27_to_27_54_108.sv`, and the `ODDR` that forwards the SDRAM clock — so it
+builds for Gowin devices only, through either of two flows reading the same sources and
+`tangnano20k.cst`.
+
+**The open-source flow** requires yosys, nextpnr-himbaechel with the Gowin database
+and gowin_pack — ie: from the OSS CAD Suite — and openFPGALoader to program the board:
+
+```sh
+cd rv32-tangnano20k/yosys
+make            # yosys, nextpnr-himbaechel, gowin_pack: tangnano20k.fs
+make prog       # openFPGALoader -b tangnano20k tangnano20k.fs -f
+```
+
+The makefile synthesizes `../tangnano20k.sv` with `synth_gowin -family gw2a`, the
+repository root being its include directory; places and routes it with
+`nextpnr-himbaechel` for the `GW2AR-LV18QN88C8/I7` against `../tangnano20k.cst`; and
+packs it with `gowin_pack`. `make prog` writes the bitstream to the flash, from which
+the FPGA configures itself at power-up; `openFPGALoader -b tangnano20k tangnano20k.fs`
+instead loads it until power-off.
+
+Three things the makefile does beyond the defaults:
+
+- **A latch fails the build.** Before `synth_gowin`,
+  `select -assert-none t:$dlatch t:$dlatchsr t:$sr` stops the synthesis when `proc`
+  inferred a latch.
+- **The sources are read with `read_verilog -defer`**, which elaborates each module
+  only with the parameters its instantiation gives: at its default `SDRAM_TARGET`,
+  `dev/sdram_sdr.sv` instantiates Xilinx primitives, which the Gowin cells lack.
+- **Placement is retried.** nextpnr-himbaechel places with a random seed (`-r`) and
+  fails when the SoC clock misses `FREQ` (54 MHz); the makefile then runs it again, up
+  to `RETRY_COUNT` (10) runs in all. `tangnano20k.pnr.log` keeps the last run.
+
+`make` leaves in `yosys/` the logs of synthesis and of placement
+(`tangnano20k.synth.log`, `tangnano20k.pnr.log`) and the bitstream, `tangnano20k.fs`,
+deleting the netlists it builds on the way as intermediate files; none of them is
+committed.
+
+**Gowin EDA** opens `gowin/tangnano20k.gprj`, whose settings
+(`gowin/impl/project_process_config.json`) select SystemVerilog 2017, the top module
+`tangnano20k` and three include paths — `..`, `../..` and `../../cpu` — which resolve the
+`` `include `` directives: `../..` reaches the shared `lib/`, `dev/` and `cpu/` and the
+board-local `rv32-tangnano20k/dev/ledbtn.sv`, `../../cpu` the core's own relative
+includes. *Run All* leaves the bitstream in `gowin/impl/pnr/tangnano20k.fs`, which the
+Gowin programmer or openFPGALoader loads as above. The project places and routes for
+timing (*Place Option* 2, *Route Option* 1), promotes physical-constraint warnings to
+errors, and the multiply of `PUIMULDSP` maps onto the FPGA's embedded multipliers there.
+
+Open a console at **115200 8N1** on the serial port of the BL616:
+
+```sh
+picocom -q --imap lfcrlf -b 115200 /dev/ttyUSB1     # whatever node the BL616's serial port enumerates as
+```
+
+---
+
+## Loading a program
+
+There is no bootloader. The on-chip RAM's contents come from `$readmemh` at
+elaboration time, so **changing the program means re-running the synthesis.**
+
+The build knobs are `` `ifndef ``-guarded defaults at the top of `tangnano20k.sv`:
+
+```systemverilog
+`ifndef CPU_COUNT
+`define CPU_COUNT 1
+`endif
+`ifndef XWORDBITSZ
+`define XWORDBITSZ 32
+`endif
+`ifndef SRAM_KBSIZE
+`define SRAM_KBSIZE 32
+`endif
+`ifndef SRAM_INITFILE
+`define SRAM_INITFILE "apps/ledbtn/ledbtn.32.hex"
+`endif
+```
+
+`yosys/makefile` passes them as variables of its own, with the same defaults but for
+`SRAM_INITFILE`, which it gives relative to `yosys/`, where it runs:
+
+```make
+CPU_COUNT ?= 1
+XWORDBITSZ ?= 32
+SRAM_KBSIZE ?= 32
+SRAM_INITFILE ?= ../apps/ledbtn/ledbtn.${XWORDBITSZ}.hex
+```
+
+The build depends only on `../tangnano20k.sv` and the `.cst`, hence a knob given on the
+command line calls for `make -B`, ie:
+`make -B SRAM_INITFILE=../../rv32-sim/apps/memtest/memtest.32.hex`. In Gowin EDA, the
+default `SRAM_INITFILE` is relative to `rv32-tangnano20k/`, which the project's `..`
+include path designates. A RAM left zeroed by an initialisation file the tool did not
+find makes a board that does nothing after a build that succeeded, so look at the
+synthesis messages first.
+
+The default image is the LED/button demo in `apps/ledbtn/` (see
+[The shipped program](#the-shipped-program)). Of the applications under
+[`rv32-sim/apps/`](../rv32-sim/apps) only `helloworld` and `memtest` fit: with 32 KB of
+on-chip RAM and nothing to load the SDRAM, **32 KB is the ceiling for a program image**,
+and `coremark`, `donut`, `tinyraytracer` and `isatests` are all larger. `memtest` tests
+the unused heap, up to just below the stack, which starts at the end of the SDRAM: here
+that is nearly all of the SDRAM.
+
+To build your own, run `make` in `apps/ledbtn/` (or copy its makefile next to your
+source and set `APPNAME`): it compiles with `-O3 -specs=nano.specs` and
+`-Wl,-z,max-page-size=4` against the toolchain, whose linker places `.text` at `0x1000`
+by default, and produces the `.elf`, the `.bin` and the whitespace-separated list of
+32-bit words that `$readmemh` reads:
+
+```sh
+riscv32-unknown-elf-gcc -O3 -specs=nano.specs -Wl,-z,max-page-size=4 -o app.elf app.c
+riscv32-unknown-elf-objcopy -O binary app.elf app.bin
+truncate --size=%4 app.bin
+hexdump -v -e '/4 "%08x "' app.bin > app.32.hex
+```
+
+`-specs=nano.specs` selects newlib-nano; linked against the full newlib, the same
+source comes out much closer to the 32 KB ceiling.
+
+The `.32.hex` suffix matters: the makefiles under [`rv32-sim/apps/`](../rv32-sim/apps)
+also emit 64/128/256-bit variants for wider `XWORDBITSZ` builds (the lines are there
+but commented out in `apps/ledbtn/makefile`), and this target uses a 32-bit bus.
+
+> [!IMPORTANT]
+> `make clean` in `apps/ledbtn/` deletes `ledbtn.32.hex` along with the other build
+> products. They are committed on purpose — the design synthesises without a RISC-V
+> toolchain installed — so restore them from git, or rebuild them, before building the
+> bitstream again.
+
+> [!NOTE]
+> `SRAM_KBSIZE` must stay a power of two. Changing it moves the end of the on-chip RAM,
+> and with it the SDRAM base, `WBPI_ADDRLIMIT`, the initial stack pointer and the
+> cacheable window — all of which are derived from it automatically. Widening
+> `WBPI_ADDRLIMIT` also widens the address bus, and with it the window of addresses the
+> fault address register reports exactly.
+
+---
+
+## The shipped program
+
+`apps/ledbtn/ledbtn.c` is a small underLineOS program: `main()` turns the six LEDs
+off, starts a 1 ms software-PWM timer that drives them, creates a `blink()` thread and
+then polls the button every millisecond. Each press toggles the sweep: `blink()` ramps
+one LED's duty cycle up in 20 % steps and down in 10 % steps, one step every 1/16 s
+(about a second per LED), walking from LED 0 up to LED 5 and back down again. It
+prints `🚀 main() thread started`, `⏰ pwm() timer started` and
+`🚀 blink() thread started` as it comes up, then `💡 blinking ...` or `❌ stopping ...`
+at each press. Once a second it also redraws an uptime line, `⌚ 0d 0h 0m 12s` — days,
+hours, minutes and seconds since the SoC came out of reset — in place, with a carriage
+return and an ANSI erase-in-line; a press message clears that line first, and the clock
+resumes below it. The clock is compiled in by the `SHOW_CLOCK` define at the top of the
+file; remove the define to drop it (it is tested with `#ifdef`, so defining it as 0
+does not). The output is UTF-8 and needs a terminal that honours the erase-in-line
+sequence; the `picocom` line above passes both through untouched.
+
+Seen from the board, after programming:
+
+1. Press the button once — the SoC starts and the LEDs stay dark; the console shows
+   the three start-up lines and the clock starts counting, the only sign of life. The
+   program deliberately ignores that press (its button state starts out as "pressed"),
+   so it never begins blinking on its own.
+2. Press the button again — the sweep starts. Press once more to stop it; the LED in
+   progress finishes its fade first.
+3. Hold the button for four seconds — the SoC restarts and the clock starts over from
+   zero.
+
+The program is the OrangeCrab `btnled_peripheral` example re-targeted from three RGB
+channels to six discrete LEDs, and the `dev/ledbtn.sv` peripheral comes from the same
+example. It uses the threads, software timers and time macros of the underLineOS
+runtime built into the toolchain's libc (`<_os.h>`, documented at
+<https://fontamsoc.github.io/underLineOS.docs/>), whose `_MSECS()` / `_SECS()` read the
+SoC clock frequency from CSR `0xCC0` and whose `_clkcycles()` reads the 64-bit `cycle`
+counter behind the uptime line. The runtime also enables interrupt source 0 at
+start-up, so an access to an unmapped address prints an `OOPS` line naming the fault
+address on the console and halts the hart, and it checks at boot that the memory
+reaches past the image's end (`OOPS1` / `OOPS2`) before touching it.
+
+The image sits at the bottom of the on-chip RAM with `.bss` right after it; the heap
+begins where `.bss` ends and runs up to the stack, which starts at the top of the
+SDRAM, so the heap always reaches into the SDRAM — and so would the tail of `.bss`,
+should the image ever outgrow the on-chip RAM, since `crt0` zeroes it wherever it lies.
+The committed `ledbtn.elf.objdump` and `ledbtn.elf.readelf` show the exact layout.
+
+---
+
+## Files
+
+| Path | Description |
+| :--- | :--- |
+| `tangnano20k.sv` | SoC top level: build-time defaults, PLL, reset, core complex, interconnect, peripherals |
+| `tangnano20k.cst` | Every pin of the board (the unused ones commented out), I/O standards and pulls; read by both flows |
+| `tangnano20k.sdc` | Clock constraint for Gowin EDA (`create_clock` on the 27 MHz input) |
+| `yosys/makefile` | The open-source flow: yosys, nextpnr-himbaechel, gowin_pack, openFPGALoader |
+| `gowin/tangnano20k.gprj` | Gowin EDA project: device and source files |
+| `gowin/impl/project_process_config.json` | Gowin EDA settings: top module, language, include paths, pin and bitstream options |
+| `dev/ledbtn.sv` | Board-local LED/button Wishbone peripheral, from the OrangeCrab `btnled_peripheral` example |
+| `apps/ledbtn/` | The shipped program: source, makefile and committed build products, `ledbtn.32.hex` included |
+| `.README.md/block_diagram.svg` | The block diagram above |
+
+Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
+[`dev/`](../dev) (Wishbone peripherals — the default device and the SDRAM controller
+included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM controller and is
+licensed GPL-2.0-or-later) and [`lib/`](../lib) (PLL, reset, FIFOs, interconnect).
+
+---
+
+## Notes and gotchas
+
+- **Press the button once after programming, and once more to see the LEDs.** The SoC
+  is held in reset until the first press, and the shipped program starts its sweep on
+  the next one; nothing lights up before that, so a freshly configured board looks
+  dead — though with a console attached it shows the start-up lines and a ticking clock
+  from the first press on.
+- **The reset button is the user button too.** Short presses reach software through
+  the LED/button registers; only a press held for four seconds resets the SoC.
+- **The SDRAM's port names are fixed.** The tools connect the in-package SDRAM to the
+  top-level ports named `O_sdram_*` and `IO_sdram_dq` only, hence these names in
+  `tangnano20k.sv`, against the repository's `_o` convention.
+- **Unmapped accesses are reported, not trapped.** `dfltdev` acknowledges them: a
+  read returns `nop`, a write vanishes, interrupt source 0 is raised and the
+  address is latched at `0xFFFFFFFC`. Programs built against the underLineOS runtime
+  have source 0 enabled and halt with an `OOPS` line; a program that never enables it
+  runs on past a wild pointer — poll the fault address register if in doubt. The
+  lowest mapped device sits at `0xD80` precisely so that a null-pointer access is
+  reported rather than decoded.
+- **The fault interrupt is imprecise**, and a speculative instruction fetch can
+  raise it without any instruction at that address ever executing (see
+  [Interrupts](#delivery)).
+- **There is no D-cache.** Every load and store is a bus transaction, the stack is in
+  the SDRAM, and switching between devices re-walks the 11-entry address table —
+  9 cycles to reach the on-chip RAM, 10 the SDRAM. Alternating between the two
+  memories is the expensive pattern.
+- **Instruction fetches are cached from anywhere**, device registers and unmapped
+  space included, and only `fence.i` invalidates the I-cache — issue one after writing
+  code. It walks all 2048 lines, about 38 µs at 54 MHz.
+- **An `amo*` stalls the memory pipeline** until its read has returned. With no
+  D-cache every access, atomic or not, resolves in memory, so the cache-coherency
+  caveats of the multi-hart tops do not apply here.
+- **Do not build the toolchain with `-msave-restore`.** The millicode it calls enters
+  through a `JALR` writing `x5` and returns through a `JALR` reading `x5`; the return
+  address stack only recognises `x1`, so neither is predicted.
+- **Set `mtvec` before anything can trap.** It resets to `0`, and a trap taken
+  while the trap vector is still null halts the hart indefinitely — the board
+  simply looks dead. A halted hart wakes only on an enabled, pending interrupt. The
+  underLineOS `crt0` does this before anything else.
+- **Build applications for `rv32ima_zicsr_zifencei`**, the default of the toolchain: the
+  core does not trap every encoding of an extension it leaves out — ie: `clmul` without
+  Zbc executes as a shift — so an image built for one, like `isatests` (Zba, Zbb, Zbc,
+  Zbs), `clmultest` and `clmulbench` (Zbc), or `fpusmoke` and `fputests` (Zfinx), does not
+  run correctly here.
+- **Accesses to the UART data register block**: a read until a byte is available,
+  a write until there is room in the 256-byte transmit buffer.
+- **The makefiles' recipes run in bash**: both set `SHELL := /bin/bash`, which
+  `yosys/makefile` needs for `&>`, `((…))` and `[[ … ]]`, whatever `/bin/sh` is.
+- The Wishbone arbiter is not instantiated here — with a single master
+  (`WBPI_MDEVCOUNT = 1`) it is optimised away. The bus downsizers named by
+  `WBPI_DNSIZR` are likewise inactive, since `XWORDBITSZ == WORDBITSZ == 32`.
+- The Verilator model in [`rv32-sim/`](../rv32-sim) cannot run this program: it has
+  no LED registers, no SDRAM and no default device, so the write that clears the six
+  LEDs at the top of `main()` reaches a default slave that never acknowledges and ends
+  the simulation with a default-slave trap. It remains the fast way to iterate on code
+  that touches only the UART and the on-chip RAM — bearing in mind that it traps on an
+  unmapped access where this SoC reports one.
+- **`make clean` deletes the committed program image** (see
+  [Loading a program](#loading-a-program)).
+
+---
+
+<div align="center">
+<sub>
+
+SPDX-License-Identifier: **GPL-2.0-only** · © William Fonkou Tambe
+
+</sub>
+</div>
