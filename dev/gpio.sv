@@ -4,8 +4,9 @@
 // GPIO peripheral.
 
 // The device provides IOs that can be configured as either input or output.
-// The first word of the device memory mapping is used to read/write IOs state
-// while the second word is used to send commands to the device.
+// The first word of the device memory mapping is used to read/write IOs state,
+// where bit n is the state of IO n, while the second word is used to send
+// commands to the device.
 //
 // Commands sent to the device expect following format
 // | arg: (WORDBITSZ-1) bits | cmd: 1 bit | where the field "cmd" values
@@ -227,7 +228,7 @@ always_ff @(posedge clk_i) begin
 	if (rst_i)
 		o <= 0;
 	else if (devwr)
-		o <= wb_dat_r[WORDBITSZ-1:1];
+		o <= wb_dat_r[IOCOUNT-1:0];
 end
 
 always_ff @(posedge clk_i) begin
