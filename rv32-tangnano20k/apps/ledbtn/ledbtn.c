@@ -2,29 +2,31 @@
 
 #include <_os.h>
 
+#include "hwdrvgpio.h"
+
 #define SHOW_CLOCK 1
 
-#define countof(A) (sizeof(A)/sizeof(A[0]))
-
-volatile uintptr_t* const leds[] = {
-	(void*)0xd80, (void*)0xd90, (void*)0xda0, (void*)0xdb0,
-	(void*)0xdc0, (void*)0xdd0};
-static_assert((countof(leds) <= (sizeof(uintptr_t)*8)),
+// The LEDs are the outputs 0 to 5 of the gpio at 0xd80.
+#define LEDCOUNT 6
+static_assert((LEDCOUNT <= (sizeof(uintptr_t)*8)),
 	"Too many LEDs to drive"/* not enough bits in uintptr_t */);
-#define btns leds
+static hwdrvgpio_t leds = {.addr = (void *)0xd80, .outval = 0};
 
-static volatile uintptr_t pwm_onpulse[countof(leds)] = {0};
+// The button on pin 88 is the input 0 of the gpio at 0xd90,
+// whose input 1, the button on pin 87, is not used.
+static hwdrvgpio_t btns = {.addr = (void *)0xd90};
+
+static volatile uintptr_t pwm_onpulse[LEDCOUNT] = {0};
 static volatile uintptr_t pwm_period;
 
 static void pwm (_timer_t *t) {
-	static _date_t expdate[countof(leds)] = {0};
-	static uintptr_t states = 0;
+	static _date_t expdate[LEDCOUNT] = {0};
 	_date_t nxt_expdate = _DATE_MAX;
 	_date_t curdate = _clkcycles();
-	for (uintptr_t i = 0; i < countof(leds); ++i) {
+	for (uintptr_t i = 0; i < LEDCOUNT; ++i) {
 		if (curdate >= expdate[i]) {
-			uintptr_t b = ((uintptr_t)1 << i);
-			uintptr_t s = ((states & b) != 0);
+			uintptr_t b = BIT(i);
+			uintptr_t s = ((leds.outval & b) != 0);
 			uintptr_t pulselen; do {
 				pulselen = (s ? (pwm_period - pwm_onpulse[i]) : pwm_onpulse[i]);
 				s ^= 1;
@@ -32,13 +34,10 @@ static void pwm (_timer_t *t) {
 			expdate[i] += pulselen;
 			if (expdate[i] <= curdate)
 				expdate[i] = (curdate + pulselen);
-			if (s) {
-				states |= b;
-				*leds[i] = 1;
-			} else {
-				states &= ~b;
-				*leds[i] = 0;
-			}
+			if (s)
+				hwdrvgpio_set(&leds, b);
+			else
+				hwdrvgpio_clr(&leds, b);
 		}
 		if (expdate[i] < nxt_expdate)
 			nxt_expdate = expdate[i];
@@ -65,11 +64,11 @@ void blink (void *) {
 				stepdir ^= 1;
 			} else if ((dutypct += (stepdir ? 10 : 20)) > 100)
 				dutypct = 100;
-			pwm_onpulse[idxdir ? ((countof(leds) - 1)  - idx) : idx] =
+			pwm_onpulse[idxdir ? ((LEDCOUNT - 1)  - idx) : idx] =
 				(((stepdir ? (100 - dutypct) : dutypct) * pwm_period) / 100);
 		}
 		if (stepdir == 0 && dutypct == 0 && blink_en) {
-			idx = ((idx + 1) % countof(leds));
+			idx = ((idx + 1) % LEDCOUNT);
 			if (!idx) {
 				idx += 1;
 				idxdir ^= 1;
@@ -106,8 +105,7 @@ void main () {
 	printf("🚀 main() thread started\n");
 
 	// LEDs initially off.
-	for (int i = 0; i < countof(leds); ++i)
-		*leds[i] = 0;
+	hwdrvgpio_rst(&leds, 0);
 
 	pwm_period = _MSECS(1);
 	static _timer_t pwm_timer;
@@ -147,6 +145,6 @@ void main () {
 #endif
 		_thread_sleep(btn_poll_period);
 		// Read button state once every polling period.
-		btnval = *btns[0];
+		btnval = ((hwdrvgpio_get(&btns) & BIT(0)) != 0);
 	}
 }

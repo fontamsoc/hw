@@ -26,11 +26,12 @@ IO_PORT "clk27mhz_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 
 // Buttons; Sipeed's examples read a press as a high level, and they disagree
 // on which of the two buttons is the one labelled S1.
-// Reset, also the button read by dev/ledbtn.sv through lib/rstctrl.sv.
+// Reset, also input 0 of the gpio at 0xd90, through lib/rstctrl.sv.
 IO_LOC "rst_i" 88;
 IO_PORT "rst_i" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-//IO_LOC "btn1" 87;
-//IO_PORT "btn1" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+// Input 1 of the gpio at 0xd90.
+IO_LOC "btn1" 87;
+IO_PORT "btn1" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 
 // LEDs, lit by driving the pin low; the pins of led_n[0] to led_n[5] are
 // also on header J6, at J6-6, J6-7, J6-15, J6-18, J6-17 and J6-16.

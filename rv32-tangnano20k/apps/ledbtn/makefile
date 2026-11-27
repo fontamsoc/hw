@@ -23,8 +23,8 @@ APPNAME ?= ledbtn
 .PHONY: all
 all: ${APPNAME}.bin
 
-${APPNAME}.bin: ${APPNAME}.c $(wildcard *.${APPNAME}.c)
-	${CC} ${CFLAGS} -I ./ -o ${APPNAME}.elf $^
+${APPNAME}.bin: ${APPNAME}.c hwdrvgpio.h
+	${CC} ${CFLAGS} -I ./ -o ${APPNAME}.elf $<
 	${OBJCOPY} -O binary ${APPNAME}.elf $@
 	chmod -x ${APPNAME}.elf $@
 	$(OBJDUMP) -Sdrl ${APPNAME}.elf > ${APPNAME}.elf.objdump
