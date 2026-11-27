@@ -280,7 +280,7 @@ ccx #(
 );
 
 // The pins keep their direction whatever CMDCONFIGUREIO sets: the outputs
-// of gpio_leds drive the LEDs and the inputs of gpio_buttons read the buttons.
+// of gpio_leds drive the LEDs and the inputs of gpio_btns read the buttons.
 localparam GP0IOCOUNT = 6; // The LEDs.
 localparam GP1IOCOUNT = 2; // The buttons on pins 88 and 87.
 
@@ -320,7 +320,7 @@ gpio #(
 	 .WORDBITSZ (WORDBITSZ)
 	,.CLKFREQ   (WBPI_CLKFREQ)
 	,.IOCOUNT   (GP1IOCOUNT)
-) gpio_buttons (
+) gpio_btns (
 
 	 .rst_i (wbpi_rst_w)
 
