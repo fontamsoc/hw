@@ -205,10 +205,10 @@ unmapped addresses each pay the full walk — the one exception being the word a
 ### GPIOs — `0x00000D80`, `0x00000D90`
 
 Two instances of `dev/gpio.sv`, two 32-bit words each: `gpio_leds` at `0xD80`, whose
-outputs 0 to 5 drive the six LEDs, and `gpio_buttons` at `0xD90`, whose inputs 0 and 1
+outputs 0 to 5 drive the six LEDs, and `gpio_btns` at `0xD90`, whose inputs 0 and 1
 read the buttons S1 and S2, on pins 88 and 87.
 
-| Offset | `gpio_leds` | `gpio_buttons` | Register | Description |
+| Offset | `gpio_leds` | `gpio_btns` | Register | Description |
 | :-: | :--- | :--- | :--- | :--- |
 | `+0x0` | `0x00000D80` | `0x00000D90` | Data | Bit *n* is IO *n*: a write sets the outputs, a read returns the inputs |
 | `+0x4` | `0x00000D84` | `0x00000D94` | Command | Write submits a command, read retrieves the result |
@@ -227,7 +227,7 @@ The result read back carries the `cmd` of the command it answers, which is what
 `hwdrvgpio.h` waits for. `CMDCONFIGUREIO` returns 6 at `0xD84` and 2 at `0xD94`, and
 `CMDSETDEBOUNCE` returns 54000000 at either.
 
-| IO | `gpio_leds` | `gpio_buttons` |
+| IO | `gpio_leds` | `gpio_btns` |
 | :-: | :--- | :--- |
 | 0 | LED 0, pin 15 | S1, the button on pin 88, `rst_i`, through `lib/rstctrl.sv` |
 | 1 | LED 1, pin 16 | S2, the button on pin 87, `btn1` |
@@ -235,7 +235,7 @@ The result read back carries the `cmd` of the command it answers, which is what
 
 The pins keep their direction whatever `CMDCONFIGUREIO` sets: `tangnano20k.sv` wires
 the outputs of `gpio_leds` to the LEDs and the buttons to the inputs of
-`gpio_buttons`, and leaves the direction outputs of both unconnected. No input is
+`gpio_btns`, and leaves the direction outputs of both unconnected. No input is
 debounced (`DBNCR_EN` is 0), so `CMDSETDEBOUNCE` changes nothing but its result. The
 inputs of `gpio_leds` are tied to 0, so its data register reads 0; a button reads 1
 while pressed. The devices ignore the byte-enable lanes: a store of any width sets
@@ -246,7 +246,7 @@ The board lights an LED by driving its pin low, which `tangnano20k.sv` does by
 inverting the outputs of `gpio_leds`. The outputs are **reset**, so the LEDs are dark
 from configuration, which holds the SoC in reset, and again after every reset.
 
-`gpio_buttons` raises interrupt source 2 whenever one of its inputs changes, and holds
+`gpio_btns` raises interrupt source 2 whenever one of its inputs changes, and holds
 it until `irqctrl` acknowledges it (`CMDACKIRQ`); a change landing in the very cycle
 of the acknowledgement is lost. The request is not reset, so the press that releases
 the SoC from reset leaves it raised: a program that enables source 2 takes an interrupt
@@ -415,7 +415,7 @@ destination.
 | :-: | :--- | :--- | :--- |
 | 0 | `dfltdev` | `IRQ_DFLTDEV` | Any access to an unmapped address, other than a read of the fault address register |
 | 1 | `serial_uart` | `IRQ_SERIAL` | RX buffer usage reaches the threshold set by `CMDSETINTERRUPT` |
-| 2 | `gpio_buttons` | `IRQ_GP1IO` | A change of either button, S1 or S2 |
+| 2 | `gpio_btns` | `IRQ_GP1IO` | A change of either button, S1 or S2 |
 
 Source 0 is reserved for the default device by convention on every top in the
 repository, including `rv32-sim/` where it never fires. Neither the LEDs' GPIO nor the
