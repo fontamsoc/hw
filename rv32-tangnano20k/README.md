@@ -40,9 +40,10 @@ targeting the Sipeed Tang Nano 20K.**
 
 `tangnano20k.sv` is the top level of a compact RV32 SoC: one `ftpu` hart with a private
 instruction cache and no data cache, a Wishbone peripheral interconnect, an interrupt
-controller, a UART console, six LED/button registers, 32 KB of on-chip RAM, the 8 MB
-SDRAM that shares the FPGA's package and a *default device* that acknowledges and
-reports every access to an address no other device maps.
+controller, a UART console, a GPIO driving the six LEDs and another reading the two
+buttons, 32 KB of on-chip RAM, the 8 MB SDRAM that shares the FPGA's package and a
+*default device* that acknowledges and reports every access to an address no other
+device maps.
 
 The program is baked into the on-chip RAM at synthesis time via `$readmemh`, so the SoC
 boots straight into application code at `0x1000` with no bootloader. The SDRAM is
@@ -58,7 +59,7 @@ through `gowin/tangnano20k.gprj`.
 ## Block diagram
 
 <p align="center">
-  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, serial_uart, sram, sdram_sdr, dfltdev and six ledbtn slaves; dfltdev and serial_uart raise interrupt sources 0 and 1 at irqctrl; the button on pin 88 feeds both the reset controller and the ledbtn button input; the SDRAM sits in the FPGA package, outside its fabric" width="960">
+  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, serial_uart, sram, sdram_sdr, dfltdev and two gpio slaves; dfltdev, serial_uart and the buttons' gpio raise interrupt sources 0, 1 and 2 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
 </p>
 
 <div align="center">
@@ -82,10 +83,10 @@ through `gowin/tangnano20k.gprj`.
 | **Caches** | 8 KB I-cache, direct-mapped · no D-cache |
 | **RAM** | 32 KB on-chip (`SRAM_KBSIZE = 32`) + 8 MB SDRAM in the FPGA package (`SDRAM_MAPSZ`) |
 | **Console** | UART, 115200 8N1 by default, 256 B RX + 256 B TX buffers, over USB through the on-board BL616 bridge |
-| **LEDs** | 6, one 32-bit register each at `0xD80` … `0xDD0` |
-| **Button** | The one on pin 88, read back through the LED registers — it is also the reset button |
+| **LEDs** | 6, the outputs 0 to 5 of the GPIO at `0xD80` |
+| **Buttons** | 2, the inputs 0 and 1 of the GPIO at `0xD90`, on pins 88 and 87 — the one on pin 88 is also the reset button |
 | **Unmapped access** | Acknowledged by `dfltdev`: reads as `nop`, writes dropped, IRQ source 0 raised, address latched at `0xFFFFFFFC` |
-| **Interrupt sources** | 2 — `dfltdev` (0), `serial_uart` (1) |
+| **Interrupt sources** | 3 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2) |
 | **Reset vector** | `0x00001000` |
 | **Initial `sp`** | `0x00809000` (end of the SDRAM) |
 | **Toolchain** | yosys · nextpnr-himbaechel · gowin_pack · openFPGALoader, or Gowin EDA · `riscv32-unknown-elf` GCC |
@@ -96,35 +97,33 @@ through `gowin/tangnano20k.gprj`.
 
 All bases and sizes below are **byte** addresses. The interconnect table in
 `tangnano20k.sv` (`WBPI_SDEVS`) stores them as byte values and `lib/wb_mux.sv`
-converts them to word indices internally.
+converts them to word indices internally. The table below follows `WBPI_SDEVS`, whose
+order is that of the decode walk, the memories first (see
+[How the decode works](#how-the-decode-works)); the map after it is in address order.
 
 | # | Device | Module | Base | Last | Size |
 | :-: | :--- | :--- | :--- | :--- | ---: |
-| 0 | LED 0 / button | `dev/ledbtn.sv` | `0x00000D80` | `0x00000D83` | 4 B (1 word) |
-| 1 | LED 1 / button | `dev/ledbtn.sv` | `0x00000D90` | `0x00000D93` | 4 B (1 word) |
-| 2 | LED 2 / button | `dev/ledbtn.sv` | `0x00000DA0` | `0x00000DA3` | 4 B (1 word) |
-| 3 | LED 3 / button | `dev/ledbtn.sv` | `0x00000DB0` | `0x00000DB3` | 4 B (1 word) |
-| 4 | LED 4 / button | `dev/ledbtn.sv` | `0x00000DC0` | `0x00000DC3` | 4 B (1 word) |
-| 5 | LED 5 / button | `dev/ledbtn.sv` | `0x00000DD0` | `0x00000DD3` | 4 B (1 word) |
-| 6 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
-| 7 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
-| 8 | On-chip RAM | `dev/sram.sv` | `0x00001000` | `0x00008FFF` | 32 KB |
-| 9 | SDRAM | `dev/sdram_sdr.sv` | `0x00009000` | `0x00808FFF` | 8 MB |
-| 10 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
+| 0 | On-chip RAM | `dev/sram.sv` | `0x00001000` | `0x00008FFF` | 32 KB |
+| 1 | SDRAM | `dev/sdram_sdr.sv` | `0x00009000` | `0x00808FFF` | 8 MB |
+| 2 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
+| 3 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
+| 4 | GPIO, LEDs | `dev/gpio.sv` | `0x00000D80` | `0x00000D87` | 8 B (2 words) |
+| 5 | GPIO, buttons | `dev/gpio.sv` | `0x00000D90` | `0x00000D97` | 8 B (2 words) |
+| 6 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
 | ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) |
 
 ```
  0x00000000        · · · unmapped → dfltdev · · ·    address 0 included
  0x00000D7F
  0x00000D80 ┌────────────────────────────────────┐
-            │   ledbtn 0 · 4 B                   │   LED 0 · button
- 0x00000D83 └────────────────────────────────────┘
- 0x00000D84        · · · unmapped → dfltdev · · ·    the 12 B after each
- 0x00000D8F                                          LED register
+            │   gpio · LEDs · 8 B                │   0xD80 data · 0xD84 command
+ 0x00000D87 └────────────────────────────────────┘
+ 0x00000D88        · · · unmapped → dfltdev · · ·
+ 0x00000D8F
  0x00000D90 ┌────────────────────────────────────┐
-            │   ledbtn 1 … 5 · 4 B each          │   16 B apart, 12 B unmapped
- 0x00000DD3 └────────────────────────────────────┘   after each · ledbtn 5 at 0xDD0
- 0x00000DD4        · · · unmapped → dfltdev · · ·
+            │   gpio · buttons · 8 B             │   0xD90 data · 0xD94 command
+ 0x00000D97 └────────────────────────────────────┘
+ 0x00000D98        · · · unmapped → dfltdev · · ·
  0x00000EFF
  0x00000F00 ┌────────────────────────────────────┐
             │   irqctrl · 4 B                    │
@@ -158,7 +157,7 @@ address bus from that: only bits `[23:2]` of the byte address are carried, with
 bits `[31:24]` OR-reduced into a single extra "out of range" bit so
 **nothing aliases back into a real device** for any access at or above `0x1000000`.
 
-Slave 10 (`dev/dfltdev.sv`), the last of the eleven, is the catch-all for every
+Slave 6 (`dev/dfltdev.sv`), the last of the seven, is the catch-all for every
 address the table does not claim. It never drives `bsy` and acknowledges every access
 on the following cycle, so **an unmapped access always completes**. A read returns
 the instruction `nop` (`0x00000013`) and a write is dropped. Both are faults: the
@@ -167,24 +166,26 @@ address is latched in the fault address register and interrupt source 0 is raise
 unmapped space that is *not* a fault is a read of the fault address register itself,
 at `0xFFFFFFFC`.
 
-Decode is a sequential walk of `WBPI_SDEVS` (`lib/wb_mux.sv`): when an address
-falls outside the currently selected device's range, the interconnect — once any
-outstanding acknowledgements have drained — restarts at entry 0 and advances one
-entry per cycle, holding the bus busy, until it finds the range containing the
-address or exhausts the table (which selects the default device). Reaching entry *j*
-therefore costs at least *j* + 1 stalled cycles: 1 to 6 for the LED registers, 7 for
-the interrupt controller, 8 for the UART, **9 for the on-chip RAM, 10 for the SDRAM**
-and 11 for the default device. Back-to-back accesses within one device cost nothing
-extra; alternating between two devices re-walks the table at every switch. The
+Decode is a sequential walk of `WBPI_SDEVS` (`lib/wb_mux.sv`): when an address falls
+outside the currently selected device's range, the interconnect — once any outstanding
+acknowledgements have drained — restarts at entry 0 and advances one entry per cycle,
+holding the bus busy, until it finds the range containing the address or exhausts the
+table (which selects the default device). Reaching entry *j* therefore costs at least
+*j* + 1 stalled cycles: **1 for the on-chip RAM, 2 for the SDRAM**, 3 for the interrupt
+controller, 4 for the UART, 5 and 6 for the GPIOs and 7 for the default device.
+Back-to-back accesses within one device cost nothing extra; alternating between two
+devices re-walks the table at every switch, hence the order of the table: with no
+D-cache, the program switches between the two memories far more often than it touches a
+device register, and the default device must be the last entry, where the walk ends. The
 default-device selection is valid only for the address it was walked for: another
 address presented in that cycle restarts the walk, so two consecutive accesses to
-unmapped addresses each pay the full walk — the one exception being the word at
-address 0, which the default entry's own one-word range decodes without a walk.
+unmapped addresses each pay the full walk — the one exception being the word at address
+0, which the default entry's own one-word range decodes without a walk.
 
 > [!NOTE]
 > This SoC has no D-cache, so every load and store is a bus transaction and pays
 > that walk whenever it switches device: a stack access in the SDRAM alternating with
-> a global in the on-chip RAM costs 9 + 10 stalled cycles per round trip, before the
+> a global in the on-chip RAM costs 1 + 2 stalled cycles per round trip, before the
 > devices' own latency. The cacheable window `[0x1000, 0x809000)` is still computed in
 > `tangnano20k.sv` (`cpu_dcache_miss_w`) but has nothing left to steer. Instruction
 > fetches, on the other hand, are cached from *any* address: the I-cache has no
@@ -192,7 +193,7 @@ address 0, which the default entry's own one-word range decodes without a walk.
 > unmapped space (which returns `nop`) is cached exactly like one from the on-chip RAM.
 
 > [!NOTE]
-> The Verilator simulator (`rv32-sim/`) has no default device, no LED registers and no
+> The Verilator simulator (`rv32-sim/`) has no default device, no GPIOs and no
 > SDRAM: its default slave never acknowledges, so an access to any of those addresses
 > ends the simulation with a default-slave trap instead of raising an interrupt.
 > Interrupt source 0 is reserved there so that source numbering matches the FPGA tops.
@@ -201,25 +202,55 @@ address 0, which the default entry's own one-word range decodes without a walk.
 
 ## Device registers
 
-### LED and button registers — `0x00000D80` … `0x00000DD0`
+### GPIOs — `0x00000D80`, `0x00000D90`
 
-Six identical instances of `dev/ledbtn.sv`, one per LED, each a single 32-bit word
-16 bytes apart (`0xD80`, `0xD90`, … `0xDD0`); the 12 bytes after each one are
-unmapped.
+Two instances of `dev/gpio.sv`, two 32-bit words each: `gpio_leds` at `0xD80`, whose
+outputs 0 to 5 drive the six LEDs, and `gpio_buttons` at `0xD90`, whose inputs 0 and 1
+read the buttons on pins 88 and 87.
 
-| Access | Behaviour |
+| Offset | `gpio_leds` | `gpio_buttons` | Register | Description |
+| :-: | :--- | :--- | :--- | :--- |
+| `+0x0` | `0x00000D80` | `0x00000D90` | Data | Bit *n* is IO *n*: a write sets the outputs, a read returns the inputs |
+| `+0x4` | `0x00000D84` | `0x00000D94` | Command | Write submits a command, read retrieves the result |
+
+| Word | Layout |
 | :--- | :--- |
-| write | LED *n* lights when the written word is non-zero and goes dark when it is zero |
-| read | `1` while the button on pin 88 is pressed, `0` otherwise, zero-extended to 32 bits |
+| command write | `arg[31:1]` · `cmd[0]` |
+| command read | `resp[31:1]` · `cmd[0]` |
 
-The device ignores the address bits and the byte-enable lanes it is handed (the core
-zero-fills the untouched lanes of a byte or half-word store, so a `sb` of 0 or 1 works
-just as well). All six instances read the same button — the design wires up only the
-one on pin 88 — so any of the six registers can be polled. The registers never stall
-the bus and raise no interrupt. The board lights an LED by driving its pin low, which
-`tangnano20k.sv` does by inverting what the registers drive. The LED bit is **not
-reset**: a SoC reset leaves each LED as the previous program set it, and after
-configuration it holds the tool's power-up default until the program writes it.
+| `cmd` | Name | Purpose |
+| :-: | :--- | :--- |
+| `0b0` | `CMDCONFIGUREIO` | `arg` is a bitmap whose bit *n* makes IO *n* an output when 1, an input when 0. Returns `IOCOUNT` |
+| `0b1` | `CMDSETDEBOUNCE` | `arg` is the clock-cycle count for which a debounced input must hold still. Returns `CLKFREQ` |
+
+The result read back carries the `cmd` of the command it answers, which is what
+`hwdrvgpio.h` waits for. `CMDCONFIGUREIO` returns 6 at `0xD84` and 2 at `0xD94`, and
+`CMDSETDEBOUNCE` returns 54000000 at either.
+
+| IO | `gpio_leds` | `gpio_buttons` |
+| :-: | :--- | :--- |
+| 0 | LED 0, pin 15 | the button on pin 88, `rst_i`, through `lib/rstctrl.sv` |
+| 1 | LED 1, pin 16 | the button on pin 87, `btn1` |
+| 2 … 5 | LEDs 2 to 5, pins 17 to 20 | — |
+
+The pins keep their direction whatever `CMDCONFIGUREIO` sets: `tangnano20k.sv` wires
+the outputs of `gpio_leds` to the LEDs and the buttons to the inputs of
+`gpio_buttons`, and leaves the direction outputs of both unconnected. No input is
+debounced (`DBNCR_EN` is 0), so `CMDSETDEBOUNCE` changes nothing but its result. The
+inputs of `gpio_leds` are tied to 0, so its data register reads 0; a button reads 1
+while pressed. The devices ignore the byte-enable lanes: a store of any width sets
+every output, from the word the core puts on the bus, whose untouched lanes it
+zero-fills. They never stall the bus.
+
+The board lights an LED by driving its pin low, which `tangnano20k.sv` does by
+inverting the outputs of `gpio_leds`. The outputs are **reset**, so the LEDs are dark
+from configuration, which holds the SoC in reset, and again after every reset.
+
+`gpio_buttons` raises interrupt source 2 whenever one of its inputs changes, and holds
+it until `irqctrl` acknowledges it (`CMDACKIRQ`); a change landing in the very cycle
+of the acknowledgement is lost. The request is not reset, so the press that releases
+the SoC from reset leaves it raised: a program that enables source 2 takes an interrupt
+at once. `gpio_leds` has no interrupt line.
 
 ### Interrupt controller — `0x00000F00`
 
@@ -375,7 +406,7 @@ Two details worth knowing:
 
 ## Interrupts
 
-The SoC instantiates `IRQSRCCOUNT = 2` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
+The SoC instantiates `IRQSRCCOUNT = 3` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
 destination.
 
 ### Sources
@@ -384,10 +415,14 @@ destination.
 | :-: | :--- | :--- | :--- |
 | 0 | `dfltdev` | `IRQ_DFLTDEV` | Any access to an unmapped address, other than a read of the fault address register |
 | 1 | `serial_uart` | `IRQ_SERIAL` | RX buffer usage reaches the threshold set by `CMDSETINTERRUPT` |
+| 2 | `gpio_buttons` | `IRQ_GP1IO` | A change of either button, on pin 88 or 87 |
 
 Source 0 is reserved for the default device by convention on every top in the
-repository, including `rv32-sim/` where it never fires. Neither the LED/button
-registers nor the SDRAM controller has an interrupt line: the button is polled.
+repository, including `rv32-sim/` where it never fires. Neither the LEDs' GPIO nor the
+SDRAM controller has an interrupt line. The shipped program polls the button on pin 88
+and leaves source 2 disabled; one that enables it takes an interrupt at once, the
+press that released the SoC from reset having left it raised (see
+[GPIOs](#gpios--0x00000d80-0x00000d90)).
 
 ### Destinations
 
@@ -516,15 +551,15 @@ Its behaviour is deliberate and surprising the first time:
 > intended way to start it. To reset a running system, hold the button for four
 > seconds, or have the program request it with `_sysreset()`.
 
-The button is also the user button. `rstctrl` passes the raw button level out on
-`pt_o` (no debouncer is generated, `DBNCRTHRESH` being 0), and that is what the six
-LED/button registers read as `1` while the button is held. A short press is therefore
-seen by software but ignored by the reset logic; a press held for four seconds is seen
-by both and restarts the SoC. The LED registers are not reset and the SDRAM keeps its
-contents through the controller's re-initialisation, so the program restarts with its
-LEDs as they were and, thanks to `crt0`'s warm-boot handling, with its initialised data
-restored. The cycle counter, though, is cleared by the reset, so the shipped program's
-uptime clock restarts from zero.
+The button is also a user button. `rstctrl` passes the raw button level out on `pt_o`
+(no debouncer is generated, `DBNCRTHRESH` being 0), and that is what input 0 of the GPIO
+at `0xD90` reads as `1` while the button is held. A short press is therefore seen by
+software but ignored by the reset logic; a press held for four seconds is seen by both
+and restarts the SoC. The GPIO outputs are reset, so the LEDs go dark, while the SDRAM
+keeps its contents through the controller's re-initialisation, so the program restarts
+with its initialised data restored, thanks to `crt0`'s warm-boot handling. The cycle
+counter is cleared by the reset too, so the shipped program's uptime clock restarts from
+zero.
 
 ---
 
@@ -537,16 +572,18 @@ From `tangnano20k.cst`, which both flows read (the clock constraint is in
 | :--- | :--- | :--- |
 | `clk27mhz_i` | `4` | 27 MHz crystal oscillator |
 | `rst_i` | `88` | user button, read high while pressed (pull-down enabled) |
+| `btn1` | `87` | the other user button, read high while pressed (pull-down enabled) |
 | `led_n[0]` … `led_n[5]` | `15` `16` `17` `18` `19` `20` | user LEDs, lit by driving the pin low |
 | `uart_rx` | `70` | serial output of the BL616 USB bridge (pull-up enabled) |
 | `uart_tx` | `69` | serial input of the BL616 USB bridge |
 | `O_sdram_*`, `IO_sdram_dq` | — | the SDRAM inside the FPGA package, connected by port name |
 
 Every pin is LVCMOS33. The `.cst` also lists, commented out, the pins of the board's
-other features — the second button, the HDMI connector, the RGB LCD connector, the
-microSD slot, the SPI flash, the WS2812 LED, the audio amplifier and the J5/J6 header
-pins — each pin once, with the other functions sharing it named in its comment. Sipeed's own examples disagree on which of the two buttons is labelled S1,
-hence the button is named here by its pin.
+other features — the HDMI connector, the RGB LCD connector, the microSD slot, the SPI
+flash, the WS2812 LED, the audio amplifier and the J5/J6 header pins — each pin once,
+with the other functions sharing it named in its comment. Sipeed's own examples disagree
+on which of the two buttons is labelled S1, hence the buttons are named here by their
+pins.
 
 ### Console
 
@@ -598,13 +635,13 @@ committed.
 
 **Gowin EDA** opens `gowin/tangnano20k.gprj`, whose settings
 (`gowin/impl/project_process_config.json`) select SystemVerilog 2017, the top module
-`tangnano20k` and three include paths — `..`, `../..` and `../../cpu` — which resolve the
-`` `include `` directives: `../..` reaches the shared `lib/`, `dev/` and `cpu/` and the
-board-local `rv32-tangnano20k/dev/ledbtn.sv`, `../../cpu` the core's own relative
-includes. *Run All* leaves the bitstream in `gowin/impl/pnr/tangnano20k.fs`, which the
-Gowin programmer or openFPGALoader loads as above. The project places and routes for
-timing (*Place Option* 2, *Route Option* 1), promotes physical-constraint warnings to
-errors, and the multiply of `PUIMULDSP` maps onto the FPGA's embedded multipliers there.
+`tangnano20k` and three include paths — `..`, `../..` and `../../cpu` — which resolve
+the `` `include `` directives: `../..` reaches the shared `lib/`, `dev/` and `cpu/`,
+`../../cpu` the core's own relative includes. *Run All* leaves the bitstream in
+`gowin/impl/pnr/tangnano20k.fs`, which the Gowin programmer or openFPGALoader loads as
+above. The project places and routes for timing (*Place Option* 2, *Route Option* 1),
+promotes physical-constraint warnings to errors, and the multiply of `PUIMULDSP` maps
+onto the FPGA's embedded multipliers there.
 
 Open a console at **115200 8N1** on the serial port of the BL616:
 
@@ -699,42 +736,43 @@ but commented out in `apps/ledbtn/makefile`), and this target uses a 32-bit bus.
 
 ## The shipped program
 
-`apps/ledbtn/ledbtn.c` is a small underLineOS program: `main()` turns the six LEDs
-off, starts a 1 ms software-PWM timer that drives them, creates a `blink()` thread and
-then polls the button every millisecond. Each press toggles the sweep: `blink()` ramps
-one LED's duty cycle up in 20 % steps and down in 10 % steps, one step every 1/16 s
-(about a second per LED), walking from LED 0 up to LED 5 and back down again. It
-prints `🚀 main() thread started`, `⏰ pwm() timer started` and
-`🚀 blink() thread started` as it comes up, then `💡 blinking ...` or `❌ stopping ...`
-at each press. Once a second it also redraws an uptime line, `⌚ 0d 0h 0m 12s` — days,
-hours, minutes and seconds since the SoC came out of reset — in place, with a carriage
-return and an ANSI erase-in-line; a press message clears that line first, and the clock
-resumes below it. The clock is compiled in by the `SHOW_CLOCK` define at the top of the
-file; remove the define to drop it (it is tested with `#ifdef`, so defining it as 0
-does not). The output is UTF-8 and needs a terminal that honours the erase-in-line
-sequence; the `picocom` line above passes both through untouched.
+`apps/ledbtn/ledbtn.c` is a small underLineOS program: `main()` turns the six LEDs off,
+starts a 1 ms software-PWM timer that drives them, creates a `blink()` thread and then
+polls the button on pin 88 every millisecond, both GPIOs through the driver
+`hwdrvgpio.h` (in `ftpu/sw`), of which `apps/ledbtn/` keeps a copy; the button on pin 87
+goes unused. Each press toggles the sweep: `blink()` ramps one LED's duty cycle up in
+20 % steps and down in 10 % steps, one step every 1/16 s (about a second per LED),
+walking from LED 0 up to LED 5 and back down again. It prints `🚀 main() thread started`,
+`⏰ pwm() timer started` and `🚀 blink() thread started` as it comes up, then
+`💡 blinking ...` or `❌ stopping ...` at each press. Once a second it also redraws an
+uptime line, `⌚ 0d 0h 0m 12s` — days, hours, minutes and seconds since the SoC came out
+of reset — in place, with a carriage return and an ANSI erase-in-line; a press message
+clears that line first, and the clock resumes below it. The clock is compiled in by the
+`SHOW_CLOCK` define at the top of the file; remove the define to drop it (it is tested
+with `#ifdef`, so defining it as 0 does not). The output is UTF-8 and needs a terminal
+that honours the erase-in-line sequence; the `picocom` line above passes both through
+untouched.
 
 Seen from the board, after programming:
 
-1. Press the button once — the SoC starts and the LEDs stay dark; the console shows
-   the three start-up lines and the clock starts counting, the only sign of life. The
-   program deliberately ignores that press (its button state starts out as "pressed"),
-   so it never begins blinking on its own.
+1. Press the button on pin 88 once — the SoC starts and the LEDs stay dark; the console
+   shows the three start-up lines and the clock starts counting, the only sign of life.
+   The program deliberately ignores that press (its button state starts out as
+   "pressed"), so it never begins blinking on its own.
 2. Press the button again — the sweep starts. Press once more to stop it; the LED in
    progress finishes its fade first.
 3. Hold the button for four seconds — the SoC restarts and the clock starts over from
    zero.
 
 The program is the OrangeCrab `btnled_peripheral` example re-targeted from three RGB
-channels to six discrete LEDs, and the `dev/ledbtn.sv` peripheral comes from the same
-example. It uses the threads, software timers and time macros of the underLineOS
-runtime built into the toolchain's libc (`<_os.h>`, documented at
-<https://fontamsoc.github.io/underLineOS.docs/>), whose `_MSECS()` / `_SECS()` read the
-SoC clock frequency from CSR `0xCC0` and whose `_clkcycles()` reads the 64-bit `cycle`
-counter behind the uptime line. The runtime also enables interrupt source 0 at
+channels to six discrete LEDs on a GPIO. It uses the threads, software timers and time
+macros of the underLineOS runtime built into the toolchain's libc (`<_os.h>`, documented
+at <https://fontamsoc.github.io/underLineOS.docs/>), whose `_MSECS()` / `_SECS()` read
+the SoC clock frequency from CSR `0xCC0` and whose `_clkcycles()` reads the 64-bit
+`cycle` counter behind the uptime line. The runtime also enables interrupt source 0 at
 start-up, so an access to an unmapped address prints an `OOPS` line naming the fault
-address on the console and halts the hart, and it checks at boot that the memory
-reaches past the image's end (`OOPS1` / `OOPS2`) before touching it.
+address on the console and halts the hart, and it checks at boot that the memory reaches
+past the image's end (`OOPS1` / `OOPS2`) before touching it.
 
 The image sits at the bottom of the on-chip RAM with `.bss` right after it; the heap
 begins where `.bss` ends and runs up to the stack, which starts at the top of the
@@ -754,26 +792,26 @@ The committed `ledbtn.elf.objdump` and `ledbtn.elf.readelf` show the exact layou
 | `yosys/makefile` | The open-source flow: yosys, nextpnr-himbaechel, gowin_pack, openFPGALoader |
 | `gowin/tangnano20k.gprj` | Gowin EDA project: device and source files |
 | `gowin/impl/project_process_config.json` | Gowin EDA settings: top module, language, include paths, pin and bitstream options |
-| `dev/ledbtn.sv` | Board-local LED/button Wishbone peripheral, from the OrangeCrab `btnled_peripheral` example |
-| `apps/ledbtn/` | The shipped program: source, makefile and committed build products, `ledbtn.32.hex` included |
+| `apps/ledbtn/` | The shipped program: source, a copy of the driver `hwdrvgpio.h`, makefile and committed build products, `ledbtn.32.hex` included |
 | `.README.md/block_diagram.svg` | The block diagram above |
 
 Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
-[`dev/`](../dev) (Wishbone peripherals — the default device and the SDRAM controller
-included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM controller and is
-licensed GPL-2.0-or-later) and [`lib/`](../lib) (PLL, reset, FIFOs, interconnect).
+[`dev/`](../dev) (Wishbone peripherals — the GPIO, the default device and the SDRAM
+controller included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM controller
+and is licensed GPL-2.0-or-later) and [`lib/`](../lib) (PLL, reset, FIFOs,
+interconnect).
 
 ---
 
 ## Notes and gotchas
 
-- **Press the button once after programming, and once more to see the LEDs.** The SoC
-  is held in reset until the first press, and the shipped program starts its sweep on
-  the next one; nothing lights up before that, so a freshly configured board looks
-  dead — though with a console attached it shows the start-up lines and a ticking clock
-  from the first press on.
-- **The reset button is the user button too.** Short presses reach software through
-  the LED/button registers; only a press held for four seconds resets the SoC.
+- **Press the button on pin 88 once after programming, and once more to see the LEDs.**
+  The SoC is held in reset until the first press, and the shipped program starts its
+  sweep on the next one; nothing lights up before that, so a freshly configured board
+  looks dead — though with a console attached it shows the start-up lines and a ticking
+  clock from the first press on.
+- **The reset button is a user button too.** Short presses reach software through
+  input 0 of the GPIO at `0xD90`; only a press held for four seconds resets the SoC.
 - **The SDRAM's port names are fixed.** The tools connect the in-package SDRAM to the
   top-level ports named `O_sdram_*` and `IO_sdram_dq` only, hence these names in
   `tangnano20k.sv`, against the repository's `_o` convention.
@@ -788,9 +826,9 @@ licensed GPL-2.0-or-later) and [`lib/`](../lib) (PLL, reset, FIFOs, interconnect
   raise it without any instruction at that address ever executing (see
   [Interrupts](#delivery)).
 - **There is no D-cache.** Every load and store is a bus transaction, the stack is in
-  the SDRAM, and switching between devices re-walks the 11-entry address table —
-  9 cycles to reach the on-chip RAM, 10 the SDRAM. Alternating between the two
-  memories is the expensive pattern.
+  the SDRAM, and switching between devices re-walks the 7-entry address table —
+  1 cycle to reach the on-chip RAM and 2 the SDRAM, which the table lists first for
+  that reason, but up to 6 for a device register.
 - **Instruction fetches are cached from anywhere**, device registers and unmapped
   space included, and only `fence.i` invalidates the I-cache — issue one after writing
   code. It walks all 2048 lines, about 38 µs at 54 MHz.
@@ -817,7 +855,7 @@ licensed GPL-2.0-or-later) and [`lib/`](../lib) (PLL, reset, FIFOs, interconnect
   (`WBPI_MDEVCOUNT = 1`) it is optimised away. The bus downsizers named by
   `WBPI_DNSIZR` are likewise inactive, since `XWORDBITSZ == WORDBITSZ == 32`.
 - The Verilator model in [`rv32-sim/`](../rv32-sim) cannot run this program: it has
-  no LED registers, no SDRAM and no default device, so the write that clears the six
+  no GPIOs, no SDRAM and no default device, so the write that clears the six
   LEDs at the top of `main()` reaches a default slave that never acknowledges and ends
   the simulation with a default-slave trap. It remains the fast way to iterate on code
   that touches only the UART and the on-chip RAM — bearing in mind that it traps on an
