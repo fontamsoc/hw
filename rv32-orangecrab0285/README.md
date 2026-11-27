@@ -972,8 +972,8 @@ controller); [`tools/mkBootldrDat.py`](../tools/mkBootldrDat.py) formats the dat
   rest: restore them with git, or rebuild them with `make`.
 - **The build depends only on `../orangecrab0285.sv` and the lpf**, not on the files the
   top includes: after editing one of them, rebuild with `make -B`.
-- **The makefile's recipes are bash** (`&>`, `((…))`, `[[ … ]]`): where `/bin/sh` is
-  another shell, run `make SHELL=bash`.
+- **The makefiles' recipes run in bash**: each sets `SHELL := /bin/bash`, which
+  `yosys/makefile` needs for `&>`, `((…))` and `[[ … ]]`, whatever `/bin/sh` is.
 - The Wishbone arbiter is not instantiated here — with a single master
   (`WBPI_MDEVCOUNT = 1`) it is optimised away. The bus downsizers named by
   `WBPI_DNSIZR` are likewise inactive, since `XWORDBITSZ == WORDBITSZ == 32`.
