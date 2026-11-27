@@ -24,12 +24,12 @@ IO_PORT "clk27mhz_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 //IO_LOC "bl616_clk2" 13;
 //IO_PORT "bl616_clk2" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 
-// Buttons; Sipeed's examples read a press as a high level, and they disagree
-// on which of the two buttons is the one labelled S1.
-// Reset, also input 0 of the gpio at 0xd90, through lib/rstctrl.sv.
+// Buttons, S1 on pin 88 and S2 on pin 87 by the board's silkscreen, which some
+// of Sipeed's examples swap; those examples read a press as a high level.
+// S1: reset, also input 0 of the gpio at 0xd90, through lib/rstctrl.sv.
 IO_LOC "rst_i" 88;
 IO_PORT "rst_i" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-// Input 1 of the gpio at 0xd90.
+// S2: input 1 of the gpio at 0xd90.
 IO_LOC "btn1" 87;
 IO_PORT "btn1" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 

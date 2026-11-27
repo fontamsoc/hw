@@ -84,7 +84,7 @@ through `gowin/tangnano20k.gprj`.
 | **RAM** | 32 KB on-chip (`SRAM_KBSIZE = 32`) + 8 MB SDRAM in the FPGA package (`SDRAM_MAPSZ`) |
 | **Console** | UART, 115200 8N1 by default, 256 B RX + 256 B TX buffers, over USB through the on-board BL616 bridge |
 | **LEDs** | 6, the outputs 0 to 5 of the GPIO at `0xD80` |
-| **Buttons** | 2, the inputs 0 and 1 of the GPIO at `0xD90`, on pins 88 and 87 — the one on pin 88 is also the reset button |
+| **Buttons** | 2, S1 and S2, the inputs 0 and 1 of the GPIO at `0xD90`, on pins 88 and 87 — S1 is also the reset button |
 | **Unmapped access** | Acknowledged by `dfltdev`: reads as `nop`, writes dropped, IRQ source 0 raised, address latched at `0xFFFFFFFC` |
 | **Interrupt sources** | 3 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2) |
 | **Reset vector** | `0x00001000` |
@@ -206,7 +206,7 @@ unmapped addresses each pay the full walk — the one exception being the word a
 
 Two instances of `dev/gpio.sv`, two 32-bit words each: `gpio_leds` at `0xD80`, whose
 outputs 0 to 5 drive the six LEDs, and `gpio_buttons` at `0xD90`, whose inputs 0 and 1
-read the buttons on pins 88 and 87.
+read the buttons S1 and S2, on pins 88 and 87.
 
 | Offset | `gpio_leds` | `gpio_buttons` | Register | Description |
 | :-: | :--- | :--- | :--- | :--- |
@@ -229,8 +229,8 @@ The result read back carries the `cmd` of the command it answers, which is what
 
 | IO | `gpio_leds` | `gpio_buttons` |
 | :-: | :--- | :--- |
-| 0 | LED 0, pin 15 | the button on pin 88, `rst_i`, through `lib/rstctrl.sv` |
-| 1 | LED 1, pin 16 | the button on pin 87, `btn1` |
+| 0 | LED 0, pin 15 | S1, the button on pin 88, `rst_i`, through `lib/rstctrl.sv` |
+| 1 | LED 1, pin 16 | S2, the button on pin 87, `btn1` |
 | 2 … 5 | LEDs 2 to 5, pins 17 to 20 | — |
 
 The pins keep their direction whatever `CMDCONFIGUREIO` sets: `tangnano20k.sv` wires
@@ -415,12 +415,12 @@ destination.
 | :-: | :--- | :--- | :--- |
 | 0 | `dfltdev` | `IRQ_DFLTDEV` | Any access to an unmapped address, other than a read of the fault address register |
 | 1 | `serial_uart` | `IRQ_SERIAL` | RX buffer usage reaches the threshold set by `CMDSETINTERRUPT` |
-| 2 | `gpio_buttons` | `IRQ_GP1IO` | A change of either button, on pin 88 or 87 |
+| 2 | `gpio_buttons` | `IRQ_GP1IO` | A change of either button, S1 or S2 |
 
 Source 0 is reserved for the default device by convention on every top in the
 repository, including `rv32-sim/` where it never fires. Neither the LEDs' GPIO nor the
-SDRAM controller has an interrupt line. The shipped program polls the button on pin 88
-and leaves source 2 disabled; one that enables it takes an interrupt at once, the
+SDRAM controller has an interrupt line. The shipped program polls S1, the button on pin
+88, and leaves source 2 disabled; one that enables it takes an interrupt at once, the
 press that released the SoC from reset having left it raised (see
 [GPIOs](#gpios--0x00000d80-0x00000d90)).
 
@@ -535,7 +535,7 @@ returns five cycles after issue at best.
 ## Reset behaviour
 
 `lib/rstctrl.sv` is instantiated with `RSTDURATION = 54` cycles (1 µs) and
-`RSTTHRESH = 216000000` cycles (**4 s**) off `rst_i`, the button on pin 88.
+`RSTTHRESH = 216000000` cycles (**4 s**) off `rst_i`, the button S1 on pin 88.
 Its behaviour is deliberate and surprising the first time:
 
 | Event | Result |
@@ -547,11 +547,11 @@ Its behaviour is deliberate and surprising the first time:
 | Software request (`_sysreset()`, ie: `CMDINTDST` with the destination `-1`) | Asserts a fresh 1 µs reset pulse at once, no button hold needed |
 
 > [!TIP]
-> If the board appears dead after programming, press the button once — that is the
-> intended way to start it. To reset a running system, hold the button for four
-> seconds, or have the program request it with `_sysreset()`.
+> If the board appears dead after programming, press S1 once — that is the intended
+> way to start it. To reset a running system, hold S1 for four seconds, or have the
+> program request it with `_sysreset()`.
 
-The button is also a user button. `rstctrl` passes the raw button level out on `pt_o`
+S1 is also a user button. `rstctrl` passes the raw button level out on `pt_o`
 (no debouncer is generated, `DBNCRTHRESH` being 0), and that is what input 0 of the GPIO
 at `0xD90` reads as `1` while the button is held. A short press is therefore seen by
 software but ignored by the reset logic; a press held for four seconds is seen by both
@@ -571,8 +571,8 @@ From `tangnano20k.cst`, which both flows read (the clock constraint is in
 | Signal | Pin | Board net |
 | :--- | :--- | :--- |
 | `clk27mhz_i` | `4` | 27 MHz crystal oscillator |
-| `rst_i` | `88` | user button, read high while pressed (pull-down enabled) |
-| `btn1` | `87` | the other user button, read high while pressed (pull-down enabled) |
+| `rst_i` | `88` | user button S1, read high while pressed (pull-down enabled) |
+| `btn1` | `87` | user button S2, read high while pressed (pull-down enabled) |
 | `led_n[0]` … `led_n[5]` | `15` `16` `17` `18` `19` `20` | user LEDs, lit by driving the pin low |
 | `uart_rx` | `70` | serial output of the BL616 USB bridge (pull-up enabled) |
 | `uart_tx` | `69` | serial input of the BL616 USB bridge |
@@ -581,9 +581,9 @@ From `tangnano20k.cst`, which both flows read (the clock constraint is in
 Every pin is LVCMOS33. The `.cst` also lists, commented out, the pins of the board's
 other features — the HDMI connector, the RGB LCD connector, the microSD slot, the SPI
 flash, the WS2812 LED, the audio amplifier and the J5/J6 header pins — each pin once,
-with the other functions sharing it named in its comment. Sipeed's own examples disagree
-on which of the two buttons is labelled S1, hence the buttons are named here by their
-pins.
+with the other functions sharing it named in its comment. On the board's silkscreen, the
+button on pin 88 is S1 and the one on pin 87 is S2, which some of Sipeed's own examples
+swap.
 
 ### Console
 
@@ -738,11 +738,11 @@ but commented out in `apps/ledbtn/makefile`), and this target uses a 32-bit bus.
 
 `apps/ledbtn/ledbtn.c` is a small underLineOS program: `main()` turns the six LEDs off,
 starts a 1 ms software-PWM timer that drives them, creates a `blink()` thread and then
-polls the button on pin 88 every millisecond, both GPIOs through the driver
-`hwdrvgpio.h` (in `ftpu/sw`), of which `apps/ledbtn/` keeps a copy; the button on pin 87
-goes unused. Each press toggles the sweep: `blink()` ramps one LED's duty cycle up in
-20 % steps and down in 10 % steps, one step every 1/16 s (about a second per LED),
-walking from LED 0 up to LED 5 and back down again. It prints `🚀 main() thread started`,
+polls S1, the button on pin 88, every millisecond, both GPIOs through the driver
+`hwdrvgpio.h` (in `ftpu/sw`), of which `apps/ledbtn/` keeps a copy; S2, on pin 87, goes
+unused. Each press toggles the sweep: `blink()` ramps one LED's duty cycle up in 20 %
+steps and down in 10 % steps, one step every 1/16 s (about a second per LED), walking
+from LED 0 up to LED 5 and back down again. It prints `🚀 main() thread started`,
 `⏰ pwm() timer started` and `🚀 blink() thread started` as it comes up, then
 `💡 blinking ...` or `❌ stopping ...` at each press. Once a second it also redraws an
 uptime line, `⌚ 0d 0h 0m 12s` — days, hours, minutes and seconds since the SoC came out
@@ -755,13 +755,13 @@ untouched.
 
 Seen from the board, after programming:
 
-1. Press the button on pin 88 once — the SoC starts and the LEDs stay dark; the console
-   shows the three start-up lines and the clock starts counting, the only sign of life.
-   The program deliberately ignores that press (its button state starts out as
+1. Press S1, the button on pin 88, once — the SoC starts and the LEDs stay dark; the
+   console shows the three start-up lines and the clock starts counting, the only sign
+   of life. The program deliberately ignores that press (its button state starts out as
    "pressed"), so it never begins blinking on its own.
-2. Press the button again — the sweep starts. Press once more to stop it; the LED in
+2. Press S1 again — the sweep starts. Press once more to stop it; the LED in
    progress finishes its fade first.
-3. Hold the button for four seconds — the SoC restarts and the clock starts over from
+3. Hold S1 for four seconds — the SoC restarts and the clock starts over from
    zero.
 
 The program is the OrangeCrab `btnled_peripheral` example re-targeted from three RGB
@@ -805,12 +805,12 @@ interconnect).
 
 ## Notes and gotchas
 
-- **Press the button on pin 88 once after programming, and once more to see the LEDs.**
+- **Press S1 once after programming, and once more to see the LEDs.**
   The SoC is held in reset until the first press, and the shipped program starts its
   sweep on the next one; nothing lights up before that, so a freshly configured board
   looks dead — though with a console attached it shows the start-up lines and a ticking
   clock from the first press on.
-- **The reset button is a user button too.** Short presses reach software through
+- **The reset button, S1, is a user button too.** Short presses reach software through
   input 0 of the GPIO at `0xD90`; only a press held for four seconds resets the SoC.
 - **The SDRAM's port names are fixed.** The tools connect the in-package SDRAM to the
   top-level ports named `O_sdram_*` and `IO_sdram_dq` only, hence these names in
