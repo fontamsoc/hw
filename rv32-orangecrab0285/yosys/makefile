@@ -27,7 +27,7 @@ updsram: ${TOP}.sram.hex ${TOP}.bak.config
 # its instantiation, hence the hierarchy pass ahead of the latch check, which
 # covers then the design as built rather than modules at default parameters.
 %.json: ../%.sv
-	@ecpbram --generate ${TOP}.sram.hex --width ${XWORDBITSZ} --depth $$((${SRAM_KBSIZE}*1024/4))
+	@ecpbram --generate ${TOP}.sram.hex --width ${XWORDBITSZ} --depth $$((${SRAM_KBSIZE}*1024/(${XWORDBITSZ}/8)))
 	yosys -p "verilog_defines -DCPU_COUNT=${CPU_COUNT} -DATOMIC_COHERENCE=${ATOMIC_COHERENCE} -DXWORDBITSZ=${XWORDBITSZ} -DSRAM_KBSIZE=${SRAM_KBSIZE} -DSRAM_INITFILE=\"${TOP}.sram.hex\"; \
 		read_verilog -defer -sv -I../../ $<; hierarchy -top ${TOP}; proc; select -assert-none t:\$$dlatch t:\$$dlatchsr t:\$$sr; synth_ecp5 -top ${TOP} -dff -json $@" &>$*.synth.log
 %.out.config: %.json ../%.lpf
