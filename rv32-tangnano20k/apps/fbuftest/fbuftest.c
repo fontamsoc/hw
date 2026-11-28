@@ -6,12 +6,14 @@
 // 1 pixel gray border, buffer 1 a checkerboard encoded as runs of pixels.
 // The buffers alternate every FBUFTEST_PERIOD_MS milliseconds, each switch
 // waited for through the interrupt of the framebuffer, then checked by the
-// frame sum, which must be that computed here; every FBUFTEST_STRESS-th pair of
-// periods, one of each buffer, the cpu meanwhile keeps writing FBUFTEST_STRESSSZ
-// bytes of the sdram, which the reading of frames competes with. A line per period reports the frames,
-// the interrupts and the underruns counted, and whether the frame sum matched.
+// frame sum, which must be that computed here; every FBUFTEST_STRESS-th pair
+// of periods, one of each buffer, the cpu meanwhile keeps writing
+// FBUFTEST_STRESSSZ bytes of the sdram, which the reading of frames competes
+// with. A line per period reports the frames, the interrupts and the
+// underruns counted, and whether the frame sum matched.
 // The program runs FBUFTEST_ITERATIONS periods, forever when null.
-// Built in yosys/ by: make -B SRAM_INITFILE=../apps/fbuftest/fbuftest.32.hex
+// Written into the bitstream in yosys/ by:
+// make updsram SRAM_INITFILE=../apps/fbuftest/fbuftest.32.hex
 
 #include <stdio.h>
 #include <stdlib.h>
