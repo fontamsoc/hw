@@ -189,8 +189,20 @@
 // 	reads be held off; it is set when fewer than (BUFSZ/8) memory words
 // 	are buffered, and cleared from (3*BUFSZ/8) of them.
 //
+// vid_rst_o
+// 	Reset of the video, in the clock domain of "clk_i": high while the
+// 	reading of frames and the clock domain of "clk_px_i" are held in
+// 	reset, as "clk_px_lock_i" describes.
+//
 // px_rst_o
 // 	Reset of the clock domain of "clk_px_i", for the transmitter.
+//
+// px_hpos_o
+// px_vpos_o
+// 	Counters of the frame timing, in the clock domain of "clk_px_i",
+// 	from (0,0), the first visible pixel of a frame, to the last pixel
+// 	of its vertical blanking; the pixel outputs show at the next
+// 	clockcycle the pixel which they give.
 //
 // px_red_o
 // px_green_o
@@ -234,7 +246,11 @@ module fbuf (
 
 	,urgent_o
 
+	,vid_rst_o
+
 	,px_rst_o
+	,px_hpos_o
+	,px_vpos_o
 	,px_red_o
 	,px_green_o
 	,px_blue_o
@@ -292,43 +308,19 @@ input  wire irq_rdy_i;
 
 output reg urgent_o;
 
-output wire       px_rst_o;
-output reg  [7:0] px_red_o;
-output reg  [7:0] px_green_o;
-output reg  [7:0] px_blue_o;
-output reg        px_blank_o;
-output reg        px_hsync_o;
-output reg        px_vsync_o;
+output wire vid_rst_o;
 
-// Frame timings.
-localparam H_REZ        = WIDTH;
-localparam V_REZ        = HEIGHT;
-localparam H_SYNC_START = (WIDTH == 640 && REFRESH == 60)  ? 656  :
-                          (WIDTH == 800 && REFRESH == 72)  ? 856  :
-                          (WIDTH == 1280 && REFRESH == 60) ? 1390 :
-                          (WIDTH == 1920 && REFRESH == 60) ? 2008 : 0;
-localparam H_SYNC_END   = (WIDTH == 640 && REFRESH == 60)  ? 752  :
-                          (WIDTH == 800 && REFRESH == 72)  ? 976  :
-                          (WIDTH == 1280 && REFRESH == 60) ? 1430 :
-                          (WIDTH == 1920 && REFRESH == 60) ? 2052 : 0;
-localparam H_MAX        = (WIDTH == 640 && REFRESH == 60)  ? 800  :
-                          (WIDTH == 800 && REFRESH == 72)  ? 1040 :
-                          (WIDTH == 1280 && REFRESH == 60) ? 1650 :
-                          (WIDTH == 1920 && REFRESH == 60) ? 2200 : 0;
-localparam V_SYNC_START = (HEIGHT == 480 && REFRESH == 60) ? 490  :
-                          (HEIGHT == 600 && REFRESH == 72) ? 637  :
-                          (HEIGHT == 720 && REFRESH == 60) ? 725  :
-                          (HEIGHT == 1080 && REFRESH == 60)? 1084 : 0;
-localparam V_SYNC_END   = (HEIGHT == 480 && REFRESH == 60) ? 492  :
-                          (HEIGHT == 600 && REFRESH == 72) ? 643  :
-                          (HEIGHT == 720 && REFRESH == 60) ? 730  :
-                          (HEIGHT == 1080 && REFRESH == 60)? 1089 : 0;
-localparam V_MAX        = (HEIGHT == 480 && REFRESH == 60) ? 525  :
-                          (HEIGHT == 600 && REFRESH == 72) ? 666  :
-                          (HEIGHT == 720 && REFRESH == 60) ? 750  :
-                          (HEIGHT == 1080 && REFRESH == 60)? 1125 : 0;
-// Level of hsync and vsync during their pulse.
-localparam SYNC_PULSE   = (WIDTH == 640 && REFRESH == 60)  ? 1'b0 : 1'b1;
+output wire        px_rst_o;
+output wire [11:0] px_hpos_o;
+output wire [11:0] px_vpos_o;
+output reg  [7:0]  px_red_o;
+output reg  [7:0]  px_green_o;
+output reg  [7:0]  px_blue_o;
+output reg         px_blank_o;
+output reg         px_hsync_o;
+output reg         px_vsync_o;
+
+`include "dev/fbuf/fbuf_timing.sv"
 
 localparam SUBCNT   = (XWORDBITSZ/32); // Pixel words per memory word.
 localparam PXCNT    = (WIDTH*HEIGHT);
@@ -422,6 +414,7 @@ always_ff @(posedge clk_i) begin
 		vid_rst_cnt <= vid_rst_cnt + 1'b1;
 end
 wire vid_rst = !vid_rst_cnt[6];
+assign vid_rst_o = vid_rst;
 
 // ---------------------------------------------------------------------
 // Clock domain of "clk_px_i": the frame timing and the display of the
@@ -451,6 +444,8 @@ always_ff @(posedge clk_px_i) begin
 	end else
 		h_pos <= h_pos + 1'b1;
 end
+assign px_hpos_o = h_pos;
+assign px_vpos_o = v_pos;
 
 wire v_act = (v_pos < V_REZ);
 wire px_act = (h_pos < H_REZ && v_act);
