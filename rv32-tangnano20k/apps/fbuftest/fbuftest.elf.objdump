@@ -529,7 +529,7 @@ exit (int code)
 
 00001284 <main>:
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:102
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:104
 	for (uint32_t *q = b1; q < p; ++q)
 		s += *q;
 	sum[1] = s;
@@ -553,7 +553,7 @@ void main (void) {
     12bc:	05a12823          	sw	s10,80(sp)
     12c0:	d2430d93          	addi	s11,t1,-732 # 5d24 <fb>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 // of its result.
 static inline uintptr_t __hwdrvfbuf_cmd (hwdrvfbuf_t *dsc, uintptr_t cmd, uintptr_t arg) {
 	uintptr_t v;
@@ -561,25 +561,25 @@ static inline uintptr_t __hwdrvfbuf_cmd (hwdrvfbuf_t *dsc, uintptr_t cmd, uintpt
 		v = ((arg << 2) | cmd);
 		v = _xchg((uintptr_t *)dsc->addr, v);
     12c4:	00100693          	li	a3,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     12c8:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     12cc:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     12d0:	0037f793          	andi	a5,a5,3
     12d4:	fe079ae3          	bnez	a5,12c8 <main+0x44>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = 0;
 	v = _xchg((uintptr_t *)dsc->addr, v);
     12d8:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     12dc:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     12e0:	0027d793          	srli	a5,a5,0x2
 hwdrvfbuf_init():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:149 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:149 (discriminator 1)
 	return __hwdrvfbuf_cmd(dsc, 0b01, param);
 }
 
@@ -588,120 +588,120 @@ static inline void hwdrvfbuf_init (hwdrvfbuf_t *dsc) {
 	dsc->width = hwdrvfbuf_getinfo(dsc, HWDRVFBUF_GETINFO_WIDTH);
     12e4:	00fda423          	sw	a5,8(s11)
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     12e8:	00500693          	li	a3,5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     12ec:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     12f0:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     12f4:	0037f793          	andi	a5,a5,3
     12f8:	fe079ae3          	bnez	a5,12ec <main+0x68>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     12fc:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1300:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     1304:	0027d793          	srli	a5,a5,0x2
 hwdrvfbuf_init():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:150 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:150 (discriminator 1)
 	dsc->height = hwdrvfbuf_getinfo(dsc, HWDRVFBUF_GETINFO_HEIGHT);
     1308:	00fda623          	sw	a5,12(s11)
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     130c:	00900693          	li	a3,9
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     1310:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1314:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     1318:	0037f793          	andi	a5,a5,3
     131c:	fe079ae3          	bnez	a5,1310 <main+0x8c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1320:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1324:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     1328:	0027d793          	srli	a5,a5,0x2
 hwdrvfbuf_init():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:151 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:151 (discriminator 1)
 	dsc->hz = hwdrvfbuf_getinfo(dsc, HWDRVFBUF_GETINFO_HZ);
     132c:	00fda823          	sw	a5,16(s11)
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1330:	00d00693          	li	a3,13
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     1334:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1338:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     133c:	0037f793          	andi	a5,a5,3
     1340:	fe079ae3          	bnez	a5,1334 <main+0xb0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1344:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1348:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     134c:	0027d793          	srli	a5,a5,0x2
 hwdrvfbuf_init():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:152 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:152 (discriminator 1)
 	dsc->bufcnt = hwdrvfbuf_getinfo(dsc, HWDRVFBUF_GETINFO_BUFCNT);
     1350:	00fdaa23          	sw	a5,20(s11)
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1354:	01100693          	li	a3,17
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     1358:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     135c:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     1360:	0037f793          	andi	a5,a5,3
     1364:	fe079ae3          	bnez	a5,1358 <main+0xd4>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1368:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     136c:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     1370:	0027d793          	srli	a5,a5,0x2
 hwdrvfbuf_init():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:153 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:153 (discriminator 1)
 	dsc->accelv = hwdrvfbuf_getinfo(dsc, HWDRVFBUF_GETINFO_ACCELV);
     1374:	00fdac23          	sw	a5,24(s11)
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1378:	01500713          	li	a4,21
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     137c:	000da783          	lw	a5,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1380:	0ee7a92f          	amoswap.w.aqrl	s2,a4,(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     1384:	00397913          	andi	s2,s2,3
     1388:	fe091ae3          	bnez	s2,137c <main+0xf8>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     138c:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1390:	0f2727af          	amoswap.w.aqrl	a5,s2,(a4)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:105
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:107
 
 	hwdrvfbuf_init(&fb);
 	printf("fbuftest: %ux%u@%u, %u buffers at 0x%x, acceleration %u\n",
@@ -712,45 +712,45 @@ main():
     13a4:	008da583          	lw	a1,8(s11)
     13a8:	00006537          	lui	a0,0x6
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     13ac:	0027d793          	srli	a5,a5,0x2
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:105
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:107
     13b0:	95050513          	addi	a0,a0,-1712 # 5950 <__gdbstub_boot+0x44>
 hwdrvfbuf_init():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:154 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:154 (discriminator 1)
 	dsc->buf = (uint32_t *)hwdrvfbuf_getinfo(dsc, HWDRVFBUF_GETINFO_BUF);
     13b4:	00fda223          	sw	a5,4(s11)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:105
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:107
     13b8:	354010ef          	jal	270c <iprintf>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:109
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:111
 		(unsigned)fb.width, (unsigned)fb.height, (unsigned)fb.hz,
 		(unsigned)fb.bufcnt, (unsigned)(uintptr_t)fb.buf, (unsigned)fb.accelv);
 
 	_date_t t = _clkcycles();
     13bc:	308030ef          	jal	46c4 <_clkcycles>
 draw():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:68
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:70
 	uintptr_t w = fb.width, h = fb.height;
     13c0:	00cdae83          	lw	t4,12(s11)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:109
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:111
 	_date_t t = _clkcycles();
     13c4:	00050413          	mv	s0,a0
     13c8:	00058493          	mv	s1,a1
 draw():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:76 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 2)
 	for (uintptr_t y = 0; y < h; ++y) {
     13cc:	560e8e63          	beqz	t4,1948 <main+0x6c4>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:68
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:70
 	uintptr_t w = fb.width, h = fb.height;
     13d0:	008dae03          	lw	t3,8(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:74
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:76
 	uint32_t *p = fb.buf;
     13d4:	004da703          	lw	a4,4(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79 (discriminator 2)
 		for (uintptr_t x = 0; x < w; ++x) {
     13d8:	580e0063          	beqz	t3,1958 <main+0x6d4>
     13dc:	ff8088b7          	lui	a7,0xff808
@@ -758,7 +758,7 @@ draw():
     13e4:	000062b7          	lui	t0,0x6
     13e8:	00000813          	li	a6,0
     13ec:	fffe8393          	addi	t2,t4,-1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79
     13f0:	031e09b3          	mul	s3,t3,a7
     13f4:	af828293          	addi	t0,t0,-1288 # 5af8 <bars.0>
     13f8:	fffe0f13          	addi	t5,t3,-1
@@ -766,92 +766,92 @@ draw():
     1400:	00000593          	li	a1,0
     1404:	002e1a13          	slli	s4,t3,0x2
     1408:	05038a63          	beq	t2,a6,145c <main+0x1d8>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:80
 			uint32_t px = ((x == 0 || y == 0 || x == (w-1) || y == (h-1)) ?
     140c:	01003333          	snez	t1,a6
     1410:	000f8613          	mv	a2,t6
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79
 		for (uintptr_t x = 0; x < w; ++x) {
     1414:	00000793          	li	a5,0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:81
 				HWDRVFBUF_PX(0x80, 0x80, 0x80) : bars[(x*8)/w]);
     1418:	46078c63          	beqz	a5,1890 <main+0x60c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:81 (discriminator 1)
     141c:	00379513          	slli	a0,a5,0x3
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:81
     1420:	46030863          	beqz	t1,1890 <main+0x60c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:80 (discriminator 1)
 			uint32_t px = ((x == 0 || y == 0 || x == (w-1) || y == (h-1)) ?
     1424:	47e78663          	beq	a5,t5,1890 <main+0x60c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:81
 				HWDRVFBUF_PX(0x80, 0x80, 0x80) : bars[(x*8)/w]);
     1428:	03c556b3          	divu	a3,a0,t3
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 3)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:80 (discriminator 3)
 			uint32_t px = ((x == 0 || y == 0 || x == (w-1) || y == (h-1)) ?
     142c:	00269693          	slli	a3,a3,0x2
     1430:	00d286b3          	add	a3,t0,a3
     1434:	0006a683          	lw	a3,0(a3)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79 (discriminator 1)
 		for (uintptr_t x = 0; x < w; ++x) {
     1438:	00178793          	addi	a5,a5,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:80
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:82
 			*p++ = px;
     143c:	00d62023          	sw	a3,0(a2)
     1440:	00460613          	addi	a2,a2,4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:81
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:83
 			s += px;
     1444:	00d585b3          	add	a1,a1,a3
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79 (discriminator 2)
 		for (uintptr_t x = 0; x < w; ++x) {
     1448:	fcfe18e3          	bne	t3,a5,1418 <main+0x194>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:76 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 1)
 	for (uintptr_t y = 0; y < h; ++y) {
     144c:	00180813          	addi	a6,a6,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:76 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 2)
     1450:	030e8863          	beq	t4,a6,1480 <main+0x1fc>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:76
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78
     1454:	014f8fb3          	add	t6,t6,s4
     1458:	fb039ae3          	bne	t2,a6,140c <main+0x188>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:80
 			uint32_t px = ((x == 0 || y == 0 || x == (w-1) || y == (h-1)) ?
     145c:	000f8693          	mv	a3,t6
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79
 		for (uintptr_t x = 0; x < w; ++x) {
     1460:	00000793          	li	a5,0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79 (discriminator 1)
     1464:	00178793          	addi	a5,a5,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:80
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:82
 			*p++ = px;
     1468:	0116a023          	sw	a7,0(a3)
     146c:	00468693          	addi	a3,a3,4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79 (discriminator 2)
 		for (uintptr_t x = 0; x < w; ++x) {
     1470:	fefe1ae3          	bne	t3,a5,1464 <main+0x1e0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:76 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 1)
 	for (uintptr_t y = 0; y < h; ++y) {
     1474:	00180813          	addi	a6,a6,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:81
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:83
 			s += px;
     1478:	013585b3          	add	a1,a1,s3
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:76 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 2)
 	for (uintptr_t y = 0; y < h; ++y) {
     147c:	fd0e9ce3          	bne	t4,a6,1454 <main+0x1d0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:88
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:90
 	uint32_t *b1 = (fb.buf + (w*h));
     1480:	03de07b3          	mul	a5,t3,t4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:84
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:86
 	sum[0] = s;
     1484:	81c18693          	addi	a3,gp,-2020 # 5d9c <sum>
     1488:	02d12823          	sw	a3,48(sp)
     148c:	00b6a023          	sw	a1,0(a3)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92 (discriminator 3)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:94 (discriminator 3)
 			p = hwdrvfbuf_encfill(p, (((((y*8)/h) ^ c) & 1) ?
     1490:	003e5e13          	srli	t3,t3,0x3
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:90
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92
 	for (uintptr_t y = 0; y < h; ++y) {
     1494:	00000f93          	li	t6,0
 hwdrvfbuf_encfill():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
 // Encode in "dst" "cnt" pixels of the color of the pixel word "pxval", as
 // runs of up to 255 pixels; return the end of "dst".
 static inline uint32_t* hwdrvfbuf_encfill (uint32_t *dst, uint32_t pxval, uintptr_t cnt) {
@@ -859,7 +859,7 @@ static inline uint32_t* hwdrvfbuf_encfill (uint32_t *dst, uint32_t pxval, uintpt
 		uint32_t _cnt;
 		if (cnt > 0xff) {
     1498:	0ff00513          	li	a0,255
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
 			cnt -= 0xff;
 		} else {
 			_cnt = ((uint32_t)cnt - 2);
@@ -868,73 +868,73 @@ static inline uint32_t* hwdrvfbuf_encfill (uint32_t *dst, uint32_t pxval, uintpt
 		*dst = ((_cnt << 24) | (pxval & 0xffffff));
     149c:	fd0002b7          	lui	t0,0xfd000
 draw():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:93 (discriminator 2)
 		for (uintptr_t c = 0; c < 8; ++c) {
     14a0:	00800893          	li	a7,8
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:88
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:90
 	uint32_t *b1 = (fb.buf + (w*h));
     14a4:	00279793          	slli	a5,a5,0x2
     14a8:	00f707b3          	add	a5,a4,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:89
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91
 	p = b1;
     14ac:	00078613          	mv	a2,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:94
 			p = hwdrvfbuf_encfill(p, (((((y*8)/h) ^ c) & 1) ?
     14b0:	003f9f13          	slli	t5,t6,0x3
     14b4:	03df5f33          	divu	t5,t5,t4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:93
 		for (uintptr_t c = 0; c < 8; ++c) {
     14b8:	00000593          	li	a1,0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:94
 			p = hwdrvfbuf_encfill(p, (((((y*8)/h) ^ c) & 1) ?
     14bc:	00bf4733          	xor	a4,t5,a1
     14c0:	0020c837          	lui	a6,0x20c
     14c4:	00177713          	andi	a4,a4,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:93 (discriminator 2)
 		for (uintptr_t c = 0; c < 8; ++c) {
     14c8:	00800313          	li	t1,8
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:94
 			p = hwdrvfbuf_encfill(p, (((((y*8)/h) ^ c) & 1) ?
     14cc:	0e080813          	addi	a6,a6,224 # 20c0e0 <__BSS_END__+0x203c50>
     14d0:	00070663          	beqz	a4,14dc <main+0x258>
     14d4:	00c04837          	lui	a6,0xc04
     14d8:	02080813          	addi	a6,a6,32 # c04020 <__BSS_END__+0xbfbb90>
 hwdrvfbuf_encfill():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:216 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:216 (discriminator 1)
 	while (cnt) {
     14dc:	360e1e63          	bnez	t3,1858 <main+0x5d4>
 draw():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:93
 		for (uintptr_t c = 0; c < 8; ++c) {
     14e0:	00158593          	addi	a1,a1,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:93 (discriminator 2)
     14e4:	fc659ce3          	bne	a1,t1,14bc <main+0x238>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:90 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92 (discriminator 1)
 	for (uintptr_t y = 0; y < h; ++y) {
     14e8:	001f8f93          	addi	t6,t6,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:90 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92 (discriminator 2)
     14ec:	fdfe92e3          	bne	t4,t6,14b0 <main+0x22c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:97 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:99 (discriminator 2)
 	for (uint32_t *q = b1; q < p; ++q)
     14f0:	00c7fa63          	bgeu	a5,a2,1504 <main+0x280>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:98
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:100
 		s += *q;
     14f4:	0007a703          	lw	a4,0(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:97 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:99 (discriminator 1)
 	for (uint32_t *q = b1; q < p; ++q)
     14f8:	00478793          	addi	a5,a5,4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:98
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:100
 		s += *q;
     14fc:	00e90933          	add	s2,s2,a4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:97 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:99 (discriminator 2)
 	for (uint32_t *q = b1; q < p; ++q)
     1500:	fec7eae3          	bltu	a5,a2,14f4 <main+0x270>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:99
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:101
 	sum[1] = s;
     1504:	03012783          	lw	a5,48(sp)
     1508:	0127a223          	sw	s2,4(a5)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:112
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:114
 	draw();
 	printf("fbuftest: buffers drawn in %u ms, frame sums 0x%08x 0x%08x\n",
 		(unsigned)((_clkcycles() - t) / _MSECS(1)), (unsigned)sum[0], (unsigned)sum[1]);
@@ -945,19 +945,19 @@ main():
     151c:	409584b3          	sub	s1,a1,s1
     1520:	0087b7b3          	sltu	a5,a5,s0
     1524:	40f484b3          	sub	s1,s1,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:111
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:113
 	printf("fbuftest: buffers drawn in %u ms, frame sums 0x%08x 0x%08x\n",
     1528:	03012783          	lw	a5,48(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:112
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:114
 		(unsigned)((_clkcycles() - t) / _MSECS(1)), (unsigned)sum[0], (unsigned)sum[1]);
     152c:	3e800613          	li	a2,1000
     1530:	00000693          	li	a3,0
     1534:	00000593          	li	a1,0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:111
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:113
 	printf("fbuftest: buffers drawn in %u ms, frame sums 0x%08x 0x%08x\n",
     1538:	0047a983          	lw	s3,4(a5)
     153c:	0007a903          	lw	s2,0(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:112
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:114
 		(unsigned)((_clkcycles() - t) / _MSECS(1)), (unsigned)sum[0], (unsigned)sum[1]);
     1540:	0f9000ef          	jal	1e38 <__udivdi3>
     1544:	00050613          	mv	a2,a0
@@ -966,24 +966,24 @@ main():
     1550:	00048593          	mv	a1,s1
     1554:	0e5000ef          	jal	1e38 <__udivdi3>
     1558:	00050593          	mv	a1,a0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:111
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:113
 	printf("fbuftest: buffers drawn in %u ms, frame sums 0x%08x 0x%08x\n",
     155c:	00006537          	lui	a0,0x6
     1560:	00098693          	mv	a3,s3
     1564:	00090613          	mv	a2,s2
     1568:	98c50513          	addi	a0,a0,-1652 # 598c <__gdbstub_boot+0x80>
     156c:	1a0010ef          	jal	270c <iprintf>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:114
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:116
 
 	_irq_register(&fbufirq);
     1570:	00006537          	lui	a0,0x6
     1574:	d1450513          	addi	a0,a0,-748 # 5d14 <fbufirq>
     1578:	6c0030ef          	jal	4c38 <_irq_register>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:115
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:117
 	_preempt_disable(); // Insure the irqctrl transaction is not interrupted.
     157c:	0f8030ef          	jal	4674 <_preempt_disable>
 hwdrvirqctrl_ena():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvirqctrl.h:89 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvirqctrl.h:89 (discriminator 1)
 
 static inline uintptr_t hwdrvirqctrl_ena (uintptr_t idx, uintptr_t en) {
 	uintptr_t irqsrc;
@@ -994,70 +994,70 @@ static inline uintptr_t hwdrvirqctrl_ena (uintptr_t idx, uintptr_t en) {
     1584:	f0070713          	addi	a4,a4,-256 # f00 <_tls_errno+0xea0>
     1588:	01f00693          	li	a3,31
     158c:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvirqctrl.h:90
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvirqctrl.h:90
 	} while (irqsrc & 0b11);
     1590:	0037f793          	andi	a5,a5,3
     1594:	fe079ce3          	bnez	a5,158c <main+0x308>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvirqctrl.h:92 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvirqctrl.h:92 (discriminator 1)
 	irqsrc = 0;
 	irqsrc = _xchg(IRQCTRLADDR, irqsrc);
     1598:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:117
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:119
 	hwdrvirqctrl_ena(3, 1);
 	_preempt_enable();
     159c:	0f8030ef          	jal	4694 <_preempt_enable>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:119
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:121
 
 	uint8_t *stress = malloc(FBUFTEST_STRESSSZ);
     15a0:	00040537          	lui	a0,0x40
     15a4:	46d000ef          	jal	2210 <malloc>
     15a8:	00050b93          	mv	s7,a0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:120
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:122
 	if (!stress)
     15ac:	3a050a63          	beqz	a0,1960 <main+0x6dc>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     15b0:	01900693          	li	a3,25
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     15b4:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     15b8:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     15bc:	0037f793          	andi	a5,a5,3
     15c0:	fe079ae3          	bnez	a5,15b4 <main+0x330>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     15c4:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     15c8:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     15cc:	0027d793          	srli	a5,a5,0x2
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     15d0:	01d00713          	li	a4,29
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     15d4:	02f12023          	sw	a5,32(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
 		v = _xchg((uintptr_t *)dsc->addr, v);
     15d8:	000da783          	lw	a5,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     15dc:	0ee7ac2f          	amoswap.w.aqrl	s8,a4,(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     15e0:	003c7c13          	andi	s8,s8,3
     15e4:	fe0c1ae3          	bnez	s8,15d8 <main+0x354>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     15e8:	000da783          	lw	a5,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     15ec:	0f87a6af          	amoswap.w.aqrl	a3,s8,(a5)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:125
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:127
 		printf("fbuftest: no memory for the stress buffer\n");
 
 	uintptr_t f0 = hwdrvfbuf_getinfo(&fb, HWDRVFBUF_GETINFO_FRAMES);
@@ -1066,155 +1066,155 @@ main():
     15f0:	8241a783          	lw	a5,-2012(gp) # 5da4 <nirq>
     15f4:	00006737          	lui	a4,0x6
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     15f8:	0026d693          	srli	a3,a3,0x2
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:125
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:127
     15fc:	02f12423          	sw	a5,40(sp)
     1600:	000067b7          	lui	a5,0x6
     1604:	a8870713          	addi	a4,a4,-1400 # 5a88 <__gdbstub_boot+0x17c>
     1608:	a9478793          	addi	a5,a5,-1388 # 5a94 <__gdbstub_boot+0x188>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
     160c:	02d12223          	sw	a3,36(sp)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:128
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:130
 	uintptr_t errcnt = 0;
 
 	for (uintptr_t n = 0; (FBUFTEST_ITERATIONS == 0 || n < FBUFTEST_ITERATIONS); ++n) {
     1610:	02e12c23          	sw	a4,56(sp)
     1614:	02f12e23          	sw	a5,60(sp)
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1618:	02100a13          	li	s4,33
     161c:	02500993          	li	s3,37
     1620:	01900913          	li	s2,25
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:129
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:131
 		uintptr_t b = (n & 1);
     1624:	001c7793          	andi	a5,s8,1
     1628:	02f12623          	sw	a5,44(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:130
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:132
 		uintptr_t st = (stress && ((n / 2) % FBUFTEST_STRESS) == (FBUFTEST_STRESS - 1));
     162c:	340b8263          	beqz	s7,1970 <main+0x6ec>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:130 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:132 (discriminator 1)
     1630:	006c7b13          	andi	s6,s8,6
     1634:	ffab0b13          	addi	s6,s6,-6
     1638:	001b3b13          	seqz	s6,s6
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:131
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:133
 		t = _clkcycles();
     163c:	088030ef          	jal	46c4 <_clkcycles>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:134
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:134
 		v = ((arg << 2) | cmd);
     1640:	001c7793          	andi	a5,s8,1
     1644:	00279c93          	slli	s9,a5,0x2
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:131
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:133
     1648:	00050413          	mv	s0,a0
     164c:	00058493          	mv	s1,a1
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:134
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:134
     1650:	002ce693          	ori	a3,s9,2
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1654:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1658:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     165c:	0037f793          	andi	a5,a5,3
     1660:	fe079ae3          	bnez	a5,1654 <main+0x3d0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1664:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1668:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:137
 		hwdrvfbuf_setbuf(&fb, b);
 		// The buffer is read from the next frame start, and the frame sum
 		// of that frame is updated at the frame start which follows.
 		waitfs();
     166c:	6c0000ef          	jal	1d2c <waitfs.isra.0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:138
 		waitfs();
     1670:	6bc000ef          	jal	1d2c <waitfs.isra.0>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1674:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1678:	0f4727af          	amoswap.w.aqrl	a5,s4,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     167c:	0037f793          	andi	a5,a5,3
     1680:	fe079ae3          	bnez	a5,1674 <main+0x3f0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1684:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1688:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     168c:	0027d793          	srli	a5,a5,0x2
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1690:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1694:	0f372d2f          	amoswap.w.aqrl	s10,s3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     1698:	003d7d13          	andi	s10,s10,3
     169c:	fe0d1ae3          	bnez	s10,1690 <main+0x40c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     16a0:	000da703          	lw	a4,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     16a4:	0fa72aaf          	amoswap.w.aqrl	s5,s10,(a4)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141
 		uintptr_t waits = 2;
 		uint32_t s = hwdrvfbuf_framesum(&fb);
 		uintptr_t sumok = (s == sum[b]);
     16a8:	03012703          	lw	a4,48(sp)
 hwdrvfbuf_framesum():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:185
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:185
 	return ((hi << 16) | (lo & 0xffff));
     16ac:	01079793          	slli	a5,a5,0x10
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     16b0:	002ada93          	srli	s5,s5,0x2
 hwdrvfbuf_framesum():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:185
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:185
 	return ((hi << 16) | (lo & 0xffff));
     16b4:	0107d793          	srli	a5,a5,0x10
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141
     16b8:	01970cb3          	add	s9,a4,s9
 hwdrvfbuf_framesum():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:185
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:185
     16bc:	010a9a93          	slli	s5,s5,0x10
     16c0:	00faeab3          	or	s5,s5,a5
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141
     16c4:	000ca783          	lw	a5,0(s9)
     16c8:	00f12e23          	sw	a5,28(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:143
 		errcnt += !sumok;
 		_date_t e = (t + _MSECS(FBUFTEST_PERIOD_MS));
     16cc:	cc002573          	csrr	a0,0xcc0
     16d0:	3e700793          	li	a5,999
     16d4:	1ca7f463          	bgeu	a5,a0,189c <main+0x618>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:143 (discriminator 1)
     16d8:	3e800613          	li	a2,1000
     16dc:	00000693          	li	a3,0
     16e0:	00000593          	li	a1,0
     16e4:	754000ef          	jal	1e38 <__udivdi3>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:143
     16e8:	7d000713          	li	a4,2000
     16ec:	02e537b3          	mulhu	a5,a0,a4
     16f0:	02e50533          	mul	a0,a0,a4
@@ -1222,11 +1222,11 @@ main():
     16f8:	008505b3          	add	a1,a0,s0
     16fc:	00a5b533          	sltu	a0,a1,a0
     1700:	00f50cb3          	add	s9,a0,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:143
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:145
 		uintptr_t nmemset = 0;
 		if (st) {
     1704:	1a0b1a63          	bnez	s6,18b8 <main+0x634>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:149
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:151
 			while (_clkcycles() < e) {
 				memset(stress, n, FBUFTEST_STRESSSZ);
 				++nmemset;
@@ -1236,7 +1236,7 @@ main():
     1708:	000c8613          	mv	a2,s9
     170c:	00000513          	li	a0,0
     1710:	4f9030ef          	jal	5408 <_thread_sleeponwquntil>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:150
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:152
 		uintptr_t ms = (uintptr_t)((_clkcycles() - t) / _MSECS(1));
     1714:	7b1020ef          	jal	46c4 <_clkcycles>
     1718:	00050793          	mv	a5,a0
@@ -1255,76 +1255,76 @@ main():
     174c:	00048593          	mv	a1,s1
     1750:	6e8000ef          	jal	1e38 <__udivdi3>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1754:	000da783          	lw	a5,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1758:	0f27a4af          	amoswap.w.aqrl	s1,s2,(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     175c:	0034f493          	andi	s1,s1,3
     1760:	fe049ae3          	bnez	s1,1754 <main+0x4d0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1764:	000da783          	lw	a5,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1768:	0e97a4af          	amoswap.w.aqrl	s1,s1,(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     176c:	01d00693          	li	a3,29
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     1770:	0024d493          	srli	s1,s1,0x2
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1774:	000da783          	lw	a5,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1778:	0ed7a42f          	amoswap.w.aqrl	s0,a3,(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     177c:	00347413          	andi	s0,s0,3
     1780:	fe041ae3          	bnez	s0,1774 <main+0x4f0>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1784:	000da783          	lw	a5,0(s11)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1788:	0e87a42f          	amoswap.w.aqrl	s0,s0,(a5)
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:153
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:155
 		uintptr_t f = hwdrvfbuf_getinfo(&fb, HWDRVFBUF_GETINFO_FRAMES);
 		uintptr_t u = hwdrvfbuf_getinfo(&fb, HWDRVFBUF_GETINFO_UNDERRUNS);
 		uintptr_t i = nirq;
     178c:	8241ac83          	lw	s9,-2012(gp) # 5da4 <nirq>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:158
 		printf("fbuftest: buffer %u%s: %u frames in %u ms, %u interrupts for %u waits, %u underruns, frame sum %s 0x%08x",
 			(unsigned)b, (st ? " with stress" : ""), (unsigned)(f - f0), (unsigned)ms,
 			(unsigned)(i - i0), (unsigned)waits, (unsigned)(u - u0), (sumok ? "ok" : "MISMATCH"), (unsigned)s);
     1790:	02412783          	lw	a5,36(sp)
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     1794:	00245413          	srli	s0,s0,0x2
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:158
     1798:	40f408b3          	sub	a7,s0,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:155
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:157
 			(unsigned)b, (st ? " with stress" : ""), (unsigned)(f - f0), (unsigned)ms,
     179c:	02012783          	lw	a5,32(sp)
     17a0:	40f486b3          	sub	a3,s1,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:158
 			(unsigned)(i - i0), (unsigned)waits, (unsigned)(u - u0), (sumok ? "ok" : "MISMATCH"), (unsigned)s);
     17a4:	02812783          	lw	a5,40(sp)
     17a8:	40fc87b3          	sub	a5,s9,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156
 		printf("fbuftest: buffer %u%s: %u frames in %u ms, %u interrupts for %u waits, %u underruns, frame sum %s 0x%08x",
     17ac:	140b0663          	beqz	s6,18f8 <main+0x674>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154 (discriminator 3)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156 (discriminator 3)
     17b0:	01c12703          	lw	a4,28(sp)
     17b4:	17570e63          	beq	a4,s5,1930 <main+0x6ac>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154 (discriminator 6)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156 (discriminator 6)
     17b8:	03812703          	lw	a4,56(sp)
     17bc:	01512223          	sw	s5,4(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156
     17c0:	02c12583          	lw	a1,44(sp)
     17c4:	00e12023          	sw	a4,0(sp)
     17c8:	00006637          	lui	a2,0x6
@@ -1334,7 +1334,7 @@ main():
     17d8:	00200813          	li	a6,2
     17dc:	a1c50513          	addi	a0,a0,-1508 # 5a1c <__gdbstub_boot+0x110>
     17e0:	72d000ef          	jal	270c <iprintf>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:158
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:160
 		if (st)
 			printf(", %u memset of %u bytes", (unsigned)nmemset, (unsigned)FBUFTEST_STRESSSZ);
     17e4:	000067b7          	lui	a5,0x6
@@ -1342,45 +1342,45 @@ main():
     17ec:	00040637          	lui	a2,0x40
     17f0:	9f478513          	addi	a0,a5,-1548 # 59f4 <__gdbstub_boot+0xe8>
     17f4:	719000ef          	jal	270c <iprintf>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:159
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:161
 		printf("\n");
     17f8:	00a00513          	li	a0,10
     17fc:	759000ef          	jal	2754 <putchar>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:128 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:130 (discriminator 1)
 	for (uintptr_t n = 0; (FBUFTEST_ITERATIONS == 0 || n < FBUFTEST_ITERATIONS); ++n) {
     1800:	001c0c13          	addi	s8,s8,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:160
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:162
 		f0 = f; u0 = u; i0 = i;
     1804:	03912423          	sw	s9,40(sp)
     1808:	02812223          	sw	s0,36(sp)
     180c:	02912023          	sw	s1,32(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:128 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:130 (discriminator 1)
 	for (uintptr_t n = 0; (FBUFTEST_ITERATIONS == 0 || n < FBUFTEST_ITERATIONS); ++n) {
     1810:	e15ff06f          	j	1624 <main+0x3a0>
 hwdrvfbuf_encfill():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
 		if (cnt > 0xff) {
     1814:	00068313          	mv	t1,a3
     1818:	000e0713          	mv	a4,t3
     181c:	00060693          	mv	a3,a2
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
 		++dst;
     1820:	00030613          	mv	a2,t1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:222
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:222
 			_cnt = ((uint32_t)cnt - 2);
     1824:	ffe70713          	addi	a4,a4,-2
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
 		*dst = ((_cnt << 24) | (pxval & 0xffffff));
     1828:	01871713          	slli	a4,a4,0x18
     182c:	01076733          	or	a4,a4,a6
     1830:	00e6a023          	sw	a4,0(a3)
 draw():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:93 (discriminator 1)
 		for (uintptr_t c = 0; c < 8; ++c) {
     1834:	00158593          	addi	a1,a1,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:91 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:93 (discriminator 2)
     1838:	cb1588e3          	beq	a1,a7,14e8 <main+0x264>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:92
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:94
 			p = hwdrvfbuf_encfill(p, (((((y*8)/h) ^ c) & 1) ?
     183c:	01e5c733          	xor	a4,a1,t5
     1840:	0020c837          	lui	a6,0x20c
@@ -1390,97 +1390,97 @@ draw():
     1850:	00c04837          	lui	a6,0xc04
     1854:	02080813          	addi	a6,a6,32 # c04020 <__BSS_END__+0xbfbb90>
 hwdrvfbuf_encfill():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
 		++dst;
     1858:	00460693          	addi	a3,a2,4 # 40004 <__BSS_END__+0x37b74>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
 		if (cnt > 0xff) {
     185c:	fbc57ce3          	bgeu	a0,t3,1814 <main+0x590>
     1860:	000e0713          	mv	a4,t3
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
 		*dst = ((_cnt << 24) | (pxval & 0xffffff));
     1864:	00586333          	or	t1,a6,t0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:220
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:220
 			cnt -= 0xff;
     1868:	f0170713          	addi	a4,a4,-255
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
 		*dst = ((_cnt << 24) | (pxval & 0xffffff));
     186c:	fe66ae23          	sw	t1,-4(a3)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
 		++dst;
     1870:	00468613          	addi	a2,a3,4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
 		if (cnt > 0xff) {
     1874:	fae578e3          	bgeu	a0,a4,1824 <main+0x5a0>
     1878:	00060693          	mv	a3,a2
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:220
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:220
 			cnt -= 0xff;
     187c:	f0170713          	addi	a4,a4,-255
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:225
 		*dst = ((_cnt << 24) | (pxval & 0xffffff));
     1880:	fe66ae23          	sw	t1,-4(a3)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:226
 		++dst;
     1884:	00468613          	addi	a2,a3,4
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:218
 		if (cnt > 0xff) {
     1888:	fee568e3          	bltu	a0,a4,1878 <main+0x5f4>
     188c:	f99ff06f          	j	1824 <main+0x5a0>
 draw():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:78 (discriminator 4)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:80 (discriminator 4)
 			uint32_t px = ((x == 0 || y == 0 || x == (w-1) || y == (h-1)) ?
     1890:	ff8086b7          	lui	a3,0xff808
     1894:	08068693          	addi	a3,a3,128 # ff808080 <__BSS_END__+0xff7ffbf0>
     1898:	ba1ff06f          	j	1438 <main+0x1b4>
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:143 (discriminator 2)
 		_date_t e = (t + _MSECS(FBUFTEST_PERIOD_MS));
     189c:	01f55793          	srli	a5,a0,0x1f
     18a0:	00151513          	slli	a0,a0,0x1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:141
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:143
     18a4:	008505b3          	add	a1,a0,s0
     18a8:	009787b3          	add	a5,a5,s1
     18ac:	00a5b533          	sltu	a0,a1,a0
     18b0:	00f50cb3          	add	s9,a0,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:143
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:145
 		if (st) {
     18b4:	e40b0ae3          	beqz	s6,1708 <main+0x484>
     18b8:	03612a23          	sw	s6,52(sp)
     18bc:	00058b13          	mv	s6,a1
     18c0:	00c0006f          	j	18cc <main+0x648>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:145
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:147
 				memset(stress, n, FBUFTEST_STRESSSZ);
     18c4:	57c010ef          	jal	2e40 <memset>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:146
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:148
 				++nmemset;
     18c8:	001d0d13          	addi	s10,s10,1
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:144
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:146
 			while (_clkcycles() < e) {
     18cc:	5f9020ef          	jal	46c4 <_clkcycles>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:144 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:146 (discriminator 1)
     18d0:	00058793          	mv	a5,a1
     18d4:	00050713          	mv	a4,a0
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:145
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:147
 				memset(stress, n, FBUFTEST_STRESSSZ);
     18d8:	00040637          	lui	a2,0x40
     18dc:	000c0593          	mv	a1,s8
     18e0:	000b8513          	mv	a0,s7
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:144 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:146 (discriminator 2)
 			while (_clkcycles() < e) {
     18e4:	ff97e0e3          	bltu	a5,s9,18c4 <main+0x640>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:144
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:146
     18e8:	00fc9463          	bne	s9,a5,18f0 <main+0x66c>
     18ec:	fd676ce3          	bltu	a4,s6,18c4 <main+0x640>
     18f0:	03412b03          	lw	s6,52(sp)
     18f4:	e21ff06f          	j	1714 <main+0x490>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154 (discriminator 3)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156 (discriminator 3)
 		printf("fbuftest: buffer %u%s: %u frames in %u ms, %u interrupts for %u waits, %u underruns, frame sum %s 0x%08x",
     18f8:	01c12703          	lw	a4,28(sp)
     18fc:	05570063          	beq	a4,s5,193c <main+0x6b8>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154 (discriminator 6)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156 (discriminator 6)
     1900:	03812703          	lw	a4,56(sp)
     1904:	01512223          	sw	s5,4(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156
     1908:	02c12583          	lw	a1,44(sp)
     190c:	00e12023          	sw	a4,0(sp)
     1910:	00006637          	lui	a2,0x6
@@ -1490,10 +1490,10 @@ main():
     1920:	98860613          	addi	a2,a2,-1656 # 5988 <__gdbstub_boot+0x7c>
     1924:	a1c50513          	addi	a0,a0,-1508 # 5a1c <__gdbstub_boot+0x110>
     1928:	5e5000ef          	jal	270c <iprintf>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:157
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:159
 		if (st)
     192c:	ecdff06f          	j	17f8 <main+0x574>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:154 (discriminator 6)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:156 (discriminator 6)
 		printf("fbuftest: buffer %u%s: %u frames in %u ms, %u interrupts for %u waits, %u underruns, frame sum %s 0x%08x",
     1930:	00e12223          	sw	a4,4(sp)
     1934:	03c12703          	lw	a4,60(sp)
@@ -1502,26 +1502,26 @@ main():
     1940:	03c12703          	lw	a4,60(sp)
     1944:	fc5ff06f          	j	1908 <main+0x684>
 draw():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:84
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:86
 	sum[0] = s;
     1948:	81c18793          	addi	a5,gp,-2020 # 5d9c <sum>
     194c:	02f12823          	sw	a5,48(sp)
     1950:	0007a023          	sw	zero,0(a5)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:97
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:99
 	for (uint32_t *q = b1; q < p; ++q)
     1954:	bb1ff06f          	j	1504 <main+0x280>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:77
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:79
 		for (uintptr_t x = 0; x < w; ++x) {
     1958:	00000593          	li	a1,0
     195c:	b25ff06f          	j	1480 <main+0x1fc>
 main():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:121
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:123
 		printf("fbuftest: no memory for the stress buffer\n");
     1960:	00006537          	lui	a0,0x6
     1964:	9c850513          	addi	a0,a0,-1592 # 59c8 <__gdbstub_boot+0xbc>
     1968:	759000ef          	jal	28c0 <puts>
     196c:	c45ff06f          	j	15b0 <main+0x32c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:130 (discriminator 3)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:132 (discriminator 3)
 		uintptr_t st = (stress && ((n / 2) % FBUFTEST_STRESS) == (FBUFTEST_STRESS - 1));
     1970:	00000b13          	li	s6,0
     1974:	cc9ff06f          	j	163c <main+0x3b8>
@@ -2257,23 +2257,23 @@ frame_dummy():
 
 00001d18 <fbufirqcb>:
 fbufirqcb():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:48
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:50
 	nirq = (nirq + 1);
     1d18:	8241a783          	lw	a5,-2012(gp) # 5da4 <nirq>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:49
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:51
 	_thread_schedone(&fbufwq);
     1d1c:	82818513          	addi	a0,gp,-2008 # 5da8 <fbufwq>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:48
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:50
 	nirq = (nirq + 1);
     1d20:	00178793          	addi	a5,a5,1
     1d24:	82f1a223          	sw	a5,-2012(gp) # 5da4 <nirq>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:49
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:51
 	_thread_schedone(&fbufwq);
     1d28:	2f90306f          	j	5820 <_thread_schedone>
 
 00001d2c <waitfs.isra.0>:
 waitfs():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:55
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:57
 static uintptr_t waitfs (void) {
     1d2c:	ff010113          	addi	sp,sp,-16
     1d30:	00912223          	sw	s1,4(sp)
@@ -2282,75 +2282,75 @@ static uintptr_t waitfs (void) {
     1d3c:	00812423          	sw	s0,8(sp)
     1d40:	d2448493          	addi	s1,s1,-732 # 5d24 <fb>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1d44:	00700693          	li	a3,7
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     1d48:	0004a703          	lw	a4,0(s1)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1d4c:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     1d50:	0037f793          	andi	a5,a5,3
     1d54:	fe079ae3          	bnez	a5,1d48 <waitfs.isra.0+0x1c>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1d58:	0004a703          	lw	a4,0(s1)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1d5c:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     1d60:	0027d413          	srli	s0,a5,0x2
 waitfs():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:57
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:59
 	_preempt_disable();
     1d64:	111020ef          	jal	4674 <_preempt_disable>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1d68:	01900693          	li	a3,25
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     1d6c:	0004a703          	lw	a4,0(s1)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1d70:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     1d74:	0037f793          	andi	a5,a5,3
     1d78:	fe079ae3          	bnez	a5,1d6c <waitfs.isra.0+0x40>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1d7c:	0004a703          	lw	a4,0(s1)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1d80:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:139
 	return (v >> 2);
     1d84:	0027d793          	srli	a5,a5,0x2
 waitfs():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:58 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:60 (discriminator 1)
 	if (hwdrvfbuf_getinfo(&fb, HWDRVFBUF_GETINFO_FRAMES) == f)
     1d88:	02f40c63          	beq	s0,a5,1dc0 <waitfs.isra.0+0x94>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:60
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:62
 	_preempt_enable();
     1d8c:	109020ef          	jal	4694 <_preempt_enable>
 __hwdrvfbuf_cmd():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
 		v = _xchg((uintptr_t *)dsc->addr, v);
     1d90:	01900693          	li	a3,25
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135
     1d94:	0004a703          	lw	a4,0(s1)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:135 (discriminator 1)
     1d98:	0ed727af          	amoswap.w.aqrl	a5,a3,(a4)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:136
 	} while (v & 0b11);
     1d9c:	0037f793          	andi	a5,a5,3
     1da0:	fe079ae3          	bnez	a5,1d94 <waitfs.isra.0+0x68>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138
 	v = _xchg((uintptr_t *)dsc->addr, v);
     1da4:	0004a703          	lw	a4,0(s1)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/hwdrvfbuf.h:138 (discriminator 1)
     1da8:	0ef727af          	amoswap.w.aqrl	a5,a5,(a4)
 waitfs():
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:62
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:64
 }
     1dac:	00c12083          	lw	ra,12(sp)
     1db0:	00812403          	lw	s0,8(sp)
@@ -2358,7 +2358,7 @@ waitfs():
     1db8:	01010113          	addi	sp,sp,16
     1dbc:	00008067          	ret
     1dc0:	01212023          	sw	s2,0(sp)
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:59
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:61
 		_thread_sleeponwquntil(&fbufwq, (_clkcycles() + _MSECS(100)));
     1dc4:	101020ef          	jal	46c4 <_clkcycles>
     1dc8:	00050413          	mv	s0,a0
@@ -2366,13 +2366,13 @@ waitfs():
     1dd0:	cc002573          	csrr	a0,0xcc0
     1dd4:	3e700793          	li	a5,999
     1dd8:	04a7e063          	bltu	a5,a0,1e18 <waitfs.isra.0+0xec>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:59 (discriminator 3)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:61 (discriminator 3)
     1ddc:	06400793          	li	a5,100
     1de0:	02f535b3          	mulhu	a1,a0,a5
     1de4:	3e800613          	li	a2,1000
     1de8:	00000693          	li	a3,0
     1dec:	02f50533          	mul	a0,a0,a5
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:59
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:61
     1df0:	048000ef          	jal	1e38 <__udivdi3>
     1df4:	00058793          	mv	a5,a1
     1df8:	00a405b3          	add	a1,s0,a0
@@ -2383,12 +2383,12 @@ waitfs():
     1e0c:	5fc030ef          	jal	5408 <_thread_sleeponwquntil>
     1e10:	00012903          	lw	s2,0(sp)
     1e14:	f79ff06f          	j	1d8c <waitfs.isra.0+0x60>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:59 (discriminator 2)
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:61 (discriminator 2)
     1e18:	3e800613          	li	a2,1000
     1e1c:	00000693          	li	a3,0
     1e20:	00000593          	li	a1,0
     1e24:	014000ef          	jal	1e38 <__udivdi3>
-/home/wtambe/Documents/rvpu_hw_forAi/.claude/tmp/fbuf/wt/rv32-tangnano20k/apps/fbuftest/fbuftest.c:59
+/home/wtambe/Documents/rvpu_hw_forAi/rv32-tangnano20k/apps/fbuftest/fbuftest.c:61
     1e28:	06400713          	li	a4,100
     1e2c:	02e537b3          	mulhu	a5,a0,a4
     1e30:	02e50533          	mul	a0,a0,a4
