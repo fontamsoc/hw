@@ -17,6 +17,7 @@
 `default_nettype none
 
 `include "lib/gw2apll_27_to_27_54_108.sv"
+`include "lib/gw2apll_27_to_25_126.sv"
 
 `include "lib/rstctrl.sv"
 
@@ -51,6 +52,8 @@
 
 `include "dev/irqctrl.sv"
 
+`include "dev/fbuf/fbuf_hdmi.sv"
+
 `include "dev/serial_uart.sv"
 
 `include "dev/sram.sv"
@@ -74,6 +77,16 @@ module tangnano20k (
 
 	// Button signals, besides rst_i.
 	,btn1
+
+	// HDMI signals.
+	,hdmi_clk_p
+	,hdmi_clk_n
+	,hdmi_d0_p
+	,hdmi_d0_n
+	,hdmi_d1_p
+	,hdmi_d1_n
+	,hdmi_d2_p
+	,hdmi_d2_n
 
 	// SDRAM signals; Gowin EDA and nextpnr connect the top-level
 	// ports of exactly these names to the in-package sdram, hence
@@ -111,6 +124,19 @@ output wire [6 -1 : 0] led_n;
 // Button signals, besides rst_i.
 input wire btn1;
 
+// HDMI signals: the TMDS pairs of the clock and of the blue, green and red
+// channels, each a scalar rather than a bus bit, as nextpnr-himbaechel names
+// the negative pin of a pair after its positive pin, which the cst places,
+// replacing its trailing "_p" with "_n".
+output wire hdmi_clk_p;
+output wire hdmi_clk_n;
+output wire hdmi_d0_p;
+output wire hdmi_d0_n;
+output wire hdmi_d1_p;
+output wire hdmi_d1_n;
+output wire hdmi_d2_p;
+output wire hdmi_d2_n;
+
 // SDRAM signals.
 output wire             O_sdram_clk;
 output wire             O_sdram_cke;
@@ -135,6 +161,16 @@ gw2apll_27_to_27_54_108 pll (
 	,.clk108mhz_o (clk108mhz_w)
 );
 
+// The pixel clock of the framebuffer's 640x480@60, 25.2MHz, and its serial
+// clock, 126MHz.
+wire pll_px_locked, clk25mhz_w, clk126mhz_w;
+gw2apll_27_to_25_126 pll_px (
+	 .locked      (pll_px_locked)
+	,.clk27mhz_i  (clk27mhz_i)
+	,.clk25mhz_o  (clk25mhz_w)
+	,.clk126mhz_o (clk126mhz_w)
+);
+
 wire rst_w, btn_w;
 wire irqctrl_rst_rqst_w;
 rstctrl #(
@@ -156,12 +192,14 @@ localparam M_WBPI_LAST    = M_WBPI_CPU;
 // The slaves are listed in the order that lib/wb_mux.sv walks them, from the
 // first entry whenever the master switches slave: the memories come first,
 // as with no dcache every load and store goes to the bus, switching between
-// the sram and the sdram all the time; the default slave must remain the last
-// entry, where the walk ends.
+// the sram and the sdram all the time; the framebuffer follows the interrupt
+// controller; the default slave must remain the last entry, where the walk
+// ends.
 localparam S_WBPI_SRAM    = 0;
 localparam S_WBPI_SDRAM   = (S_WBPI_SRAM + 1);
 localparam S_WBPI_IRQCTRL = (S_WBPI_SDRAM + 1);
-localparam S_WBPI_SERIAL  = (S_WBPI_IRQCTRL + 1);
+localparam S_WBPI_FBUF    = (S_WBPI_IRQCTRL + 1);
+localparam S_WBPI_SERIAL  = (S_WBPI_FBUF + 1);
 localparam S_WBPI_GP0IO   = (S_WBPI_SERIAL + 1);
 localparam S_WBPI_GP1IO   = (S_WBPI_GP0IO + 1);
 localparam S_WBPI_DEFAULT = (S_WBPI_GP1IO + 1);
@@ -171,17 +209,28 @@ localparam WBPI_SDEVCOUNT = (S_WBPI_DEFAULT + 1);
 
 localparam SDRAM_MAPSZ = (8*1024*1024);
 
+// The framebuffer displays 640x480@60 from two buffers at the end of the
+// sdram, which the stack pointer at reset leaves above it, and which the cpu
+// does not cache.
+localparam FBUF_WIDTH   = 640;
+localparam FBUF_HEIGHT  = 480;
+localparam FBUF_REFRESH = 60;
+localparam FBUF_BUFCNT  = 2;
+localparam FBUF_MAPSZ   = (FBUF_BUFCNT*FBUF_WIDTH*FBUF_HEIGHT*4);
+localparam FBUF_ADDR    = ('h1000+(`SRAM_KBSIZE*1024)+SDRAM_MAPSZ-FBUF_MAPSZ);
+
 localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
 	/* S_WBPI_SRAM    */ 32'h1000, 32'(`SRAM_KBSIZE*1024),
 	/* S_WBPI_SDRAM   */ 32'('h1000+(`SRAM_KBSIZE*1024)), 32'(SDRAM_MAPSZ),
 	/* S_WBPI_IRQCTRL */ 32'hf00,  32'(WORDBITSZ/8),
+	/* S_WBPI_FBUF    */ 32'hd00,  32'(WORDBITSZ/8),
 	/* S_WBPI_SERIAL  */ 32'hf80,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_GP0IO   */ 32'hd80,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_GP1IO   */ 32'hd90,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_DEFAULT */ 32'h0,    32'h0};
 
 localparam WBPI_MAXPENDINGACK     = 32;
-localparam WBPI_DNSIZR            = 7'b0111110;
+localparam WBPI_DNSIZR            = 8'b01111110;
 localparam WBPI_WORDBITSZ         = `XWORDBITSZ;
 localparam WBPI_CLOG2WORDBITSZBY8 = clog2(WBPI_WORDBITSZ/8);
 localparam WBPI_ADDRBITSZ         = (WBPI_WORDBITSZ - WBPI_CLOG2WORDBITSZBY8);
@@ -215,8 +264,9 @@ wire wbpi_clk_w = clk54mhz_w;
 localparam IRQ_DFLTDEV = 0;
 localparam IRQ_SERIAL = (IRQ_DFLTDEV + 1);
 localparam IRQ_GP1IO = (IRQ_SERIAL + 1);
+localparam IRQ_FBUF = (IRQ_GP1IO + 1);
 
-localparam IRQSRCCOUNT = (IRQ_GP1IO +1); // Number of interrupt sources.
+localparam IRQSRCCOUNT = (IRQ_FBUF +1); // Number of interrupt sources.
 localparam IRQDSTCOUNT = CPU_COUNT; // Number of interrupt destinations.
 wire [IRQSRCCOUNT -1 : 0] irq_src_stb_w;
 wire [IRQSRCCOUNT -1 : 0] irq_src_rdy_w;
@@ -276,7 +326,7 @@ ccx #(
 	,.rstaddr_i  ('h1000)
 	,.rstaddr2_i ('h1000)
 
-	,.spval_i ('h1000+(`SRAM_KBSIZE*1024)+SDRAM_MAPSZ)
+	,.spval_i (FBUF_ADDR)
 );
 
 // The pins keep their direction whatever CMDCONFIGUREIO sets: the outputs
@@ -374,6 +424,63 @@ irqctrl #(
 	,.rst_rqst_o (irqctrl_rst_rqst_w)
 );
 
+wire                                         fbuf_m_wb_stb_w;
+wire                                         fbuf_m_wb_we_w;
+wire [(WBPI_ADDRBITSZ-WBPI_MSBSZIGN) -1 : 0] fbuf_m_wb_addr_w;
+wire [(WBPI_WORDBITSZ/8) -1 : 0]             fbuf_m_wb_sel_w;
+wire [WBPI_WORDBITSZ -1 : 0]                 fbuf_m_wb_dati_w;
+wire                                         fbuf_m_wb_bsy_w;
+wire                                         fbuf_m_wb_ack_w;
+wire [WBPI_WORDBITSZ -1 : 0]                 fbuf_m_wb_dato_w;
+wire                                         fbuf_urgent_w;
+
+fbuf_hdmi #(
+	 .WORDBITSZ     (WORDBITSZ)
+	,.XWORDBITSZ    (WBPI_WORDBITSZ)
+	,.ADDRLIMIT     (WBPI_ADDRLIMIT)
+	,.WIDTH         (FBUF_WIDTH)
+	,.HEIGHT        (FBUF_HEIGHT)
+	,.REFRESH       (FBUF_REFRESH)
+	,.BUFSZ         (2048)
+	,.BUFCNT        (FBUF_BUFCNT)
+	,.FBADDR        (FBUF_ADDR)
+	,.M_ADDR_OFFSET ('h1000+(`SRAM_KBSIZE*1024))
+	,.TARGET        ("GOWIN")
+) fbuf (
+
+	 .rst_i (wbpi_rst_w)
+
+	,.clk_i         (wbpi_clk_w)
+	,.clk_px_i      (clk25mhz_w)
+	,.clk_px5x_i    (clk126mhz_w)
+	,.clk_px_lock_i (pll_px_locked)
+
+	,.s_wb_stb_i (s_wbpi_stb_w[S_WBPI_FBUF])
+	,.s_wb_we_i  (s_wbpi_we_w[S_WBPI_FBUF])
+	,.s_wb_sel_i (s_wbpi_sel_w[S_WBPI_FBUF])
+	,.s_wb_dat_i (s_wbpi_dato_w[S_WBPI_FBUF])
+	,.s_wb_bsy_o (s_wbpi_bsy_w[S_WBPI_FBUF])
+	,.s_wb_ack_o (s_wbpi_ack_w[S_WBPI_FBUF])
+	,.s_wb_dat_o (s_wbpi_dati_w[S_WBPI_FBUF])
+
+	,.m_wb_stb_o  (fbuf_m_wb_stb_w)
+	,.m_wb_we_o   (fbuf_m_wb_we_w)
+	,.m_wb_addr_o (fbuf_m_wb_addr_w)
+	,.m_wb_sel_o  (fbuf_m_wb_sel_w)
+	,.m_wb_dat_o  (fbuf_m_wb_dati_w)
+	,.m_wb_bsy_i  (fbuf_m_wb_bsy_w)
+	,.m_wb_ack_i  (fbuf_m_wb_ack_w)
+	,.m_wb_dat_i  (fbuf_m_wb_dato_w)
+
+	,.irq_stb_o (irq_src_stb_w[IRQ_FBUF])
+	,.irq_rdy_i (irq_src_rdy_w[IRQ_FBUF])
+
+	,.urgent_o (fbuf_urgent_w)
+
+	,.tmds_p_o ({hdmi_clk_p, hdmi_d2_p, hdmi_d1_p, hdmi_d0_p})
+	,.tmds_n_o ({hdmi_clk_n, hdmi_d2_n, hdmi_d1_n, hdmi_d0_n})
+);
+
 serial_uart #(
 	 .WORDBITSZ   (WORDBITSZ)
 	,.PHYCLKFREQ  (WBPI_CLKFREQ)
@@ -422,6 +529,67 @@ sram #(
 	,.wb_dat_o   (s_wbpi_dati_w[S_WBPI_SRAM])
 );
 
+// The sdram is shared by the cpu, through the peripheral interconnect, and
+// by the framebuffer, which reads its buffers from it. While the framebuffer
+// runs low on pixel data, its urgent_o holds the cpu off. The bus lock is not
+// passed on: the framebuffer only reads, hence cannot break the atomicity of
+// the accesses of the cpu, while a lock held would stop the arbiter from
+// rotating, starving the framebuffer.
+localparam M_SDRAM_CPU  = 0;
+localparam M_SDRAM_FBUF = (M_SDRAM_CPU + 1);
+
+wire [2 -1 : 0]                                    sdram_m_bsy_w;
+wire [2 -1 : 0]                                    sdram_m_ack_w;
+wire [(2 * WBPI_WORDBITSZ) -1 : 0]                 sdram_m_dato_w;
+wire                                               sdram_stb_w;
+wire                                               sdram_we_w;
+wire [(WBPI_ADDRBITSZ-WBPI_MSBSZIGN) -1 : 0]       sdram_addr_w;
+wire [(WBPI_WORDBITSZ/8) -1 : 0]                   sdram_sel_w;
+wire [WBPI_WORDBITSZ -1 : 0]                       sdram_dati_w;
+wire                                               sdram_bsy_w;
+wire                                               sdram_ack_w;
+wire [WBPI_WORDBITSZ -1 : 0]                       sdram_dato_w;
+
+wb_arbiter #(
+	 .WORDBITSZ     (WBPI_WORDBITSZ)
+	,.ADDRLIMIT     (WBPI_ADDRLIMIT)
+	,.MDEVCOUNT     (2)
+	,.MAXPENDINGACK (WBPI_MAXPENDINGACK)
+) sdram_arbiter (
+
+	 .rst_i (wbpi_rst_w)
+
+	,.clk_i (wbpi_clk_w)
+
+	,.m_wb_stb_i  ({fbuf_m_wb_stb_w, (s_wbpi_stb_w[S_WBPI_SDRAM] && !fbuf_urgent_w)})
+	,.m_wb_lock_i (2'b00)
+	,.m_wb_we_i   ({fbuf_m_wb_we_w, s_wbpi_we_w[S_WBPI_SDRAM]})
+	,.m_wb_addr_i ({fbuf_m_wb_addr_w, s_wbpi_addr_w[S_WBPI_SDRAM]})
+	,.m_wb_sel_i  ({fbuf_m_wb_sel_w, s_wbpi_sel_w[S_WBPI_SDRAM]})
+	,.m_wb_dat_i  ({fbuf_m_wb_dati_w, s_wbpi_dato_w[S_WBPI_SDRAM]})
+	,.m_wb_bsy_o  (sdram_m_bsy_w)
+	,.m_wb_ack_o  (sdram_m_ack_w)
+	,.m_wb_dat_o  (sdram_m_dato_w)
+
+	,.s_wb_stb_o  (sdram_stb_w)
+	,.s_wb_lock_o ()
+	,.s_wb_we_o   (sdram_we_w)
+	,.s_wb_addr_o (sdram_addr_w)
+	,.s_wb_sel_o  (sdram_sel_w)
+	,.s_wb_dat_o  (sdram_dati_w)
+	,.s_wb_bsy_i  (sdram_bsy_w)
+	,.s_wb_ack_i  (sdram_ack_w)
+	,.s_wb_dat_i  (sdram_dato_w)
+);
+
+assign s_wbpi_bsy_w[S_WBPI_SDRAM]  = (sdram_m_bsy_w[M_SDRAM_CPU] || fbuf_urgent_w);
+assign s_wbpi_ack_w[S_WBPI_SDRAM]  = sdram_m_ack_w[M_SDRAM_CPU];
+assign s_wbpi_dati_w[S_WBPI_SDRAM] = sdram_m_dato_w[(M_SDRAM_CPU * WBPI_WORDBITSZ) +: WBPI_WORDBITSZ];
+
+assign fbuf_m_wb_bsy_w  = sdram_m_bsy_w[M_SDRAM_FBUF];
+assign fbuf_m_wb_ack_w  = sdram_m_ack_w[M_SDRAM_FBUF];
+assign fbuf_m_wb_dato_w = sdram_m_dato_w[(M_SDRAM_FBUF * WBPI_WORDBITSZ) +: WBPI_WORDBITSZ];
+
 sdram_sdr #(
 	 .SDRAM_MHZ         (WBPI_CLKFREQ/1000000)
 	,.SDRAM_ROW_W       (11)
@@ -437,14 +605,14 @@ sdram_sdr #(
 
 	,.clk_i (wbpi_clk_w)
 
-	,.wb_stb_i  (s_wbpi_stb_w[S_WBPI_SDRAM])
-	,.wb_we_i   (s_wbpi_we_w[S_WBPI_SDRAM])
-	,.wb_addr_i (s_wbpi_addr_w[S_WBPI_SDRAM])
-	,.wb_sel_i  (s_wbpi_sel_w[S_WBPI_SDRAM])
-	,.wb_dat_i  (s_wbpi_dato_w[S_WBPI_SDRAM])
-	,.wb_bsy_o  (s_wbpi_bsy_w[S_WBPI_SDRAM])
-	,.wb_ack_o  (s_wbpi_ack_w[S_WBPI_SDRAM])
-	,.wb_dat_o  (s_wbpi_dati_w[S_WBPI_SDRAM])
+	,.wb_stb_i  (sdram_stb_w)
+	,.wb_we_i   (sdram_we_w)
+	,.wb_addr_i (sdram_addr_w)
+	,.wb_sel_i  (sdram_sel_w)
+	,.wb_dat_i  (sdram_dati_w)
+	,.wb_bsy_o  (sdram_bsy_w)
+	,.wb_ack_o  (sdram_ack_w)
+	,.wb_dat_o  (sdram_dato_w)
 
 	,.sdram_clk_o   (O_sdram_clk)
 	,.sdram_cke_o   (O_sdram_cke)
@@ -488,7 +656,7 @@ generate for (
 	gen_cpu_dcache_miss_w_idx = gen_cpu_dcache_miss_w_idx + 1) begin :gen_cpu_dcache_miss_w
 	wire [(WBPI_WORDBITSZ-WBPI_MSBSZIGN) -1 : 0] addr_w = cpu_dcache_addr_w[(gen_cpu_dcache_miss_w_idx*(WBPI_WORDBITSZ-WBPI_MSBSZIGN))+:(WBPI_WORDBITSZ-WBPI_MSBSZIGN)];
 assign cpu_dcache_miss_w[gen_cpu_dcache_miss_w_idx] = (
-	(addr_w < 'h1000) || (addr_w >= ('h1000+(`SRAM_KBSIZE*1024)+SDRAM_MAPSZ)));
+	(addr_w < 'h1000) || (addr_w >= FBUF_ADDR));
 end endgenerate
 
 endmodule
