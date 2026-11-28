@@ -12,7 +12,9 @@
 // This IP supports one open active row per bank (4 at the default geometry).
 // When accessing open rows, reads and writes can be pipelined to achieve full
 // SDRAM bus utilization, however switching between reads & writes takes a few
-// cycles.
+// cycles: a 16bits chip takes a read or a write every other clockcycle, each
+// taking two beats; a 32bits chip takes a read every clockcycle, and a write
+// every other.
 
 // Parameters:
 //
@@ -373,8 +375,12 @@ always_comb begin
     STATE_READ: begin
         // Do not wait for read data when the request was
         // preempted or no longer matches; instead redispatch.
+        // A 32bits chip, whose read takes a single beat, takes
+        // the next read in the next clockcycle, unless a refresh
+        // is pending; a 16bits chip waits for its second beat.
         if (rd_issue_w)
-            next_state_r = STATE_READ_WAIT;
+            next_state_r = ((SDRAM_DATA_W == 32) && !refresh_q) ?
+                STATE_READ : STATE_READ_WAIT;
         else
             next_state_r = STATE_IDLE;
     end
