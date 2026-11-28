@@ -46,15 +46,17 @@ on-chip RAM, the 8 MB SDRAM that shares the FPGA's package, which the framebuffe
 its frames from, and a *default device* that acknowledges and reports every access to an
 address no other device maps.
 
-The program is baked into the on-chip RAM at synthesis time via `$readmemh`, so the SoC
-boots straight into application code at `0x1000` with no bootloader. The SDRAM is
+The program is baked into the initial contents of the on-chip RAM, so the SoC boots
+straight into application code at `0x1000` with no bootloader: at synthesis time via
+`$readmemh` in Gowin EDA, after placement in the open-source flow, which swaps in
+another in seconds (see [Loading a program](#loading-a-program)). The SDRAM is
 mapped right above the on-chip RAM and holds the stack and the heap, and at its end the
 two buffers of the framebuffer; nothing loads it, so it is empty at power-up and the
 program itself has to fit in the 32 KB.
 
 Two flows build it from the same sources and constraints: the open-source one —
-yosys, nextpnr-himbaechel and gowin_pack — through `yosys/makefile`, and Gowin EDA
-through `gowin/tangnano20k.gprj`.
+yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
+`yosys/makefile`, and Gowin EDA through `gowin/tangnano20k.gprj`.
 
 ---
 
@@ -92,7 +94,7 @@ through `gowin/tangnano20k.gprj`.
 | **Interrupt sources** | 4 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2), the framebuffer (3) |
 | **Reset vector** | `0x00001000` |
 | **Initial `sp`** | `0x005B1000` (below the framebuffer's buffers, at the end of the SDRAM) |
-| **Toolchain** | yosys · nextpnr-himbaechel · gowin_pack · openFPGALoader, or Gowin EDA · `riscv32-unknown-elf` GCC |
+| **Toolchain** | yosys · nextpnr-himbaechel · gowin_pack · Python 3 · openFPGALoader, or Gowin EDA · `riscv32-unknown-elf` GCC |
 
 ---
 
@@ -777,18 +779,20 @@ framebuffer — so it builds for Gowin devices only, through either of two flows
 the same sources and `tangnano20k.cst`.
 
 **The open-source flow** requires yosys, nextpnr-himbaechel with the Gowin database
-and gowin_pack — ie: from the OSS CAD Suite — and openFPGALoader to program the board:
+and gowin_pack — ie: from the OSS CAD Suite — Python 3, and openFPGALoader to program
+the board:
 
 ```sh
 cd rv32-tangnano20k/yosys
-make            # yosys, nextpnr-himbaechel, gowin_pack: tangnano20k.fs
+make            # yosys, nextpnr-himbaechel, gowinbram.py, gowin_pack: tangnano20k.fs
 make prog       # openFPGALoader -b tangnano20k tangnano20k.fs -f
 ```
 
 The makefile synthesizes `../tangnano20k.sv` with `synth_gowin -family gw2a`, the
 repository root being its include directory; places and routes it with
-`nextpnr-himbaechel` for the `GW2AR-LV18QN88C8/I7` against `../tangnano20k.cst`; and
-packs it with `gowin_pack`. `make prog` writes the bitstream to the flash, from which
+`nextpnr-himbaechel` for the `GW2AR-LV18QN88C8/I7` against `../tangnano20k.cst`;
+writes the program into its block RAM with `tools/gowinbram.py`; and packs it with
+`gowin_pack`. `make prog` writes the bitstream to the flash, from which
 the FPGA configures itself at power-up; `openFPGALoader -b tangnano20k tangnano20k.fs`
 instead loads it until power-off.
 
@@ -809,9 +813,11 @@ Four things the makefile does beyond the defaults:
   to `RETRY_COUNT` (10) runs in all. `tangnano20k.pnr.log` keeps the last run.
 
 `make` leaves in `yosys/` the logs of synthesis and of placement
-(`tangnano20k.synth.log`, `tangnano20k.pnr.log`) and the bitstream, `tangnano20k.fs`,
-deleting the netlists it builds on the way as intermediate files; none of them is
-committed.
+(`tangnano20k.synth.log`, `tangnano20k.pnr.log`), the placed and routed netlist with
+the placeholder contents of the SRAM (`tangnano20k.bak.json`, `tangnano20k.sram.hex`),
+which `make updsram` reuses (see [Loading a program](#loading-a-program)), and the
+bitstream, `tangnano20k.fs`, deleting the synthesized netlist as an intermediate file;
+none of them is committed.
 
 **Gowin EDA** opens `gowin/tangnano20k.gprj`, whose settings
 (`gowin/impl/project_process_config.json`) select SystemVerilog 2017, the top module
@@ -833,8 +839,24 @@ picocom -q --imap lfcrlf -b 115200 /dev/ttyUSB1     # whatever node the BL616's 
 
 ## Loading a program
 
-There is no bootloader. The on-chip RAM's contents come from `$readmemh` at
-elaboration time, so **changing the program means re-running the synthesis.**
+There is no bootloader: the on-chip RAM's contents come from `$readmemh` at elaboration
+time. In the open-source flow, synthesis reads a placeholder of random words,
+`yosys/tangnano20k.sram.hex`, which [`tools/gowinbram.py`](../tools/gowinbram.py)
+replaces with the words of `SRAM_INITFILE` in the placed and routed netlist, as
+`ecpbram` does for an ECP5 design:
+being random, the bits of its words over each range of addresses identify the column of
+a block RAM holding them. Hence **changing the program takes neither synthesis nor
+placement**: once `make` has run, `make updsram` takes its netlist,
+`tangnano20k.bak.json`, and its placeholder, swaps the program in and packs the
+bitstream again, in seconds:
+
+```sh
+cd rv32-tangnano20k/yosys
+make updsram SRAM_INITFILE=../../rv32-sim/apps/memtest/memtest.32.hex
+openFPGALoader -b tangnano20k tangnano20k.fs
+```
+
+In Gowin EDA, changing the program still means running the synthesis again.
 
 The build knobs are `` `ifndef ``-guarded defaults at the top of `tangnano20k.sv`:
 
@@ -863,13 +885,14 @@ SRAM_KBSIZE ?= 32
 SRAM_INITFILE ?= ../apps/ledbtn/ledbtn.${XWORDBITSZ}.hex
 ```
 
-The build depends only on `../tangnano20k.sv` and the `.cst`, hence a knob given on the
-command line calls for `make -B`, ie:
-`make -B SRAM_INITFILE=../../rv32-sim/apps/memtest/memtest.32.hex`. In Gowin EDA, the
-default `SRAM_INITFILE` is relative to `rv32-tangnano20k/`, which the project's `..`
-include path designates. A RAM left zeroed by an initialisation file the tool did not
-find makes a board that does nothing after a build that succeeded, so look at the
-synthesis messages first.
+`SRAM_INITFILE` goes to `gowinbram.py`, yosys reading the placeholder instead, and a
+file that it cannot read, or that holds more words than the SRAM, fails the build. The
+other knobs change the netlist, and the build depends only on `../tangnano20k.sv` and
+the `.cst`, hence one given on the command line calls for `make -B`, as does an edit to
+a file the top includes. In Gowin EDA, the default `SRAM_INITFILE` is relative to
+`rv32-tangnano20k/`, which the project's `..` include path designates, and a RAM left
+zeroed by an initialisation file the tool did not find makes a board that does nothing
+after a build that succeeded, so look at the synthesis messages first.
 
 The default image is the LED/button demo in `apps/ledbtn/` (see
 [The shipped program](#the-shipped-program)). Of the applications under
@@ -977,11 +1000,11 @@ matched:
 fbuftest: buffer 0: 120 frames in 2000 ms, 2 interrupts for 2 waits, 0 underruns, frame sum ok 0x04600a5e
 ```
 
-It is built as `apps/ledbtn` is, and loaded by a build of its own:
+It is built as `apps/ledbtn` is, and written into the bitstream in its place:
 
 ```sh
 cd rv32-tangnano20k/yosys
-make -B SRAM_INITFILE=../apps/fbuftest/fbuftest.32.hex
+make updsram SRAM_INITFILE=../apps/fbuftest/fbuftest.32.hex
 ```
 
 `FBUFTEST_PERIOD_MS`, `FBUFTEST_STRESS`, `FBUFTEST_STRESSSZ` and `FBUFTEST_ITERATIONS`
@@ -997,7 +1020,7 @@ in `apps/fbuftest/`.
 | `tangnano20k.sv` | SoC top level: build-time defaults, PLLs, reset, core complex, interconnect, peripherals, the SDRAM's arbiter |
 | `tangnano20k.cst` | Every pin of the board (the unused ones commented out), I/O standards and pulls; read by both flows |
 | `tangnano20k.sdc` | Clock constraint for Gowin EDA (`create_clock` on the 27 MHz input), and a `set_clock_groups` template, commented out |
-| `yosys/makefile` | The open-source flow: yosys, nextpnr-himbaechel, gowin_pack, openFPGALoader |
+| `yosys/makefile` | The open-source flow: yosys, nextpnr-himbaechel, gowinbram.py, gowin_pack, openFPGALoader |
 | `gowin/tangnano20k.gprj` | Gowin EDA project: device and source files |
 | `gowin/impl/project_process_config.json` | Gowin EDA settings: top module, language, include paths, pin and bitstream options |
 | `apps/ledbtn/` | The shipped program: source, a copy of the driver `hwdrvgpio.h`, makefile and committed build products, `ledbtn.32.hex` included |
@@ -1009,7 +1032,10 @@ Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
 and the SDRAM controller included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM
 controller and is licensed GPL-2.0-or-later, and the `dvi_*` files of `dev/fbuf/` are
 ultra-embedded's DVI transmitter and Mike Field's TMDS encoder, both MIT-licensed) and
-[`lib/`](../lib) (PLLs, reset, FIFOs, interconnect, arbiter).
+[`lib/`](../lib) (PLLs, reset, FIFOs, interconnect, arbiter). The open-source flow also
+runs [`tools/gowinbram.py`](../tools/gowinbram.py), which writes a program into the
+block RAM of the placed and routed netlist, in place of the placeholder that synthesis
+reads.
 
 ---
 
@@ -1080,6 +1106,9 @@ ultra-embedded's DVI transmitter and Mike Field's TMDS encoder, both MIT-license
   on an unmapped access where this SoC reports one.
 - **`make clean` deletes the committed program image** (see
   [Loading a program](#loading-a-program)).
+- **`make updsram` reuses the last `make`**, its netlist and placeholder, which
+  `make clean` in `yosys/` deletes, and it rebuilds nothing: after a change to the
+  sources or to a knob other than `SRAM_INITFILE`, run `make -B` first.
 
 ---
 
