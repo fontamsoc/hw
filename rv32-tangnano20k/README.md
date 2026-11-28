@@ -41,14 +41,16 @@ targeting the Sipeed Tang Nano 20K.**
 `tangnano20k.sv` is the top level of a compact RV32 SoC: one `ftpu` hart with a private
 instruction cache and no data cache, a Wishbone peripheral interconnect, an interrupt
 controller, a UART console, a GPIO driving the six LEDs and another reading the two
-buttons, 32 KB of on-chip RAM, the 8 MB SDRAM that shares the FPGA's package and a
-*default device* that acknowledges and reports every access to an address no other
-device maps.
+buttons, a framebuffer displaying 640x480 at 60 Hz on the HDMI connector, 32 KB of
+on-chip RAM, the 8 MB SDRAM that shares the FPGA's package, which the framebuffer reads
+its frames from, and a *default device* that acknowledges and reports every access to an
+address no other device maps.
 
 The program is baked into the on-chip RAM at synthesis time via `$readmemh`, so the SoC
 boots straight into application code at `0x1000` with no bootloader. The SDRAM is
-mapped right above the on-chip RAM and holds the stack and the heap; nothing loads it,
-so it is empty at power-up and the program itself has to fit in the 32 KB.
+mapped right above the on-chip RAM and holds the stack and the heap, and at its end the
+two buffers of the framebuffer; nothing loads it, so it is empty at power-up and the
+program itself has to fit in the 32 KB.
 
 Two flows build it from the same sources and constraints: the open-source one —
 yosys, nextpnr-himbaechel and gowin_pack — through `yosys/makefile`, and Gowin EDA
@@ -59,7 +61,7 @@ through `gowin/tangnano20k.gprj`.
 ## Block diagram
 
 <p align="center">
-  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, serial_uart, sram, sdram_sdr, dfltdev and two gpio slaves; dfltdev, serial_uart and the buttons' gpio raise interrupt sources 0, 1 and 2 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
+  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, fbuf, serial_uart, sram, the sdram's arbiter, dfltdev and two gpio slaves; the arbiter shares sdram_sdr between the bus and the reads of fbuf, which drives the HDMI pins from the clocks of a second PLL; dfltdev, serial_uart, the buttons' gpio and fbuf raise interrupt sources 0, 1, 2 and 3 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
 </p>
 
 <div align="center">
@@ -79,16 +81,17 @@ through `gowin/tangnano20k.gprj`.
 | **ISA** | RV32IMA + Zicsr, Machine and Supervisor privilege |
 | **Pipeline** | 4-stage in-order, single issue, branch / JAL / RET prediction |
 | **Core & bus clock** | 54 MHz |
-| **Bus** | Wishbone, 32-bit data (`XWORDBITSZ = 32`), single master |
+| **Bus** | Wishbone, 32-bit data (`XWORDBITSZ = 32`), single master; the SDRAM shared with the framebuffer through an arbiter |
 | **Caches** | 8 KB I-cache, direct-mapped · no D-cache |
 | **RAM** | 32 KB on-chip (`SRAM_KBSIZE = 32`) + 8 MB SDRAM in the FPGA package (`SDRAM_MAPSZ`) |
 | **Console** | UART, 115200 8N1 by default, 256 B RX + 256 B TX buffers, over USB through the on-board BL616 bridge |
 | **LEDs** | 6, the outputs 0 to 5 of the GPIO at `0xD80` |
 | **Buttons** | 2, S1 and S2, the inputs 0 and 1 of the GPIO at `0xD90`, on pins 88 and 87 — S1 is also the reset button |
+| **Video** | 640x480 at 60 Hz on the HDMI connector, as DVI, from two buffers at the end of the SDRAM, the framebuffer at `0xD00` |
 | **Unmapped access** | Acknowledged by `dfltdev`: reads as `nop`, writes dropped, IRQ source 0 raised, address latched at `0xFFFFFFFC` |
-| **Interrupt sources** | 3 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2) |
+| **Interrupt sources** | 4 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2), the framebuffer (3) |
 | **Reset vector** | `0x00001000` |
-| **Initial `sp`** | `0x00809000` (end of the SDRAM) |
+| **Initial `sp`** | `0x005B1000` (below the framebuffer's buffers, at the end of the SDRAM) |
 | **Toolchain** | yosys · nextpnr-himbaechel · gowin_pack · openFPGALoader, or Gowin EDA · `riscv32-unknown-elf` GCC |
 
 ---
@@ -106,14 +109,20 @@ order is that of the decode walk, the memories first (see
 | 0 | On-chip RAM | `dev/sram.sv` | `0x00001000` | `0x00008FFF` | 32 KB |
 | 1 | SDRAM | `dev/sdram_sdr.sv` | `0x00009000` | `0x00808FFF` | 8 MB |
 | 2 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
-| 3 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
-| 4 | GPIO, LEDs | `dev/gpio.sv` | `0x00000D80` | `0x00000D87` | 8 B (2 words) |
-| 5 | GPIO, buttons | `dev/gpio.sv` | `0x00000D90` | `0x00000D97` | 8 B (2 words) |
-| 6 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
+| 3 | Framebuffer | `dev/fbuf/fbuf_hdmi.sv` | `0x00000D00` | `0x00000D03` | 4 B (1 word) |
+| 4 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
+| 5 | GPIO, LEDs | `dev/gpio.sv` | `0x00000D80` | `0x00000D87` | 8 B (2 words) |
+| 6 | GPIO, buttons | `dev/gpio.sv` | `0x00000D90` | `0x00000D97` | 8 B (2 words) |
+| 7 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
 | ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) |
 
 ```
  0x00000000        · · · unmapped → dfltdev · · ·    address 0 included
+ 0x00000CFF
+ 0x00000D00 ┌────────────────────────────────────┐
+            │   fbuf · framebuffer · 4 B         │
+ 0x00000D03 └────────────────────────────────────┘
+ 0x00000D04        · · · unmapped → dfltdev · · ·
  0x00000D7F
  0x00000D80 ┌────────────────────────────────────┐
             │   gpio · LEDs · 8 B                │   0xD80 data · 0xD84 command
@@ -141,8 +150,11 @@ order is that of the decode walk, the memories first (see
  0x00009000 ┌────────────────────────────────────┐
             │                                    │
             │   sdram · 8 MB · in package        │   heap, stack
-            │                                    │
- 0x00808FFF └────────────────────────────────────┘   sp starts at 0x00809000
+            │                                    │   sp starts at 0x005B1000
+            ├────────────────────────────────────┤
+ 0x005B1000 │   framebuffer · buffer 0 · 1.17 MB │   not cached
+ 0x006DD000 │   framebuffer · buffer 1 · 1.17 MB │
+ 0x00808FFF └────────────────────────────────────┘
  0x00809000        · · · unmapped → dfltdev · · ·
  0xFFFFFFFB
  0xFFFFFFFC ┌────────────────────────────────────┐
@@ -157,7 +169,7 @@ address bus from that: only bits `[23:2]` of the byte address are carried, with
 bits `[31:24]` OR-reduced into a single extra "out of range" bit so
 **nothing aliases back into a real device** for any access at or above `0x1000000`.
 
-Slave 6 (`dev/dfltdev.sv`), the last of the seven, is the catch-all for every
+Slave 7 (`dev/dfltdev.sv`), the last of the eight, is the catch-all for every
 address the table does not claim. It never drives `bsy` and acknowledges every access
 on the following cycle, so **an unmapped access always completes**. A read returns
 the instruction `nop` (`0x00000013`) and a write is dropped. Both are faults: the
@@ -172,7 +184,8 @@ acknowledgements have drained — restarts at entry 0 and advances one entry per
 holding the bus busy, until it finds the range containing the address or exhausts the
 table (which selects the default device). Reaching entry *j* therefore costs at least
 *j* + 1 stalled cycles: **1 for the on-chip RAM, 2 for the SDRAM**, 3 for the interrupt
-controller, 4 for the UART, 5 and 6 for the GPIOs and 7 for the default device.
+controller, 4 for the framebuffer, 5 for the UART, 6 and 7 for the GPIOs and 8 for the
+default device.
 Back-to-back accesses within one device cost nothing extra; alternating between two
 devices re-walks the table at every switch, hence the order of the table: with no
 D-cache, the program switches between the two memories far more often than it touches a
@@ -186,21 +199,146 @@ unmapped addresses each pay the full walk — the one exception being the word a
 > This SoC has no D-cache, so every load and store is a bus transaction and pays
 > that walk whenever it switches device: a stack access in the SDRAM alternating with
 > a global in the on-chip RAM costs 1 + 2 stalled cycles per round trip, before the
-> devices' own latency. The cacheable window `[0x1000, 0x809000)` is still computed in
+> devices' own latency. The cacheable window `[0x1000, 0x5B1000)` is still computed in
 > `tangnano20k.sv` (`cpu_dcache_miss_w`) but has nothing left to steer. Instruction
 > fetches, on the other hand, are cached from *any* address: the I-cache has no
 > non-cacheable window, so a fetch from a device register, from the SDRAM or from
 > unmapped space (which returns `nop`) is cached exactly like one from the on-chip RAM.
 
 > [!NOTE]
-> The Verilator simulator (`rv32-sim/`) has no default device, no GPIOs and no
-> SDRAM: its default slave never acknowledges, so an access to any of those addresses
+> The Verilator simulator (`rv32-sim/`) has no default device, no GPIOs, no
+> framebuffer and no SDRAM: its default slave never acknowledges, so an access to any of
+> those addresses
 > ends the simulation with a default-slave trap instead of raising an interrupt.
 > Interrupt source 0 is reserved there so that source numbering matches the FPGA tops.
 
 ---
 
 ## Device registers
+
+### Framebuffer — `0x00000D00`
+
+`dev/fbuf/fbuf_hdmi.sv` displays **640x480 at 60 Hz** on the HDMI connector, as DVI,
+which HDMI displays accept, from one of two buffers at the end of the SDRAM, which it
+reads through the SDRAM's arbiter (see [SDRAM](#sdram--0x00009000)). A single 32-bit
+register takes its commands, as the interrupt controller's does: a **write** submits a
+command, a subsequent **read** retrieves its result.
+
+| Word | Layout |
+| :--- | :--- |
+| write | `arg[31:2]` · `cmd[1:0]` |
+| read | `resp[31:2]` · `cmd[1:0]` |
+
+| `cmd` | Name | Purpose |
+| :-: | :--- | :--- |
+| `0b00` | `CMDDEVRDY` | Make the device accept a new command; clears `resp` |
+| `0b01` | `CMDGETINFO` | Returns the information that `arg` selects, below |
+| `0b10` | `CMDSETBUF` | Display the buffer `arg` from the next frame start, or turn video off for `arg = -1`, as for any other value. Returns `arg`, or `-1` when video is turned off |
+| `0b11` | `CMDSETINTERRUPT` | Enable the interrupt at the next frame start for a non-null `arg`, disable it otherwise. Returns the count of frames |
+
+| `arg` of `CMDGETINFO` | Returns |
+| :-: | :--- |
+| 0 | the width, 640 |
+| 1 | the height, 480 |
+| 2 | the refresh rate, 60 |
+| 3 | the count of buffers, 2 |
+| 4 | the acceleration version, 1: the repeat count of pixel words |
+| 5 | the address of buffer 0, `0x5B1000` |
+| 6 | the count of frames since reset |
+| 7 | the count of underruns since reset |
+| 8 | bits `[15:0]` of the frame sum, snapshotting bits `[31:16]` |
+| 9 | bits `[31:16]` of the frame sum, as the last `arg` 8 snapshotted them |
+| any other | 0 |
+
+The device has accepted a command only when the `cmd` field read back is `CMDDEVRDY`;
+otherwise resend `CMDDEVRDY`. Any non-`CMDDEVRDY` command written while a transaction is
+in flight is silently dropped, so use an atomic read-modify-write to stay thread-safe,
+which `hwdrvfbuf.h` (in `ftpu/sw`) does.
+
+**Buffers.** Buffer *n* starts at `0x5B1000` + *n* × 1228800, ie: buffer 0 at
+`0x005B1000` and buffer 1 at `0x006DD000`: 640 × 480 32-bit pixel words each, line after
+line. `FBUF_ADDR` in `tangnano20k.sv` places them at the end of the SDRAM, where nothing
+else lives: the stack pointer starts right below them, and the CPU does not cache them.
+
+| Bits of a pixel word | Field |
+| :--- | :--- |
+| `[31:24]` | X, the repeat count |
+| `[23:16]` | blue |
+| `[15:8]` | green |
+| `[7:0]` | red |
+
+A pixel word fills the next `(X+2) & 0xFF` pixels of the frame, 256 for `X = 0xFE`. An
+uncompressed frame has `X = 0xFF` throughout, one pixel per word, which `HWDRVFBUF_PX()`
+sets; a run of up to 255 pixels of one color takes a single word instead, and runs on
+across lines. The device reads a frame from the start of its buffer and stops at the word
+completing its pixels, hence a frame of runs reads only those. `X = 0xFE` is reserved:
+the device shows it as 256 pixels, but `hwdrvfbuf_encblit()` and `hwdrvfbuf_encfill()`
+never emit it.
+
+**Frames.** A frame starts at the end of the last visible line of the previous one, the
+start of the vertical blanking: the device then takes the buffer that the last
+`CMDSETBUF` selected, and reads ahead through the 45 lines of the blanking, 1.43 ms. A
+`CMDSETBUF` received after that point takes effect at the next frame start; once that
+one has gone by, the buffer displayed before is no longer read. At reset, video is off:
+the device sends black frames, which keep the display synchronized, until a `CMDSETBUF`.
+
+| | Horizontal | Vertical |
+| :--- | :--- | :--- |
+| visible | 640 pixels | 480 lines |
+| front porch | 16 | 10 |
+| sync pulse | 96, negative | 2, negative |
+| back porch | 48 | 33 |
+| total | 800 | 525 |
+
+The pixel clock is 25.2 MHz, which makes 60.0 frames per second, from the second PLL
+(see [Clocking](#clocking)).
+
+**Interrupt.** Source 3 is raised at a frame start once `CMDSETINTERRUPT` enabled it,
+only while the last command is `CMDDEVRDY`, and is disabled again when acknowledged, as
+the UART's: a thread waiting for frame starts enables it before each, from the thread
+rather than the interrupt handler, as `hwdrvfbuf.h` describes, the handler only waking
+the thread; the count of frames that `CMDSETINTERRUPT` returns tells whether the frame
+start came before the thread went to sleep.
+
+**Frame sum.** `CMDGETINFO` 8 and 9 return the sum modulo 2³² of the pixel words read for
+the last frame read completely, ie: from the start of its buffer to the word completing
+its pixels. It is updated at the frame start following that frame, hence it is the sum
+of a buffer from the second frame start after the `CMDSETBUF` selecting it. A result
+carries 30 bits, hence the two halves: `arg` 8 snapshots the upper half, which `arg` 9
+returns, so that a frame start between them cannot tear the value, and
+`hwdrvfbuf_framesum()` reads both, which another thread must not interleave. A wrong
+colour bit is invisible on a monitor; the frame sum, which `apps/fbuftest` checks, is not.
+
+**Reading.** The device keeps up to 8 reads of the SDRAM in flight into a buffer of 2048
+words, 3.2 lines of pixels, which it refills in bursts of 64 words, and a 16-word
+`lib/fifo_fwft_async.sv` crosses the words into the pixel clock domain. An uncompressed
+frame takes 18.43 M reads per second, 20.16 M during the visible lines: 37% of the 54 M
+reads per second which the SDRAM takes back to back. Words that come too late leave the
+rest of their frame black, which counts as an underrun (`CMDGETINFO` 7), and the next
+frame starts clean. While the buffer holds fewer than 256 words, the device's
+`urgent_o` holds the CPU's SDRAM requests off, until it holds 768 again.
+
+In the full-SoC simulation, `apps/fbuftest` looped on 64 KB `memset()` calls 14 times in
+a period with its uncompressed buffer displayed, against 16 with its buffer of runs,
+without an underrun, `urgent_o` never rising. With the SDRAM taking a read every other
+clock cycle only, `urgent_o` kept those frames whole by halving the loops, to 7, and
+without it most of them underran.
+
+**Other timings.** `dev/fbuf/fbuf.sv` also has the timings below, which this board does
+not build. Their shares are of the SDRAM's reads during the visible lines, at one read
+per clock cycle (back to back) and at one every other, for 54 MHz:
+
+| Mode | Pixel clock | Serial clock (`IDIV_SEL`, `FBDIV_SEL`, `ODIV_SEL`) | Reads, visible lines | Back to back | Every other | Two buffers |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: |
+| 640x480@60 | 25.2 MHz | 126 MHz (2, 13, 8) | 20.16 M/s | 37% | 75% | 2.34 MiB |
+| 800x600@72 | 49.95 MHz | 249.75 MHz (3, 36, 4) | 38.42 M/s | 71% | 142% | 3.66 MiB |
+| 1280x720@60 | 74.25 MHz | 371.25 MHz (3, 54, 2) | 57.60 M/s | 107% | 213% | 7.03 MiB |
+| 1920x1080@60 | 148.5 MHz | 742.5 MHz | 129.60 M/s | 240% | 480% | 15.82 MiB |
+
+800x600@72 would leave the CPU 29% of the SDRAM's reads during the visible lines.
+1280x720@60 needs more reads than the SDRAM takes, and its two buffers would leave less
+than 1 MiB of the 8 MB. 1920x1080@60 needs a serial clock above the 625 MHz that an `rPLL`
+generates, and buffers larger than the SDRAM.
 
 ### GPIOs — `0x00000D80`, `0x00000D90`
 
@@ -314,7 +452,8 @@ returns that result instead of a byte.
 > is intentional (it makes `getchar()` work and never loses output), but on a
 > multi-hart build a blocked access holds the bus grant, which is why
 > `lib/wb_arbiter.sv` bounds grant duration with `GRANTHELDLIMIT` — moot here, where
-> the single master needs no arbiter.
+> the single master needs no arbiter on the bus, the only one, in front of the SDRAM,
+> not reaching the UART.
 
 ### SDRAM — `0x00009000`
 
@@ -333,7 +472,8 @@ Timing at 54 MHz, as the controller's state machine runs it:
 | write, row already open | 3 cycles |
 | a different row open in the bank | + 6 cycles (precharge, activate) |
 | no row open in the bank | + 3 cycles (activate) |
-| back-to-back accesses of one kind to an open row | one every 2 cycles (108 MB/s) |
+| back-to-back reads of an open row | one every cycle (216 MB/s) |
+| back-to-back writes of an open row | one every 2 cycles (108 MB/s) |
 | turnaround read → write / write → read | 5 / 3 cycles |
 
 Rows are left open until an auto refresh closes them all, every 843 cycles (15.6 µs —
@@ -359,6 +499,18 @@ Nothing initialises the SDRAM: `$readmemh` fills only the on-chip RAM, and there
 loader, so **a program has to fit in the 32 KB**. Its `.bss` may spill into the SDRAM,
 since `crt0` zeroes it at start-up; the stack lives there by construction (`spval_i`),
 and the heap, which runs from the image's end up to the stack, always reaches into it.
+The stack starts below the two buffers of the framebuffer, at `0x5B1000`, which leaves
+the program 5.66 MB of the SDRAM; nothing but the framebuffer's buffers lies above.
+
+The SDRAM has two masters: the CPU, through the peripheral interconnect, and the
+framebuffer, which reads its frames from it. A `lib/wb_arbiter.sv` in front of
+`dev/sdram_sdr.sv` shares it between them: the grant rotates whenever its holder stops
+requesting, or after 32 cycles while the other one waits. The bus lock that the CPU's
+atomics carry is not passed on: the framebuffer only reads, hence cannot break their
+atomicity, while a lock held would stop the rotation, starving the framebuffer. While
+the framebuffer runs low on pixel data, its `urgent_o` hides the CPU's requests from
+the arbiter and holds the CPU busy, until the framebuffer's buffer has refilled (see
+[Framebuffer](#framebuffer--0x00000d00)).
 The initialisation sequence only loads the mode register, precharges and refreshes the
 array, so SDRAM contents ordinarily survive a reset by the button — which the warm-boot
 restore of `.data` in `crt0` counts on.
@@ -406,7 +558,7 @@ Two details worth knowing:
 
 ## Interrupts
 
-The SoC instantiates `IRQSRCCOUNT = 3` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
+The SoC instantiates `IRQSRCCOUNT = 4` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
 destination.
 
 ### Sources
@@ -416,6 +568,7 @@ destination.
 | 0 | `dfltdev` | `IRQ_DFLTDEV` | Any access to an unmapped address, other than a read of the fault address register |
 | 1 | `serial_uart` | `IRQ_SERIAL` | RX buffer usage reaches the threshold set by `CMDSETINTERRUPT` |
 | 2 | `gpio_btns` | `IRQ_GP1IO` | A change of either button, S1 or S2 |
+| 3 | `fbuf` | `IRQ_FBUF` | A frame start, once enabled by `CMDSETINTERRUPT` |
 
 Source 0 is reserved for the default device by convention on every top in the
 repository, including `rv32-sim/` where it never fires. Neither the LEDs' GPIO nor the
@@ -454,9 +607,10 @@ Three behaviours worth coding around:
 - **Acknowledge promptly.** `irqctrl` dispatches source interrupts one at a time for
   all destinations; until the current one is acknowledged with `CMDACKIRQ` it cannot
   dispatch another. Interrupts raised with `CMDINTDST` are held per destination instead.
-- **The UART interrupt disarms itself.** It is disabled at reset (so no spurious
-  interrupt can fire immediately after release) and disabled again each time a
-  raised interrupt is acknowledged, so the handler must re-enable it.
+- **The UART and framebuffer interrupts disarm themselves.** They are disabled at
+  reset (so no spurious interrupt can fire immediately after release) and disabled
+  again each time a raised interrupt is acknowledged, so they must be re-enabled: the
+  UART's from its handler, the framebuffer's before each frame start to wait for.
 - **The fault interrupt is imprecise.** It arrives as an ordinary external
   interrupt, several instructions after the access that caused it, and that access
   has already completed — a load has consumed the word `0x00000013`, a store has
@@ -499,9 +653,9 @@ buy no cycles — and `IDIVCNT` at its default of 2. The clock frequency is read
 software as `CLKFREQ = 54000000` in the non-standard CSR `0xCC0`, which the
 underLineOS time macros use.
 
-The core is reset with `rstaddr_i = rstaddr2_i = 0x1000` and `spval_i = 0x809000`, so
-execution starts at the bottom of the on-chip RAM with the stack pointer at the top
-of the SDRAM.
+The core is reset with `rstaddr_i = rstaddr2_i = 0x1000` and `spval_i = 0x5B1000`, so
+execution starts at the bottom of the on-chip RAM with the stack pointer right below
+the framebuffer's buffers, at the end of the SDRAM.
 
 ---
 
@@ -509,8 +663,18 @@ of the SDRAM.
 
 `lib/gw2apll_27_to_27_54_108.sv` — a Gowin `rPLL` and a `CLKDIV` — turns the 27 MHz
 board oscillator into 27, 54 and 108 MHz. The whole SoC — CPU, interconnect, UART
-PHY, SDRAM controller — runs in the **54 MHz** domain, and the SDRAM chip receives
-that clock inverted through an `ODDR` register in the I/O logic.
+PHY, SDRAM controller, the framebuffer's commands and reading — runs in the **54 MHz**
+domain, and the SDRAM chip receives that clock inverted through an `ODDR` register in
+the I/O logic.
+
+`lib/gw2apll_27_to_25_126.sv`, with the second of the two `rPLL`s that
+nextpnr-himbaechel offers on this device, turns the same oscillator into the
+framebuffer's serial clock, 126 MHz (27 / 3 × 14, the VCO at 1008 MHz), and its `CLKDIV`
+into the pixel clock, a fifth of it, 25.2 MHz, which the `OSER10` serializers require to
+derive from their serial clock. The framebuffer holds its pixel clock domain, and its
+reading of frames, in reset until that `rPLL` locks. Every path between the two domains
+crosses a synchronizer or `lib/fifo_fwft_async.sv`; `tangnano20k.sdc` carries, commented
+out, a `set_clock_groups` template declaring them asynchronous for Gowin EDA.
 
 `USEMEMCLKDOM` evaluates to 1 here (it is `!DCACHESZ || CPU_COUNT > 1`, and there is no
 D-cache), so `cpu/ccx.sv` does instantiate `lib/wb_cdc.sv` between the core and the
@@ -521,8 +685,8 @@ served by the on-chip RAM costs about eight lost fetch slots, and a load from it
 returns five cycles after issue at best.
 
 > [!NOTE]
-> The 27 MHz and 108 MHz outputs and the PLL `locked` signal are generated but not
-> currently consumed. The `rPLL` multiplies the 27 MHz reference by 4 at a 27 MHz
+> The 27 MHz and 108 MHz outputs and the `locked` signal of the first PLL are generated
+> but not currently consumed. The `rPLL` multiplies the 27 MHz reference by 4 at a 27 MHz
 > phase-detector frequency, its VCO running at 864 MHz, into the 108 MHz of its
 > `CLKOUT`, which its `CLKOUTD` halves into the 54 MHz of the SoC; its only other
 > divided output, `CLKOUTD3`, divides by 3, hence the `CLKDIV` quartering `CLKOUT`
@@ -555,9 +719,11 @@ S1 is also a user button. `rstctrl` passes the raw button level out on `pt_o`
 (no debouncer is generated, `DBNCRTHRESH` being 0), and that is what input 0 of the GPIO
 at `0xD90` reads as `1` while the button is held. A short press is therefore seen by
 software but ignored by the reset logic; a press held for four seconds is seen by both
-and restarts the SoC. The GPIO outputs are reset, so the LEDs go dark, while the SDRAM
-keeps its contents through the controller's re-initialisation, so the program restarts
-with its initialised data restored, thanks to `crt0`'s warm-boot handling. The cycle
+and restarts the SoC. The GPIO outputs are reset, so the LEDs go dark, and so is the
+framebuffer, which turns video off, while the SDRAM keeps its contents, the
+framebuffer's buffers included, through the controller's re-initialisation, so the
+program restarts with its initialised data restored, thanks to `crt0`'s warm-boot
+handling. The cycle
 counter is cleared by the reset too, so the shipped program's uptime clock restarts from
 zero.
 
@@ -576,12 +742,21 @@ From `tangnano20k.cst`, which both flows read (the clock constraint is in
 | `led_n[0]` … `led_n[5]` | `15` `16` `17` `18` `19` `20` | user LEDs, lit by driving the pin low |
 | `uart_rx` | `70` | serial output of the BL616 USB bridge (pull-up enabled) |
 | `uart_tx` | `69` | serial input of the BL616 USB bridge |
+| `hdmi_clk_p`, `hdmi_clk_n` | `33` `34` | HDMI connector, TMDS clock |
+| `hdmi_d0_p`, `hdmi_d0_n` | `35` `36` | HDMI connector, TMDS data 0, blue and the syncs |
+| `hdmi_d1_p`, `hdmi_d1_n` | `37` `38` | HDMI connector, TMDS data 1, green |
+| `hdmi_d2_p`, `hdmi_d2_n` | `39` `40` | HDMI connector, TMDS data 2, red |
 | `O_sdram_*`, `IO_sdram_dq` | — | the SDRAM inside the FPGA package, connected by port name |
 
-Every pin is LVCMOS33. The `.cst` also lists, commented out, the pins of the board's
-other features — the HDMI connector, the RGB LCD connector, the microSD slot, the SPI
-flash, the WS2812 LED, the audio amplifier and the J5/J6 header pins — each pin once,
-with the other functions sharing it named in its comment. On the board's silkscreen, the
+Every pin is LVCMOS33 but the HDMI pairs, LVDS25 through `TLVDS_OBUF` buffers; the `.cst`
+places each pair by its positive pin, `IO_LOC "hdmi_clk_p" 33,34;`, and the tools place
+the negative one with it. nextpnr-himbaechel finds the negative pin by the name of the
+positive one, its trailing `_p` replaced with `_n`, hence the scalar ports, where litex
+names bus bits. The pairs share their pins with the RGB LCD connector. The `.cst` also
+lists, commented out, the pins of the board's other features — the HDMI connector's
+CEC, hot-plug and DDC lines, the RGB LCD connector, the microSD slot, the SPI flash, the
+WS2812 LED, the audio amplifier and the J5/J6 header pins — each pin once, with the
+other functions sharing it named in its comment. On the board's silkscreen, the
 button on pin 88 is S1 and the one on pin 87 is S2, which some of Sipeed's own examples
 swap.
 
@@ -595,10 +770,11 @@ USB cable carries both the console and the bitstream.
 
 ## Building the bitstream
 
-The design instantiates three Gowin primitives — the `rPLL` and the `CLKDIV` in
-`lib/gw2apll_27_to_27_54_108.sv`, and the `ODDR` that forwards the SDRAM clock — so it
-builds for Gowin devices only, through either of two flows reading the same sources and
-`tangnano20k.cst`.
+The design instantiates Gowin primitives — the `rPLL` and the `CLKDIV` of
+`lib/gw2apll_27_to_27_54_108.sv` and of `lib/gw2apll_27_to_25_126.sv`, the `ODDR` that
+forwards the SDRAM clock, and the `OSER10` serializers and `TLVDS_OBUF` buffers of the
+framebuffer — so it builds for Gowin devices only, through either of two flows reading
+the same sources and `tangnano20k.cst`.
 
 **The open-source flow** requires yosys, nextpnr-himbaechel with the Gowin database
 and gowin_pack — ie: from the OSS CAD Suite — and openFPGALoader to program the board:
@@ -616,7 +792,7 @@ packs it with `gowin_pack`. `make prog` writes the bitstream to the flash, from 
 the FPGA configures itself at power-up; `openFPGALoader -b tangnano20k tangnano20k.fs`
 instead loads it until power-off.
 
-Three things the makefile does beyond the defaults:
+Four things the makefile does beyond the defaults:
 
 - **A latch fails the build.** Before `synth_gowin`,
   `select -assert-none t:$dlatch t:$dlatchsr t:$sr` stops the synthesis when `proc`
@@ -624,6 +800,10 @@ Three things the makefile does beyond the defaults:
 - **The sources are read with `read_verilog -defer`**, which elaborates each module
   only with the parameters its instantiation gives: at its default `SDRAM_TARGET`,
   `dev/sdram_sdr.sv` instantiates Xilinx primitives, which the Gowin cells lack.
+- **The Gowin cells are read first.** `synth_gowin` would otherwise read them after
+  that elaboration, then elaborate again each module instantiating one, which fails for
+  `dev/fbuf/fbuf_hdmi.sv`: a module with parameters, whose submodules the first
+  elaboration consumed.
 - **Placement is retried.** nextpnr-himbaechel places with a random seed (`-r`) and
   fails when the SoC clock misses `FREQ` (54 MHz); the makefile then runs it again, up
   to `RETRY_COUNT` (10) runs in all. `tangnano20k.pnr.log` keeps the last run.
@@ -696,8 +876,8 @@ The default image is the LED/button demo in `apps/ledbtn/` (see
 [`rv32-sim/apps/`](../rv32-sim/apps) only `helloworld` and `memtest` fit: with 32 KB of
 on-chip RAM and nothing to load the SDRAM, **32 KB is the ceiling for a program image**,
 and `coremark`, `donut`, `tinyraytracer` and `isatests` are all larger. `memtest` tests
-the unused heap, up to just below the stack, which starts at the end of the SDRAM: here
-that is nearly all of the SDRAM.
+the unused heap, up to just below the stack, which starts below the framebuffer's
+buffers: here that is the 5.66 MB of the SDRAM below them.
 
 To build your own, run `make` in `apps/ledbtn/` (or copy its makefile next to your
 source and set `APPNAME`): it compiles with `-O3 -specs=nano.specs` and
@@ -727,10 +907,10 @@ but commented out in `apps/ledbtn/makefile`), and this target uses a 32-bit bus.
 
 > [!NOTE]
 > `SRAM_KBSIZE` must stay a power of two. Changing it moves the end of the on-chip RAM,
-> and with it the SDRAM base, `WBPI_ADDRLIMIT`, the initial stack pointer and the
-> cacheable window — all of which are derived from it automatically. Widening
-> `WBPI_ADDRLIMIT` also widens the address bus, and with it the window of addresses the
-> fault address register reports exactly.
+> and with it the SDRAM base, `WBPI_ADDRLIMIT`, the framebuffer's buffers, the initial
+> stack pointer and the cacheable window — all of which are derived from it
+> automatically. Widening `WBPI_ADDRLIMIT` also widens the address bus, and with it the
+> window of addresses the fault address register reports exactly.
 
 ---
 
@@ -775,10 +955,38 @@ address on the console and halts the hart, and it checks at boot that the memory
 past the image's end (`OOPS1` / `OOPS2`) before touching it.
 
 The image sits at the bottom of the on-chip RAM with `.bss` right after it; the heap
-begins where `.bss` ends and runs up to the stack, which starts at the top of the
-SDRAM, so the heap always reaches into the SDRAM — and so would the tail of `.bss`,
+begins where `.bss` ends and runs up to the stack, which starts below the framebuffer's
+buffers, so the heap always reaches into the SDRAM — and so would the tail of `.bss`,
 should the image ever outgrow the on-chip RAM, since `crt0` zeroes it wherever it lies.
 The committed `ledbtn.elf.objdump` and `ledbtn.elf.readelf` show the exact layout.
+
+### The framebuffer test
+
+`apps/fbuftest/fbuftest.c` exercises the framebuffer on an HDMI display, through the
+driver `hwdrvfbuf.h` (in `ftpu/sw`), of which `apps/fbuftest/` keeps a copy, with
+`hwdrvirqctrl.h`. It draws in buffer 0 eight uncompressed color bars within a 1-pixel
+gray border, and in buffer 1 a checkerboard of 8 × 8 squares encoded as runs, computes
+their frame sums, then alternates them every 2 s: each switch is waited for through the
+framebuffer's interrupt, source 3, and checked by the frame sum, which must be the one
+computed. Every fourth pair of periods, the CPU meanwhile keeps writing 256 KB of the
+SDRAM with `memset()`, which the reading of frames competes with. A line per period
+reports the frames, the interrupts and the underruns counted, and whether the frame sum
+matched:
+
+```text
+fbuftest: buffer 0: 120 frames in 2000 ms, 2 interrupts for 2 waits, 0 underruns, frame sum ok 0x04600a5e
+```
+
+It is built as `apps/ledbtn` is, and loaded by a build of its own:
+
+```sh
+cd rv32-tangnano20k/yosys
+make -B SRAM_INITFILE=../apps/fbuftest/fbuftest.32.hex
+```
+
+`FBUFTEST_PERIOD_MS`, `FBUFTEST_STRESS`, `FBUFTEST_STRESSSZ` and `FBUFTEST_ITERATIONS`
+(null: forever) are `#ifndef` options, given as `CFLAGS="-DFBUFTEST_PERIOD_MS=100" make`
+in `apps/fbuftest/`.
 
 ---
 
@@ -786,20 +994,22 @@ The committed `ledbtn.elf.objdump` and `ledbtn.elf.readelf` show the exact layou
 
 | Path | Description |
 | :--- | :--- |
-| `tangnano20k.sv` | SoC top level: build-time defaults, PLL, reset, core complex, interconnect, peripherals |
+| `tangnano20k.sv` | SoC top level: build-time defaults, PLLs, reset, core complex, interconnect, peripherals, the SDRAM's arbiter |
 | `tangnano20k.cst` | Every pin of the board (the unused ones commented out), I/O standards and pulls; read by both flows |
-| `tangnano20k.sdc` | Clock constraint for Gowin EDA (`create_clock` on the 27 MHz input) |
+| `tangnano20k.sdc` | Clock constraint for Gowin EDA (`create_clock` on the 27 MHz input), and a `set_clock_groups` template, commented out |
 | `yosys/makefile` | The open-source flow: yosys, nextpnr-himbaechel, gowin_pack, openFPGALoader |
 | `gowin/tangnano20k.gprj` | Gowin EDA project: device and source files |
 | `gowin/impl/project_process_config.json` | Gowin EDA settings: top module, language, include paths, pin and bitstream options |
 | `apps/ledbtn/` | The shipped program: source, a copy of the driver `hwdrvgpio.h`, makefile and committed build products, `ledbtn.32.hex` included |
+| `apps/fbuftest/` | The framebuffer test: source, copies of the drivers `hwdrvfbuf.h` and `hwdrvirqctrl.h`, makefile and committed build products |
 | `.README.md/block_diagram.svg` | The block diagram above |
 
 Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
-[`dev/`](../dev) (Wishbone peripherals — the GPIO, the default device and the SDRAM
-controller included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM controller
-and is licensed GPL-2.0-or-later) and [`lib/`](../lib) (PLL, reset, FIFOs,
-interconnect).
+[`dev/`](../dev) (Wishbone peripherals — the GPIO, the framebuffer, the default device
+and the SDRAM controller included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM
+controller and is licensed GPL-2.0-or-later, and the `dvi_*` files of `dev/fbuf/` are
+ultra-embedded's DVI transmitter and Mike Field's TMDS encoder, both MIT-licensed) and
+[`lib/`](../lib) (PLLs, reset, FIFOs, interconnect, arbiter).
 
 ---
 
@@ -820,15 +1030,22 @@ interconnect).
   address is latched at `0xFFFFFFFC`. Programs built against the underLineOS runtime
   have source 0 enabled and halt with an `OOPS` line; a program that never enables it
   runs on past a wild pointer — poll the fault address register if in doubt. The
-  lowest mapped device sits at `0xD80` precisely so that a null-pointer access is
+  lowest mapped device sits at `0xD00` precisely so that a null-pointer access is
   reported rather than decoded.
 - **The fault interrupt is imprecise**, and a speculative instruction fetch can
   raise it without any instruction at that address ever executing (see
   [Interrupts](#delivery)).
 - **There is no D-cache.** Every load and store is a bus transaction, the stack is in
-  the SDRAM, and switching between devices re-walks the 7-entry address table —
+  the SDRAM, and switching between devices re-walks the 8-entry address table —
   1 cycle to reach the on-chip RAM and 2 the SDRAM, which the table lists first for
-  that reason, but up to 6 for a device register.
+  that reason, but up to 7 for a device register.
+- **The video takes over a third of the SDRAM.** An uncompressed frame reads 37% of the
+  SDRAM's reads during the visible lines, which the CPU's accesses to the SDRAM wait
+  for; while the framebuffer runs low, `urgent_o` holds them off altogether. A frame of
+  runs reads far less: compressed buffers cost the CPU less.
+- **Video is off at reset**, and a `CMDSETBUF` takes effect at the next frame start:
+  the buffer it selects is displayed from that frame start on, and the one displayed
+  before is free once it has gone by, which the framebuffer's interrupt tells.
 - **Instruction fetches are cached from anywhere**, device registers and unmapped
   space included, and only `fence.i` invalidates the I-cache — issue one after writing
   code. It walks all 2048 lines, about 38 µs at 54 MHz.
@@ -851,15 +1068,16 @@ interconnect).
   a write until there is room in the 256-byte transmit buffer.
 - **The makefiles' recipes run in bash**: both set `SHELL := /bin/bash`, which
   `yosys/makefile` needs for `&>`, `((…))` and `[[ … ]]`, whatever `/bin/sh` is.
-- The Wishbone arbiter is not instantiated here — with a single master
-  (`WBPI_MDEVCOUNT = 1`) it is optimised away. The bus downsizers named by
-  `WBPI_DNSIZR` are likewise inactive, since `XWORDBITSZ == WORDBITSZ == 32`.
+- The interconnect's own Wishbone arbiter is not instantiated here — with a single
+  master (`WBPI_MDEVCOUNT = 1`) it is optimised away; the one in front of the SDRAM
+  serves the CPU and the framebuffer. The bus downsizers named by `WBPI_DNSIZR` are
+  likewise inactive, since `XWORDBITSZ == WORDBITSZ == 32`.
 - The Verilator model in [`rv32-sim/`](../rv32-sim) cannot run this program: it has
-  no GPIOs, no SDRAM and no default device, so the write that clears the six
-  LEDs at the top of `main()` reaches a default slave that never acknowledges and ends
-  the simulation with a default-slave trap. It remains the fast way to iterate on code
-  that touches only the UART and the on-chip RAM — bearing in mind that it traps on an
-  unmapped access where this SoC reports one.
+  no GPIOs, no framebuffer, no SDRAM and no default device, so the write that clears
+  the six LEDs at the top of `main()` reaches a default slave that never acknowledges
+  and ends the simulation with a default-slave trap. It remains the fast way to iterate
+  on code that touches only the UART and the on-chip RAM — bearing in mind that it traps
+  on an unmapped access where this SoC reports one.
 - **`make clean` deletes the committed program image** (see
   [Loading a program](#loading-a-program)).
 

@@ -26,8 +26,13 @@ all: ${TOP}.fs
 # covers then the design as built rather than modules at default parameters;
 # the default SDRAM_TARGET of dev/sdram_sdr.sv instantiates xilinx primitives,
 # which hierarchy -check would otherwise fail to find among the gowin cells.
+# The gowin cells are read first: synth_gowin would otherwise read them after
+# that hierarchy pass, then elaborate again each module instantiating one,
+# which fails for a module with parameters whose own submodules that pass
+# already derived, ie: dev/fbuf/fbuf_hdmi.sv and its OSER10 primitives.
 %.json: ../%.sv
 	yosys -p "verilog_defines -DCPU_COUNT=${CPU_COUNT} -DXWORDBITSZ=${XWORDBITSZ} -DSRAM_KBSIZE=${SRAM_KBSIZE} -DSRAM_INITFILE=\"${SRAM_INITFILE}\"; \
+		read_verilog -specify -lib +/gowin/cells_sim.v +/gowin/cells_xtra_gw2a.v; \
 		read_verilog -defer -sv -I../../ $<; hierarchy -top ${TOP}; proc; select -assert-none t:\$$dlatch t:\$$dlatchsr t:\$$sr; synth_gowin -family gw2a -top ${TOP} -json $@" &>$*.synth.log
 # nextpnr-himbaechel runs without --vopt ioreg_in_iob: the gowin_pack of
 # oss-cad-suite 20261124 leaves unconfigured the input registers which that

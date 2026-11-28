@@ -85,17 +85,21 @@ IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 //IO_PORT "spiflash_miso" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 
 // HDMI; the TMDS pairs are LVDS25 in Sipeed's hdmi example, which declares
-// each pair once, on its positive pin. They share their pins with the RGB
-// LCD connector, named in the comments. litex declares hdmi_cec and hdmi_hpd
-// LVCMOS18, while Sipeed's LCD examples drive the same pins at LVCMOS33.
-//IO_LOC "hdmi_clk_p" 33,34;
-//IO_PORT "hdmi_clk_p" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[4], lcd_g[3]
-//IO_LOC "hdmi_d_p[0]" 35,36;
-//IO_PORT "hdmi_d_p[0]" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[2], lcd_g[1]
-//IO_LOC "hdmi_d_p[1]" 37,38;
-//IO_PORT "hdmi_d_p[1]" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[0], lcd_r[4]
-//IO_LOC "hdmi_d_p[2]" 39,40;
-//IO_PORT "hdmi_d_p[2]" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_r[3], lcd_r[2]
+// each pair once, with its positive pin then its negative pin; nextpnr-
+// himbaechel places the negative pin by the name of the positive one, its
+// trailing "_p" replaced with "_n", hence scalar names rather than the bus
+// bits hdmi_d_p[0] to hdmi_d_p[2] of litex. They share their pins with the
+// RGB LCD connector, named in the comments. litex declares hdmi_cec and
+// hdmi_hpd LVCMOS18, while Sipeed's LCD examples drive the same pins at
+// LVCMOS33.
+IO_LOC "hdmi_clk_p" 33,34;
+IO_PORT "hdmi_clk_p" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[4], lcd_g[3]
+IO_LOC "hdmi_d0_p" 35,36;
+IO_PORT "hdmi_d0_p" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[2], lcd_g[1]
+IO_LOC "hdmi_d1_p" 37,38;
+IO_PORT "hdmi_d1_p" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_g[0], lcd_r[4]
+IO_LOC "hdmi_d2_p" 39,40;
+IO_PORT "hdmi_d2_p" IO_TYPE=LVDS25 PULL_MODE=NONE; // lcd_r[3], lcd_r[2]
 //IO_LOC "hdmi_cec" 25;
 //IO_PORT "hdmi_cec" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // lcd_hsync, J6-11
 //IO_LOC "hdmi_hpd" 26;
