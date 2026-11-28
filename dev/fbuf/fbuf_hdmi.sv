@@ -14,8 +14,8 @@
 // TARGET
 // 	"GOWIN" uses OSER10 serializers, clocked by "clk_px_i" and
 // 	"clk_px5x_i", and TLVDS_OBUF differential buffers;
-// 	"XILINX" uses the transmitter of dev/fbuf/dvi_hdmi.sv, with ODDR
-// 	serializers clocked by "clk_px5x_i" on both edges, and OBUFDS
+// 	"XILINX" uses ODDR serializers clocked by "clk_px5x_i" on both
+// 	edges, from dev/fbuf/dvi_serialiser_hdmi.sv, and OBUFDS
 // 	differential buffers.
 //
 // The other parameters are those of dev/fbuf/fbuf.sv.
@@ -34,7 +34,9 @@
 // The other ports are those of dev/fbuf/fbuf.sv, but its pixel outputs.
 
 `include "dev/fbuf/fbuf.sv"
-`include "dev/fbuf/dvi_hdmi.sv"
+`include "dev/fbuf/dvi_tmds_encoder_hdmi.sv"
+`include "dev/fbuf/dvi_resync_hdmi.sv"
+`include "dev/fbuf/dvi_serialiser_hdmi.sv"
 
 module fbuf_hdmi (
 
@@ -191,40 +193,40 @@ fbuf #(
 	,.px_vsync_o (px_vsync_w)
 );
 
+// The 10bits characters of the pairs, [3] the clock: five bits high,
+// then five bits low, making a rising edge at the start of each.
+wire [10 -1 : 0] tmds_w [4];
+
+dvi_tmds_encoder tmds_blue (
+	 .clk     (clk_px_i)
+	,.reset   (px_rst_w)
+	,.data    (px_blue_w)
+	,.c       ({px_vsync_w, px_hsync_w})
+	,.blank   (px_blank_w)
+	,.encoded (tmds_w[0])
+);
+
+dvi_tmds_encoder tmds_green (
+	 .clk     (clk_px_i)
+	,.reset   (px_rst_w)
+	,.data    (px_green_w)
+	,.c       (2'b00)
+	,.blank   (px_blank_w)
+	,.encoded (tmds_w[1])
+);
+
+dvi_tmds_encoder tmds_red (
+	 .clk     (clk_px_i)
+	,.reset   (px_rst_w)
+	,.data    (px_red_w)
+	,.c       (2'b00)
+	,.blank   (px_blank_w)
+	,.encoded (tmds_w[2])
+);
+
+assign tmds_w[3] = 10'b0000011111;
+
 generate if (TARGET == "GOWIN") begin :gen_gowin
-
-	// The 10bits characters of the pairs, [3] the clock: five bits high,
-	// then five bits low, making a rising edge at the start of each.
-	wire [10 -1 : 0] tmds_w [4];
-
-	dvi_tmds_encoder tmds_blue (
-		 .clk     (clk_px_i)
-		,.reset   (px_rst_w)
-		,.data    (px_blue_w)
-		,.c       ({px_vsync_w, px_hsync_w})
-		,.blank   (px_blank_w)
-		,.encoded (tmds_w[0])
-	);
-
-	dvi_tmds_encoder tmds_green (
-		 .clk     (clk_px_i)
-		,.reset   (px_rst_w)
-		,.data    (px_green_w)
-		,.c       (2'b00)
-		,.blank   (px_blank_w)
-		,.encoded (tmds_w[1])
-	);
-
-	dvi_tmds_encoder tmds_red (
-		 .clk     (clk_px_i)
-		,.reset   (px_rst_w)
-		,.data    (px_red_w)
-		,.c       (2'b00)
-		,.blank   (px_blank_w)
-		,.encoded (tmds_w[2])
-	);
-
-	assign tmds_w[3] = 10'b0000011111;
 
 	genvar gen_tmds_idx;
 	for (gen_tmds_idx = 0; gen_tmds_idx < 4; gen_tmds_idx = gen_tmds_idx + 1) begin :gen_tmds
@@ -261,50 +263,92 @@ generate if (TARGET == "GOWIN") begin :gen_gowin
 
 end else if (TARGET == "XILINX") begin :gen_xilinx
 
-	wire dvi_red_w;
-	wire dvi_green_w;
-	wire dvi_blue_w;
-	wire dvi_clock_w;
+	// The characters cross into the clock domain of "clk_px5x_i", reset
+	// asynchronously, where a toggle of "clk_px_i" captures them 2 to 3
+	// clockcycles after their update; each is then shifted out 2 bits per
+	// clockcycle, least significant first, from the clockcycle after the
+	// pattern of the clock pair, rotating 2 bits per clockcycle, matches
+	// 10'b0001111100.
 
-	dvi dvi (
-		 .rst_i       (px_rst_w)
-		,.clk_i       (clk_px_i)
-		,.clk_x5_i    (clk_px5x_i)
-		,.vga_red_i   (px_red_w)
-		,.vga_green_i (px_green_w)
-		,.vga_blue_i  (px_blue_w)
-		,.vga_blank_i (px_blank_w)
-		,.vga_hsync_i (px_hsync_w)
-		,.vga_vsync_i (px_vsync_w)
-		,.dvi_red_o   (dvi_red_w)
-		,.dvi_green_o (dvi_green_w)
-		,.dvi_blue_o  (dvi_blue_w)
-		,.dvi_clock_o (dvi_clock_w)
+	reg toggle_q;
+	always_ff @(posedge clk_px_i or posedge px_rst_w) begin
+		if (px_rst_w)
+			toggle_q <= 1'b0;
+		else
+			toggle_q <= ~toggle_q;
+	end
+
+	wire toggle_x5_w;
+	dvi_resync resync (
+		 .clk_i   (clk_px5x_i)
+		,.rst_i   (px_rst_w)
+		,.async_i (toggle_q)
+		,.sync_o  (toggle_x5_w)
 	);
 
-	OBUFDS obufds_blue (
-		 .O  (tmds_p_o[0])
-		,.OB (tmds_n_o[0])
-		,.I  (dvi_blue_w)
-	);
+	reg toggle_x5_q;
+	always_ff @(posedge clk_px5x_i or posedge px_rst_w) begin
+		if (px_rst_w)
+			toggle_x5_q <= 1'b0;
+		else
+			toggle_x5_q <= toggle_x5_w;
+	end
 
-	OBUFDS obufds_green (
-		 .O  (tmds_p_o[1])
-		,.OB (tmds_n_o[1])
-		,.I  (dvi_green_w)
-	);
+	wire capture_w = (toggle_x5_w ^ toggle_x5_q);
 
-	OBUFDS obufds_red (
-		 .O  (tmds_p_o[2])
-		,.OB (tmds_n_o[2])
-		,.I  (dvi_red_w)
-	);
+	reg [10 -1 : 0] clock_q;
+	reg             strobe_q;
+	always_ff @(posedge clk_px5x_i or posedge px_rst_w) begin
+		if (px_rst_w) begin
+			clock_q <= 10'b0000011111;
+			strobe_q <= 1'b0;
+		end else begin
+			clock_q <= {clock_q[1:0], clock_q[9:2]};
+			strobe_q <= (clock_q == 10'b0001111100);
+		end
+	end
 
-	OBUFDS obufds_clock (
-		 .O  (tmds_p_o[3])
-		,.OB (tmds_n_o[3])
-		,.I  (dvi_clock_w)
-	);
+	// The bits being shifted out of each pair.
+	wire [10 -1 : 0] shift_w [4];
+	assign shift_w[3] = clock_q;
+
+	genvar gen_chr_idx;
+	for (gen_chr_idx = 0; gen_chr_idx < 3; gen_chr_idx = gen_chr_idx + 1) begin :gen_chr
+
+		reg [10 -1 : 0] chr_q;
+		reg [10 -1 : 0] shift_q;
+		always_ff @(posedge clk_px5x_i or posedge px_rst_w) begin
+			if (px_rst_w) begin
+				chr_q <= 10'b0;
+				shift_q <= 10'b0;
+			end else begin
+				if (capture_w)
+					chr_q <= tmds_w[gen_chr_idx];
+				shift_q <= (strobe_q ? chr_q : {2'b00, shift_q[9:2]});
+			end
+		end
+		assign shift_w[gen_chr_idx] = shift_q;
+	end
+
+	genvar gen_tmds_idx;
+	for (gen_tmds_idx = 0; gen_tmds_idx < 4; gen_tmds_idx = gen_tmds_idx + 1) begin :gen_tmds
+
+		wire serial_w;
+
+		dvi_serialiser serialiser (
+			 .clk_i    (clk_px5x_i)
+			,.rst_i    (px_rst_w)
+			,.strobe_i (strobe_q)
+			,.data_i   (shift_w[gen_tmds_idx])
+			,.serial_o (serial_w)
+		);
+
+		OBUFDS obufds (
+			 .O  (tmds_p_o[gen_tmds_idx])
+			,.OB (tmds_n_o[gen_tmds_idx])
+			,.I  (serial_w)
+		);
+	end
 
 end endgenerate
 
