@@ -193,13 +193,14 @@ localparam M_WBPI_LAST    = M_WBPI_CPU;
 // first entry whenever the master switches slave: the memories come first,
 // as with no dcache every load and store goes to the bus, switching between
 // the sram and the sdram all the time; the framebuffer follows the interrupt
-// controller; the default slave must remain the last entry, where the walk
-// ends.
+// controller, then its sound, whose data word takes a write per sample; the
+// default slave must remain the last entry, where the walk ends.
 localparam S_WBPI_SRAM    = 0;
 localparam S_WBPI_SDRAM   = (S_WBPI_SRAM + 1);
 localparam S_WBPI_IRQCTRL = (S_WBPI_SDRAM + 1);
 localparam S_WBPI_FBUF    = (S_WBPI_IRQCTRL + 1);
-localparam S_WBPI_SERIAL  = (S_WBPI_FBUF + 1);
+localparam S_WBPI_SND     = (S_WBPI_FBUF + 1);
+localparam S_WBPI_SERIAL  = (S_WBPI_SND + 1);
 localparam S_WBPI_GP0IO   = (S_WBPI_SERIAL + 1);
 localparam S_WBPI_GP1IO   = (S_WBPI_GP0IO + 1);
 localparam S_WBPI_DEFAULT = (S_WBPI_GP1IO + 1);
@@ -211,7 +212,8 @@ localparam SDRAM_MAPSZ = (8*1024*1024);
 
 // The framebuffer displays 640x480@60 from two buffers at the end of the
 // sdram, which the stack pointer at reset leaves above it, and which the cpu
-// does not cache.
+// does not cache; its sound buffers 1024 samples, 21.3ms at 48000 samples
+// per second, sent within HDMI.
 localparam FBUF_WIDTH   = 640;
 localparam FBUF_HEIGHT  = 480;
 localparam FBUF_REFRESH = 60;
@@ -224,13 +226,14 @@ localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
 	/* S_WBPI_SDRAM   */ 32'('h1000+(`SRAM_KBSIZE*1024)), 32'(SDRAM_MAPSZ),
 	/* S_WBPI_IRQCTRL */ 32'hf00,  32'(WORDBITSZ/8),
 	/* S_WBPI_FBUF    */ 32'hd00,  32'(WORDBITSZ/8),
+	/* S_WBPI_SND     */ 32'hd08,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_SERIAL  */ 32'hf80,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_GP0IO   */ 32'hd80,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_GP1IO   */ 32'hd90,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_DEFAULT */ 32'h0,    32'h0};
 
 localparam WBPI_MAXPENDINGACK     = 32;
-localparam WBPI_DNSIZR            = 8'b01111110;
+localparam WBPI_DNSIZR            = 9'b011111110;
 localparam WBPI_WORDBITSZ         = `XWORDBITSZ;
 localparam WBPI_CLOG2WORDBITSZBY8 = clog2(WBPI_WORDBITSZ/8);
 localparam WBPI_ADDRBITSZ         = (WBPI_WORDBITSZ - WBPI_CLOG2WORDBITSZBY8);
@@ -265,8 +268,9 @@ localparam IRQ_DFLTDEV = 0;
 localparam IRQ_SERIAL = (IRQ_DFLTDEV + 1);
 localparam IRQ_GP1IO = (IRQ_SERIAL + 1);
 localparam IRQ_FBUF = (IRQ_GP1IO + 1);
+localparam IRQ_SND = (IRQ_FBUF + 1);
 
-localparam IRQSRCCOUNT = (IRQ_FBUF +1); // Number of interrupt sources.
+localparam IRQSRCCOUNT = (IRQ_SND +1); // Number of interrupt sources.
 localparam IRQDSTCOUNT = CPU_COUNT; // Number of interrupt destinations.
 wire [IRQSRCCOUNT -1 : 0] irq_src_stb_w;
 wire [IRQSRCCOUNT -1 : 0] irq_src_rdy_w;
@@ -446,6 +450,8 @@ fbuf_hdmi #(
 	,.FBADDR        (FBUF_ADDR)
 	,.M_ADDR_OFFSET ('h1000+(`SRAM_KBSIZE*1024))
 	,.TARGET        ("GOWIN")
+	,.PXCLKFREQ     (25200000)
+	,.SNDBUFSZ      (1024)
 ) fbuf (
 
 	 .rst_i (wbpi_rst_w)
@@ -476,6 +482,18 @@ fbuf_hdmi #(
 	,.irq_rdy_i (irq_src_rdy_w[IRQ_FBUF])
 
 	,.urgent_o (fbuf_urgent_w)
+
+	,.s_wb_snd_stb_i  (s_wbpi_stb_w[S_WBPI_SND])
+	,.s_wb_snd_we_i   (s_wbpi_we_w[S_WBPI_SND])
+	,.s_wb_snd_addr_i (s_wbpi_addr_w[S_WBPI_SND])
+	,.s_wb_snd_sel_i  (s_wbpi_sel_w[S_WBPI_SND])
+	,.s_wb_snd_dat_i  (s_wbpi_dato_w[S_WBPI_SND])
+	,.s_wb_snd_bsy_o  (s_wbpi_bsy_w[S_WBPI_SND])
+	,.s_wb_snd_ack_o  (s_wbpi_ack_w[S_WBPI_SND])
+	,.s_wb_snd_dat_o  (s_wbpi_dati_w[S_WBPI_SND])
+
+	,.irq_snd_stb_o (irq_src_stb_w[IRQ_SND])
+	,.irq_snd_rdy_i (irq_src_rdy_w[IRQ_SND])
 
 	,.tmds_p_o ({hdmi_clk_p, hdmi_d2_p, hdmi_d1_p, hdmi_d0_p})
 	,.tmds_n_o ({hdmi_clk_n, hdmi_d2_n, hdmi_d1_n, hdmi_d0_n})

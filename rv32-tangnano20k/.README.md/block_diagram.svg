@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1412 744" width="100%" height="100%" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1412 758" width="100%" height="100%" version="1.1">
   <defs>
     <filter id="glow-shadow" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.55"/>
@@ -10,9 +10,9 @@
   </defs>
   <rect width="100%" height="100%" fill="#FFFFFF"/>
   <!-- FPGA enclosure -->
-  <polygon points="60,120 1333,120 1369,156 1369,656 96,656 60,620" fill="#F2F2F2" stroke="#7C7C7C" stroke-width="1.5" filter="url(#outer-glow-shadow)"/>
-  <text x="100" y="624" text-anchor="start" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="24" font-weight="400" fill="#4A4A4A">Tang Nano 20K SoC</text>
-  <text x="100" y="642" text-anchor="start" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#4A4A4A">GW2AR-LV18QN88C8/I7</text>
+  <polygon points="60,120 1333,120 1369,156 1369,670 96,670 60,634" fill="#F2F2F2" stroke="#7C7C7C" stroke-width="1.5" filter="url(#outer-glow-shadow)"/>
+  <text x="100" y="638" text-anchor="start" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="24" font-weight="400" fill="#4A4A4A">Tang Nano 20K SoC</text>
+  <text x="100" y="656" text-anchor="start" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#4A4A4A">GW2AR-LV18QN88C8/I7</text>
   <!-- FPGA pins -->
   <polygon points="800,60 954,60 965,71 965,114 811,114 800,103" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
   <text x="882.5" y="84" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">clk27mhz_i</text>
@@ -83,7 +83,7 @@
   <text x="640" y="506" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="400" fill="#4A4A4A">0x00009000</text>
   <polygon points="720,450 850,450 864,464 864,530 734,530 720,516" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
   <text x="792" y="487" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#000000">fbuf · 640x480</text>
-  <text x="792" y="506" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="400" fill="#4A4A4A">0x00000D00</text>
+  <text x="792" y="506" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="400" fill="#4A4A4A">0x00000D00 · 0xD08</text>
   <polygon points="872,450 1002,450 1016,464 1016,530 886,530 872,516" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
   <text x="944" y="487" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#000000">dfltdev</text>
   <text x="944" y="506" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">unmapped addresses</text>
@@ -106,20 +106,25 @@
   <line x1="240" y1="552" x2="240" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
   <polygon points="240,530 236.28,536 243.72,536" fill="#595959"/>
   <text x="309" y="546" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4A4A4A">IRQ src 1</text>
-  <line x1="758" y1="530" x2="758" y2="566" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="758" y1="566" x2="210" y2="566" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="210" y1="566" x2="210" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <polygon points="210,530 206.28,536 213.72,536" fill="#595959"/>
+  <line x1="740" y1="530" x2="740" y2="566" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="740" y1="566" x2="216" y2="566" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="216" y1="566" x2="216" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <polygon points="216,530 212.28,536 219.72,536" fill="#595959"/>
+  <text x="733" y="546" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4A4A4A">IRQ src 4</text>
+  <line x1="758" y1="530" x2="758" y2="580" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="758" y1="580" x2="192" y2="580" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="192" y1="580" x2="192" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <polygon points="192,530 188.28,536 195.72,536" fill="#595959"/>
   <text x="765" y="546" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4A4A4A">IRQ src 3</text>
-  <line x1="910" y1="530" x2="910" y2="580" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="910" y1="580" x2="180" y2="580" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="180" y1="580" x2="180" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <polygon points="180,530 176.28,536 183.72,536" fill="#595959"/>
+  <line x1="910" y1="530" x2="910" y2="594" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="910" y1="594" x2="168" y2="594" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="168" y1="594" x2="168" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <polygon points="168,530 164.28,536 171.72,536" fill="#595959"/>
   <text x="917" y="546" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4A4A4A">IRQ src 0</text>
-  <line x1="1214" y1="530" x2="1214" y2="594" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="1214" y1="594" x2="150" y2="594" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="150" y1="594" x2="150" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <polygon points="150,530 146.28,536 153.72,536" fill="#595959"/>
+  <line x1="1214" y1="530" x2="1214" y2="608" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="1214" y1="608" x2="144" y2="608" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="144" y1="608" x2="144" y2="536" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <polygon points="144,530 140.28,536 147.72,536" fill="#595959"/>
   <text x="1221" y="546" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4A4A4A">IRQ src 2</text>
   <line x1="112" y1="475" x2="92" y2="475" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
   <line x1="92" y1="475" x2="92" y2="255" stroke="#595959" stroke-width="1.2" stroke-dasharray="5 4"/>
@@ -127,31 +132,31 @@
   <polygon points="115,255 109,251.28 109,258.72" fill="#595959"/>
   <text x="80" y="365" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4A4A4A" transform="rotate(-90 80 365)">machine external IRQ</text>
   <!-- board side: UART pins of the BL616, SDRAM chip, HDMI pins, LEDs, the button on pin 87 -->
-  <polygon points="231,672 431,672 442,683 442,726 242,726 231,715" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
-  <text x="336.5" y="696" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">uart_tx / uart_rx</text>
-  <text x="336.5" y="715" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">pins 69 / 70 · BL616 USB-UART</text>
-  <polygon points="535,672 735,672 746,683 746,726 546,726 535,715" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
-  <text x="640.5" y="696" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">SDRAM · 8 MB · in package</text>
-  <text x="640.5" y="715" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">2M × 32 · 55 signals</text>
-  <polygon points="776,672 935,672 946,683 946,726 787,726 776,715" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
-  <text x="861" y="696" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">HDMI · TMDS pairs</text>
-  <text x="861" y="715" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">pins 33 … 40 · LVDS25</text>
-  <polygon points="1008,672 1157,672 1168,683 1168,726 1019,726 1008,715" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
-  <text x="1088" y="696" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">led_n[0] … led_n[5]</text>
-  <text x="1088" y="715" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">15 16 17 18 19 20</text>
-  <polygon points="1176,672 1309,672 1320,683 1320,726 1187,726 1176,715" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
-  <text x="1248" y="696" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">btn1</text>
-  <text x="1248" y="715" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">button · pin 87</text>
-  <path d="M387,536 L387,560 A6,6 0 0 1 387,572 L387,574 A6,6 0 0 1 387,586 L387,588 A6,6 0 0 1 387,600 L387,666" fill="none" stroke="#595959" stroke-width="1.2"/>
+  <polygon points="231,686 431,686 442,697 442,740 242,740 231,729" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
+  <text x="336.5" y="710" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">uart_tx / uart_rx</text>
+  <text x="336.5" y="729" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">pins 69 / 70 · BL616 USB-UART</text>
+  <polygon points="535,686 735,686 746,697 746,740 546,740 535,729" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
+  <text x="640.5" y="710" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">SDRAM · 8 MB · in package</text>
+  <text x="640.5" y="729" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">2M × 32 · 55 signals</text>
+  <polygon points="776,686 935,686 946,697 946,740 787,740 776,729" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
+  <text x="861" y="710" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">HDMI · TMDS pairs</text>
+  <text x="861" y="729" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">pins 33 … 40 · LVDS25</text>
+  <polygon points="1008,686 1157,686 1168,697 1168,740 1019,740 1008,729" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
+  <text x="1088" y="710" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">led_n[0] … led_n[5]</text>
+  <text x="1088" y="729" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">15 16 17 18 19 20</text>
+  <polygon points="1176,686 1309,686 1320,697 1320,740 1187,740 1176,729" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
+  <text x="1248" y="710" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#000000">btn1</text>
+  <text x="1248" y="729" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4A4A4A">button · pin 87</text>
+  <path d="M387,536 L387,560 A6,6 0 0 1 387,572 L387,574 A6,6 0 0 1 387,586 L387,588 A6,6 0 0 1 387,600 L387,602 A6,6 0 0 1 387,614 L387,680" fill="none" stroke="#595959" stroke-width="1.2"/>
   <polygon points="387,530 383.28,536 390.72,536" fill="#595959"/>
-  <polygon points="387,672 383.28,666 390.72,666" fill="#595959"/>
-  <path d="M640,536 L640,560 A6,6 0 0 1 640,572 L640,574 A6,6 0 0 1 640,586 L640,588 A6,6 0 0 1 640,600 L640,666" fill="none" stroke="#595959" stroke-width="1.2"/>
+  <polygon points="387,686 383.28,680 390.72,680" fill="#595959"/>
+  <path d="M640,536 L640,560 A6,6 0 0 1 640,572 L640,574 A6,6 0 0 1 640,586 L640,588 A6,6 0 0 1 640,600 L640,602 A6,6 0 0 1 640,614 L640,680" fill="none" stroke="#595959" stroke-width="1.2"/>
   <polygon points="640,530 636.28,536 643.72,536" fill="#595959"/>
-  <polygon points="640,672 636.28,666 643.72,666" fill="#595959"/>
-  <path d="M850,530 L850,574 A6,6 0 0 1 850,586 L850,588 A6,6 0 0 1 850,600 L850,666" fill="none" stroke="#595959" stroke-width="1.2"/>
-  <polygon points="850,672 846.28,666 853.72,666" fill="#595959"/>
-  <path d="M1088,530 L1088,588 A6,6 0 0 1 1088,600 L1088,666" fill="none" stroke="#595959" stroke-width="1.2"/>
-  <polygon points="1088,672 1084.28,666 1091.72,666" fill="#595959"/>
-  <line x1="1292" y1="672" x2="1292" y2="536" stroke="#595959" stroke-width="1.2"/>
+  <polygon points="640,686 636.28,680 643.72,680" fill="#595959"/>
+  <path d="M850,530 L850,588 A6,6 0 0 1 850,600 L850,602 A6,6 0 0 1 850,614 L850,680" fill="none" stroke="#595959" stroke-width="1.2"/>
+  <polygon points="850,686 846.28,680 853.72,680" fill="#595959"/>
+  <path d="M1088,530 L1088,602 A6,6 0 0 1 1088,614 L1088,680" fill="none" stroke="#595959" stroke-width="1.2"/>
+  <polygon points="1088,686 1084.28,680 1091.72,680" fill="#595959"/>
+  <line x1="1292" y1="686" x2="1292" y2="536" stroke="#595959" stroke-width="1.2"/>
   <polygon points="1292,530 1288.28,536 1295.72,536" fill="#595959"/>
 </svg>
