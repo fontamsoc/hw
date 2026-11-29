@@ -42,9 +42,10 @@ targeting the Sipeed Tang Nano 20K.**
 instruction cache and no data cache, a Wishbone peripheral interconnect, an interrupt
 controller, a UART console, a GPIO driving the six LEDs and another reading the two
 buttons, a framebuffer displaying 640x480 at 60 Hz on the HDMI connector and playing
-stereo sound through it, 32 KB of on-chip RAM, the 8 MB SDRAM that shares the FPGA's
-package, which the framebuffer reads its frames from, and a *default device* that
-acknowledges and reports every access to an address no other device maps.
+stereo sound through it, a SPI master on the microSD slot, 32 KB of on-chip RAM, the
+8 MB SDRAM that shares the FPGA's package, which the framebuffer reads its frames from,
+and a *default device* that acknowledges and reports every access to an address no
+other device maps.
 
 The program is baked into the initial contents of the on-chip RAM, so the SoC boots
 straight into application code at `0x1000` with no bootloader: at synthesis time via
@@ -63,7 +64,7 @@ yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
 ## Block diagram
 
 <p align="center">
-  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, fbuf, its sound, serial_uart, sram, the sdram's arbiter, dfltdev and two gpio slaves; the arbiter shares sdram_sdr between the bus and the reads of fbuf, which drives the HDMI pins from the clocks of a second PLL; dfltdev, serial_uart, the buttons' gpio, fbuf and its sound raise interrupt sources 0, 1, 2, 3 and 4 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
+  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, fbuf, its sound, sdspi, serial_uart, sram, the sdram's arbiter, dfltdev and two gpio slaves; the arbiter shares sdram_sdr between the bus and the reads of fbuf, which drives the HDMI pins from the clocks of a second PLL; sdspi drives the microSD slot; dfltdev, serial_uart, the buttons' gpio, fbuf, its sound and sdspi raise interrupt sources 0, 1, 2, 3, 4 and 5 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
 </p>
 
 <div align="center">
@@ -91,8 +92,9 @@ yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
 | **Buttons** | 2, S1 and S2, the inputs 0 and 1 of the GPIO at `0xD90`, on pins 88 and 87 — S1 is also the reset button |
 | **Video** | 640x480 at 60 Hz on the HDMI connector, as DVI, HDMI while sound is on, from two buffers at the end of the SDRAM, the framebuffer at `0xD00` |
 | **Sound** | Stereo LPCM, 16 bits per channel, at 32000, 44100 or 48000 samples per second, within HDMI, from a buffer of 1024 samples, at `0xD08` |
+| **SD card** | SPI master on the microSD slot, mode 0, 397 kbps at reset, up to 27 Mbps, 2 KB RX + 2 KB TX buffers, at `0xE00` |
 | **Unmapped access** | Acknowledged by `dfltdev`: reads as `nop`, writes dropped, IRQ source 0 raised, address latched at `0xFFFFFFFC` |
-| **Interrupt sources** | 5 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2), the framebuffer (3), its sound (4) |
+| **Interrupt sources** | 6 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2), the framebuffer (3), its sound (4), `sdspi` (5) |
 | **Reset vector** | `0x00001000` |
 | **Initial `sp`** | `0x005B1000` (below the framebuffer's buffers, at the end of the SDRAM) |
 | **Toolchain** | yosys · nextpnr-himbaechel · gowin_pack · Python 3 · openFPGALoader, or Gowin EDA · `riscv32-unknown-elf` GCC |
@@ -114,10 +116,11 @@ order is that of the decode walk, the memories first (see
 | 2 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
 | 3 | Framebuffer | `dev/fbuf/fbuf_hdmi.sv` | `0x00000D00` | `0x00000D03` | 4 B (1 word) |
 | 4 | Sound | `dev/fbuf/fbuf_hdmi.sv` | `0x00000D08` | `0x00000D0F` | 8 B (2 words) |
-| 5 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
-| 6 | GPIO, LEDs | `dev/gpio.sv` | `0x00000D80` | `0x00000D87` | 8 B (2 words) |
-| 7 | GPIO, buttons | `dev/gpio.sv` | `0x00000D90` | `0x00000D97` | 8 B (2 words) |
-| 8 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
+| 5 | SD card (SPI mode) | `dev/spi.sv` | `0x00000E00` | `0x00000E07` | 8 B (2 words) |
+| 6 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
+| 7 | GPIO, LEDs | `dev/gpio.sv` | `0x00000D80` | `0x00000D87` | 8 B (2 words) |
+| 8 | GPIO, buttons | `dev/gpio.sv` | `0x00000D90` | `0x00000D97` | 8 B (2 words) |
+| 9 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
 | ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) |
 
 ```
@@ -142,6 +145,11 @@ order is that of the decode walk, the memories first (see
             │   gpio · buttons · 8 B             │   0xD90 data · 0xD94 command
  0x00000D97 └────────────────────────────────────┘
  0x00000D98        · · · unmapped → dfltdev · · ·
+ 0x00000DFF
+ 0x00000E00 ┌────────────────────────────────────┐
+            │   sdspi · SD card · 8 B            │   0xE00 data · 0xE04 command
+ 0x00000E07 └────────────────────────────────────┘
+ 0x00000E08        · · · unmapped → dfltdev · · ·
  0x00000EFF
  0x00000F00 ┌────────────────────────────────────┐
             │   irqctrl · 4 B                    │
@@ -178,7 +186,7 @@ address bus from that: only bits `[23:2]` of the byte address are carried, with
 bits `[31:24]` OR-reduced into a single extra "out of range" bit so
 **nothing aliases back into a real device** for any access at or above `0x1000000`.
 
-Slave 8 (`dev/dfltdev.sv`), the last of the nine, is the catch-all for every
+Slave 9 (`dev/dfltdev.sv`), the last of the ten, is the catch-all for every
 address the table does not claim. It never drives `bsy` and acknowledges every access
 on the following cycle, so **an unmapped access always completes**. A read returns
 the instruction `nop` (`0x00000013`) and a write is dropped. Both are faults: the
@@ -193,12 +201,14 @@ acknowledgements have drained — restarts at entry 0 and advances one entry per
 holding the bus busy, until it finds the range containing the address or exhausts the
 table (which selects the default device). Reaching entry *j* therefore costs at least
 *j* + 1 stalled cycles: **1 for the on-chip RAM, 2 for the SDRAM**, 3 for the interrupt
-controller, 4 for the framebuffer, 5 for its sound, 6 for the UART, 7 and 8 for the GPIOs
-and 9 for the default device.
+controller, 4 for the framebuffer, 5 for its sound, 6 for the SD card, 7 for the UART, 8
+and 9 for the GPIOs and 10 for the default device.
 Back-to-back accesses within one device cost nothing extra; alternating between two
 devices re-walks the table at every switch, hence the order of the table: with no
 D-cache, the program switches between the two memories far more often than it touches a
-device register, and the default device must be the last entry, where the walk ends. The
+device register; the sound and the SD card, whose data words a stream accesses once per
+sample or per word, come before the UART and the GPIOs; and the default device must be
+the last entry, where the walk ends. The
 default-device selection is valid only for the address it was walked for: another
 address presented in that cycle restarts the walk, so two consecutive accesses to
 unmapped addresses each pay the full walk — the one exception being the word at address
@@ -472,6 +482,114 @@ of the acknowledgement is lost. The request is not reset, so the press that rele
 the SoC from reset leaves it raised: a program that enables source 2 takes an interrupt
 at once. `gpio_leds` has no interrupt line.
 
+### SD card (SPI mode) — `0x00000E00`
+
+`dev/spi.sv`, instance `sdspi`, is a SPI master in mode 0 (`CPOL = 0`, `CPHA = 0`) on
+the microSD slot of the board, which it drives in SPI mode: `sclk` on the CLK of the
+card, `mosi` on its CMD, `miso` on its DAT0 and `cs` on its DAT3. It transfers a 32-bit
+word at a time, most significant bit of least significant byte first: a buffer in memory
+goes out, and comes in, in address order. Its registers and commands are those of the
+UART console, so the character-device driver `hwdrvchar.h` drives it, every count in
+bytes, with `HWDRVCHAR_DATATYPE` defined to `uintptr_t` before including it, so that
+`hwdrvchar_read()` and `hwdrvchar_write()` access the data register a word at a time:
+
+| Offset | Address | Register | Description |
+| :-: | :--- | :--- | :--- |
+| `+0x0` | `0x00000E00` | Data | Write transmits one word, byte 0 first; read receives one, the first byte received in byte 0. `wb_sel_i` is ignored: a byte or halfword access still moves a whole word |
+| `+0x4` | `0x00000E04` | Command | Write submits a command, read retrieves the result |
+
+| `cmd` | Name | Purpose |
+| :-: | :--- | :--- |
+| `0b00` | `CMDDEVRDY` | Make the device accept a new command |
+| `0b01` | `CMDGETBUFFERUSAGE` | `arg = 0` → RX bytes used, `arg = 1` → TX bytes not yet transmitted, counting a paused transmission and a pending close, capped to the buffer size, `0` only when no transmission is in progress; both are multiples of 4 |
+| `0b10` | `CMDSETINTERRUPT` | `arg = 0` disables, and **closes** the transmission in progress; non-zero enables and sets the RX-usage threshold in bytes, a threshold between two multiples of 4 being reached at the greater one. Returns the buffer size in bytes |
+| `0b11` | `CMDSETSPEED` | `arg = PHYCLKFREQ / bitrate`; sets the highest bitrate `54 MHz / 2n` not above `54 MHz / arg`, from 27 Mbps down to about 100 kbps, `arg = 0` selecting the lowest. Returns `PHYCLKFREQ` |
+
+Reset defaults: **397 kbps**, the highest `54 MHz / 2n` not above 400 kbps, the highest
+bitrate at which an SD card may be initialized; 2048-byte (512-word) RX and TX buffers
+(`BUFSZ = 512`); **interrupt disabled**. At 54 MHz, `CMDSETSPEED` for 13.5 Mbps takes
+`54000000 / 13500000 = 4` and returns 54000000, and `CMDSETINTERRUPT` returns 2048.
+
+Transfers are full duplex: while a word written is transmitted on `mosi`, a word is
+received from `miso` into the RX buffer. The word written while the TX usage is `0`
+begins a **transmission**, which lasts, `cs` low, until it is **closed** with
+`CMDSETINTERRUPT` and a null `arg`: it then ends once every word written before that
+command has been transmitted. When the TX buffer runs empty before, the transmission
+**pauses** — `sclk` idle, `cs` kept, nothing clocked — until the next word written
+resumes it, so the words can be written at any pace, preemption included. A close
+while no transmission is in progress does nothing, hence the `CMDSETINTERRUPT` which
+ends `hwdrvchar_init()` is harmless. The first word of a transmission is a **control
+word**: 32 ones are transmitted in its place, the word received meanwhile is kept as
+any other, and bits 0 – 3, the low half of its first byte in transmission order,
+configure the transmission:
+
+| Bit | When `0` |
+| :-: | :--- |
+| 0 | Before counting the bits transmitted, wait for a `0` bit on `miso`, `sclk` toggling meanwhile with `mosi` high — ie: the start bit of an SD card's response or data token |
+| 1 | Discard that `0` bit, so that the word received in place of the control word is the 32 bits after it, otherwise that `0` bit is its bit 7; ignored unless bit 0 is `0` |
+| 2 | Keep `cs` **high** for the whole transmission — ie: `0xFFFFFFFB` followed by two `0xFFFFFFFF`, then the close, sends 96 clock cycles with `cs` and `mosi` high, covering the 74 at least which an SD card needs before its first command |
+| 3 | **Receive flow control**: while the RX buffer holds 2044 bytes (511 words) or more, pause instead of taking the next word, so that nothing received is dropped; the control word itself waits for room. The RX usage then stops at 2044, or at 2048 when the next word was already waiting, so use an interrupt threshold of at most 2044 |
+| 4 – 31 | Reserved; write `1` |
+
+Hence `0xFFFFFFFF` begins a plain transmission, `0xFFFFFFF7` one with flow control,
+and `0xFFFFFFFB` one with `cs` high; a byte store to `0x00000E00` which begins a
+transmission makes a control word whose byte 0 is that byte. A transaction goes as
+follows:
+
+```c
+#define HWDRVCHAR_DATATYPE uintptr_t           // a word per access of the data register
+#include "hwdrvchar.h"
+uintptr_t junk[16], c;
+// Prologue: end whatever is left open, drop stale responses, wait until idle.
+hwdrvchar_interrupt(dev, 0);
+do hwdrvchar_read(dev, junk, sizeof(junk)); while (hwdrvchar_writable(dev) != dev->bufsz);
+while (hwdrvchar_read(dev, junk, sizeof(junk)));
+c = 0xffffffff;                                // plain; 0xfffffff7 = receive flow control, 0xfffffffb = cs high
+hwdrvchar_write(dev, &c, sizeof(c));
+/* hwdrvchar_write()/hwdrvchar_read() at any pace, preemptible; read every expected response,
+   e.g. SD: command, poll R1 with 0xff, poll the data token, read the block and its CRC */
+hwdrvchar_interrupt(dev, 0);                   // close (re-arm the interrupt afterwards if used)
+while (hwdrvchar_writable(dev) != dev->bufsz); // ended
+```
+
+Waiting for the `0` bit is given up after **100 ms**, and so is a pause, whether it
+waits for a word to be written or for room in the RX buffer, as is a control word
+waiting for room: the transmission is aborted with `cs` high, and no interrupt is
+raised. The words still buffered, and every word written afterwards, are then
+**discarded until the close**, so that a writer resuming after the abort never has a
+data word taken for a control word; the words received before remain. Software sees
+the TX usage return to `0` before its close, which never happens while a
+transmission is in progress. A transmission left open thus ends by itself:
+`hwdrvchar_init()` alone returns the device to idle, its final command ending the
+discard.
+
+> [!IMPORTANT]
+> Close every transaction, and begin it with the prologue above: a transaction begun
+> within 100 ms of another left open goes out as that one's data, control word
+> included. The next transaction cannot be queued behind a close: wait for the TX
+> usage to reach `0`. Without flow control, every word written yields a word received
+> and the RX buffer drops what arrives while it is full, so keep the bytes written
+> less the bytes read within 2048. `CMDSETINTERRUPT 0` within a transaction ends it;
+> to silence the interrupt without closing, set a threshold of 2049, never reached.
+> Under flow control, write no more than `hwdrvchar_writable()` allows, as
+> `hwdrvchar_write()` does: a write stalled on a full TX buffer while the transmission
+> waits for the reader holds the bus until the 100 ms timeout. Reads and writes of the
+> data register block as the UART console's do. With a `HWDRVCHAR_DATATYPE` of a byte,
+> each access would move a whole word, and the reads beyond the words received would
+> wait for a word which, once nothing written remains to be received, never comes.
+
+**Interrupt.** Source 5 is raised while the RX usage reaches the threshold, once
+`CMDSETINTERRUPT` enabled it, only while the last command is `CMDDEVRDY`, and is
+disabled again when acknowledged, as by a close: a thread waiting for the card enables
+it before each wait, from the thread, the handler only waking the thread, as
+`apps/sdcardtest` does it.
+
+An access to the data register costs the walk to entry 5 of the interconnect (see
+[How the decode works](#how-the-decode-works)) when it follows an access to another
+device, ie: the memory a transfer reads its words from or stores them to: 6 stalled
+cycles. The driver `hwdrvsdspi.h` (in `ftpu/sw`) drives an SD card through the device,
+a transaction per command; [the SD card test](#the-sd-card-test) uses it.
+
 ### Interrupt controller — `0x00000F00`
 
 A single 32-bit register. A **write** submits a command, a subsequent **read**
@@ -640,7 +758,7 @@ Two details worth knowing:
 
 ## Interrupts
 
-The SoC instantiates `IRQSRCCOUNT = 5` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
+The SoC instantiates `IRQSRCCOUNT = 6` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
 destination.
 
 ### Sources
@@ -652,6 +770,7 @@ destination.
 | 2 | `gpio_btns` | `IRQ_GP1IO` | A change of either button, S1 or S2 |
 | 3 | `fbuf` | `IRQ_FBUF` | A frame start, once enabled by `CMDSETINTERRUPT` |
 | 4 | `fbuf`, its sound | `IRQ_SND` | The bytes free in the sound buffer reach the threshold set by `CMDSETINTERRUPT` |
+| 5 | `sdspi` | `IRQ_SDSPI` | RX buffer usage reaches the threshold set by `CMDSETINTERRUPT` |
 
 Source 0 is reserved for the default device by convention on every top in the
 repository, including `rv32-sim/` where it never fires. Neither the LEDs' GPIO nor the
@@ -690,11 +809,13 @@ Three behaviours worth coding around:
 - **Acknowledge promptly.** `irqctrl` dispatches source interrupts one at a time for
   all destinations; until the current one is acknowledged with `CMDACKIRQ` it cannot
   dispatch another. Interrupts raised with `CMDINTDST` are held per destination instead.
-- **The UART, framebuffer and sound interrupts disarm themselves.** They are
+- **The UART, framebuffer, sound and SD card interrupts disarm themselves.** They are
   disabled at reset (so no spurious interrupt can fire immediately after release) and
   disabled again each time a raised interrupt is acknowledged, so they must be
   re-enabled: the UART's from its handler, the framebuffer's before each frame start to
-  wait for, the sound's before each refill to wait for.
+  wait for, the sound's before each refill to wait for, the SD card's before each wait
+  for the card. On the SD card, `CMDSETINTERRUPT 0` also closes the transmission in
+  progress: disable its interrupt within a transaction with a threshold of 2049 instead.
 - **The fault interrupt is imprecise.** It arrives as an ordinary external
   interrupt, several instructions after the access that caused it, and that access
   has already completed — a load has consumed the word `0x00000013`, a store has
@@ -747,9 +868,9 @@ the framebuffer's buffers, at the end of the SDRAM.
 
 `lib/gw2apll_27_to_27_54_108.sv` — a Gowin `rPLL` and a `CLKDIV` — turns the 27 MHz
 board oscillator into 27, 54 and 108 MHz. The whole SoC — CPU, interconnect, UART
-PHY, SDRAM controller, the framebuffer's commands and reading — runs in the **54 MHz**
-domain, and the SDRAM chip receives that clock inverted through an `ODDR` register in
-the I/O logic.
+PHY, SD card SPI master, SDRAM controller, the framebuffer's commands and reading — runs
+in the **54 MHz** domain, and the SDRAM chip receives that clock inverted through an
+`ODDR` register in the I/O logic.
 
 `lib/gw2apll_27_to_25_126.sv`, with the second of the two `rPLL`s that
 nextpnr-himbaechel offers on this device, turns the same oscillator into the
@@ -828,6 +949,10 @@ From `tangnano20k.cst`, which both flows read (the clock constraint is in
 | `led_n[0]` … `led_n[5]` | `15` `16` `17` `18` `19` `20` | user LEDs, lit by driving the pin low |
 | `uart_rx` | `70` | serial output of the BL616 USB bridge (pull-up enabled) |
 | `uart_tx` | `69` | serial input of the BL616 USB bridge |
+| `sdspi_sclk_o` | `83` | microSD slot, the CLK of the card |
+| `sdspi_mosi_o` | `82` | microSD slot, the CMD of the card (pull-up enabled) |
+| `sdspi_miso_i` | `84` | microSD slot, the DAT0 of the card (pull-up enabled) |
+| `sdspi_cs_o` | `81` | microSD slot, the DAT3 of the card (pull-up enabled) |
 | `hdmi_clk_p`, `hdmi_clk_n` | `33` `34` | HDMI connector, TMDS clock |
 | `hdmi_d0_p`, `hdmi_d0_n` | `35` `36` | HDMI connector, TMDS data 0, blue and the syncs |
 | `hdmi_d1_p`, `hdmi_d1_n` | `37` `38` | HDMI connector, TMDS data 1, green |
@@ -838,11 +963,13 @@ Every pin is LVCMOS33 but the HDMI pairs, LVDS25 through `TLVDS_OBUF` buffers; t
 places each pair by its positive pin, `IO_LOC "hdmi_clk_p" 33,34;`, and the tools place
 the negative one with it. nextpnr-himbaechel finds the negative pin by the name of the
 positive one, its trailing `_p` replaced with `_n`, hence the scalar ports, where litex
-names bus bits. The pairs share their pins with the RGB LCD connector. The `.cst` also
-lists, commented out, the pins of the board's other features — the HDMI connector's
-CEC, hot-plug and DDC lines, the RGB LCD connector, the microSD slot, the SPI flash, the
-WS2812 LED, the audio amplifier and the J5/J6 header pins — each pin once, with the
-other functions sharing it named in its comment. On the board's silkscreen, the
+names bus bits. The pairs share their pins with the RGB LCD connector. The microSD slot
+is used in SPI mode, and its CMD, DAT0 and DAT3 are pulled up: the card drives DAT0
+only while selected. The `.cst` also lists, commented out, the pins of the board's
+other features — the HDMI connector's CEC, hot-plug and DDC lines, the RGB LCD
+connector, the DAT1 and DAT2 of the microSD slot, the SPI flash, the WS2812 LED, the
+audio amplifier and the J5/J6 header pins — each pin once, with the other functions
+sharing it named in its comment. On the board's silkscreen, the
 button on pin 88 is S1 and the one on pin 87 is S2, which some of Sipeed's own examples
 swap.
 
@@ -894,7 +1021,8 @@ Four things the makefile does beyond the defaults:
   elaboration consumed.
 - **Placement is retried.** nextpnr-himbaechel places with a random seed (`-r`) and
   fails when the SoC clock misses `FREQ` (54 MHz); the makefile then runs it again, up
-  to `RETRY_COUNT` (10) runs in all. `tangnano20k.pnr.log` keeps the last run.
+  to `RETRY_COUNT` (10) runs in all, and stops with no bitstream when every run fails:
+  run `make` again. `tangnano20k.pnr.log` keeps the last run.
 
 `make` leaves in `yosys/` the logs of synthesis and of placement
 (`tangnano20k.synth.log`, `tangnano20k.pnr.log`), the placed and routed netlist with
@@ -1124,6 +1252,47 @@ make updsram SRAM_INITFILE=../apps/sndtest/sndtest.32.hex
 are `#ifndef` options, given as `CFLAGS="-DSNDTEST_PERIOD_MS=100" make` in
 `apps/sndtest/`.
 
+### The SD card test
+
+`apps/sdcardtest/sdcardtest.c` benchmarks a microSD card through the driver
+`hwdrvsdspi.h` (in `ftpu/sw`), with `hwdrvchar.h` and `hwdrvirqctrl.h`, of which
+`apps/sdcardtest/` keeps copies: it is the
+[`sdcardtest`](../rv32-nexysa7100/apps/sdcardtest) of the Nexys A7-100T in SPI mode
+only. It reads the 32 MiB which follow the first 32 MiB of the card, 128 blocks per call
+of the driver, then reads each chunk again and writes it back with its own content,
+timing the reads, then the writes only, so that the card is left as it was, barring a
+power loss, or the card's removal, during the writes; untimed passes before and after
+compare the CRC32 of the blocks. It sleeps on the interrupt of the SD card, source 5,
+while it waits for the card. The driver switches a card which supports it to its high
+speed mode, then sets the highest `54 MHz / 2n` within the `TRAN_SPEED` of the card:
+13.5 Mbps at the default speed, 27 Mbps at high speed. The test prints the card found,
+its `TRAN_SPEED` and the bitrate set, a line per timed pass, the outcome of the
+comparison, and `----` once done, as here with a card which supports high speed:
+
+```text
+🚀 Starting SD-card test ...
+💾 SDHC/SDXC card | 🔌 SPI mode | 📦 31211520 blocks (14.9GB)
+⚡ TRAN_SPEED 0x5a @ 27000000 bps | 🛡️ CRC on | 🧹 pre-erase off
+📥 Read:  33554432 B (32.0MB) copied | ⏱️ 31.490849 s | 📊 1.0MB/s
+📤 Write: 33554432 B (32.0MB) copied | ⏱️ 20.332170 s | 📊 1.6MB/s
+🔍 Verify: 33554432 B (32.0MB) read back | 🔢 CRC32 0x3f30c490 | ✅ unchanged
+----
+```
+
+It is written into the bitstream as `apps/fbuftest` is, and takes a few minutes:
+
+```sh
+cd rv32-tangnano20k/yosys
+make updsram SRAM_INITFILE=../apps/sdcardtest/sdcardtest.32.hex
+```
+
+Its `SDCARDTEST_*` defines, described in the header of `sdcardtest.c`, are `#ifndef`
+options which set the region, the chunk size, the bitrate, polling, the CRC checks, the
+pre-erase of the writes and the comparison, given as
+`CFLAGS="-DSDCARDTEST_NBLK=1" make -B` in `apps/sdcardtest/`. It is built at `-Os`,
+where the other programs use `-O3`, at which it would not fit the 32 KB of the on-chip
+RAM.
+
 ---
 
 ## Files
@@ -1139,15 +1308,17 @@ are `#ifndef` options, given as `CFLAGS="-DSNDTEST_PERIOD_MS=100" make` in
 | `apps/ledbtn/` | The shipped program: source, a copy of the driver `hwdrvgpio.h`, makefile and committed build products, `ledbtn.32.hex` included |
 | `apps/fbuftest/` | The framebuffer test: source, copies of the drivers `hwdrvfbuf.h` and `hwdrvirqctrl.h`, makefile and committed build products |
 | `apps/sndtest/` | The sound test: source, copies of the drivers `hwdrvchar.h`, `hwdrvirqctrl.h` and `hwdrvfbuf.h`, makefile and committed build products |
+| `apps/sdcardtest/` | The SD card test: source, copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h`, makefile and committed build products |
 | `.README.md/block_diagram.svg` | The block diagram above |
 
 Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
-[`dev/`](../dev) (Wishbone peripherals — the GPIO, the framebuffer, the default device
-and the SDRAM controller included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM
-controller and is licensed GPL-2.0-or-later, and the `dvi_*` files of `dev/fbuf/` are
-parts of ultra-embedded's DVI transmitter and Mike Field's TMDS encoder, both
-MIT-licensed) and
-[`lib/`](../lib) (PLLs, reset, FIFOs, interconnect, arbiter). The open-source flow also
+[`dev/`](../dev) (Wishbone peripherals — the GPIO, the framebuffer, the SPI master, the
+default device and the SDRAM controller included; `dev/sdram_sdr.sv` is a port of
+ultra-embedded's SDRAM controller and is licensed GPL-2.0-or-later, and the `dvi_*`
+files of `dev/fbuf/` are parts of ultra-embedded's DVI transmitter and Mike Field's
+TMDS encoder, both MIT-licensed) and
+[`lib/`](../lib) (PLLs, reset, FIFOs, interconnect, arbiter, the SPI master's shift
+logic). The open-source flow also
 runs [`tools/gowinbram.py`](../tools/gowinbram.py), which writes a program into the
 block RAM of the placed and routed netlist, in place of the placeholder that synthesis
 reads.
@@ -1177,9 +1348,9 @@ reads.
   raise it without any instruction at that address ever executing (see
   [Interrupts](#delivery)).
 - **There is no D-cache.** Every load and store is a bus transaction, the stack is in
-  the SDRAM, and switching between devices re-walks the 9-entry address table —
+  the SDRAM, and switching between devices re-walks the 10-entry address table —
   1 cycle to reach the on-chip RAM and 2 the SDRAM, which the table lists first for
-  that reason, but up to 8 for a device register.
+  that reason, but up to 9 for a device register.
 - **The video takes over a third of the SDRAM.** An uncompressed frame reads 37% of the
   SDRAM's reads during the visible lines, which the CPU's accesses to the SDRAM wait
   for; while the framebuffer runs low, `urgent_o` holds them off altogether. A frame of
@@ -1210,6 +1381,10 @@ reads.
   run correctly here.
 - **Accesses to the UART data register block**: a read until a byte is available,
   a write until there is room in the 256-byte transmit buffer.
+- **So do accesses to the SD card's data register**, a read until a word is received, a
+  write until there is room in the transmit buffer, and its transactions must be closed:
+  one begun within 100 ms of another left open goes out as that one's data (see
+  [SD card](#sd-card-spi-mode--0x00000e00)).
 - **The makefiles' recipes run in bash**: both set `SHELL := /bin/bash`, which
   `yosys/makefile` needs for `&>`, `((…))` and `[[ … ]]`, whatever `/bin/sh` is.
 - The interconnect's own Wishbone arbiter is not instantiated here — with a single
