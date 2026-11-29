@@ -59,19 +59,22 @@ IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 //IO_LOC "ws2812" 79;
 //IO_PORT "ws2812" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 
-// microSD slot; the names in parentheses are those of the SPI mode.
-//IO_LOC "sd_clk" 83;
-//IO_PORT "sd_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
-//IO_LOC "sd_cmd" 82;
-//IO_PORT "sd_cmd" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // (mosi)
-//IO_LOC "sd_dat0" 84;
-//IO_PORT "sd_dat0" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // (miso)
+// microSD slot, used in SPI mode by the SPI master at 0xe00: the card's CMD is
+// mosi, its DAT0 miso and its DAT3 the chip select, each pulled up, as the card
+// drives DAT0 only while selected; DAT1 and DAT2 are unused. litex-boards calls
+// these spisdcard clk, mosi, miso and cs_n, and the slot in SD mode sdcard.
+IO_LOC "sdspi_sclk_o" 83;
+IO_PORT "sdspi_sclk_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // CLK
+IO_LOC "sdspi_mosi_o" 82;
+IO_PORT "sdspi_mosi_o" IO_TYPE=LVCMOS33 PULL_MODE=UP; // CMD
+IO_LOC "sdspi_miso_i" 84;
+IO_PORT "sdspi_miso_i" IO_TYPE=LVCMOS33 PULL_MODE=UP; // DAT0
 //IO_LOC "sd_dat1" 85;
 //IO_PORT "sd_dat1" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J6-4
 //IO_LOC "sd_dat2" 80;
 //IO_PORT "sd_dat2" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // J5-4
-//IO_LOC "sd_dat3" 81;
-//IO_PORT "sd_dat3" IO_TYPE=LVCMOS33 PULL_MODE=NONE; // (cs_n)
+IO_LOC "sdspi_cs_o" 81;
+IO_PORT "sdspi_cs_o" IO_TYPE=LVCMOS33 PULL_MODE=UP; // DAT3
 
 // SPI flash; litex lists it with the MSPI configuration pins made usable
 // as regular I/O, which gowin_pack --mspi_as_gpio does.
