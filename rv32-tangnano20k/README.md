@@ -41,10 +41,10 @@ targeting the Sipeed Tang Nano 20K.**
 `tangnano20k.sv` is the top level of a compact RV32 SoC: one `ftpu` hart with a private
 instruction cache and no data cache, a Wishbone peripheral interconnect, an interrupt
 controller, a UART console, a GPIO driving the six LEDs and another reading the two
-buttons, a framebuffer displaying 640x480 at 60 Hz on the HDMI connector, 32 KB of
-on-chip RAM, the 8 MB SDRAM that shares the FPGA's package, which the framebuffer reads
-its frames from, and a *default device* that acknowledges and reports every access to an
-address no other device maps.
+buttons, a framebuffer displaying 640x480 at 60 Hz on the HDMI connector and playing
+stereo sound through it, 32 KB of on-chip RAM, the 8 MB SDRAM that shares the FPGA's
+package, which the framebuffer reads its frames from, and a *default device* that
+acknowledges and reports every access to an address no other device maps.
 
 The program is baked into the initial contents of the on-chip RAM, so the SoC boots
 straight into application code at `0x1000` with no bootloader: at synthesis time via
@@ -63,7 +63,7 @@ yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
 ## Block diagram
 
 <p align="center">
-  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, fbuf, serial_uart, sram, the sdram's arbiter, dfltdev and two gpio slaves; the arbiter shares sdram_sdr between the bus and the reads of fbuf, which drives the HDMI pins from the clocks of a second PLL; dfltdev, serial_uart, the buttons' gpio and fbuf raise interrupt sources 0, 1, 2 and 3 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
+  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, fbuf, its sound, serial_uart, sram, the sdram's arbiter, dfltdev and two gpio slaves; the arbiter shares sdram_sdr between the bus and the reads of fbuf, which drives the HDMI pins from the clocks of a second PLL; dfltdev, serial_uart, the buttons' gpio, fbuf and its sound raise interrupt sources 0, 1, 2, 3 and 4 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
 </p>
 
 <div align="center">
@@ -89,9 +89,10 @@ yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
 | **Console** | UART, 115200 8N1 by default, 256 B RX + 256 B TX buffers, over USB through the on-board BL616 bridge |
 | **LEDs** | 6, the outputs 0 to 5 of the GPIO at `0xD80` |
 | **Buttons** | 2, S1 and S2, the inputs 0 and 1 of the GPIO at `0xD90`, on pins 88 and 87 — S1 is also the reset button |
-| **Video** | 640x480 at 60 Hz on the HDMI connector, as DVI, from two buffers at the end of the SDRAM, the framebuffer at `0xD00` |
+| **Video** | 640x480 at 60 Hz on the HDMI connector, as DVI, HDMI while sound is on, from two buffers at the end of the SDRAM, the framebuffer at `0xD00` |
+| **Sound** | Stereo LPCM, 16 bits per channel, at 32000, 44100 or 48000 samples per second, within HDMI, from a buffer of 1024 samples, at `0xD08` |
 | **Unmapped access** | Acknowledged by `dfltdev`: reads as `nop`, writes dropped, IRQ source 0 raised, address latched at `0xFFFFFFFC` |
-| **Interrupt sources** | 4 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2), the framebuffer (3) |
+| **Interrupt sources** | 5 — `dfltdev` (0), `serial_uart` (1), the buttons' GPIO (2), the framebuffer (3), its sound (4) |
 | **Reset vector** | `0x00001000` |
 | **Initial `sp`** | `0x005B1000` (below the framebuffer's buffers, at the end of the SDRAM) |
 | **Toolchain** | yosys · nextpnr-himbaechel · gowin_pack · Python 3 · openFPGALoader, or Gowin EDA · `riscv32-unknown-elf` GCC |
@@ -112,10 +113,11 @@ order is that of the decode walk, the memories first (see
 | 1 | SDRAM | `dev/sdram_sdr.sv` | `0x00009000` | `0x00808FFF` | 8 MB |
 | 2 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
 | 3 | Framebuffer | `dev/fbuf/fbuf_hdmi.sv` | `0x00000D00` | `0x00000D03` | 4 B (1 word) |
-| 4 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
-| 5 | GPIO, LEDs | `dev/gpio.sv` | `0x00000D80` | `0x00000D87` | 8 B (2 words) |
-| 6 | GPIO, buttons | `dev/gpio.sv` | `0x00000D90` | `0x00000D97` | 8 B (2 words) |
-| 7 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
+| 4 | Sound | `dev/fbuf/fbuf_hdmi.sv` | `0x00000D08` | `0x00000D0F` | 8 B (2 words) |
+| 5 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
+| 6 | GPIO, LEDs | `dev/gpio.sv` | `0x00000D80` | `0x00000D87` | 8 B (2 words) |
+| 7 | GPIO, buttons | `dev/gpio.sv` | `0x00000D90` | `0x00000D97` | 8 B (2 words) |
+| 8 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
 | ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) |
 
 ```
@@ -125,6 +127,11 @@ order is that of the decode walk, the memories first (see
             │   fbuf · framebuffer · 4 B         │
  0x00000D03 └────────────────────────────────────┘
  0x00000D04        · · · unmapped → dfltdev · · ·
+ 0x00000D07
+ 0x00000D08 ┌────────────────────────────────────┐
+            │   fbuf · sound · 8 B               │   0xD08 data · 0xD0C command
+ 0x00000D0F └────────────────────────────────────┘
+ 0x00000D10        · · · unmapped → dfltdev · · ·
  0x00000D7F
  0x00000D80 ┌────────────────────────────────────┐
             │   gpio · LEDs · 8 B                │   0xD80 data · 0xD84 command
@@ -171,7 +178,7 @@ address bus from that: only bits `[23:2]` of the byte address are carried, with
 bits `[31:24]` OR-reduced into a single extra "out of range" bit so
 **nothing aliases back into a real device** for any access at or above `0x1000000`.
 
-Slave 7 (`dev/dfltdev.sv`), the last of the eight, is the catch-all for every
+Slave 8 (`dev/dfltdev.sv`), the last of the nine, is the catch-all for every
 address the table does not claim. It never drives `bsy` and acknowledges every access
 on the following cycle, so **an unmapped access always completes**. A read returns
 the instruction `nop` (`0x00000013`) and a write is dropped. Both are faults: the
@@ -186,8 +193,8 @@ acknowledgements have drained — restarts at entry 0 and advances one entry per
 holding the bus busy, until it finds the range containing the address or exhausts the
 table (which selects the default device). Reaching entry *j* therefore costs at least
 *j* + 1 stalled cycles: **1 for the on-chip RAM, 2 for the SDRAM**, 3 for the interrupt
-controller, 4 for the framebuffer, 5 for the UART, 6 and 7 for the GPIOs and 8 for the
-default device.
+controller, 4 for the framebuffer, 5 for its sound, 6 for the UART, 7 and 8 for the GPIOs
+and 9 for the default device.
 Back-to-back accesses within one device cost nothing extra; alternating between two
 devices re-walks the table at every switch, hence the order of the table: with no
 D-cache, the program switches between the two memories far more often than it touches a
@@ -221,7 +228,8 @@ unmapped addresses each pay the full walk — the one exception being the word a
 ### Framebuffer — `0x00000D00`
 
 `dev/fbuf/fbuf_hdmi.sv` displays **640x480 at 60 Hz** on the HDMI connector, as DVI,
-which HDMI displays accept, from one of two buffers at the end of the SDRAM, which it
+which HDMI displays accept, or as HDMI while its sound is on (see
+[Sound](#sound--0x00000d08)), from one of two buffers at the end of the SDRAM, which it
 reads through the SDRAM's arbiter (see [SDRAM](#sdram--0x00009000)). A single 32-bit
 register takes its commands, as the interrupt controller's does: a **write** submits a
 command, a subsequent **read** retrieves its result.
@@ -341,6 +349,78 @@ per clock cycle (back to back) and at one every other, for 54 MHz:
 1280x720@60 needs more reads than the SDRAM takes, and its two buffers would leave less
 than 1 MiB of the 8 MB. 1920x1080@60 needs a serial clock above the 625 MHz that an `rPLL`
 generates, and buffers larger than the SDRAM.
+
+### Sound — `0x00000D08`
+
+`dev/fbuf/fbuf_hdmi.sv` also plays **stereo LPCM, 16 bits per channel**, at 32000, 44100
+or 48000 samples per second, from a buffer of 1024 samples, `dev/fbuf/fbuf_snd.sv`, which
+its transmitter sends within HDMI. Its two 32-bit words are laid out as the UART's:
+
+| Offset | Address | Register | Description |
+| :-: | :--- | :--- | :--- |
+| `+0x0` | `0x00000D08` | Data | Write queues one sample; read returns 0 |
+| `+0x4` | `0x00000D0C` | Command | Write submits a command, read retrieves the result |
+
+| Bits of a sample | Field |
+| :--- | :--- |
+| `[31:16]` | the right channel, two's complement |
+| `[15:0]` | the left channel, two's complement |
+
+| `cmd` | Name | Purpose |
+| :-: | :--- | :--- |
+| `0b00` | `CMDDEVRDY` | Make the device accept a new command; clears `resp` |
+| `0b01` | `CMDGETBUFFERUSAGE` | `arg = 1` → the bytes buffered, 4 per sample, at most 4096; `arg = 2` → the samples sent since the last video reset; `arg = 3` → those of them sent silent, the buffer being empty; any other → 0 |
+| `0b10` | `CMDSETINTERRUPT` | `arg = 0` disables; non-zero enables and sets the threshold of bytes free. Returns the buffer size, 4096 |
+| `0b11` | `CMDSETSPEED` | `arg = 25200000 / rate` selects a rate, below; any other value turns sound off. Returns 25200000 |
+
+| Rate | `arg` | Buffer | N | CTS |
+| :--- | :-: | :-: | :-: | :-: |
+| 48000 | 525 | 21.3 ms | 6144 | 25200 |
+| 44100 | 571 | 23.2 ms | 6272 | 28000 |
+| 32000 | 787 | 32.0 ms | 4096 | 25200 |
+
+The commands are the UART's, hence `hwdrvchar.h` (in `ftpu/sw`) drives the device as it
+is, `HWDRVCHAR_DATATYPE` being `uint32_t`: `hwdrvchar_init()` waits for the buffer to
+empty, turns sound off, then on at the rate given, and reads the size of the buffer;
+`hwdrvchar_writable()` returns the bytes free, which `hwdrvchar_write()` writes a sample
+a word; `hwdrvchar_interrupt()` sets the threshold. Given the rate 1, `hwdrvchar_init()`
+turns sound off, since no rate's `arg` is 25200000.
+
+**The stream.** While sound is on, the device takes a sample from the buffer at every
+period of the rate, or a silent one, null, when the buffer is empty, which
+`CMDGETBUFFERUSAGE` 3 counts: K samples, N / 128 (48, 49 or 32), every CTS cycles of the
+pixel clock, which is exactly the rate that the display regenerates from the N and CTS
+that the device sends it, and the nominal one, 25.2 MHz being a multiple of 9000.
+A `CMDSETSPEED` empties the buffer, discarding the samples it holds, and restarts the
+stream within about 2 µs, during which the buffer reports itself full; the PLL of the
+pixel clock losing its lock empties it likewise, the counts of samples restarting from
+0, the buffer reporting itself empty until the lock comes back.
+
+**Writes.** A sample written while sound is off, or while the last command is not
+`CMDDEVRDY`, is dropped, as is one written during the 2 µs above; a sample written to a
+full buffer is held until a line of the frame takes samples from it, less than 63.5 µs,
+two lines. A writer that keeps within the bytes free which `hwdrvchar_writable()`
+returns, as `hwdrvchar_write()` does, is never held. A write costs the walk to entry 4 of
+the interconnect (see [How the decode works](#how-the-decode-works)): 5 stalled cycles
+after an access to the SDRAM, 0.44% of the cycles at 48000 samples per second.
+
+**Interrupt.** Source 4 is raised while the bytes free in the buffer reach the
+threshold, once `CMDSETINTERRUPT` enabled it, only while the last command is
+`CMDDEVRDY`, and is disabled again when acknowledged: a thread refilling the buffer from
+it enables it before each wait, from the thread, the handler only waking the thread, as
+`apps/sndtest` does it.
+
+**HDMI.** At reset the transmitter sends DVI, as without sound. From the first line
+which sees sound on, it sends HDMI: in the horizontal blanking of every line, after a
+control period of 12 characters, whose last 8 are its preamble, a data island of two
+packets of 32 characters between two guard bands of 2, which ends 80 characters into the
+160 of the blanking; the 10 characters before the visible pixels are the preamble and the
+guard band of the video. The first packet carries the samples due, 1 or 2, a line taking
+31.7 µs; the second an Audio Clock Regeneration packet, every millisecond, an AVI and an
+Audio InfoFrame, from each frame start, or nothing. The AVI InfoFrame declares RGB of
+full range, 4:3, and the VIC of 640x480, 1. Two consecutive lines which see sound off
+bring DVI back, hence a rate change through `hwdrvchar_init()` keeps HDMI. A display can
+blank for a moment as the transmitter switches between DVI and HDMI.
 
 ### GPIOs — `0x00000D80`, `0x00000D90`
 
@@ -560,7 +640,7 @@ Two details worth knowing:
 
 ## Interrupts
 
-The SoC instantiates `IRQSRCCOUNT = 4` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
+The SoC instantiates `IRQSRCCOUNT = 5` sources and `IRQDSTCOUNT = CPU_COUNT = 1`
 destination.
 
 ### Sources
@@ -571,6 +651,7 @@ destination.
 | 1 | `serial_uart` | `IRQ_SERIAL` | RX buffer usage reaches the threshold set by `CMDSETINTERRUPT` |
 | 2 | `gpio_btns` | `IRQ_GP1IO` | A change of either button, S1 or S2 |
 | 3 | `fbuf` | `IRQ_FBUF` | A frame start, once enabled by `CMDSETINTERRUPT` |
+| 4 | `fbuf`, its sound | `IRQ_SND` | The bytes free in the sound buffer reach the threshold set by `CMDSETINTERRUPT` |
 
 Source 0 is reserved for the default device by convention on every top in the
 repository, including `rv32-sim/` where it never fires. Neither the LEDs' GPIO nor the
@@ -609,10 +690,11 @@ Three behaviours worth coding around:
 - **Acknowledge promptly.** `irqctrl` dispatches source interrupts one at a time for
   all destinations; until the current one is acknowledged with `CMDACKIRQ` it cannot
   dispatch another. Interrupts raised with `CMDINTDST` are held per destination instead.
-- **The UART and framebuffer interrupts disarm themselves.** They are disabled at
-  reset (so no spurious interrupt can fire immediately after release) and disabled
-  again each time a raised interrupt is acknowledged, so they must be re-enabled: the
-  UART's from its handler, the framebuffer's before each frame start to wait for.
+- **The UART, framebuffer and sound interrupts disarm themselves.** They are
+  disabled at reset (so no spurious interrupt can fire immediately after release) and
+  disabled again each time a raised interrupt is acknowledged, so they must be
+  re-enabled: the UART's from its handler, the framebuffer's before each frame start to
+  wait for, the sound's before each refill to wait for.
 - **The fault interrupt is imprecise.** It arrives as an ordinary external
   interrupt, several instructions after the access that caused it, and that access
   has already completed — a load has consumed the word `0x00000013`, a store has
@@ -673,10 +755,12 @@ the I/O logic.
 nextpnr-himbaechel offers on this device, turns the same oscillator into the
 framebuffer's serial clock, 126 MHz (27 / 3 × 14, the VCO at 1008 MHz), and its `CLKDIV`
 into the pixel clock, a fifth of it, 25.2 MHz, which the `OSER10` serializers require to
-derive from their serial clock. The framebuffer holds its pixel clock domain, and its
-reading of frames, in reset until that `rPLL` locks. Every path between the two domains
-crosses a synchronizer or `lib/fifo_fwft_async.sv`; `tangnano20k.sdc` carries, commented
-out, a `set_clock_groups` template declaring them asynchronous for Gowin EDA.
+derive from their serial clock. The framebuffer holds its pixel clock domain, its
+reading of frames and its sound in reset until that `rPLL` locks; the pixel clock paces
+the samples of the sound, as the display regenerates their clock from it. Every path
+between the two domains crosses a synchronizer, `lib/fifo_fwft_async.sv` or, for the
+samples, `lib/fifo_async.sv`; `tangnano20k.sdc` carries, commented out, a
+`set_clock_groups` template declaring them asynchronous for Gowin EDA.
 
 `USEMEMCLKDOM` evaluates to 1 here (it is `!DCACHESZ || CPU_COUNT > 1`, and there is no
 D-cache), so `cpu/ccx.sv` does instantiate `lib/wb_cdc.sv` between the core and the
@@ -722,7 +806,7 @@ S1 is also a user button. `rstctrl` passes the raw button level out on `pt_o`
 at `0xD90` reads as `1` while the button is held. A short press is therefore seen by
 software but ignored by the reset logic; a press held for four seconds is seen by both
 and restarts the SoC. The GPIO outputs are reset, so the LEDs go dark, and so is the
-framebuffer, which turns video off, while the SDRAM keeps its contents, the
+framebuffer, which turns video and sound off, while the SDRAM keeps its contents, the
 framebuffer's buffers included, through the controller's re-initialisation, so the
 program restarts with its initialised data restored, thanks to `crt0`'s warm-boot
 handling. The cycle
@@ -1011,6 +1095,35 @@ make updsram SRAM_INITFILE=../apps/fbuftest/fbuftest.32.hex
 (null: forever) are `#ifndef` options, given as `CFLAGS="-DFBUFTEST_PERIOD_MS=100" make`
 in `apps/fbuftest/`.
 
+### The sound test
+
+`apps/sndtest/sndtest.c` exercises the sound on an HDMI display, through the driver
+`hwdrvchar.h` (in `ftpu/sw`), with `hwdrvirqctrl.h` and `hwdrvfbuf.h`, of which
+`apps/sndtest/` keeps copies, the framebuffer showing eight uncompressed color bars. At
+each of the rates 48000, 44100 and 32000, it plays a tone of 440 Hz on the left channel
+for 2 s, the buffer refilled from its interrupt, source 4, at half of it free, then a
+tone of 660 Hz on the right channel for 2 s, the buffer refilled polling its usage while
+the CPU keeps writing 256 KB of the SDRAM with `memset()`, 16 KB at a time. A line per
+tone reports the samples sent, which must be those which the rate gives within 16, the
+samples sent silent, which must be none, and the underruns of the framebuffer; the sound
+is then turned off, the samples written getting dropped, and holding S1 for four
+seconds, which resets the SoC, plays the test again:
+
+```text
+sndtest: 48000 left 440Hz: 96006 samples in 2000 ms, 96005 expected, 0 silent, ok, 187 interrupts for 187 waits, 0 underruns
+```
+
+It is written into the bitstream as `apps/fbuftest` is:
+
+```sh
+cd rv32-tangnano20k/yosys
+make updsram SRAM_INITFILE=../apps/sndtest/sndtest.32.hex
+```
+
+`SNDTEST_PERIOD_MS`, `SNDTEST_TOLERANCE`, `SNDTEST_STRESSSZ` and `SNDTEST_STRESSCHUNK`
+are `#ifndef` options, given as `CFLAGS="-DSNDTEST_PERIOD_MS=100" make` in
+`apps/sndtest/`.
+
 ---
 
 ## Files
@@ -1025,13 +1138,15 @@ in `apps/fbuftest/`.
 | `gowin/impl/project_process_config.json` | Gowin EDA settings: top module, language, include paths, pin and bitstream options |
 | `apps/ledbtn/` | The shipped program: source, a copy of the driver `hwdrvgpio.h`, makefile and committed build products, `ledbtn.32.hex` included |
 | `apps/fbuftest/` | The framebuffer test: source, copies of the drivers `hwdrvfbuf.h` and `hwdrvirqctrl.h`, makefile and committed build products |
+| `apps/sndtest/` | The sound test: source, copies of the drivers `hwdrvchar.h`, `hwdrvirqctrl.h` and `hwdrvfbuf.h`, makefile and committed build products |
 | `.README.md/block_diagram.svg` | The block diagram above |
 
 Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
 [`dev/`](../dev) (Wishbone peripherals — the GPIO, the framebuffer, the default device
 and the SDRAM controller included; `dev/sdram_sdr.sv` is a port of ultra-embedded's SDRAM
 controller and is licensed GPL-2.0-or-later, and the `dvi_*` files of `dev/fbuf/` are
-ultra-embedded's DVI transmitter and Mike Field's TMDS encoder, both MIT-licensed) and
+parts of ultra-embedded's DVI transmitter and Mike Field's TMDS encoder, both
+MIT-licensed) and
 [`lib/`](../lib) (PLLs, reset, FIFOs, interconnect, arbiter). The open-source flow also
 runs [`tools/gowinbram.py`](../tools/gowinbram.py), which writes a program into the
 block RAM of the placed and routed netlist, in place of the placeholder that synthesis
@@ -1062,9 +1177,9 @@ reads.
   raise it without any instruction at that address ever executing (see
   [Interrupts](#delivery)).
 - **There is no D-cache.** Every load and store is a bus transaction, the stack is in
-  the SDRAM, and switching between devices re-walks the 8-entry address table —
+  the SDRAM, and switching between devices re-walks the 9-entry address table —
   1 cycle to reach the on-chip RAM and 2 the SDRAM, which the table lists first for
-  that reason, but up to 7 for a device register.
+  that reason, but up to 8 for a device register.
 - **The video takes over a third of the SDRAM.** An uncompressed frame reads 37% of the
   SDRAM's reads during the visible lines, which the CPU's accesses to the SDRAM wait
   for; while the framebuffer runs low, `urgent_o` holds them off altogether. A frame of
@@ -1072,6 +1187,9 @@ reads.
 - **Video is off at reset**, and a `CMDSETBUF` takes effect at the next frame start:
   the buffer it selects is displayed from that frame start on, and the one displayed
   before is free once it has gone by, which the framebuffer's interrupt tells.
+- **Sound switches the output to HDMI**, and turning it off switches it back to DVI,
+  two lines later: a display can blank for a moment at either switch, but not at a
+  change of rate, which `hwdrvchar_init()` makes without going through DVI.
 - **Instruction fetches are cached from anywhere**, device registers and unmapped
   space included, and only `fence.i` invalidates the I-cache — issue one after writing
   code. It walks all 2048 lines, about 38 µs at 54 MHz.
