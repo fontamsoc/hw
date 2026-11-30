@@ -336,9 +336,9 @@ localparam CLOG2SUBCNT   = clog2(SUBCNT);
 localparam INFLIGHTMAX = 8;
 
 // Requests stop once the buffered memory words and those in flight
-// would fill the buffer, and resume once BUFRESUME of them remain,
-// grouping requests in bursts.
-localparam BUFRESUME = (BUFSZ - (BUFSZ/32));
+// would fill the buffer, and resume once (BUFSZ/32) of them are missing,
+// ie: (1 << CLOG2BUFBURST), which groups requests in bursts.
+localparam CLOG2BUFBURST = (CLOG2BUFSZ - 5);
 
 `ifdef SIMULATION_MONITOR
 initial begin
@@ -547,6 +547,8 @@ end
 // Memory word address of the first buffer, and size of a buffer.
 localparam [XAW -1 : 0] DMABASE  = ((FBADDR - M_ADDR_OFFSET) >> CLOG2XWORDBITSZBY8);
 localparam [XAW -1 : 0] DMABUFSZ = FRMWORDS;
+// Size of a buffer, as the count of the memory words left to request.
+localparam [(CLOG2FRMWORDS +1) -1 : 0] DMAWORDS = FRMWORDS;
 
 // Buffer selected by CMDSETBUF, which the frame start takes on.
 reg              setbuf_on;
@@ -585,7 +587,7 @@ wire [(CLOG2BUFSZ +1) -1 : 0] pxq_usage;
 reg                        dma_on;     // The frame being read is shown.
 reg                        dma_done;   // Its pixels are complete.
 reg [XAW -1 : 0]           dma_addr;   // Next memory word to request.
-reg [(CLOG2FRMWORDS +1) -1 : 0] dma_words; // Memory words requested.
+reg [(CLOG2FRMWORDS +1) -1 : 0] dma_left;  // Memory words left to request.
 reg [(CLOG2PXCNT +1) -1 : 0] dma_pxcnt;    // Pixels of the memory words kept.
 reg [4 -1 : 0]             dma_inflight;   // Requests not yet acknowledged.
 reg [4 -1 : 0]             dma_drop;       // Acknowledgements to discard.
@@ -622,26 +624,56 @@ always_comb begin
 	end
 end
 
-wire [4 -1 : 0] dma_inflight_nxt = (dma_inflight + dma_acc - m_wb_ack_i);
 wire [(CLOG2PXCNT +1) -1 : 0] dma_pxcnt_nxt = (dma_pxcnt + ack_pxcnt);
 wire dma_complete = (dma_keep && dma_pxcnt_nxt >= PXCNT);
 
-// Memory words buffered or in flight, the one being accepted included.
-wire [(CLOG2BUFSZ +2) -1 : 0] dma_occ = (pxq_usage + dma_inflight + dma_acc);
-
-wire dma_fill_nxt = (fs || (dma_occ <= BUFRESUME)) ? 1'b1 :
-                    (dma_occ >= (BUFSZ - 1))       ? 1'b0 : dma_fill;
-
 wire dma_on_nxt   = (fs ? setbuf_on : dma_on);
 wire dma_done_nxt = (fs ? 1'b0 : (dma_done || dma_complete));
-wire [(CLOG2FRMWORDS +1) -1 : 0] dma_words_nxt = (fs ? 0 : (dma_words + dma_acc));
+
+// "m_wb_bsy_i" can settle late in the clockcycle, and dma_acc with it: the
+// state of the requests which follows is computed for both of its values,
+// _nxt0 with no request accepted and _nxt1 with one accepted, between which
+// dma_acc only selects.
+
+wire [4 -1 : 0] dma_inflight_nxt0 = (dma_inflight - m_wb_ack_i);
+wire [4 -1 : 0] dma_inflight_nxt1 = (dma_inflight + 1'b1 - m_wb_ack_i);
+wire [4 -1 : 0] dma_inflight_nxt  = (dma_acc ? dma_inflight_nxt1 : dma_inflight_nxt0);
+
+// Memory words buffered or in flight, the one being accepted excluded,
+// and its comparisons with (BUFSZ - (BUFSZ/32)), (BUFSZ-1) and (BUFSZ-2):
+// each of these being a run of ones from the msb of a count below BUFSZ,
+// the comparisons are reductions, without a carry chain.
+wire [(CLOG2BUFSZ +2) -1 : 0] dma_occ = (pxq_usage + dma_inflight);
+wire dma_occ_gebufsz   = (|dma_occ[(CLOG2BUFSZ +1) : CLOG2BUFSZ]);
+wire dma_occ_msbones   = (&dma_occ[(CLOG2BUFSZ -1) : CLOG2BUFBURST]);
+wire dma_occ_geresume  = (dma_occ_gebufsz || dma_occ_msbones);
+wire dma_occ_eqresume  = (!dma_occ_gebufsz && dma_occ_msbones && !(|dma_occ[CLOG2BUFBURST -1 : 0]));
+wire dma_occ_gebufszm1 = (dma_occ_gebufsz || (&dma_occ[(CLOG2BUFSZ -1) : 0]));
+wire dma_occ_gebufszm2 = (dma_occ_gebufsz || (&dma_occ[(CLOG2BUFSZ -1) : 1]));
+
+// Requests resume while at most (BUFSZ - (BUFSZ/32)) memory words are
+// buffered or in flight, and stop from (BUFSZ-1) of them, the one being
+// accepted included.
+wire dma_fill_nxt0 = (fs || !dma_occ_geresume || dma_occ_eqresume) ? 1'b1 :
+                     dma_occ_gebufszm1                             ? 1'b0 : dma_fill;
+wire dma_fill_nxt1 = (fs || !dma_occ_geresume)                     ? 1'b1 :
+                     dma_occ_gebufszm2                             ? 1'b0 : dma_fill;
+
+// Whether memory words of the buffer remain to request.
+wire dma_left_gt1  = (|dma_left[CLOG2FRMWORDS : 1]);
+wire dma_more_nxt0 = (fs || dma_left_gt1 || dma_left[0]);
+wire dma_more_nxt1 = (fs || dma_left_gt1);
+
+wire dma_run_nxt  = (dma_on_nxt && !dma_done_nxt);
+wire dma_stb_nxt0 = (dma_run_nxt && dma_more_nxt0 && dma_inflight_nxt0 < INFLIGHTMAX && dma_fill_nxt0);
+wire dma_stb_nxt1 = (dma_run_nxt && dma_more_nxt1 && dma_inflight_nxt1 < INFLIGHTMAX && dma_fill_nxt1);
 
 always_ff @(posedge clk_i) begin
 	if (vid_rst) begin
 		dma_on <= 1'b0;
 		dma_done <= 1'b0;
 		dma_addr <= DMABASE;
-		dma_words <= 0;
+		dma_left <= DMAWORDS;
 		dma_pxcnt <= 0;
 		dma_inflight <= 0;
 		dma_drop <= 0;
@@ -651,20 +683,21 @@ always_ff @(posedge clk_i) begin
 	end else begin
 		dma_on <= dma_on_nxt;
 		dma_done <= dma_done_nxt;
-		dma_words <= dma_words_nxt;
 		dma_inflight <= dma_inflight_nxt;
-		dma_fill <= dma_fill_nxt;
-		dma_stb <= (dma_on_nxt && !dma_done_nxt && dma_words_nxt < FRMWORDS &&
-			dma_inflight_nxt < INFLIGHTMAX && dma_fill_nxt);
+		dma_fill <= (dma_acc ? dma_fill_nxt1 : dma_fill_nxt0);
+		dma_stb <= (dma_acc ? dma_stb_nxt1 : dma_stb_nxt0);
 		if (fs) begin
 			dma_addr <= setbuf_addr;
+			dma_left <= DMAWORDS;
 			dma_pxcnt <= 0;
 			dma_sum <= 0;
 			// Every request in flight belongs to the previous frame.
 			dma_drop <= dma_inflight_nxt;
 		end else begin
-			if (dma_acc)
+			if (dma_acc) begin
 				dma_addr <= dma_addr + 1'b1;
+				dma_left <= dma_left - 1'b1;
+			end
 			if (dma_keep) begin
 				dma_pxcnt <= dma_pxcnt_nxt;
 				dma_sum <= dma_sum + ack_sum;
@@ -890,6 +923,10 @@ always_ff @(posedge clk_i) begin
 		end
 		if (dma_inflight > INFLIGHTMAX || dma_drop > dma_inflight) begin
 			$display("%m: error: %0d requests in flight, %0d to discard", dma_inflight, dma_drop);
+			$fflush();
+		end
+		if (dma_acc && dma_left == 0) begin
+			$display("%m: error: memory word requested past the buffer");
 			$fflush();
 		end
 	end
