@@ -109,6 +109,7 @@ module fbuf_hdmi (
 	,irq_rdy_i
 
 	,urgent_o
+	,yield_i
 
 	,s_wb_snd_stb_i
 	,s_wb_snd_we_i
@@ -177,6 +178,7 @@ output wire irq_stb_o;
 input  wire irq_rdy_i;
 
 output wire urgent_o;
+input  wire yield_i;
 
 input  wire                        s_wb_snd_stb_i;
 input  wire                        s_wb_snd_we_i;
@@ -259,6 +261,7 @@ fbuf #(
 	,.irq_rdy_i (irq_rdy_i)
 
 	,.urgent_o (urgent_o)
+	,.yield_i  (yield_i)
 
 	,.vid_rst_o (vid_rst_w)
 
