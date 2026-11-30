@@ -189,6 +189,13 @@
 // 	reads be held off; it is set when fewer than (BUFSZ/8) memory words
 // 	are buffered, and cleared from (3*BUFSZ/8) of them.
 //
+// yield_i
+// 	High while another master requests the memory which the device reads;
+// 	the device then holds its own requests off from the next clockcycle,
+// 	as long as at least (BUFSZ/2) memory words are buffered for the frame
+// 	being read, and requests as it otherwise does below that, or once the
+// 	signal is low again. It must be held low when unused.
+//
 // vid_rst_o
 // 	Reset of the video, in the clock domain of "clk_i": high while the
 // 	reading of frames and the clock domain of "clk_px_i" are held in
@@ -245,6 +252,7 @@ module fbuf (
 	,irq_rdy_i
 
 	,urgent_o
+	,yield_i
 
 	,vid_rst_o
 
@@ -307,6 +315,7 @@ output wire irq_stb_o;
 input  wire irq_rdy_i;
 
 output reg urgent_o;
+input wire yield_i;
 
 output wire vid_rst_o;
 
@@ -593,9 +602,10 @@ reg [4 -1 : 0]             dma_inflight;   // Requests not yet acknowledged.
 reg [4 -1 : 0]             dma_drop;       // Acknowledgements to discard.
 reg                        dma_fill;       // Requests not held off.
 reg                        dma_stb;
+reg                        dma_yield_r;    // Requests held off, the device yielding.
 reg [32 -1 : 0]            dma_sum;        // Sum of the pixel words kept.
 
-assign m_wb_stb_o  = dma_stb;
+assign m_wb_stb_o  = (dma_stb && !dma_yield_r);
 assign m_wb_we_o   = 1'b0;
 assign m_wb_addr_o = dma_addr;
 assign m_wb_sel_o  = {(XWORDBITSZ/8){1'b1}};
@@ -664,6 +674,13 @@ wire dma_left_gt1  = (|dma_left[CLOG2FRMWORDS : 1]);
 wire dma_more_nxt0 = (fs || dma_left_gt1 || dma_left[0]);
 wire dma_more_nxt1 = (fs || dma_left_gt1);
 
+// The device yields the memory to its other master while at least half of
+// the buffer is full; not at a frame start, the memory words buffered then
+// being those of the frame which ended. "yield_i" can settle late in the
+// clockcycle too: it only goes into dma_yield_r, which holds the requests
+// of the device off from the next clockcycle.
+wire dma_yield = (yield_i && !fs && (|pxq_usage[CLOG2BUFSZ : (CLOG2BUFSZ -1)]));
+
 wire dma_run_nxt  = (dma_on_nxt && !dma_done_nxt);
 wire dma_stb_nxt0 = (dma_run_nxt && dma_more_nxt0 && dma_inflight_nxt0 < INFLIGHTMAX && dma_fill_nxt0);
 wire dma_stb_nxt1 = (dma_run_nxt && dma_more_nxt1 && dma_inflight_nxt1 < INFLIGHTMAX && dma_fill_nxt1);
@@ -679,6 +696,7 @@ always_ff @(posedge clk_i) begin
 		dma_drop <= 0;
 		dma_fill <= 1'b1;
 		dma_stb <= 1'b0;
+		dma_yield_r <= 1'b0;
 		dma_sum <= 0;
 	end else begin
 		dma_on <= dma_on_nxt;
@@ -686,6 +704,7 @@ always_ff @(posedge clk_i) begin
 		dma_inflight <= dma_inflight_nxt;
 		dma_fill <= (dma_acc ? dma_fill_nxt1 : dma_fill_nxt0);
 		dma_stb <= (dma_acc ? dma_stb_nxt1 : dma_stb_nxt0);
+		dma_yield_r <= dma_yield;
 		if (fs) begin
 			dma_addr <= setbuf_addr;
 			dma_left <= DMAWORDS;
