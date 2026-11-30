@@ -501,6 +501,7 @@ fbuf_hdmi #(
 	,.irq_rdy_i (irq_src_rdy_w[IRQ_FBUF])
 
 	,.urgent_o (fbuf_urgent_w)
+	,.yield_i  (s_wbpi_stb_w[S_WBPI_SDRAM])
 
 	,.s_wb_snd_stb_i  (s_wbpi_stb_w[S_WBPI_SND])
 	,.s_wb_snd_we_i   (s_wbpi_we_w[S_WBPI_SND])
@@ -568,10 +569,11 @@ sram #(
 
 // The sdram is shared by the cpu, through the peripheral interconnect, and
 // by the framebuffer, which reads its buffers from it. While the framebuffer
-// runs low on pixel data, its urgent_o holds the cpu off. The bus lock is not
-// passed on: the framebuffer only reads, hence cannot break the atomicity of
-// the accesses of the cpu, while a lock held would stop the arbiter from
-// rotating, starving the framebuffer.
+// runs low on pixel data, its urgent_o holds the cpu off; while at least half
+// of its buffer is full, it yields to the requests of the cpu instead, which
+// its yield_i takes. The bus lock is not passed on: the framebuffer only
+// reads, hence cannot break the atomicity of the accesses of the cpu, while
+// a lock held would stop the arbiter from rotating, starving the framebuffer.
 localparam M_SDRAM_CPU  = 0;
 localparam M_SDRAM_FBUF = (M_SDRAM_CPU + 1);
 

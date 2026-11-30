@@ -336,13 +336,18 @@ frame takes 18.43 M reads per second, 20.16 M during the visible lines: 37% of t
 reads per second which the SDRAM takes back to back. Words that come too late leave the
 rest of their frame black, which counts as an underrun (`CMDGETINFO` 7), and the next
 frame starts clean. While the buffer holds fewer than 256 words, the device's
-`urgent_o` holds the CPU's SDRAM requests off, until it holds 768 again.
+`urgent_o` holds the CPU's SDRAM requests off, until it holds 768 again. While it holds
+at least 1024, the device stops requesting for as long as the CPU requests the SDRAM,
+which its `yield_i` takes: the CPU then gets the SDRAM within a few cycles, rather than
+after the 32 for which the arbiter lets the device keep it.
 
 In the full-SoC simulation, `apps/fbuftest` looped on 64 KB `memset()` calls 14 times in
 a period with its uncompressed buffer displayed, against 16 with its buffer of runs,
 without an underrun, `urgent_o` never rising. With the SDRAM taking a read every other
 clock cycle only, `urgent_o` kept those frames whole by halving the loops, to 7, and
-without it most of them underran.
+without it most of them underran. The first of `memtest`'s two tests took 123.8 M clock
+cycles with an uncompressed buffer displayed, against 113.1 M with video off, and
+145.4 M were the device not yielding.
 
 **Other timings.** `dev/fbuf/fbuf.sv` also has the timings below, which this board does
 not build. Their shares are of the SDRAM's reads during the visible lines, at one read
@@ -705,12 +710,14 @@ the program 5.66 MB of the SDRAM; nothing but the framebuffer's buffers lies abo
 The SDRAM has two masters: the CPU, through the peripheral interconnect, and the
 framebuffer, which reads its frames from it. A `lib/wb_arbiter.sv` in front of
 `dev/sdram_sdr.sv` shares it between them: the grant rotates whenever its holder stops
-requesting, or after 32 cycles while the other one waits. The bus lock that the CPU's
-atomics carry is not passed on: the framebuffer only reads, hence cannot break their
-atomicity, while a lock held would stop the rotation, starving the framebuffer. While
-the framebuffer runs low on pixel data, its `urgent_o` hides the CPU's requests from
-the arbiter and holds the CPU busy, until the framebuffer's buffer has refilled (see
-[Framebuffer](#framebuffer--0x00000d00)).
+requesting, or after 32 cycles while the other one waits. While at least half of its
+buffer is full, the framebuffer stops requesting when the CPU requests, so that the
+grant rotates to the CPU within a few cycles rather than after those 32. The bus lock
+that the CPU's atomics carry is not passed on: the framebuffer only reads, hence cannot
+break their atomicity, while a lock held would stop the rotation, starving the
+framebuffer. While the framebuffer runs low on pixel data, its `urgent_o` hides the
+CPU's requests from the arbiter and holds the CPU busy, until the framebuffer's buffer
+has refilled (see [Framebuffer](#framebuffer--0x00000d00)).
 The initialisation sequence only loads the mode register, precharges and refreshes the
 array, so SDRAM contents ordinarily survive a reset by the button — which the warm-boot
 restore of `.data` in `crt0` counts on.
@@ -1353,8 +1360,9 @@ reads.
   that reason, but up to 9 for a device register.
 - **The video takes over a third of the SDRAM.** An uncompressed frame reads 37% of the
   SDRAM's reads during the visible lines, which the CPU's accesses to the SDRAM wait
-  for; while the framebuffer runs low, `urgent_o` holds them off altogether. A frame of
-  runs reads far less: compressed buffers cost the CPU less.
+  for, a few cycles each while the framebuffer yields to them, at least half of its
+  buffer being full; while the framebuffer runs low, `urgent_o` holds them off
+  altogether. A frame of runs reads far less: compressed buffers cost the CPU less.
 - **Video is off at reset**, and a `CMDSETBUF` takes effect at the next frame start:
   the buffer it selects is displayed from that frame start on, and the one displayed
   before is free once it has gone by, which the framebuffer's interrupt tells.
