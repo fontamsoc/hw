@@ -138,11 +138,9 @@ output wire sdspi_cs_o;
 // LED signals.
 output wire [6 -1 : 0] led_n;
 
-// WS2812 RGB LED signal: its serial data input, held low rather than left
-// undriven as an unused pin, such that the LED receives no data, keeping the
-// colour that it last latched.
-output wire ws2812;
-assign ws2812 = 1'b0;
+// WS2812 RGB LED signal: its serial data input, through which the frames of
+// zero bits further below keep the LED dark.
+output reg ws2812 = 1'b0;
 
 // Button signals, besides rst_i.
 input wire btn1;
@@ -206,6 +204,21 @@ rstctrl #(
 	,.pt_o  (btn_w)
 	,.rqst_i (irqctrl_rst_rqst_w)
 );
+
+// The WS2812 RGB LED keeps the last colour that it latched for as long as it
+// is powered, whichever bitstream sent it; to keep it dark, its data input
+// gets a frame of 32 zero bits in the last 2048 cycles of every 2**20 of the
+// 54MHz clock, ie: every 19.4ms, and is low otherwise, which the LED, beyond
+// 280us, takes as the end of a frame, latching the first 24 bits as its
+// colour. Each bit lasts 64 cycles, 1.19us, high for the first 16, 0.30us,
+// which reads as a zero. The counter runs from the configuration of the FPGA,
+// regardless of the reset of the soc, such that the LED gets dark within 20ms
+// whatever colour an earlier bitstream left it with.
+reg [20 -1 : 0] ws2812_cntr = 0;
+always_ff @(posedge clk54mhz_w) begin
+	ws2812_cntr <= (ws2812_cntr + 1'b1);
+	ws2812 <= ((&ws2812_cntr[20 -1 : 11]) && !ws2812_cntr[5:4]);
+end
 
 localparam CPU_COUNT = `CPU_COUNT;
 
