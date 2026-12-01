@@ -83,6 +83,9 @@ module tangnano20k (
 	// LED signals.
 	,led_n
 
+	// WS2812 RGB LED signal.
+	,ws2812
+
 	// Button signals, besides rst_i.
 	,btn1
 
@@ -134,6 +137,12 @@ output wire sdspi_cs_o;
 
 // LED signals.
 output wire [6 -1 : 0] led_n;
+
+// WS2812 RGB LED signal: its serial data input, held low rather than left
+// undriven as an unused pin, such that the LED receives no data, keeping the
+// colour that it last latched.
+output wire ws2812;
+assign ws2812 = 1'b0;
 
 // Button signals, besides rst_i.
 input wire btn1;

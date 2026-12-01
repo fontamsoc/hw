@@ -55,9 +55,10 @@ IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "uart_tx" 69;
 IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 
-// WS2812 RGB LED; also on header J5-14.
-//IO_LOC "ws2812" 79;
-//IO_PORT "ws2812" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+// WS2812 RGB LED, its serial data input, which the top holds low; also on
+// header J5-14.
+IO_LOC "ws2812" 79;
+IO_PORT "ws2812" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
 
 // microSD slot, used in SPI mode by the SPI master at 0xe00: the card's CMD is
 // mosi, its DAT0 miso and its DAT3 the chip select, each pulled up, as the card

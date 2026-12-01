@@ -958,6 +958,7 @@ From `tangnano20k.cst`, which both flows read (the clock constraint is in
 | `rst_i` | `88` | user button S1, read high while pressed (pull-down enabled) |
 | `btn1` | `87` | user button S2, read high while pressed (pull-down enabled) |
 | `led_n[0]` … `led_n[5]` | `15` `16` `17` `18` `19` `20` | user LEDs, lit by driving the pin low |
+| `ws2812` | `79` | WS2812 RGB LED, its data input, held low (also on header J5-14) |
 | `uart_rx` | `70` | serial output of the BL616 USB bridge (pull-up enabled) |
 | `uart_tx` | `69` | serial input of the BL616 USB bridge |
 | `sdspi_sclk_o` | `83` | microSD slot, the CLK of the card |
@@ -976,13 +977,15 @@ the negative one with it. nextpnr-himbaechel finds the negative pin by the name 
 positive one, its trailing `_p` replaced with `_n`, hence the scalar ports, where litex
 names bus bits. The pairs share their pins with the RGB LCD connector. The microSD slot
 is used in SPI mode, and its CMD, DAT0 and DAT3 are pulled up: the card drives DAT0
-only while selected. The `.cst` also lists, commented out, the pins of the board's
-other features — the HDMI connector's CEC, hot-plug and DDC lines, the RGB LCD
-connector, the DAT1 and DAT2 of the microSD slot, the SPI flash, the WS2812 LED, the
-audio amplifier and the J5/J6 header pins — each pin once, with the other functions
-sharing it named in its comment. On the board's silkscreen, the
-button on pin 88 is S1 and the one on pin 87 is S2, which some of Sipeed's own examples
-swap.
+only while selected. The data input of the WS2812 RGB LED is held low rather than left
+undriven as an unused pin, so the LED receives no data: it keeps the colour it last
+latched, and one lit before the bitstream was loaded stays lit until power-off. The
+`.cst` also lists, commented out, the pins of the board's other features — the HDMI
+connector's CEC, hot-plug and DDC lines, the RGB LCD connector, the DAT1 and DAT2 of
+the microSD slot, the SPI flash, the audio amplifier and the J5/J6 header pins — each
+pin once, with the other functions sharing it named in its comment. On the board's
+silkscreen, the button on pin 88 is S1 and the one on pin 87 is S2, which some of
+Sipeed's own examples swap.
 
 ### Console
 
