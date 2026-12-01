@@ -1198,8 +1198,18 @@ table, which it indexes from 0), written with `dd of=/dev/sdX2`: the program the
 the memory below the framebuffer's buffers less the bootloader's own, 5.6 MiB at most.
 
 The bootloader prints a line for the card, one for where the data is, one for the
-program loaded, its size, the time taken and its CRC32, then one as it resets into it. A
-failure prints a line beginning with `❌ ERROR:` instead and stops: a reset runs the
+program loaded, its size, the time taken and its CRC32, then one as it resets into it, as
+here loading `apps/fstest` from a card of 15 GB:
+
+```text
+🚀 Starting bootloader ...
+💾 SD card in SPI mode at 0xe00 | 📦 31211520 blocks (14.9GB) | ⚡ 27000000 bps
+📍 word 128 (512B)
+📥 Loaded: 173028 B (169.0KB) | ⏱️ 0.098357 s | 📊 1.7MB/s | 🔢 CRC32 0x5eb4d1c7 ✅
+🔄 Resetting into the payload at 0x1000 | 📎 a1 null
+```
+
+A failure prints a line beginning with `❌ ERROR:` instead and stops: a reset runs the
 bootloader again. Once the program has started, the bootloader is gone from the memory:
 a reset, by S1 held for four seconds or by `_sysreset()`, runs the program again, and
 loading the bitstream again restores the bootloader.
@@ -1374,7 +1384,41 @@ UTF-8 names, the streams of `<stdio.h>`, `statvfs()`, two threads at once, and t
 throughput of `write()`, `read()` and `fwrite()`, the volume having as many free
 clusters at the end as at the beginning. After the lines of `fatfs.c` describing the card
 and the volume, each group prints a line counting its checks, as a failing check prints
-its own, and the test ends with a line counting them all, then `----`.
+its own, and the test ends with a line counting them all, then `----`, as here on the
+same card, whose first partition holds a small FAT16 volume:
+
+```text
+💾 fatfs: SDHC/SDXC card at 0xe00 | 📦 31211520 blocks (14.9GB) | ⚡ 27000000 bps
+📂 fatfs: FAT16 volume at block 2048 | 🧱 16343 clusters of 2048 B (31.9MB)
+🚀 Starting file-system test ...
+📁 /fstest.tmp/run | 🧱 2048 B clusters | 🆓 16340 of 16343 free (31.9MB)
+✅ open: 38 checks passed
+✅ read/write/lseek: 32 checks passed
+✅ truncate: 15 checks passed
+✅ stat: 28 checks passed
+✅ sync: 5 checks passed
+✅ directories: 26 checks passed
+✅ readdir: 11 checks passed
+✅ rename: 26 checks passed
+✅ unlink: 24 checks passed
+✅ names: 11 checks passed
+✅ stdio: 48 checks passed
+✅ statvfs: 9 checks passed
+✅ threads: 5 checks passed
+📤 write(): 1048576 B (1.0MB) | ⏱️ 2.147443 s | 📊 476.8KB/s
+📥 read():  1048576 B (1.0MB) | ⏱️ 1.263458 s | 📊 810.5KB/s
+🔢 CRC32 0x435492bb ✅
+📤 fwrite(100 B), 1 KiB buffer:  1048576 B (1.0MB) | ⏱️ 4.059723 s | 📊 252.2KB/s
+📤 fwrite(100 B), 32 KiB buffer: 1048576 B (1.0MB) | ⏱️ 2.991559 s | 📊 342.3KB/s
+✅ throughput: 7 checks passed
+🆓 16340 of 16343 clusters free, as before ✅
+✅ cleanup: 4 checks passed
+✅ fstest: 289 checks passed
+----
+```
+
+A stream writing 100 bytes at a time is there 36 % faster with a buffer of 32 KiB, which
+`setvbuf()` gives it, than with its default of 1 KiB.
 
 Its image, about 170 KB at `-O3`, is larger than the on-chip RAM: the bootloader loads
 it from the card (see [The bootloader](#the-bootloader)), from the gap before the first
