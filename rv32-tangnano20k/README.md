@@ -1350,6 +1350,55 @@ pre-erase of the writes and the comparison, given as
 the bootloader is, where the other programs use `-O3`, at which it would not fit the
 32 KB of the on-chip RAM.
 
+### The file-system test
+
+`apps/fstest/fstest.c` tests the file functions of the C library on the FAT volume of a
+microSD card, through `apps/fstest/fatfs/`: FatFs R0.16 of ChaN
+(<https://elm-chan.org/fsw/ff/>), with his patches 1 and 2, unchanged but for its
+configuration, `ffconf.h`, and `fatfs.c`, which mounts the volume from a constructor,
+before `main()` runs, and defines the functions of underLineOS's libgloss, which are
+weak — `_open()`, `_read()`, `_write()`, `_lseek()`, `_close()`, `_fstat()`, `_stat()`,
+`_unlink()` and the like — and those which newlib lacks, such as `mkdir()`, `opendir()`,
+`ftruncate()`, `fsync()`, `getcwd()` and `statvfs()`; the headers of `fatfs/sys/`, found
+first through `-I ./fatfs`, give `<dirent.h>`, `<sys/statvfs.h>` and the `utime()` of
+`<utime.h>`. The descriptors 0 to 2 remain the console's, as libgloss has them. Linked
+into another app as the makefile of `apps/fstest/` links it, `fatfs/` gives that app the
+files of the card through `fopen()`, `open()` and the rest.
+
+The test works in `/fstest.tmp`, which it creates, removing first the leftovers of an
+aborted run, and removes once done; it reads nothing else but the root. Its groups of
+checks cover `open()` and its flags, positions, holes and unaligned transfers,
+`ftruncate()` and `truncate()`, `stat()`, `access()`, `chmod()` and `utime()`, `fsync()`,
+directories, `readdir()`, `rename()`, `unlink()` and the sharing rules of FatFs, long
+UTF-8 names, the streams of `<stdio.h>`, `statvfs()`, two threads at once, and the
+throughput of `write()`, `read()` and `fwrite()`, the volume having as many free
+clusters at the end as at the beginning. After the lines of `fatfs.c` describing the card
+and the volume, each group prints a line counting its checks, as a failing check prints
+its own, and the test ends with a line counting them all, then `----`.
+
+Its image, about 170 KB at `-O3`, is larger than the on-chip RAM: the bootloader loads
+it from the card (see [The bootloader](#the-bootloader)), from the gap before the first
+partition, whose volume the test then uses:
+
+```sh
+cd rv32-tangnano20k/apps/fstest
+make
+sudo dd if=fstest.bldr.bin of=/dev/sdX bs=512 seek=1 conv=fsync
+```
+
+The volume is the first FAT12, FAT16 or FAT32 volume found, from the sector 0 of a card
+without a partition table, else in the partitions of its MBR: a card partitioned with
+GPT does not mount, nor an exFAT volume, as SDXC cards come, which `mkfs.fat -F 32`
+reformats. The `FATFS_*` defines, described in the header of `fatfs/fatfs.c`, set the
+device, its interrupt or polling, the partition, from 1 to 4 as fdisk numbers them, the
+CRC checks, the bitrate, the counts of files and directories open at once and the lines
+of the mount; the `FSTEST_*` defines, in the header of `fstest.c`, the directory, the
+sizes and keeping the files; both are given as `CFLAGS="-DFATFS_PARTITION=2" make -B` in
+`apps/fstest/`. As FatFs has it, a file open for writing can be neither opened again,
+unlinked nor renamed (`EBUSY`), `open()` of a directory fails, `rename()` over an existing
+file removes it first, and permissions are a read-only attribute; the header of
+`fatfs.c` lists these deviations from POSIX.
+
 ---
 
 ## Files
@@ -1367,6 +1416,7 @@ the bootloader is, where the other programs use `-O3`, at which it would not fit
 | `apps/sndtest/` | The sound test: source, copies of the drivers `hwdrvchar.h`, `hwdrvirqctrl.h` and `hwdrvfbuf.h`, makefile and committed build products |
 | `apps/sdcardtest/` | The SD card test: source, copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h`, makefile and committed build products |
 | `apps/bootldr/` | The bootloader: source, copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h`, makefile and committed build products, `bootldr.32.hex` included |
+| `apps/fstest/` | The file-system test: source, makefile and committed build products, `fstest.bldr.bin` included; `fatfs/`: FatFs R0.16 with ChaN's patches 1 and 2, its configuration `ffconf.h`, `fatfs.c`, the headers of `sys/` and copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h` |
 | `.README.md/block_diagram.svg` | The block diagram above |
 
 Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
@@ -1379,7 +1429,8 @@ TMDS encoder, both MIT-licensed) and
 logic). The open-source flow also
 runs [`tools/gowinbram.py`](../tools/gowinbram.py), which writes a program into the
 block RAM of the placed and routed netlist, in place of the placeholder that synthesis
-reads.
+reads. FatFs, in `apps/fstest/fatfs/`, is under ChaN's license, a 1-clause BSD one
+(`fatfs/LICENSE.txt`).
 
 ---
 
