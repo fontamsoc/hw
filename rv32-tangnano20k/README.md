@@ -48,12 +48,13 @@ and a *default device* that acknowledges and reports every access to an address 
 other device maps.
 
 The program is baked into the initial contents of the on-chip RAM, so the SoC boots
-straight into application code at `0x1000` with no bootloader: at synthesis time via
-`$readmemh` in Gowin EDA, after placement in the open-source flow, which swaps in
-another in seconds (see [Loading a program](#loading-a-program)). The SDRAM is
-mapped right above the on-chip RAM and holds the stack and the heap, and at its end the
-two buffers of the framebuffer; nothing loads it, so it is empty at power-up and the
-program itself has to fit in the 32 KB.
+straight into application code at `0x1000`: at synthesis time via `$readmemh` in Gowin
+EDA, after placement in the open-source flow, which swaps in another in seconds (see
+[Loading a program](#loading-a-program)). The SDRAM is mapped right above the on-chip
+RAM and holds the stack and the heap, and at its end the two buffers of the
+framebuffer; it is empty at power-up, so a program baked in has to fit in the 32 KB,
+and a larger one is loaded from the microSD card by the bootloader, `apps/bootldr`,
+baked in instead.
 
 Two flows build it from the same sources and constraints: the open-source one —
 yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
@@ -700,8 +701,9 @@ the falling edge, half a period later, still catches it, at no cost in latency.
 Sharing the FPGA's package, the chip takes no pin constraint: the tools connect to
 it the top-level ports named `O_sdram_*` and `IO_sdram_dq`, by those names.
 
-Nothing initialises the SDRAM: `$readmemh` fills only the on-chip RAM, and there is no
-loader, so **a program has to fit in the 32 KB**. Its `.bss` may spill into the SDRAM,
+Nothing initialises the SDRAM: `$readmemh` fills only the on-chip RAM, so **a program
+baked in has to fit in the 32 KB**, a larger one being loaded by the bootloader (see
+[The bootloader](#the-bootloader)). Its `.bss` may spill into the SDRAM,
 since `crt0` zeroes it at start-up; the stack lives there by construction (`spval_i`),
 and the heap, which runs from the image's end up to the stack, always reaches into it.
 The stack starts below the two buffers of the framebuffer, at `0x5B1000`, which leaves
@@ -720,7 +722,9 @@ CPU's requests from the arbiter and holds the CPU busy, until the framebuffer's 
 has refilled (see [Framebuffer](#framebuffer--0x00000d00)).
 The initialisation sequence only loads the mode register, precharges and refreshes the
 array, so SDRAM contents ordinarily survive a reset by the button — which the warm-boot
-restore of `.data` in `crt0` counts on.
+restore of `.data` in `crt0` counts on, and the bootloader, which starts the program it
+loaded by a system reset, the array going without a refresh for little more than the
+105 µs of the sequence.
 
 ### Default device — every unmapped address
 
@@ -1058,8 +1062,8 @@ picocom -q --imap lfcrlf -b 115200 /dev/ttyUSB1     # whatever node the BL616's 
 
 ## Loading a program
 
-There is no bootloader: the on-chip RAM's contents come from `$readmemh` at elaboration
-time. In the open-source flow, synthesis reads a placeholder of random words,
+The on-chip RAM's contents come from `$readmemh` at elaboration time. In the
+open-source flow, synthesis reads a placeholder of random words,
 `yosys/tangnano20k.sram.hex`, which [`tools/gowinbram.py`](../tools/gowinbram.py)
 replaces with the words of `SRAM_INITFILE` in the placed and routed netlist, as
 `ecpbram` does for an ECP5 design:
@@ -1116,8 +1120,9 @@ after a build that succeeded, so look at the synthesis messages first.
 The default image is the LED/button demo in `apps/ledbtn/` (see
 [The shipped program](#the-shipped-program)). Of the applications under
 [`rv32-sim/apps/`](../rv32-sim/apps) only `helloworld` and `memtest` fit: with 32 KB of
-on-chip RAM and nothing to load the SDRAM, **32 KB is the ceiling for a program image**,
-and `coremark`, `donut`, `tinyraytracer` and `isatests` are all larger. `memtest` tests
+on-chip RAM, **32 KB is the ceiling for a program image baked in**, and `coremark`,
+`donut`, `tinyraytracer` and `isatests` are all larger; a larger program is loaded from
+the microSD card by the bootloader (see [The bootloader](#the-bootloader)). `memtest` tests
 the unused heap, up to just below the stack, which starts below the framebuffer's
 buffers: here that is the 5.66 MB of the SDRAM below them.
 
@@ -1153,6 +1158,51 @@ but commented out in `apps/ledbtn/makefile`), and this target uses a 32-bit bus.
 > stack pointer and the cacheable window — all of which are derived from it
 > automatically. Widening `WBPI_ADDRLIMIT` also widens the address bus, and with it the
 > window of addresses the fault address register reports exactly.
+
+### The bootloader
+
+`apps/bootldr/bootldr.c` is the bootloader of the repository's other tops, set for this
+board. Baked into the on-chip RAM in place of the shipped program, it reads from the
+microSD card a program linked at `0x1000`, as data which
+[`tools/mkBootldrDat.py`](../tools/mkBootldrDat.py) formats — a signature, the count of
+words, the words and their CRC32 — copies the program to `0x1000`, through the on-chip
+RAM into the SDRAM, then starts it by a system reset. The header of `bootldr.c`
+describes it and its `BOOTLDR_*` options; here it polls the card through the driver
+`hwdrvsdspi.h` at `0xE00`, of which `apps/bootldr/` keeps a copy with `hwdrvchar.h` and
+`hwdrvirqctrl.h`, and takes the data from the sector 1, in the gap which a DOS partition
+table leaves before the first partition. Built at `-Os`, at which it fits the 32 KB, it
+is written into the bitstream as `apps/fbuftest` is:
+
+```sh
+cd rv32-tangnano20k/yosys
+make updsram SRAM_INITFILE=../apps/bootldr/bootldr.32.hex
+```
+
+The program, the `.bin` of an app built as `apps/ledbtn` is, goes on the card, here
+`/dev/sdX`, whose `fdisk -l` must show `Disklabel type: dos` and a first partition
+starting past the data, typically at the sector 2048:
+
+```sh
+tools/mkBootldrDat.py -o app.bldr.bin app.bin
+sudo fdisk -l /dev/sdX
+sudo dd if=app.bldr.bin of=/dev/sdX bs=512 seek=1 conv=fsync
+```
+
+The data must end before the first partition, which the bootloader does not check: up to
+a partition at the sector 2048, the program gets 1048052 B at most. On a GPT card the
+sector 1 holds the GPT header, and on a card formatted without a partition table, the
+start of its filesystem: the write would destroy either. Built with
+`CFLAGS="-DBOOTLDR_FIRSTU32=-1" make -B`, or `-2`, `-3`, the bootloader takes the data
+from the start of the partition 2, 3 or 4 instead (the entry 1, 2 or 3 of the partition
+table, which it indexes from 0), written with `dd of=/dev/sdX2`: the program then gets
+the memory below the framebuffer's buffers less the bootloader's own, 5.6 MiB at most.
+
+The bootloader prints a line for the card, one for where the data is, one for the
+program loaded, its size, the time taken and its CRC32, then one as it resets into it. A
+failure prints a line beginning with `❌ ERROR:` instead and stops: a reset runs the
+bootloader again. Once the program has started, the bootloader is gone from the memory:
+a reset, by S1 held for four seconds or by `_sysreset()`, runs the program again, and
+loading the bitstream again restores the bootloader.
 
 ---
 
@@ -1296,9 +1346,9 @@ make updsram SRAM_INITFILE=../apps/sdcardtest/sdcardtest.32.hex
 Its `SDCARDTEST_*` defines, described in the header of `sdcardtest.c`, are `#ifndef`
 options which set the region, the chunk size, the bitrate, polling, the CRC checks, the
 pre-erase of the writes and the comparison, given as
-`CFLAGS="-DSDCARDTEST_NBLK=1" make -B` in `apps/sdcardtest/`. It is built at `-Os`,
-where the other programs use `-O3`, at which it would not fit the 32 KB of the on-chip
-RAM.
+`CFLAGS="-DSDCARDTEST_NBLK=1" make -B` in `apps/sdcardtest/`. It is built at `-Os`, as
+the bootloader is, where the other programs use `-O3`, at which it would not fit the
+32 KB of the on-chip RAM.
 
 ---
 
@@ -1316,6 +1366,7 @@ RAM.
 | `apps/fbuftest/` | The framebuffer test: source, copies of the drivers `hwdrvfbuf.h` and `hwdrvirqctrl.h`, makefile and committed build products |
 | `apps/sndtest/` | The sound test: source, copies of the drivers `hwdrvchar.h`, `hwdrvirqctrl.h` and `hwdrvfbuf.h`, makefile and committed build products |
 | `apps/sdcardtest/` | The SD card test: source, copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h`, makefile and committed build products |
+| `apps/bootldr/` | The bootloader: source, copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h`, makefile and committed build products, `bootldr.32.hex` included |
 | `.README.md/block_diagram.svg` | The block diagram above |
 
 Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
