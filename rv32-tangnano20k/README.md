@@ -1448,6 +1448,108 @@ unlinked nor renamed (`EBUSY`), `open()` of a directory fails, `rename()` over a
 file removes it first, and permissions are a read-only attribute; the header of
 `fatfs.c` lists these deviations from POSIX.
 
+### The music player
+
+`apps/mplayer/mplayer.c` plays the music files of a folder of the microSD card through
+the sound of the HDMI output, while the display shows their spectrum. FFmpeg 9.1 decodes
+them — WAV (signed PCM of 16, 24 or 32 bits), FLAC and MP3 — on underLineOS, reading the
+files through `open()`, `read()` and `lseek()` of the C library, as `apps/fstest` has
+them, from `apps/mplayer/fatfs/`, a copy of `apps/fstest/fatfs/`. The tracks are the
+files of the folder `MPLAYER_DIR`, `/` by default, whose extension one of FFmpeg's
+demuxers claims (`.wav`, `.flac`, `.mp3`), but those whose name starts with `.`, such as
+the `._*` files which macOS leaves on FAT volumes; they play in the order of `strcmp()`,
+the first following the last. A track plays at its own rate, which must be one of those
+of the sound, 32000, 44100 or 48000 samples per second; a mono track plays on both
+channels, a track of more channels plays its first two, and samples of more than 16 bits
+are rounded to 16.
+
+The buttons:
+
+- S1, on pin 88, pauses and resumes; held for four seconds, it resets the SoC, which
+  starts the player again (see [The bootloader](#the-bootloader)); the press which
+  started the SoC is ignored, as in `apps/ledbtn`;
+- S2, on pin 87, released within 600 ms, plays the next track; held, it selects the
+  previous track at 600 ms, then again every 600 ms as long as it stays held, the
+  display showing each track selected, which plays from its start once S2 is released.
+
+The display shows one of two views, chosen when building, both of 640 × 480:
+
+- Rack, the default: the title, artist and album of the track, its number, its codec,
+  rate and bits per sample, or bitrate; the spectrum in 28 bars of a third of an octave,
+  from 31.5 Hz to 16 kHz, each of 20 segments of 3 dB, with their peaks held; the levels
+  of the left and right channels, the progress, the elapsed and total times, and whether
+  it plays;
+- Waterfall: the same information, the spectrum in 62 bands from 31.6 Hz to 15.7 kHz, as
+  bars and as a spectrogram of the last 67 frames, the newest on top, in 10 colors of
+  6 dB each, and the levels of the channels over 60 dB.
+
+The spectrum is computed `MPLAYER_FPS` times a second, from the 1024 samples which
+played last, by a fixed-point FFT. The display's frames are encoded as runs of pixels
+(see [Framebuffer](#framebuffer--0x00000d00)): the layout of a track is drawn and
+encoded once, then each frame only rewrites the colors of its bars, segments and cells,
+and the few pixels of the times, in place, in frames of about 27000 words for Rack and
+42000 for Waterfall instead of 307200. Drawing and encoding a layout takes about a
+quarter of a second of the CPU, which the decoding comes before while its samples run
+short: the display shows a new track less than a second after its sound starts, and a
+few seconds after for MP3.
+
+At start-up, the player prints a line, then the count of tracks found; for each track a
+line as it starts, with its number, its file name, its codec and rate, then once it is
+decoded a line with the samples which the sound played silent meanwhile, its buffer
+having run empty, but while paused: none when the decoding keeps up. A file which fails,
+or whose rate the sound lacks, gets a line beginning with `❌ ERROR:` and is skipped.
+Without a card, without the folder or without tracks in it, the display and the UART say
+so, and S2 looks again.
+
+Decoding a second of sound at 44.1 kHz takes about 26 M of the 54 M cycles which the CPU
+runs in a second for FLAC, and about 4 M for WAV; MP3, at 320 kbps, takes about 86 M, so
+that an MP3 track plays with gaps, the sound's buffer running empty while the decoding
+catches up. `flacdsp.c` is FFmpeg's `libavcodec/flacdsp.c`, modified so that FLAC's
+predictor keeps its coefficients and its window of samples in registers, which takes a
+third off the cycles of FLAC's decoding; the makefile builds it instead of FFmpeg's.
+
+The image, about 850 KB at `-O3`, fits the 1048052 B which the bootloader loads from the
+gap before a first partition at the sector 2048 (see [The bootloader](#the-bootloader)),
+the makefile warning when it exceeds them; the partition holds the volume, FAT32, FAT16
+or FAT12, found as `apps/fstest` finds it, and the music:
+
+```sh
+cd rv32-tangnano20k/apps/mplayer
+make
+sudo dd if=mplayer.bldr.bin of=/dev/sdX bs=512 seek=1 conv=fsync
+```
+
+Its options are `#ifndef` defines of `mplayer.c`, `view/view.h`, `snd.h` and
+`spectrum.h`, described there:
+
+| Define | Default | Description |
+| :--- | :--- | :--- |
+| `MPLAYER_VIEW` | `MPLAYER_VIEW_RACK` | The view, `MPLAYER_VIEW_RACK` or `MPLAYER_VIEW_WATERFALL` |
+| `MPLAYER_DIR` | `"/"` | The folder of the tracks; the trailing `/` is optional |
+| `MPLAYER_MP3` | `1` | Null: MP3 is left out, the image losing about 80 KB of code and 220 KB of data |
+| `MPLAYER_FPS` | `15` | Frames a second, a divisor of 60 |
+| `MPLAYER_HOLDMS` | `600` | The hold of S2 which selects the previous track, and its repeat, in ms |
+| `MPLAYER_RINGSZ` | `65536` | The samples buffered between the decoding and the sound, a power of 2 |
+
+They are given as `make clean && CFLAGS='-DMPLAYER_DIR=\"/music/\"' make` in
+`apps/mplayer/`, as are the `FATFS_*` defines of `fatfs/fatfs.c`; `make clean` is needed
+since the makefile does not rebuild when only the defines change.
+
+`apps/mplayer/ffmpeg/` holds the files of the release of FFmpeg 9.1 which the build
+compiles or includes, unchanged, with its license; `ffmpeg-gen/` the files which
+FFmpeg's `configure` generated for that build, and `ffmpeg.mk`, the sources and the
+flags which the makefile takes. `mkffmpeg.sh` makes both again from the release's
+tarball, ie: `./mkffmpeg.sh ffmpeg-9.1.tar.xz`, then `make clean && make`, as a change
+of the codecs in its `--enable-*` options requires. The fonts of the views, Chakra Petch
+for Rack and IBM Plex Sans and Mono for Waterfall, are in `view/fonts/`, from which
+`make fonts` writes the glyph tables `view/font_*.c` again, by `view/mkfont.py`.
+
+The title, artist and album show in the Latin script: their glyph tables cover U+0020 to
+U+007E, U+00A0 to U+017F, and the quotes, dashes and ellipsis of punctuation; another
+character shows as `?`, and a title too long for its place ends in `…`. As `fatfs.c` has
+it, an offset in a file is at most 2 GiB less a byte, and a volume formatted exFAT, as
+SDXC cards come, does not mount.
+
 ---
 
 ## Files
@@ -1466,6 +1568,7 @@ file removes it first, and permissions are a read-only attribute; the header of
 | `apps/sdcardtest/` | The SD card test: source, copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h`, makefile and committed build products |
 | `apps/bootldr/` | The bootloader: source, copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h`, makefile and committed build products, `bootldr.32.hex` included |
 | `apps/fstest/` | The file-system test: source, makefile and committed build products, `fstest.bldr.bin` included; `fatfs/`: FatFs R0.16 with ChaN's patches 1 and 2, its configuration `ffconf.h`, `fatfs.c`, the headers of `sys/` and copies of the drivers `hwdrvsdspi.h`, `hwdrvchar.h` and `hwdrvirqctrl.h` |
+| `apps/mplayer/` | The music player: sources, copies of the drivers `hwdrvfbuf.h`, `hwdrvchar.h`, `hwdrvirqctrl.h` and `hwdrvgpio.h`, makefile and committed build products, `mplayer.bldr.bin` included; `fatfs/`: a copy of `apps/fstest/fatfs/`; `ffmpeg/` and `ffmpeg-gen/`: the files of FFmpeg 9.1 which the build uses and those which its `configure` generated, which `mkffmpeg.sh` makes again; `view/`: the views, their fonts in `fonts/` and the glyph tables which `mkfont.py` makes from them |
 | `.README.md/block_diagram.svg` | The block diagram above |
 
 Shared sources come from the repository root: [`cpu/`](../cpu) (core complex),
@@ -1478,8 +1581,13 @@ TMDS encoder, both MIT-licensed) and
 logic). The open-source flow also
 runs [`tools/gowinbram.py`](../tools/gowinbram.py), which writes a program into the
 block RAM of the placed and routed netlist, in place of the placeholder that synthesis
-reads. FatFs, in `apps/fstest/fatfs/`, is under ChaN's license, a 1-clause BSD one
-(`fatfs/LICENSE.txt`).
+reads. FatFs, in `apps/fstest/fatfs/` and its copy `apps/mplayer/fatfs/`, is under
+ChaN's license, a 1-clause BSD one (`fatfs/LICENSE.txt`). FFmpeg, in
+`apps/mplayer/ffmpeg/` and `ffmpeg-gen/`, and `apps/mplayer/flacdsp.c`, modified from
+one of its files, are under the LGPL 2.1 or later (`ffmpeg/COPYING.LGPLv2.1`); the fonts
+of `apps/mplayer/view/fonts/`, Chakra Petch and IBM Plex, and the glyph tables
+`view/font_*.c` made from them, under the SIL Open Font License 1.1 (`OFL.txt` and
+`LICENSE.txt` beside them), IBM reserving the name "Plex".
 
 ---
 
