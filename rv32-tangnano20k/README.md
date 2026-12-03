@@ -1499,7 +1499,24 @@ decoded a line with the samples which the sound played silent meanwhile, its buf
 having run empty, but while paused: none when the decoding keeps up. A file which fails,
 or whose rate the sound lacks, gets a line beginning with `❌ ERROR:` and is skipped.
 Without a card, without the folder or without tracks in it, the display and the UART say
-so, and S2 looks again.
+so, and S2 looks again. Here on the card of 15 GB of the file-system test, whose FAT16
+volume holds a FLAC track and an MP3 track, the bootloader having loaded the image in
+half a second:
+
+```text
+💾 fatfs: SDHC/SDXC card at 0xe00 | 📦 31211520 blocks (14.9GB) | ⚡ 27000000 bps
+📂 fatfs: FAT16 volume at block 2048 | 🧱 16343 clusters of 2048 B (31.9MB)
+🎵 Starting mplayer ...
+📂 2 tracks in /
+▶️ 1/2 01 - Icarus - Main Theme.flac | FLAC 44100 Hz
+⏹️ 0 silent samples
+▶️ 2/2 17 - we can't be cool.mp3 | MP3 44100 Hz
+⏹️ 3502859 silent samples
+▶️ 1/2 01 - Icarus - Main Theme.flac | FLAC 44100 Hz
+```
+
+The FLAC track played without a sample silent, and the MP3 track, whose decoding cannot
+keep up, with 79 s of silence.
 
 Decoding a second of sound at 44.1 kHz takes about 26 M of the 54 M cycles which the CPU
 runs in a second for FLAC, and about 4 M for WAV; MP3, at 320 kbps, takes about 86 M, so
