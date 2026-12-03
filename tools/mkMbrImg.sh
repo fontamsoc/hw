@@ -11,8 +11,9 @@ usage: $(basename "${0}") [options] <image>
 
 	Each partition is written in the slot of its option: when a slot is
 	not specified but a later one is, it gets a one-sector placeholder
-	of type 0x00. Partitions start on 1 MiB boundaries, and the size of
-	one written from a file is rounded up to 1 MiB.
+	of type 0x00. Partitions start on 1 MiB boundaries, the first one
+	after the gap given by -s, and the size of one written from a file
+	is rounded up to 1 MiB.
 
 	A partition file can be prefixed with its MBR partition type in hex
 	followed by a colon (e.g. -4 0x83:rootfs.ext2); otherwise the default
@@ -29,7 +30,8 @@ options:
 
 -1 [<type>:]<file>
 	data to write in <image> first partition; default type 0x0e.
-	If not specified, an empty 32 MiB FAT16 filesystem is used.
+	If not specified, an empty FAT16 filesystem of the size given by -s
+	is used, 32 MiB by default.
 
 -2 [<type>:]<file>
 	data to write in <image> second partition; default type 0xf8.
@@ -42,6 +44,15 @@ options:
 -4 [<type>:]<file>
 	data to write in <image> fourth partition; default type 0x83.
 	If not specified, nothing is used.
+
+-s <gap>[,<fat>]
+	comma-separated sizes in MiB, whole numbers above 0; a size left
+	empty or missing keeps its default (e.g. -s ,64 only sets <fat>).
+	<gap> is the gap between the MBR sector and the first partition,
+	less that sector: the first partition starts at <gap> MiB;
+	default 1.
+	<fat> is the size of the empty FAT16 filesystem used in the first
+	partition when -1 is not specified; default 32.
 
 -h
 	Show this help.
@@ -63,6 +74,13 @@ deftype=("" 0x0e 0xf8 0x8a 0x83)
 slottype=("${deftype[@]}")
 # Partition type prefix of a file: 0x, hex digits and a colon.
 typere='^0[xX]([0-9a-fA-F]+):(.*)$'
+# Default sizes in MiB of -s, and the sizes used: the gap between the MBR
+# sector and the first partition, then the FAT16 filesystem of the first
+# partition when -1 is not specified.
+defsize=(1 32)
+size=("${defsize[@]}")
+# Argument of -s: up to two comma-separated sizes, each of which may be empty.
+sizesre='^([^,]*)(,([^,]*))?$'
 
 while [ $# -gt 0 ]; do
 	case "$1" in
@@ -79,6 +97,18 @@ while [ $# -gt 0 ]; do
 				[ -n "${f}" ] || die "option $1 is missing a file after its partition type" usage
 			fi
 			slot[n]="${f}"
+			shift
+			;;
+		-s)
+			[ -n "$2" ] || die "option $1 requires an argument" usage
+			[[ $2 =~ ${sizesre} ]] || die "option $1 takes up to two sizes: $2"
+			size=("${BASH_REMATCH[1]:-${defsize[0]}}" "${BASH_REMATCH[3]:-${defsize[1]}}")
+			# Whole MiB above 0: genimage reads a leading zero
+			# as octal, and the gap holds at least the MBR sector.
+			for s in "${size[@]}"; do
+				[[ ${s} =~ ^[1-9][0-9]*$ ]] ||
+					die "option $1 takes whole numbers of MiB above 0, without leading zero: ${s}"
+			done
 			shift
 			;;
 		-h|--help)
@@ -126,14 +156,16 @@ function cfgstr {
 	printf '"%s"' "$(printf '%s' "$1" | sed -e 's/[\\"$]/\\&/g')"
 }
 
-# Print partition $1 of type $2 holding image $3; without an image, print
-# a one-sector placeholder of type 0x00 that only holds the slot.
+# Print partition $1 of type $2 holding image $3, at offset $4 if given;
+# without an image, print a one-sector placeholder of type 0x00 that only
+# holds the slot.
 function cfgpart {
 	if [ -n "$3" ]; then
 		cat << __EOF__
 
   partition $1 {
-    partition-type = $2
+    partition-type = $2${4:+
+    offset = $4}
     image = $(cfgstr "$3")
   }
 __EOF__
@@ -155,14 +187,14 @@ image fatpart.img {
   vfat { extraargs = "-F 16" }
   empty = true
   temporary = true
-  size = 32M
+  size = ${size[1]}M
 }
 
 __EOF__
 	fi
 
 	# Align partitions on 1 MiB, as fdisk does: genimage's default of 512
-	# bytes puts the first one right after the MBR, and leaves the blocks
+	# bytes puts each one right after the one before, and leaves the blocks
 	# of a file system straddling the pages of an SD card.
 	cat << __EOF__
 image $(cfgstr "$(basename -- "${imgfile}")") {
@@ -185,11 +217,14 @@ __EOF__
 __EOF__
 	fi
 
-	for (( n = 1; n <= last; n++ )); do
+	# The first partition starts at the end of the gap given by -s, and
+	# genimage places the others after it.
+	f=fatpart.img
+	[ -z "${slot[1]}" ] || f="$(realpath -- "${slot[1]}")"
+	cfgpart part1 "${slottype[1]}" "${f}" "${size[0]}M"
+	for (( n = 2; n <= last; n++ )); do
 		if [ -n "${slot[n]}" ]; then
 			cfgpart "part${n}" "${slottype[n]}" "$(realpath -- "${slot[n]}")"
-		elif (( n == 1 )); then
-			cfgpart part1 "${slottype[1]}" fatpart.img
 		else
 			cfgpart "part${n}"
 		fi
