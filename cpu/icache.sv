@@ -125,9 +125,12 @@ always_ff @(posedge clk_i) begin
 		rtag_r <= rtag_i;
 end
 
-wire [TAGBITSZ -1 : 0] tago [WAYCNT];
-wire [DATBITSZ -1 : 0] dato [WAYCNT];
-wire                   vldo [WAYCNT];
+// The valid bit of a cache-entry is kept with its tag, in the least significant bit
+// of the same block ram word, rather than in a block ram of its own, which a single
+// bit per word would leave mostly unused; the bits that a tag leaves unused in the
+// words of its block rams hold it.
+wire [(TAGBITSZ+1) -1 : 0] vldtago [WAYCNT];
+wire [DATBITSZ -1 : 0]     dato    [WAYCNT];
 
 genvar gen_ways_idx;
 generate for (
@@ -137,20 +140,22 @@ generate for (
 
 wire __we_i = (_we_i && (WAYCNT == 1 || waywidx == gen_ways_idx));
 
+// The cache reset walks every set writing a null valid bit; the tag written along
+// with it is a don't-care, as a tag is never compared while its valid bit is null.
 bram #(
 	 .SZ (SETCNT)
-	,.DW (TAGBITSZ)
+	,.DW (TAGBITSZ+1)
 	,.NO_RW_CHECK (1)
 ) tags (
 	 .clk0_i  (clk_i)
 	,.en0_i   (re_i)
 	,.addr0_i (ridx_i)
-	,.o0      (tago[gen_ways_idx])
+	,.o0      (vldtago[gen_ways_idx])
 	,.clk1_i  (clk_i)
-	,.en1_i   (__we_i)
-	,.we1_i   (__we_i)
-	,.addr1_i (widx_i)
-	,.i1      (wtag_i)
+	,.en1_i   (__we_i || !rdy_o)
+	,.we1_i   (__we_i || !rdy_o)
+	,.addr1_i (rdy_o ? widx_i : rstidx)
+	,.i1      ({wtag_i, rdy_o})
 );
 
 bram #(
@@ -169,25 +174,8 @@ bram #(
 	,.i1      (dat_i)
 );
 
-wire ___we_i = (__we_i || !rdy_o);
-
-bram #(
-	 .SZ (SETCNT)
-	,.DW (1)
-	,.NO_RW_CHECK (1)
-) vlds (
-	 .clk0_i  (clk_i)
-	,.en0_i   (re_i)
-	,.addr0_i (ridx_i)
-	,.o0      (vldo[gen_ways_idx])
-	,.clk1_i  (clk_i)
-	,.en1_i   (___we_i)
-	,.we1_i   (___we_i)
-	,.addr1_i (rdy_o ? widx_i : rstidx)
-	,.i1      (rdy_o)
-);
-
-assign hit_o_[gen_ways_idx] = (vldo[gen_ways_idx] && (rtag_r == tago[gen_ways_idx]));
+assign hit_o_[gen_ways_idx] = (vldtago[gen_ways_idx][0] &&
+	(rtag_r == vldtago[gen_ways_idx][TAGBITSZ : 1]));
 
 end endgenerate
 
