@@ -7,7 +7,8 @@ function usage {
 usage: $(basename "${0}") [options] <image>
 
 	Utility that creates a standard BIOS partition table on <image>
-	writing it with boot-code and up to four primary partitions.
+	writing it with boot-code, data in the gap before the first
+	partition and up to four primary partitions.
 
 	Each partition is written in the slot of its option: when a slot is
 	not specified but a later one is, it gets a one-sector placeholder
@@ -26,6 +27,11 @@ options:
 	boot-code to write in <image> first 440 bytes; it may be up to
 	512 bytes, but bytes 440-511 are replaced by the MBR disk signature
 	and partition table.
+	If not specified, nothing is used.
+
+-g <file>
+	data to write in <image> gap, right after the MBR sector; it may
+	be up to <gap> MiB less that sector, <gap> given by -s.
 	If not specified, nothing is used.
 
 -1 [<type>:]<file>
@@ -49,8 +55,8 @@ options:
 	comma-separated sizes in MiB, whole numbers above 0; a size left
 	empty or missing keeps its default (e.g. -s ,64 only sets <fat>).
 	<gap> is the gap between the MBR sector and the first partition,
-	less that sector: the first partition starts at <gap> MiB;
-	default 1.
+	less that sector: the first partition starts at <gap> MiB, and the
+	file of -g must fit in the gap; default 1.
 	<fat> is the size of the empty FAT32 filesystem used in the first
 	partition when -1 is not specified, at least 33: a FAT32 holds at
 	least 65525 clusters; default 33.
@@ -70,6 +76,9 @@ function die {
 imgfile=""
 # Files given with -0 to -4: slot 0 is the boot-code, 1 to 4 the partitions.
 slot=("" "" "" "" "")
+# File given with -g, written right after the MBR sector, in the gap
+# before the first partition.
+gapfile=""
 # Default partition type of slots 1 to 4, and the type used for each slot.
 deftype=("" 0x0c 0xf8 0x8a 0x83)
 slottype=("${deftype[@]}")
@@ -106,6 +115,11 @@ while [ $# -gt 0 ]; do
 			slot[n]="${f}"
 			shift
 			;;
+		-g)
+			[ -n "$2" ] || die "option $1 requires an argument" usage
+			gapfile="$2"
+			shift
+			;;
 		-s)
 			[ -n "$2" ] || die "option $1 requires an argument" usage
 			[[ $2 =~ ${sizesre} ]] || die "option $1 takes up to two sizes: $2"
@@ -140,11 +154,22 @@ for n in 0 1 2 3 4; do
 	[ -z "${f}" ] || { [ -f "${f}" ] && [ -r "${f}" ] && [ -s "${f}" ]; } ||
 		die "-${n} file missing, unreadable or empty: ${f}"
 done
+[ -z "${gapfile}" ] || { [ -f "${gapfile}" ] && [ -r "${gapfile}" ] && [ -s "${gapfile}" ]; } ||
+	die "-g file missing, unreadable or empty: ${gapfile}"
 
 # The boot-code must fit in the MBR sector; a bigger file is most likely
 # the wrong one (e.g. an ELF file instead of the raw binary).
 if [ -n "${slot[0]}" ] && (( $(wc -c < "${slot[0]}") > 512 )); then
 	die "-0 file larger than 512 bytes: ${slot[0]}"
+fi
+
+# The -g file must fit in the gap less the MBR sector; genimage would
+# otherwise refuse it as overlapping the first partition.
+if [ -n "${gapfile}" ]; then
+	gapmax=$(( size[0] * 1048576 - 512 ))
+	gaplen="$(wc -c < "${gapfile}")"
+	(( gaplen <= gapmax )) ||
+		die "-g file of ${gaplen} bytes larger than the gap of ${gapmax} bytes given by -s: ${gapfile}"
 fi
 
 # Without -1, the first partition holds a FAT32 of at least minfat MiB.
@@ -225,6 +250,18 @@ __EOF__
     offset = 0
     image = $(cfgstr "$(realpath -- "${slot[0]}")")
     holes = {"(440; 512)"}
+  }
+__EOF__
+	fi
+
+	# The -g file starts right after the MBR sector.
+	if [ -n "${gapfile}" ]; then
+		cat << __EOF__
+
+  partition gap {
+    in-partition-table = false
+    offset = 512
+    image = $(cfgstr "$(realpath -- "${gapfile}")")
   }
 __EOF__
 	fi
