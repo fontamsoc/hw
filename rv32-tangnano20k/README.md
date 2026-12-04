@@ -39,7 +39,7 @@ targeting the Sipeed Tang Nano 20K.**
 ## Overview
 
 `tangnano20k.sv` is the top level of a compact RV32 SoC: one `ftpu` hart with a private
-instruction cache and no data cache, a Wishbone peripheral interconnect, an interrupt
+instruction cache and a private data cache, a Wishbone peripheral interconnect, an interrupt
 controller, a UART console, a GPIO driving the six LEDs and another reading the two
 buttons, a framebuffer displaying 640x480 at 60 Hz on the HDMI connector and playing
 stereo sound through it, a SPI master on the microSD slot, 32 KB of on-chip RAM, the
@@ -65,7 +65,7 @@ yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
 ## Block diagram
 
 <p align="center">
-  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and no D-cache mastering a 32-bit Wishbone bus with irqctrl, fbuf, its sound, sdspi, serial_uart, sram, the sdram's arbiter, dfltdev and two gpio slaves; the arbiter shares sdram_sdr between the bus and the reads of fbuf, which drives the HDMI pins from the clocks of a second PLL; sdspi drives the microSD slot; dfltdev, serial_uart, the buttons' gpio, fbuf, its sound and sdspi raise interrupt sources 0, 1, 2, 3, 4 and 5 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
+  <img src=".README.md/block_diagram.svg" alt="Tang Nano 20K SoC block diagram: FonTamPU core complex with an 8 KB I-cache and an 8 KB D-cache mastering a 32-bit Wishbone bus with irqctrl, fbuf, its sound, sdspi, serial_uart, sram, the sdram's arbiter, dfltdev and two gpio slaves; the arbiter shares sdram_sdr between the bus and the reads of fbuf, which drives the HDMI pins from the clocks of a second PLL; sdspi drives the microSD slot; dfltdev, serial_uart, the buttons' gpio, fbuf, its sound and sdspi raise interrupt sources 0, 1, 2, 3, 4 and 5 at irqctrl; the button on pin 88 feeds both the reset controller and the buttons' gpio, which also reads the button on pin 87; the LEDs' gpio drives the six LEDs; the SDRAM sits in the FPGA package, outside its fabric" width="960">
 </p>
 
 <div align="center">
@@ -86,7 +86,7 @@ yosys, nextpnr-himbaechel, `tools/gowinbram.py` and gowin_pack — through
 | **Pipeline** | 4-stage in-order, single issue, branch / JAL / RET prediction |
 | **Core & bus clock** | 54 MHz |
 | **Bus** | Wishbone, 32-bit data (`XWORDBITSZ = 32`), single master; the SDRAM shared with the framebuffer through an arbiter |
-| **Caches** | 8 KB I-cache, direct-mapped · no D-cache |
+| **Caches** | 8 KB I-cache, direct-mapped · 8 KB D-cache, direct-mapped, write-back |
 | **RAM** | 32 KB on-chip (`SRAM_KBSIZE = 32`) + 8 MB SDRAM in the FPGA package (`SDRAM_MAPSZ`) |
 | **Console** | UART, 115200 8N1 by default, 256 B RX + 256 B TX buffers, over USB through the on-board BL616 bridge |
 | **LEDs** | 6, the outputs 0 to 5 of the GPIO at `0xD80` |
@@ -205,24 +205,25 @@ table (which selects the default device). Reaching entry *j* therefore costs at 
 controller, 4 for the framebuffer, 5 for its sound, 6 for the SD card, 7 for the UART, 8
 and 9 for the GPIOs and 10 for the default device.
 Back-to-back accesses within one device cost nothing extra; alternating between two
-devices re-walks the table at every switch, hence the order of the table: with no
-D-cache, the program switches between the two memories far more often than it touches a
-device register; the sound and the SD card, whose data words a stream accesses once per
-sample or per word, come before the UART and the GPIOs; and the default device must be
-the last entry, where the walk ends. The
+devices re-walks the table at every switch, hence the order of the table: through the
+misses of its caches, the program switches between the two memories far more often than
+it touches a device register; the sound and the SD card, whose data words a stream
+accesses once per sample or per word, come before the UART and the GPIOs; and the default
+device must be the last entry, where the walk ends. The
 default-device selection is valid only for the address it was walked for: another
 address presented in that cycle restarts the walk, so two consecutive accesses to
 unmapped addresses each pay the full walk — the one exception being the word at address
 0, which the default entry's own one-word range decodes without a walk.
 
 > [!NOTE]
-> This SoC has no D-cache, so every load and store is a bus transaction and pays
-> that walk whenever it switches device: a stack access in the SDRAM alternating with
-> a global in the on-chip RAM costs 1 + 2 stalled cycles per round trip, before the
-> devices' own latency. The cacheable window `[0x1000, 0x5B1000)` is still computed in
-> `tangnano20k.sv` (`cpu_dcache_miss_w`) but has nothing left to steer. Instruction
-> fetches, on the other hand, are cached from *any* address: the I-cache has no
-> non-cacheable window, so a fetch from a device register, from the SDRAM or from
+> The D-cache holds the cacheable window `[0x1000, 0x5B1000)` which `tangnano20k.sv`
+> computes (`cpu_dcache_miss_w`): the on-chip RAM, and the SDRAM below the framebuffer's
+> buffers. A load or store there which hits the D-cache is no bus transaction; one which
+> misses it, and every access outside the window, is, and pays that walk whenever it
+> switches device: misses alternating between the stack in the SDRAM and a global in the
+> on-chip RAM cost 1 + 2 stalled cycles per round trip, before the devices' own latency.
+> Instruction fetches, on the other hand, are cached from *any* address: the I-cache has
+> no non-cacheable window, so a fetch from a device register, from the SDRAM or from
 > unmapped space (which returns `nop`) is cached exactly like one from the on-chip RAM.
 
 > [!NOTE]
@@ -851,9 +852,9 @@ Selected in the header of `tangnano20k.sv`:
 | `PUPREDICTBRANCH` | on | Branch prediction, BHT 4096 entries |
 | `PUPREDICTRET` | on | Return prediction, RAS 8 entries |
 | `PUEARLYREDIRECTFETCH` | off | Carried commented out — would fetch a mispredicted branch target one cycle earlier (one lost slot instead of two) |
-| `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly, one slot fewer of the eight an I-cache miss costs here (see [Clocking](#clocking)) |
-| `PUDCACHEREGRQST` | on | Only half of it applies without a D-cache: the registered near-full flag on the load request FIFO, which costs no latency |
-| `PUDCACHEREGRESP` | on | Inert without a D-cache |
+| `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly, one slot fewer of the four an I-cache miss costs here (see [Clocking](#clocking)) |
+| `PUDCACHEREGRQST` | off | Carried commented out — would register the D-cache's request path, cutting the timing cone that ends at its block RAM enables, at the cost of one added cycle of request latency |
+| `PUDCACHEREGRESP` | on | Registers the D-cache's response, so that its tag compare no longer reaches the consumers of a load combinationally, at the cost of one added cycle of response latency |
 | `PUAMOREGWB` | off | AMO write-back computed from the live memory response |
 | `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
 | `PURV32ZFINX` | off | No FPU — software floating point |
@@ -861,9 +862,9 @@ Selected in the header of `tangnano20k.sv`:
 
 Atomics (`lr` / `sc` / `amo*`) are always present, so the effective ISA string is
 **RV32IMA**. The instruction cache is `ICACHESZ = 8` KB with `ICACHEWAYCNT = 1`
-(direct-mapped, 2048 one-word lines); `DCACHESZ = 0`, so no data cache is built and
-`cpu/dcache.pu.sv` wires the load/store path straight to the bus through a 32-entry
-skid buffer. `IMULCNT` is left at the `ccx` default of 1 — the pipelined multiplier
+(direct-mapped, 2048 one-word lines), and the data cache is `DCACHESZ = 8` KB with
+`DCACHEWAYCNT = 1` (direct-mapped, 2048 one-word lines, write-back, write-allocate, with a
+valid bit per byte). `IMULCNT` is left at the `ccx` default of 1 — the pipelined multiplier
 accepts a new multiply while results queue for write-back, so a second instance would
 buy no cycles — and `IDIVCNT` at its default of 2. The clock frequency is readable by
 software as `CLKFREQ = 54000000` in the non-standard CSR `0xCC0`, which the
@@ -894,13 +895,11 @@ between the two domains crosses a synchronizer, `lib/fifo_fwft_async.sv` or, for
 samples, `lib/fifo_async.sv`; `tangnano20k.sdc` carries, commented out, a
 `set_clock_groups` template declaring them asynchronous for Gowin EDA.
 
-`USEMEMCLKDOM` evaluates to 1 here (it is `!DCACHESZ || CPU_COUNT > 1`, and there is no
-D-cache), so `cpu/ccx.sv` does instantiate `lib/wb_cdc.sv` between the core and the
-bus — but both of its clock inputs are the same 54 MHz net, so it is a pair of
-synchronous 32-deep FIFOs rather than a clock-domain crossing. It costs two cycles on
-the request path and two on the response path of every bus access: an I-cache miss
-served by the on-chip RAM costs about eight lost fetch slots, and a load from it
-returns five cycles after issue at best.
+`USEMEMCLKDOM` evaluates to 0 here (it is `!DCACHESZ || CPU_COUNT > 1`, and there is a
+D-cache and a single hart), so `cpu/ccx.sv` connects the core to the bus without
+`lib/wb_cdc.sv`: an I-cache miss served by the on-chip RAM costs four lost fetch slots,
+and a load returns two cycles after issue when it hits the D-cache, and five at best when
+it misses it and the on-chip RAM serves it.
 
 > [!NOTE]
 > The 27 MHz and 108 MHz outputs and the `locked` signal of the first PLL are generated
@@ -1210,7 +1209,7 @@ here loading `apps/fstest` from a card of 15 GB:
 🚀 Starting bootloader ...
 💾 SD card in SPI mode at 0xe00 | 📦 31211520 blocks (14.9GB) | ⚡ 27000000 bps
 📍 word 128 (512B)
-📥 Loaded: 173028 B (169.0KB) | ⏱️ 0.098357 s | 📊 1.7MB/s | 🔢 CRC32 0x5eb4d1c7 ✅
+📥 Loaded: 173028 B (169.0KB) | ⏱️ 0.058716 s | 📊 2.8MB/s | 🔢 CRC32 0x5eb4d1c7 ✅
 🔄 Resetting into the payload at 0x1000 | 📎 a1 null
 ```
 
@@ -1345,13 +1344,13 @@ comparison, and `----` once done, as here with a card which supports high speed:
 🚀 Starting SD-card test ...
 💾 SDHC/SDXC card | 🔌 SPI mode | 📦 31211520 blocks (14.9GB)
 ⚡ TRAN_SPEED 0x5a @ 27000000 bps | 🛡️ CRC on | 🧹 pre-erase off
-📥 Read:  33554432 B (32.0MB) copied | ⏱️ 31.490849 s | 📊 1.0MB/s
-📤 Write: 33554432 B (32.0MB) copied | ⏱️ 20.332170 s | 📊 1.6MB/s
-🔍 Verify: 33554432 B (32.0MB) read back | 🔢 CRC32 0x3f30c490 | ✅ unchanged
+📥 Read:  33554432 B (32.0MB) copied | ⏱️ 13.517020 s | 📊 2.4MB/s
+📤 Write: 33554432 B (32.0MB) copied | ⏱️ 18.333982 s | 📊 1.7MB/s
+🔍 Verify: 33554432 B (32.0MB) read back | 🔢 CRC32 0x59450445 | ✅ unchanged
 ----
 ```
 
-It is written into the bitstream as `apps/fbuftest` is, and takes a few minutes:
+It is written into the bitstream as `apps/fbuftest` is, and takes about a minute and a half:
 
 ```sh
 cd rv32-tangnano20k/yosys
@@ -1390,13 +1389,13 @@ throughput of `write()`, `read()` and `fwrite()`, the volume having as many free
 clusters at the end as at the beginning. After the lines of `fatfs.c` describing the card
 and the volume, each group prints a line counting its checks, as a failing check prints
 its own, and the test ends with a line counting them all, then `----`, as here on the
-same card, whose first partition holds a small FAT16 volume:
+same card, whose first partition holds a FAT32 volume of 1 GiB:
 
 ```text
 💾 fatfs: SDHC/SDXC card at 0xe00 | 📦 31211520 blocks (14.9GB) | ⚡ 27000000 bps
-📂 fatfs: FAT16 volume at block 2048 | 🧱 16343 clusters of 2048 B (31.9MB)
+📂 fatfs: FAT32 volume at block 2048 | 🧱 261627 clusters of 4096 B (1022.0MB)
 🚀 Starting file-system test ...
-📁 /fstest.tmp/run | 🧱 2048 B clusters | 🆓 16340 of 16343 free (31.9MB)
+📁 /fstest.tmp/run | 🧱 4096 B clusters | 🆓 255511 of 261627 free (998.1MB)
 ✅ open: 38 checks passed
 ✅ read/write/lseek: 32 checks passed
 ✅ truncate: 15 checks passed
@@ -1410,19 +1409,19 @@ same card, whose first partition holds a small FAT16 volume:
 ✅ stdio: 48 checks passed
 ✅ statvfs: 9 checks passed
 ✅ threads: 5 checks passed
-📤 write(): 1048576 B (1.0MB) | ⏱️ 2.147443 s | 📊 476.8KB/s
-📥 read():  1048576 B (1.0MB) | ⏱️ 1.263458 s | 📊 810.5KB/s
+📤 write(): 1048576 B (1.0MB) | ⏱️ 1.361888 s | 📊 751.9KB/s
+📥 read():  1048576 B (1.0MB) | ⏱️ 0.725856 s | 📊 1.4MB/s
 🔢 CRC32 0x435492bb ✅
-📤 fwrite(100 B), 1 KiB buffer:  1048576 B (1.0MB) | ⏱️ 4.059723 s | 📊 252.2KB/s
-📤 fwrite(100 B), 32 KiB buffer: 1048576 B (1.0MB) | ⏱️ 2.991559 s | 📊 342.3KB/s
+📤 fwrite(100 B), 1 KiB buffer:  1048576 B (1.0MB) | ⏱️ 3.274581 s | 📊 312.7KB/s
+📤 fwrite(100 B), 32 KiB buffer: 1048576 B (1.0MB) | ⏱️ 1.859570 s | 📊 550.7KB/s
 ✅ throughput: 7 checks passed
-🆓 16340 of 16343 clusters free, as before ✅
+🆓 255511 of 261627 clusters free, as before ✅
 ✅ cleanup: 4 checks passed
 ✅ fstest: 289 checks passed
 ----
 ```
 
-A stream writing 100 bytes at a time is there 36 % faster with a buffer of 32 KiB, which
+A stream writing 100 bytes at a time is there 76 % faster with a buffer of 32 KiB, which
 `setvbuf()` gives it, than with its default of 1 KiB.
 
 Its image, about 170 KB at `-O3`, is larger than the on-chip RAM: the bootloader loads
@@ -1515,31 +1514,27 @@ decoded a line with the samples which the sound played silent meanwhile, its buf
 having run empty, but while paused: none when the decoding keeps up. A file which fails,
 or whose rate the sound lacks, gets a line beginning with `❌ ERROR:` and is skipped.
 Without a card, without the folder or without tracks in it, the display and the UART say
-so, and S2 looks again. Here on the card of 15 GB of the file-system test, whose FAT16
-volume holds a FLAC track and an MP3 track, the bootloader having loaded the image in
-half a second:
+so, and S2 looks again. Here is the start of its output on the card of 15 GB of the
+file-system test, whose FAT32 volume holds a FLAC track and an MP3 track, the bootloader
+having loaded the image in under a third of a second:
 
 ```text
 💾 fatfs: SDHC/SDXC card at 0xe00 | 📦 31211520 blocks (14.9GB) | ⚡ 27000000 bps
-📂 fatfs: FAT16 volume at block 2048 | 🧱 16343 clusters of 2048 B (31.9MB)
+📂 fatfs: FAT32 volume at block 2048 | 🧱 261627 clusters of 4096 B (1022.0MB)
 🎵 Starting mplayer ...
 📂 2 tracks in /
-▶️ 1/2 01 - Icarus - Main Theme.flac | FLAC 44100 Hz
+▶️ 1/2 04 - First and Last.flac | FLAC 44100 Hz
 ⏹️ 0 silent samples
-▶️ 2/2 17 - we can't be cool.mp3 | MP3 44100 Hz
-⏹️ 3502859 silent samples
-▶️ 1/2 01 - Icarus - Main Theme.flac | FLAC 44100 Hz
 ```
 
-The FLAC track played without a sample silent, and the MP3 track, whose decoding cannot
-keep up, with 79 s of silence.
+The FLAC track played without a sample silent.
 
 Decoding a second of sound at 44.1 kHz takes about 26 M of the 54 M cycles which the CPU
-runs in a second for FLAC, and about 4 M for WAV; MP3, at 320 kbps, takes about 86 M, so
+runs in a second for FLAC, and about 6 M for WAV; MP3, at 320 kbps, takes about 61 M, so
 that an MP3 track plays with gaps, the sound's buffer running empty while the decoding
 catches up. `flacdsp.c` is FFmpeg's `libavcodec/flacdsp.c`, modified so that FLAC's
 predictor keeps its coefficients and its window of samples in registers, which takes a
-third off the cycles of FLAC's decoding; the makefile builds it instead of FFmpeg's.
+fifth off the cycles of FLAC's decoding; the makefile builds it instead of FFmpeg's.
 
 The image, about 850 KB at `-O3`, fits the 1048052 B which the bootloader loads from the
 gap before a first partition at the sector 2048 (see [The bootloader](#the-bootloader)),
@@ -1663,10 +1658,13 @@ of `apps/mplayer/view/fonts/`, Chakra Petch and IBM Plex, and the glyph tables
 - **The fault interrupt is imprecise**, and a speculative instruction fetch can
   raise it without any instruction at that address ever executing (see
   [Interrupts](#delivery)).
-- **There is no D-cache.** Every load and store is a bus transaction, the stack is in
-  the SDRAM, and switching between devices re-walks the 10-entry address table —
-  1 cycle to reach the on-chip RAM and 2 the SDRAM, which the table lists first for
-  that reason, but up to 9 for a device register.
+- **The D-cache is write-back.** A store in the cacheable window `[0x1000, 0x5B1000)`
+  reaches memory only once its entry is replaced, or an atomic access to its word comes,
+  and the D-cache cannot be flushed as a whole: what a device reads from the SDRAM itself
+  must lie outside the window, as the framebuffer's buffers do. Outside the window, and on
+  a miss, every access is a bus transaction, and switching between devices re-walks the
+  10-entry address table — 1 cycle to reach the on-chip RAM and 2 the SDRAM, which the
+  table lists first for that reason, but up to 9 for a device register.
 - **The video takes over a third of the SDRAM.** An uncompressed frame reads 37% of the
   SDRAM's reads during the visible lines, which the CPU's accesses to the SDRAM wait
   for, a few cycles each while the framebuffer yields to them, at least half of its
@@ -1680,10 +1678,13 @@ of `apps/mplayer/view/fonts/`, Chakra Petch and IBM Plex, and the glyph tables
   change of rate, which `hwdrvchar_init()` makes without going through DVI.
 - **Instruction fetches are cached from anywhere**, device registers and unmapped
   space included, and only `fence.i` invalidates the I-cache — issue one after writing
-  code. It walks all 2048 lines, about 38 µs at 54 MHz.
-- **An `amo*` stalls the memory pipeline** until its read has returned. With no
-  D-cache every access, atomic or not, resolves in memory, so the cache-coherency
-  caveats of the multi-hart tops do not apply here.
+  code. It walks all 2048 lines, about 38 µs at 54 MHz. It writes nothing of the D-cache
+  back, and the I-cache refills from memory: write code with atomic accesses, which go
+  straight to memory, as the bootloader does.
+- **An `amo*` stalls the memory pipeline** until its read has returned. An atomic
+  access resolves in memory, the D-cache first writing back the bytes of its word which it
+  holds dirty, and allocates nothing in the D-cache; with a single hart, the
+  cache-coherency caveats of the multi-hart tops do not apply here.
 - **Do not build the toolchain with `-msave-restore`.** The millicode it calls enters
   through a `JALR` writing `x5` and returns through a `JALR` reading `x5`; the return
   address stack only recognises `x1`, so neither is predicted.

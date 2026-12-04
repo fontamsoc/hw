@@ -39,7 +39,7 @@
 `define PUPREDICTRET
 //`define PUEARLYREDIRECTFETCH
 //`define PUICACHEFILLBYPASS
-`define PUDCACHEREGRQST
+//`define PUDCACHEREGRQST
 `define PUDCACHEREGRESP
 //`define PUAMOREGWB
 `include "cpu/ccx.sv"
@@ -321,7 +321,7 @@ wire [IRQDSTCOUNT -1 : 0] irq_dst_rdy_w;
 wire [IRQDSTCOUNT -1 : 0] irq_dst_pri_w;
 
 localparam ICACHESZ = 8;
-localparam DCACHESZ = 0;
+localparam DCACHESZ = 8;
 
 localparam ICACHEWAYCNT = 1;
 localparam DCACHEWAYCNT = 1;
