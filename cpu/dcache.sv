@@ -767,10 +767,10 @@ wire [CLOG2CACHESETCNT -1 : 0] cache_rdidx = ((coherency_stb_i && (coherency_rqi
 	coherency_addr_i[0 +: CLOG2CACHESETCNT] : m_wb_addr_i[0 +: CLOG2CACHESETCNT];
 wire [CLOG2CACHESETCNT -1 : 0] cache_wridx = m_wb_addr_r[0 +: CLOG2CACHESETCNT];
 
-reg  [CACHETAGBITSIZE -1 : 0] cache_tag_o [CACHEWAYCNT];
+wire [CACHETAGBITSIZE -1 : 0] cache_tag_o [CACHEWAYCNT];
 wire [(WORDBITSZ/8) -1 : 0]   cache_sel_o [CACHEWAYCNT];
 wire [WORDBITSZ -1 : 0]       cache_dat_o [CACHEWAYCNT];
-reg                           cache_drt_o [CACHEWAYCNT];
+wire                          cache_drt_o [CACHEWAYCNT];
 reg                           cache_shr_o [CACHEWAYCNT];
 
 wire [CACHEWAYCNT -1 : 0] cache_tag_hit_;
@@ -869,24 +869,30 @@ generate for (
 	gen_cache_idx = gen_cache_idx + 1) begin :gen_cache
 
 // The word of a cache-entry is kept along with the valid bits of its bytes, which fill the bits
-// that a block ram word has beyond the bytes of the word; they are written whenever either is,
-// ie: on cache_we2, of which cache_we0 is a subset, hence the word gets written as well in the
-// clockcycles where only the valid bits were to change: the bytes that stay valid are then
-// written with the values that they hold, and the others are don't-cares.
-reg [CACHETAGBITSIZE -1 : 0]             cache_tags [CACHESETCNT];
+// that a block ram word has beyond the bytes of the word, and its cache-tag along with its dirty
+// bit, which fills a bit that the cache-tag leaves unused; both are written whenever any of their
+// fields is, ie: on cache_we2, of which cache_we0 is a subset, hence the word and the cache-tag get
+// written as well in the clockcycles where only the valid bits and the dirty bit were to change:
+// the bytes that stay valid are then written with the values that they hold, as is the cache-tag
+// of a cache-entry that stays valid or dirty, a dirty one being written back to the word that its
+// cache-tag gives even once none of its bytes is valid; the others are don't-cares. The shared bit
+// is kept apart: it is written on cache_we1, ie: by a remote read request too, while a same-set
+// access can be accepted, which would then read a block ram word being written, cf. cache_shr_o.
+reg [(1+CACHETAGBITSIZE) -1 : 0]         cache_tags [CACHESETCNT];
 reg [((WORDBITSZ/8)+WORDBITSZ) -1 : 0]   cache_dats [CACHESETCNT];
-reg                                      cache_drts [CACHESETCNT];
 reg                                      cache_shrs [CACHESETCNT];
 
+reg [(1+CACHETAGBITSIZE) -1 : 0]       cache_tags_o;
 reg [((WORDBITSZ/8)+WORDBITSZ) -1 : 0] cache_dats_o;
+assign cache_tag_o[gen_cache_idx] = cache_tags_o[0 +: CACHETAGBITSIZE];
+assign cache_drt_o[gen_cache_idx] = cache_tags_o[CACHETAGBITSIZE];
 assign cache_sel_o[gen_cache_idx] = cache_dats_o[WORDBITSZ +: (WORDBITSZ/8)];
 assign cache_dat_o[gen_cache_idx] = cache_dats_o[0 +: WORDBITSZ];
 
 always_ff @(posedge clk_i) begin
 	if (_m_wb_stb_i || _coherency_stb_i) begin
-		cache_tag_o[gen_cache_idx] <= cache_tags[cache_rdidx];
+		cache_tags_o <= cache_tags[cache_rdidx];
 		cache_dats_o <= cache_dats[cache_rdidx];
-		cache_drt_o[gen_cache_idx] <= cache_drts[cache_rdidx];
 		// A remote read request marks the entry shared through cache_we1 while m_wb_we_r is null, hence
 		// the "wait for cache-write" term does not hold off a same-set access; forward the bit being written.
 		cache_shr_o[gen_cache_idx] <= ((cache_we1[gen_cache_idx] && cache_wridx == cache_rdidx) ?
@@ -903,12 +909,6 @@ assign cache_we2[gen_cache_idx] = (rst_r || (gen_cache_idx == cache_we_wayidx &&
 			((cmiss_r && !tktake && (cache_hit || m_wb_we_r)) || (coherency_r && m_wb_we_r))))));
 
 always_ff @(posedge clk_i) begin
-	if (cache_we0[gen_cache_idx]) begin
-		cache_tags[cache_wridx] <= cache_tag_i;
-	end
-end
-
-always_ff @(posedge clk_i) begin
 	if (cache_we1[gen_cache_idx]) begin
 		cache_shrs[cache_wridx] <= cache_shr_i;
 	end
@@ -916,8 +916,8 @@ end
 
 always_ff @(posedge clk_i) begin
 	if (cache_we2[gen_cache_idx]) begin
+		cache_tags[cache_wridx] <= {cache_drt_i, cache_tag_i};
 		cache_dats[cache_wridx] <= {cache_sel_i, cache_dat_i};
-		cache_drts[cache_wridx] <= cache_drt_i;
 	end
 end
 
@@ -1800,10 +1800,11 @@ always_ff @(posedge clk_i) begin
 	end
 end
 
-// The word of a cache-entry is written along with the valid bits of its bytes, cf. cache_dats, hence as well
-// in clockcycles where it was not to change, ie: on cache_we2 but not cache_we0: each byte valid once written
-// is then to be written with the value that it holds. A byte which is not would go unnoticed until it is
-// read, hence report it, once per way, and flushed.
+// The word and the cache-tag of a cache-entry are written along with the valid bits of its bytes and its
+// dirty bit, cf. cache_dats and cache_tags, hence as well in clockcycles where they were not to change, ie:
+// on cache_we2 but not cache_we0: each byte valid once written, and the cache-tag of a cache-entry valid or
+// dirty once written, are then to be written with the values that they hold. One which is not would go
+// unnoticed until it is read or written back, hence report it, once per way, and flushed.
 genvar gen_cache_packmon_idx;
 generate for (
 	gen_cache_packmon_idx = 0;
@@ -1817,14 +1818,19 @@ always_comb begin
 		sel_i_bits[gen_bits_idx] = cache_sel_i[gen_bits_idx/8];
 end
 wire dat_w = (|((cache_dat_i ^ cache_dat_o[gen_cache_packmon_idx]) & sel_i_bits));
+wire tag_w = (((|cache_sel_i) || cache_drt_i) && cache_tag_i != cache_tag_o[gen_cache_packmon_idx]);
 reg rpt_r;
 always_ff @(posedge clk_i) begin
 	if (rst_i)
 		rpt_r <= 1'b0;
-	else if (!rst_r && cache_we2[gen_cache_packmon_idx] && !cache_we0[gen_cache_packmon_idx] && dat_w && !rpt_r) begin
+	else if (!rst_r && cache_we2[gen_cache_packmon_idx] && !cache_we0[gen_cache_packmon_idx] && (dat_w || tag_w) && !rpt_r) begin
 		rpt_r <= 1'b1;
-		$display("dcache%0d: error: way %0d: a write of the valid bits of cache set %0d changes bytes which stay valid",
-			PUID, gen_cache_packmon_idx, cache_wridx);
+		if (tag_w)
+			$display("dcache%0d: error: way %0d: a write of the valid bits or dirty bit of cache set %0d changes the cache-tag of a valid or dirty entry",
+				PUID, gen_cache_packmon_idx, cache_wridx);
+		else
+			$display("dcache%0d: error: way %0d: a write of the valid bits or dirty bit of cache set %0d changes a byte which stays valid",
+				PUID, gen_cache_packmon_idx, cache_wridx);
 		$fflush();
 	end
 end
