@@ -8,6 +8,7 @@
 - [`rv32-nexysa7100/`](rv32-nexysa7100): RV32 SoC implementation on Nexys A7-100T.
 - [`rv32-cmoda735/`](rv32-cmoda735): RV32 SoC implementation on Cmod A7-35T.
 - [`rv32-orangecrab0285/`](rv32-orangecrab0285): RV32 SoC implementation on OrangeCrab r0.2 85F.
+- [`rv32-tangnano20k/`](rv32-tangnano20k): RV32 SoC implementation on Tang Nano 20K.
 - [`tools/`](tools): Host-side utilities.
 
 # Examples
