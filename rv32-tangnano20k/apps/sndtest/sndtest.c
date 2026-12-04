@@ -143,6 +143,10 @@ static void draw (void) {
 static uintptr_t period (uintptr_t rate, uintptr_t freq, uintptr_t right, uintptr_t st) {
 	uint32_t inc = (uint32_t)(((uint64_t)freq << 32) / rate);
 	uintptr_t half = (snd.bufsz / 2);
+	// The silence which preceded the first samples is no underrun: the
+	// stream which hwdrvchar_init() restarted sends silent samples until
+	// the buffer gets some, hence the counts are taken once it is filled.
+	play((hwdrvchar_writable(&snd) / sizeof(uint32_t)), inc, right);
 	uintptr_t s0 = sndcount(2), z0 = sndcount(3);
 	uintptr_t u0 = hwdrvfbuf_getinfo(&fb, HWDRVFBUF_GETINFO_UNDERRUNS);
 	uintptr_t i0 = nirq, waits = 0, nmemset = 0, off = 0;

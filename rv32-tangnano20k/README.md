@@ -1309,7 +1309,7 @@ is then turned off, the samples written getting dropped, and holding S1 for four
 seconds, which resets the SoC, plays the test again:
 
 ```text
-sndtest: 48000 left 440Hz: 96006 samples in 2000 ms, 96005 expected, 0 silent, ok, 187 interrupts for 187 waits, 0 underruns
+sndtest: 48000 left 440Hz: 96258 samples in 2005 ms, 96258 expected, 0 silent, ok, 188 interrupts for 188 waits, 0 underruns
 ```
 
 It is written into the bitstream as `apps/fbuftest` is:
