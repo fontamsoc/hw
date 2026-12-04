@@ -767,11 +767,11 @@ wire [CLOG2CACHESETCNT -1 : 0] cache_rdidx = ((coherency_stb_i && (coherency_rqi
 	coherency_addr_i[0 +: CLOG2CACHESETCNT] : m_wb_addr_i[0 +: CLOG2CACHESETCNT];
 wire [CLOG2CACHESETCNT -1 : 0] cache_wridx = m_wb_addr_r[0 +: CLOG2CACHESETCNT];
 
-reg [CACHETAGBITSIZE -1 : 0] cache_tag_o [CACHEWAYCNT];
-reg [(WORDBITSZ/8) -1 : 0]   cache_sel_o [CACHEWAYCNT];
-reg [WORDBITSZ -1 : 0]       cache_dat_o [CACHEWAYCNT];
-reg                          cache_drt_o [CACHEWAYCNT];
-reg                          cache_shr_o [CACHEWAYCNT];
+reg  [CACHETAGBITSIZE -1 : 0] cache_tag_o [CACHEWAYCNT];
+wire [(WORDBITSZ/8) -1 : 0]   cache_sel_o [CACHEWAYCNT];
+wire [WORDBITSZ -1 : 0]       cache_dat_o [CACHEWAYCNT];
+reg                           cache_drt_o [CACHEWAYCNT];
+reg                           cache_shr_o [CACHEWAYCNT];
 
 wire [CACHEWAYCNT -1 : 0] cache_tag_hit_;
 wire cache_tag_hit = (|cache_tag_hit_);
@@ -868,17 +868,24 @@ generate for (
 	gen_cache_idx < CACHEWAYCNT;
 	gen_cache_idx = gen_cache_idx + 1) begin :gen_cache
 
-reg [CACHETAGBITSIZE -1 : 0] cache_tags [CACHESETCNT];
-reg [(WORDBITSZ/8) -1 : 0]   cache_sels [CACHESETCNT];
-reg [WORDBITSZ -1 : 0]       cache_dats [CACHESETCNT];
-reg                          cache_drts [CACHESETCNT];
-reg                          cache_shrs [CACHESETCNT];
+// The word of a cache-entry is kept along with the valid bits of its bytes, which fill the bits
+// that a block ram word has beyond the bytes of the word; they are written whenever either is,
+// ie: on cache_we2, of which cache_we0 is a subset, hence the word gets written as well in the
+// clockcycles where only the valid bits were to change: the bytes that stay valid are then
+// written with the values that they hold, and the others are don't-cares.
+reg [CACHETAGBITSIZE -1 : 0]             cache_tags [CACHESETCNT];
+reg [((WORDBITSZ/8)+WORDBITSZ) -1 : 0]   cache_dats [CACHESETCNT];
+reg                                      cache_drts [CACHESETCNT];
+reg                                      cache_shrs [CACHESETCNT];
+
+reg [((WORDBITSZ/8)+WORDBITSZ) -1 : 0] cache_dats_o;
+assign cache_sel_o[gen_cache_idx] = cache_dats_o[WORDBITSZ +: (WORDBITSZ/8)];
+assign cache_dat_o[gen_cache_idx] = cache_dats_o[0 +: WORDBITSZ];
 
 always_ff @(posedge clk_i) begin
 	if (_m_wb_stb_i || _coherency_stb_i) begin
 		cache_tag_o[gen_cache_idx] <= cache_tags[cache_rdidx];
-		cache_sel_o[gen_cache_idx] <= cache_sels[cache_rdidx];
-		cache_dat_o[gen_cache_idx] <= cache_dats[cache_rdidx];
+		cache_dats_o <= cache_dats[cache_rdidx];
 		cache_drt_o[gen_cache_idx] <= cache_drts[cache_rdidx];
 		// A remote read request marks the entry shared through cache_we1 while m_wb_we_r is null, hence
 		// the "wait for cache-write" term does not hold off a same-set access; forward the bit being written.
@@ -898,7 +905,6 @@ assign cache_we2[gen_cache_idx] = (rst_r || (gen_cache_idx == cache_we_wayidx &&
 always_ff @(posedge clk_i) begin
 	if (cache_we0[gen_cache_idx]) begin
 		cache_tags[cache_wridx] <= cache_tag_i;
-		cache_dats[cache_wridx] <= cache_dat_i;
 	end
 end
 
@@ -910,7 +916,7 @@ end
 
 always_ff @(posedge clk_i) begin
 	if (cache_we2[gen_cache_idx]) begin
-		cache_sels[cache_wridx] <= cache_sel_i;
+		cache_dats[cache_wridx] <= {cache_sel_i, cache_dat_i};
 		cache_drts[cache_wridx] <= cache_drt_i;
 	end
 end
@@ -1793,6 +1799,36 @@ always_ff @(posedge clk_i) begin
 		end
 	end
 end
+
+// The word of a cache-entry is written along with the valid bits of its bytes, cf. cache_dats, hence as well
+// in clockcycles where it was not to change, ie: on cache_we2 but not cache_we0: each byte valid once written
+// is then to be written with the value that it holds. A byte which is not would go unnoticed until it is
+// read, hence report it, once per way, and flushed.
+genvar gen_cache_packmon_idx;
+generate for (
+	gen_cache_packmon_idx = 0;
+	gen_cache_packmon_idx < CACHEWAYCNT;
+	gen_cache_packmon_idx = gen_cache_packmon_idx + 1) begin :gen_cache_packmon
+// The valid bits written, expanded to the bits of the word.
+reg [WORDBITSZ -1 : 0] sel_i_bits; // ### comb-block-reg.
+integer gen_bits_idx;
+always_comb begin
+	for (gen_bits_idx = 0; gen_bits_idx < WORDBITSZ; gen_bits_idx = gen_bits_idx + 1)
+		sel_i_bits[gen_bits_idx] = cache_sel_i[gen_bits_idx/8];
+end
+wire dat_w = (|((cache_dat_i ^ cache_dat_o[gen_cache_packmon_idx]) & sel_i_bits));
+reg rpt_r;
+always_ff @(posedge clk_i) begin
+	if (rst_i)
+		rpt_r <= 1'b0;
+	else if (!rst_r && cache_we2[gen_cache_packmon_idx] && !cache_we0[gen_cache_packmon_idx] && dat_w && !rpt_r) begin
+		rpt_r <= 1'b1;
+		$display("dcache%0d: error: way %0d: a write of the valid bits of cache set %0d changes bytes which stay valid",
+			PUID, gen_cache_packmon_idx, cache_wridx);
+		$fflush();
+	end
+end
+end endgenerate
 `endif
 
 endmodule
