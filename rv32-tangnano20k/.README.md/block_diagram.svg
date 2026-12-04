@@ -38,13 +38,16 @@
   <polygon points="1065,142 1061.28,136 1068.72,136" fill="#595959"/>
   <!-- ccx core complex -->
   <polygon points="115,150 615,150 633,168 633,350 133,350 115,332" fill="#E4E4E4" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
-  <text x="135" y="176" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4A4A4A">ccx · FonTamPU core complex (PUCNT = 1) · no D-cache</text>
+  <text x="135" y="176" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4A4A4A">ccx · FonTamPU core complex (PUCNT = 1)</text>
   <polygon points="145,195 341,195 355,209 355,285 159,285 145,271" fill="#B3B3B3" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
   <text x="250" y="237" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#000000">pu.sv — RV32IMA</text>
   <text x="250" y="256" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4A4A4A">4-stage, in-order</text>
   <polygon points="380,190 514,190 525,201 525,240 391,240 380,229" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
   <text x="452.5" y="220.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#000000">I-cache 8 KB</text>
   <line x1="355" y1="215" x2="380" y2="215" stroke="#595959" stroke-width="1.2"/>
+  <polygon points="380,250 514,250 525,261 525,300 391,300 380,289" fill="#FFFFFF" stroke="#7C7C7C" stroke-width="1.2" filter="url(#glow-shadow)"/>
+  <text x="452.5" y="280.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#000000">D-cache 8 KB</text>
+  <line x1="355" y1="275" x2="380" y2="275" stroke="#595959" stroke-width="1.2"/>
   <line x1="800" y1="178" x2="639" y2="178" stroke="#595959" stroke-width="1.2"/>
   <polygon points="633,178 639,174.28 639,181.72" fill="#595959"/>
   <line x1="1234" y1="214" x2="1234" y2="325" stroke="#595959" stroke-width="1.2"/>
