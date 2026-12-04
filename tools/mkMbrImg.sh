@@ -29,9 +29,9 @@ options:
 	If not specified, nothing is used.
 
 -1 [<type>:]<file>
-	data to write in <image> first partition; default type 0x0e.
-	If not specified, an empty FAT16 filesystem of the size given by -s
-	is used, 32 MiB by default.
+	data to write in <image> first partition; default type 0x0c.
+	If not specified, an empty FAT32 filesystem of the size given by -s
+	is used, 33 MiB by default.
 
 -2 [<type>:]<file>
 	data to write in <image> second partition; default type 0xf8.
@@ -51,8 +51,9 @@ options:
 	<gap> is the gap between the MBR sector and the first partition,
 	less that sector: the first partition starts at <gap> MiB;
 	default 1.
-	<fat> is the size of the empty FAT16 filesystem used in the first
-	partition when -1 is not specified; default 32.
+	<fat> is the size of the empty FAT32 filesystem used in the first
+	partition when -1 is not specified, at least 33: a FAT32 holds at
+	least 65525 clusters; default 33.
 
 -h
 	Show this help.
@@ -70,15 +71,21 @@ imgfile=""
 # Files given with -0 to -4: slot 0 is the boot-code, 1 to 4 the partitions.
 slot=("" "" "" "" "")
 # Default partition type of slots 1 to 4, and the type used for each slot.
-deftype=("" 0x0e 0xf8 0x8a 0x83)
+deftype=("" 0x0c 0xf8 0x8a 0x83)
 slottype=("${deftype[@]}")
 # Partition type prefix of a file: 0x, hex digits and a colon.
 typere='^0[xX]([0-9a-fA-F]+):(.*)$'
 # Default sizes in MiB of -s, and the sizes used: the gap between the MBR
-# sector and the first partition, then the FAT16 filesystem of the first
+# sector and the first partition, then the FAT32 filesystem of the first
 # partition when -1 is not specified.
-defsize=(1 32)
+defsize=(1 33)
 size=("${defsize[@]}")
+# Smallest size in MiB of that FAT32. A FAT32 holds at least 65525
+# clusters, else FatFs takes it for a FAT16 and does not mount it, whereas
+# mkfs.fat makes it with a mere warning. Up to 260 MiB, mkfs.fat makes
+# clusters of 512 bytes, the smallest: 32 MiB holds 64496 of them, and
+# 33 MiB 66512.
+minfat=33
 # Argument of -s: up to two comma-separated sizes, each of which may be empty.
 sizesre='^([^,]*)(,([^,]*))?$'
 
@@ -140,6 +147,11 @@ if [ -n "${slot[0]}" ] && (( $(wc -c < "${slot[0]}") > 512 )); then
 	die "-0 file larger than 512 bytes: ${slot[0]}"
 fi
 
+# Without -1, the first partition holds a FAT32 of at least minfat MiB.
+if [ -z "${slot[1]}" ] && (( size[1] < minfat )); then
+	die "option -s takes a FAT32 size of at least ${minfat} MiB: ${size[1]}"
+fi
+
 # Last partition slot to write; slot 1 is always written.
 last=1
 for n in 2 3 4; do
@@ -184,7 +196,7 @@ __EOF__
 	if [ -z "${slot[1]}" ]; then
 		cat << __EOF__
 image fatpart.img {
-  vfat { extraargs = "-F 16" }
+  vfat { extraargs = "-F 32" }
   empty = true
   temporary = true
   size = ${size[1]}M
