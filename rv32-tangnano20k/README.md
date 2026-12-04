@@ -1435,6 +1435,22 @@ make
 sudo dd if=fstest.bldr.bin of=/dev/sdX bs=512 seek=1 conv=fsync
 ```
 
+Instead, [`tools/mkMbrImg.sh`](../tools/mkMbrImg.sh), which needs `genimage` and
+`mkdosfs`, can make the image of the whole card: the test in the gap, given by `-g`, and
+in the first partition an empty FAT32 volume of 33 MiB, all that the test needs; writing
+the image replaces the partition table of the card and its volumes:
+
+```sh
+cd rv32-tangnano20k/apps/fstest
+make
+../../../tools/mkMbrImg.sh -g fstest.bldr.bin sdcard.img
+sudo dd if=sdcard.img of=/dev/sdX bs=1M conv=fsync
+```
+
+As FatFs transfers at most a cluster at once, it transfers a block at a time on that
+volume, whose clusters are of 512 B; from 261 MiB, given as `-s ,261`, the clusters are
+of 4 KiB.
+
 The volume is the first FAT12, FAT16 or FAT32 volume found, from the sector 0 of a card
 without a partition table, else in the partitions of its MBR: a card partitioned with
 GPT does not mount, nor an exFAT volume, as SDXC cards come, which `mkfs.fat -F 32`
@@ -1535,6 +1551,23 @@ cd rv32-tangnano20k/apps/mplayer
 make
 sudo dd if=mplayer.bldr.bin of=/dev/sdX bs=512 seek=1 conv=fsync
 ```
+
+Instead, [`tools/mkMbrImg.sh`](../tools/mkMbrImg.sh), which needs `genimage` and
+`mkdosfs`, can make the image of the whole card: the player in the gap, given by `-g`,
+and in the first partition an empty FAT32 volume, here of 1 GiB, into which mtools copies
+the music; writing the image replaces the partition table of the card and its volumes:
+
+```sh
+cd rv32-tangnano20k/apps/mplayer
+make
+../../../tools/mkMbrImg.sh -g mplayer.bldr.bin -s ,1024 sdcard.img
+mcopy -i sdcard.img@@1M music/* ::/
+sudo dd if=sdcard.img of=/dev/sdX bs=1M conv=fsync
+```
+
+The script refuses a player too large for the gap, and the clusters of the volume are of
+4 KiB: at its default size of 33 MiB, they are of 512 B, and FatFs reads a block at a
+time (see [The file-system test](#the-file-system-test)).
 
 Its options are `#ifndef` defines of `mplayer.c`, `view/view.h`, `snd.h` and
 `spectrum.h`, described there:
