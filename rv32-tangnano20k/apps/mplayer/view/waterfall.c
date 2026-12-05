@@ -186,13 +186,21 @@ void view_draw (drawsurf_t *c, const viewtrack_t *t) {
 	rtext(c, &font_wlabel11, (624 << 6), FOOTBASE, MUTED, "62 bands \xc2\xb7 4.5 s history", 0);
 }
 
+// The box of a message, the spectrogram's size, centered in the frame; its
+// two lines, in line boxes of 24 px and 16 px, 6 px apart, centered in it.
+#define MSGW (NB * 8)
+#define MSGH (ROWS * 4)
+#define MSGX ((DRAW_W - MSGW) / 2)
+#define MSGY ((DRAW_H - MSGH) / 2)
+#define MSGTOP (MSGY + ((MSGH - (24 + 6 + 16)) / 2))
+
 void view_message (drawsurf_t *c, const char *line1, const char *line2) {
 	draw_fill(c, 0, 0, DRAW_W, DRAW_H, BG);
-	draw_fill(c, PROGX, PROGY, PROGW, PROGH, TRACK);
-	draw_fill(c, BARX, CELLY, (NB * 8), 268, pal[0]);
-	ctext(c, &font_wtitle20, ((BARX + (NB * 4)) << 6), draw_baseline(&font_wtitle20, 270, 24), FG, line1);
+	draw_fill(c, MSGX, MSGY, MSGW, MSGH, pal[0]);
+	ctext(c, &font_wtitle20, ((MSGX + (MSGW / 2)) << 6), draw_baseline(&font_wtitle20, MSGTOP, 24), FG, line1);
 	if (line2 && line2[0])
-		ctext(c, &font_winfo12, ((BARX + (NB * 4)) << 6), draw_baseline(&font_winfo12, 300, 16), MUTED, line2);
+		ctext(c, &font_winfo12, ((MSGX + (MSGW / 2)) << 6), draw_baseline(&font_winfo12, (MSGTOP + 30), 16),
+			MUTED, line2);
 }
 
 // The spectrogram's rows, the palette steps of each band; the newest at head.
