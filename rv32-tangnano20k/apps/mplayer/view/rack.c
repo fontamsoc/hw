@@ -217,9 +217,7 @@ void view_draw (drawsurf_t *c, const viewtrack_t *t) {
 }
 
 void view_message (drawsurf_t *c, const char *line1, const char *line2) {
-	drawfont_t l16 = spaced(&font_rlabel11, LS16);
 	draw_fill(c, 0, 0, DRAW_W, DRAW_H, BG);
-	draw_text(c, &l16, (24 << 6), draw_baseline(&l16, 12, 14), MUTED, "NOW PLAYING", 0, 0);
 	draw_fill(c, 0, 76, DRAW_W, 284, PANEL);
 	draw_fill(c, 0, 76, DRAW_W, 1, RULE);
 	draw_fill(c, 0, 359, DRAW_W, 1, RULE);
