@@ -6,8 +6,9 @@
 // runs before main(), then serves open(), read(), write(), lseek(), close(),
 // fstat(), stat(), unlink(), rename() and the functions which use them, ie: the
 // streams of <stdio.h>: it defines the functions of underLineOS's libgloss
-// which they call, ie: _open(), which are weak, through FatFs, the files ff.c,
-// ff.h, diskio.h and ffunicode.c next to this file, R0.16 of ChaN with his
+// which they call, ie: _open(), which are weak, and adds its descriptors to
+// the tables of _read() and _write(), through FatFs, the files ff.c, ff.h,
+// diskio.h and ffunicode.c next to this file, R0.16 of ChaN with his
 // patches 1 and 2, configured by ffconf.h. It also defines the file functions
 // which newlib lacks: mkdir(), rmdir(), opendir(), readdir(), rewinddir(),
 // closedir(), ftruncate(), truncate(), fsync(), fdatasync(), chdir(), getcwd(),
@@ -28,16 +29,17 @@
 // "❌ ERROR: fatfs:"; the volume is then mounted at the next call of a file
 // function, as it is again after the card failed fatally, ie: removed.
 //
-// The file descriptors from 0 to max(_read_tblcnt, _write_tblcnt) - 1, 0 to 2
-// by default, remain those of the console: _read() and _write() do with them
-// exactly what those of libgloss do, through _read_tbl and _write_tbl, as
-// sys_read.c and sys_write.c of libgloss show; _close(), _lseek() and _fstat()
-// fail with EPERM as libgloss's do, hence isatty() stays null. The files open
-// get the FATFS_MAXFD descriptors which follow, and FATFS_MAXDIR directories
-// can be open at once. The functions are thread-safe; FatFs serializes them,
-// a thread waiting until the volume is free. At exit(), which crt0.S calls
-// once main() returns, the files open get written to the card, those which
-// open() returned as those of the streams, which newlib closes.
+// The file descriptors from 0 to max(_read_fdtblcnt, _write_fdtblcnt) - 1, 0
+// to 2 by default, remain those of the console, served by the functions of
+// the tables _read_fdtbl and _write_fdtbl, as sys_read.c and sys_write.c of
+// libgloss show; _close(), _lseek() and _fstat() fail with EPERM on them as
+// libgloss's do, hence isatty() stays null. The files open get the FATFS_MAXFD
+// descriptors which follow, which the constructor adds to those tables, and
+// FATFS_MAXDIR directories can be open at once. The functions are thread-safe;
+// FatFs serializes them, a thread waiting until the volume is free. At exit(),
+// which crt0.S calls once main() returns, the files open get written to the
+// card, those which open() returned as those of the streams, which newlib
+// closes.
 //
 // Deviations from POSIX:
 // - A file open cannot be unlinked, renamed or opened for writing, and a file
@@ -462,15 +464,21 @@ int utime (const char *path, const struct utimbuf *times) {
 // ---------------------------------------------------------------------------
 // The file descriptors.
 
-extern int (**_read_tbl) (void *ptr, int len);
-extern int _read_tblcnt;
-extern int (**_write_tbl) (void *ptr, int len);
-extern int _write_tblcnt;
+// The tables of libgloss through which _read() and _write() call a function
+// per descriptor, as sys_read.c and sys_write.c of libgloss show.
+typedef ssize_t (*readfn_t) (int fd, void *ptr, size_t len);
+typedef ssize_t (*writefn_t) (int fd, const void *ptr, size_t len);
+extern readfn_t *_read_fdtbl;
+extern int _read_fdtblcnt;
+extern writefn_t *_write_fdtbl;
+extern int _write_fdtblcnt;
 
-// The first descriptor of the files, those below being the console's.
-static int fdbase (void) {
-	return ((_read_tblcnt > _write_tblcnt) ? _read_tblcnt : _write_tblcnt);
-}
+// The first descriptor of the files, those below being the console's, which
+// addfds() sets.
+static int fdbase;
+
+// Non-null once addfds() added the descriptors of the files to the tables.
+static int fdsadded;
 
 enum {FREE, BUSY, OPEN};
 
@@ -525,7 +533,7 @@ static void release (uintptr_t *state) {
 
 // The file open as fd, else null, errno being then set to EBADF.
 static fdslot_t *slotof (int fd) {
-	int i = (fd - fdbase());
+	int i = (fd - fdbase);
 	if (fd < 0 || i < 0 || i >= FATFS_MAXFD || fds[i].state != OPEN) {
 		errno = EBADF;
 		return 0;
@@ -567,6 +575,8 @@ int _open (const char *path, int flags, int mode) {
 		return failwith(EINVAL);
 	if (!path || !*path)
 		return failwith(ENOENT);
+	if (!fdsadded)
+		return failwith(ENOMEM);
 	if ((i = claim(&fds[0].state, FATFS_MAXFD, sizeof(fds[0]))) < 0)
 		return failwith(EMFILE);
 	fdslot_t *s = &fds[i];
@@ -598,20 +608,11 @@ int _open (const char *path, int flags, int mode) {
 		s->attr = 0;
 	}
 	s->state = OPEN;
-	return (fdbase() + i);
+	return (fdbase + i);
 }
 
-// For the console, as _read() of libgloss's sys_read.c.
-ssize_t _read (int fd, void *ptr, size_t len) {
-	if (fd < 0)
-		return failwith(EBADF);
-	if (fd < fdbase()) {
-		if (fd >= _read_tblcnt)
-			return -1;
-		if (len > 0)
-			return _read_tbl[fd](ptr, len);
-		return 0;
-	}
+// The function of the descriptors of the files in the table of _read().
+static ssize_t fileread (int fd, void *ptr, size_t len) {
 	fdslot_t *s = slotof(fd);
 	if (!s)
 		return -1;
@@ -624,18 +625,8 @@ ssize_t _read (int fd, void *ptr, size_t len) {
 	return (r ? fail(r) : (ssize_t)br);
 }
 
-// For the console, as _write() of libgloss's sys_write.c.
-ssize_t _write (int fd, const void *ptr, size_t len) {
-	if (fd < 0)
-		return failwith(EBADF);
-	if (fd < fdbase()) {
-		if (fd >= _write_tblcnt)
-			return -1;
-		int (*fn) (void *ptr, int len) = _write_tbl[fd];
-		if (fn && len > 0)
-			return fn((void *)ptr, len);
-		return 0;
-	}
+// The function of the descriptors of the files in the table of _write().
+static ssize_t filewrite (int fd, const void *ptr, size_t len) {
 	fdslot_t *s = slotof(fd);
 	if (!s)
 		return -1;
@@ -666,7 +657,7 @@ ssize_t _write (int fd, const void *ptr, size_t len) {
 off_t _lseek (int fd, off_t off, int whence) {
 	if (fd < 0)
 		return failwith(EBADF);
-	if (fd < fdbase())
+	if (fd < fdbase)
 		return failwith(EPERM);
 	fdslot_t *s = slotof(fd);
 	if (!s)
@@ -696,7 +687,7 @@ off_t _lseek (int fd, off_t off, int whence) {
 int _close (int fd) {
 	if (fd < 0)
 		return failwith(EBADF);
-	if (fd < fdbase())
+	if (fd < fdbase)
 		return failwith(EPERM);
 	fdslot_t *s = slotof(fd);
 	if (!s)
@@ -709,7 +700,7 @@ int _close (int fd) {
 int _fstat (int fd, struct stat *st) {
 	if (fd < 0)
 		return failwith(EBADF);
-	if (fd < fdbase())
+	if (fd < fdbase)
 		return failwith(EPERM);
 	fdslot_t *s = slotof(fd);
 	if (!s)
@@ -751,7 +742,7 @@ static int setsize (fdslot_t *s, off_t len) {
 }
 
 int ftruncate (int fd, off_t len) {
-	if (fd >= 0 && fd < fdbase())
+	if (fd >= 0 && fd < fdbase)
 		return failwith(EINVAL);
 	fdslot_t *s = slotof(fd);
 	if (!s)
@@ -774,7 +765,7 @@ int truncate (const char *path, off_t len) {
 }
 
 int fsync (int fd) {
-	if (fd >= 0 && fd < fdbase())
+	if (fd >= 0 && fd < fdbase)
 		return failwith(EINVAL);
 	fdslot_t *s = slotof(fd);
 	if (!s)
@@ -810,7 +801,7 @@ int statvfs (const char *restrict path, struct statvfs *restrict st) {
 }
 
 int fstatvfs (int fd, struct statvfs *st) {
-	if (fd >= 0 && fd < fdbase())
+	if (fd >= 0 && fd < fdbase)
 		return failwith(EINVAL);
 	if (!slotof(fd))
 		return -1;
@@ -1121,6 +1112,33 @@ static char *hrstr (char *s, unsigned long long val) {
 }
 #endif
 
+// Add the FATFS_MAXFD descriptors of the files, which follow those of the
+// console, to the tables of libgloss: each table is replaced by one of their
+// total count, holding the functions of the console, null beyond the count of
+// the table replaced, then fileread() or filewrite(). When memory is lacking,
+// the tables are unchanged, and open() fails with ENOMEM.
+static void addfds (void) {
+	fdbase = ((_read_fdtblcnt > _write_fdtblcnt) ? _read_fdtblcnt : _write_fdtblcnt);
+	int n = (fdbase + FATFS_MAXFD);
+	readfn_t *r = malloc(n * sizeof(*r));
+	writefn_t *w = malloc(n * sizeof(*w));
+	if (!r || !w) {
+		free(r);
+		free(w);
+		printf("❌ ERROR: fatfs: no memory for the descriptors of the files\n");
+		return;
+	}
+	for (int fd = 0; fd < n; ++fd) {
+		r[fd] = ((fd >= fdbase) ? fileread : (fd < _read_fdtblcnt) ? _read_fdtbl[fd] : 0);
+		w[fd] = ((fd >= fdbase) ? filewrite : (fd < _write_fdtblcnt) ? _write_fdtbl[fd] : 0);
+	}
+	_read_fdtbl = r;
+	_read_fdtblcnt = n;
+	_write_fdtbl = w;
+	_write_fdtblcnt = n;
+	fdsadded = 1;
+}
+
 // At exit(), which crt0.S calls once main() returns, the files open get
 // written to the card, as a close would: newlib closes the streams of
 // <stdio.h>, after this function, but a descriptor which open() returned
@@ -1132,10 +1150,12 @@ static void fatfs_exit (void) {
 }
 
 // Priority 101, the first which the C library leaves to programs, so that
-// the constructors of the app find the volume mounted; crt0.S runs them once
-// underLineOS started its threads. The volume stays registered when its mount
-// fails, a file function mounting it later.
+// the constructors of the app find the descriptors of the files added and the
+// volume mounted; crt0.S runs them once underLineOS started its threads. The
+// volume stays registered when its mount fails, a file function mounting it
+// later.
 __attribute__((constructor(101))) static void fatfs_init (void) {
+	addfds();
 	(void)atexit(fatfs_exit);
 #if !FATFS_POLL
 	_irq_register(&sdirq);
