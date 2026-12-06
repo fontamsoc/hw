@@ -1371,13 +1371,15 @@ microSD card, through `apps/fstest/fatfs/`: FatFs R0.16 of ChaN
 (<https://elm-chan.org/fsw/ff/>), with his patches 1 and 2, unchanged but for its
 configuration, `ffconf.h`, and `fatfs.c`, which mounts the volume from a constructor,
 before `main()` runs, and defines the functions of underLineOS's libgloss, which are
-weak — `_open()`, `_read()`, `_write()`, `_lseek()`, `_close()`, `_fstat()`, `_stat()`,
-`_unlink()` and the like — and those which newlib lacks, such as `mkdir()`, `opendir()`,
-`ftruncate()`, `fsync()`, `getcwd()` and `statvfs()`; the headers of `fatfs/sys/`, found
-first through `-I ./fatfs`, give `<dirent.h>`, `<sys/statvfs.h>` and the `utime()` of
-`<utime.h>`. The descriptors 0 to 2 remain the console's, as libgloss has them. Linked
-into another app as the makefile of `apps/fstest/` links it, `fatfs/` gives that app the
-files of the card through `fopen()`, `open()` and the rest.
+weak — `_open()`, `_lseek()`, `_close()`, `_fstat()`, `_stat()`, `_unlink()` and the
+like — and those which newlib lacks, such as `mkdir()`, `opendir()`, `ftruncate()`,
+`fsync()`, `getcwd()` and `statvfs()`; the headers of `fatfs/sys/`, found first through
+`-I ./fatfs`, give `<dirent.h>`, `<sys/statvfs.h>` and the `utime()` of `<utime.h>`. The
+descriptors 0 to 2 remain the console's, as libgloss has them; the constructor adds
+those of the files after them to the tables of libgloss through which `_read()` and
+`_write()` call a function per descriptor. Linked into another app as the makefile of
+`apps/fstest/` links it, `fatfs/` gives that app the files of the card through
+`fopen()`, `open()` and the rest.
 
 The test works in `/fstest.tmp`, which it creates, removing first the leftovers of an
 aborted run, and removes once done; it reads nothing else but the root. Its groups of
