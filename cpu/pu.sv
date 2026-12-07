@@ -1460,20 +1460,20 @@ wire [WORDBITSZ -1 : 0] eX_aluShadd_i = ((eX_aluArg1_i << iD_func3[2:1]) + eX_al
 `endif
 
 `ifdef PURV32ZBS
-// Zbs single-bit ops. Bit index from rs2[4:0] (OP) or iD_Iimm[4:0] (OP-IMM) -- the [4:0]
-// slice is the spec's (bit & (XLEN-1)); mirrors the Zbb rotate-amount selection above.
+// Zbs single-bit ops. The bit index, rs2[4:0] (OP) or iD_Iimm[4:0] (OP-IMM), is the spec's
+// (bit & (XLEN-1)) and equals the shift amount; its own select keeps the mask off those nets.
 wire [5         -1 : 0] eX_zbsBit_i  = (iD_isALUreg ? eX_aluArg2_i[4:0] : iD_Iimm[4:0]);
 wire [WORDBITSZ -1 : 0] eX_zbsMask_i = ({{(WORDBITSZ-1){1'b0}}, 1'b1} << eX_zbsBit_i);
-reg [WORDBITSZ -1 : 0] eX_zbsOut_i; // ### comb-block-reg.
-always_comb begin
-	if (iD_func3 == 3'b101) // bext/bexti: (rs1 >> bit) & 1.
-		eX_zbsOut_i = {{(WORDBITSZ-1){1'b0}}, eX_aluArg1_i[eX_zbsBit_i]};
-	else case (iD_func7)
-	7'b0010100: eX_zbsOut_i = (eX_aluArg1_i |  eX_zbsMask_i); // bset/bseti
-	7'b0110100: eX_zbsOut_i = (eX_aluArg1_i ^  eX_zbsMask_i); // binv/binvi
-	default:    eX_zbsOut_i = (eX_aluArg1_i & ~eX_zbsMask_i); // bclr/bclri (7'b0100100)
-	endcase
-end
+// bext/bexti, (rs1 >> bit) & 1, is bit 0 of the shifter, whose input is not reversed
+// for func3 101 and whose amount is that bit index. The op is selected on two bits,
+// which iF_isZbs makes exact, as it admits no other encoding: func7 0110100 binv,
+// 0100100 bclr (func3 001), 0010100 bset, 0100100 bext (func3 101).
+wire eX_zbsSel1_i = (iD_func7[5] && !iD_func3[2]); // binv/bclr.
+wire [WORDBITSZ -1 : 0] eX_zbsOut_i = (eX_zbsSel1_i ?
+	(iD_func7[4] ? (eX_aluArg1_i ^  eX_zbsMask_i)    // binv/binvi
+	             : (eX_aluArg1_i & ~eX_zbsMask_i)) : // bclr/bclri
+	(iD_func7[4] ? (eX_aluArg1_i |  eX_zbsMask_i)    // bset/bseti
+	             : {{(WORDBITSZ-1){1'b0}}, eX_aluShift_i[0]})); // bext/bexti
 `endif
 
 reg [WORDBITSZ -1 : 0] eX_aluOut_i; // ### comb-block-reg.
