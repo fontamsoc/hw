@@ -5,7 +5,7 @@
 // All 18 Zbb ops are single-cycle combinational, but routing that logic through the EX
 // stage lands it on the binding scoreboard/forwarding Fmax cone (drops the OrangeCrab
 // ~49 -> ~33 MHz). Here the op runs register-isolated: stb latches the operands, the
-// result is combinational from the held operands, and rdy_o asserts one cycle later, so
+// next clockedge registers the result computed from them, and rdy_o rises with it, so
 // the only pipeline coupling is the stb/rdy + ostb/ordy handshake (like clmul). The
 // operation is selected by a 5-bit optype packed into args_i by pu.sv.
 
