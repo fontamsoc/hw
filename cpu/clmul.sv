@@ -68,7 +68,7 @@ output reg rdy_o;
 // means "another carry-less multiply can be accepted", not "the unit is idle".
 input wire ostb_i;
 
-output wire ordy_o;
+output reg ordy_o;
 
 // Carry-less multiply with pipelined acceptance: a new carry-less multiply is
 // captured while the one before it is still crossing the XOR tree. What tracks
@@ -81,11 +81,13 @@ output wire ordy_o;
 // hence a single stage.
 localparam CLMULPPLNSTAGES = 1;
 
-// rdy_o is a register, hence the accept, and with it the operand register's
-// clock-enable, is the same (rdy_o && stb_i) product it already was.
+// rdy_o is a register, hence the accept is the same (rdy_o && stb_i) product it
+// already was.
 wire accept_w = (rdy_o && stb_i);
 
-// Reg used to capture args_i.
+// Reg used to capture args_i. It loads on every clockedge, as only the push into the
+// result fifo reads it, on the clockedge that follows the accept, hence the accept, a
+// product of the issue-stall cone through stb_i, does not clock its flip-flops.
 reg [(((WORDBITSZ*2)+CLOG2GPRCNT)+CLMULTYPEBITSZ) -1 : 0] operands;
 
 // operands is the tag pipe as much as it is the operand pipe. imul carries its
@@ -95,10 +97,10 @@ reg [(((WORDBITSZ*2)+CLOG2GPRCNT)+CLMULTYPEBITSZ) -1 : 0] operands;
 // deep, ie: deeper than any one holding register can track. Neither applies
 // here: the XOR tree is fabric logic that no primitive absorbs, and with
 // CLMULPPLNSTAGES == 1 a one-deep holding register IS the pipe; splitting it
-// would spend the same flip-flops in two clock-enable groups instead of one.
-// That equivalence is exactly what CLMULPPLNSTAGES == 1 buys: were the tree
-// ever split across a second register stage, a tag pipe must come back with it,
-// else a younger accept overwrites an older one's optype and gprid before they
+// would spend the same flip-flops in two registers instead of one. That
+// equivalence is exactly what CLMULPPLNSTAGES == 1 buys: were the tree ever
+// split across a second register stage, a tag pipe must come back with it,
+// else a younger capture overwrites an older one's optype and gprid before they
 // are pushed; the generate below fails elaboration so that cannot go unnoticed.
 wire [CLMULTYPEBITSZ -1 : 0] optype  = operands[CLMULTYPELSB +: CLMULTYPEBITSZ];
 wire [CLOG2GPRCNT   -1 : 0] gprid_w = operands[((WORDBITSZ*2)+CLOG2GPRCNT)-1:WORDBITSZ*2];
@@ -186,23 +188,13 @@ fifo_fwft #(
 	,.empty_o    (fifoEmpty_w)
 );
 
-// A function of the fifo's registered indices alone; like rdy_o below it reads
-// neither stb_i nor ostb_i combinationally, which is what insures no
-// combinational loop back through iD_stalled, nor through excTriggered.
-assign ordy_o = !fifoEmpty_w;
-
 always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		rdy_o   <= 1;
+		ordy_o  <= 0;
 		vld_r   <= 0;
 		usage_r <= 0;
 	end else begin
-		// A new capture and the push of the product of the capture it replaces
-		// land on the same clockedge; the fifo takes the value the XOR tree has
-		// from the pre-edge operands, ie: from the carry-less multiply being
-		// replaced, as follow from nonblocking assignment.
-		if (accept_w)
-			operands <= args_i;
 		vld_r   <= accept_w;
 		usage_r <= usage_i;
 		// Set from the credit count the next cycle will see, hence exact and yet
@@ -210,8 +202,22 @@ always_ff @(posedge clk_i) begin
 		// accepting one more carry-less multiply could overflow the result fifo,
 		// ie: it stays high while one is computing and results are draining.
 		rdy_o <= (usage_i != CLMULFIFODEPTH);
+		// High while the fifo is not empty, set from the count of its entries the
+		// next cycle will see: it holds (usage_r - vld_r) entries, and the push
+		// moves the one vld_r flags into it, hence (usage_r - fifoPop_w) next. Like
+		// rdy_o, it reads neither stb_i nor ostb_i combinationally, which is what
+		// insures no combinational loop back through iD_stalled, nor through
+		// excTriggered; and it is a single register on both.
+		ordy_o <= (usage_r > {{CLOG2CLMULFIFODEPTH{1'b0}}, fifoPop_w});
 	end
 end
+
+// A new capture and the push of the product of the capture it replaces land on
+// the same clockedge; the fifo takes the value the XOR tree has from the pre-edge
+// operands, ie: from the carry-less multiply being replaced, as follow from
+// nonblocking assignment.
+always_ff @(posedge clk_i)
+	operands <= args_i;
 
 `ifdef SIMULATION_MONITOR
 // The fifo depth is derived from the acceptance rule, not enforced here: a push while
@@ -223,15 +229,23 @@ end
 // would mean opclmul granted a retirement to an instance it was not presenting, ie:
 // results retiring out of the order they were dispatched in, which the scoreboard cannot
 // catch because a carry-less multiply cannot have two producers of the same gpr in
-// flight. Each is reported once, as the condition that caused it repeats for as long as
-// it lasts.
+// flight. ordy_o, derived from usage_r, is checked against the fifo's own emptiness, as
+// a disagreement would retire a result twice or never. Each is reported once, as the
+// condition that caused it repeats for as long as it lasts.
 reg fifoOvfl_r;
 reg fifoUndf_r;
+reg ordyBad_r;
 always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		fifoOvfl_r <= 1'b0;
 		fifoUndf_r <= 1'b0;
+		ordyBad_r  <= 1'b0;
 	end else begin
+		if ((ordy_o == fifoEmpty_w) && !ordyBad_r) begin
+			ordyBad_r <= 1'b1;
+			$display("%m: error: ordy_o disagrees with the result fifo's emptiness");
+			$fflush();
+		end
 		if (fifoPush_w && fifoFull_w && !fifoOvfl_r) begin
 			fifoOvfl_r <= 1'b1;
 			$display("%m: error: result fifo overflow: a carry-less multiply result was dropped");
