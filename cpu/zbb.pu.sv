@@ -41,7 +41,7 @@ end
 
 // args = {optype, rdId, rs1, rs2-slot}. The rs2-slot is the second register for the OP-form
 // Zbb ops, or the immediate for the OP-IMM ops (only its low 5 bits matter, as the rori
-// rotate amount); this mirrors eX_aluArg2_i = (iD_isALUreg ? iD_rs2 : iD_Iimm).
+// rotate amount), as in eX_aluArg2_i, whose iD_isALUregOrBranch is iD_isALUreg for Zbb.
 wire [(((WORDBITSZ*2)+CLOG2GPRCNT)+OPZBBTYPEBITSZ) -1 : 0] opZbb_args =
 	{opZbb_optype, iD_rdId, iD_rs1, (iD_isALUreg ? iD_rs2 : iD_Iimm)};
 

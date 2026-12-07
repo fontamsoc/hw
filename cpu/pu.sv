@@ -57,7 +57,7 @@
 //
 // PURV32ZBS
 // 	"Zbs" single-bit extension (bclr/bext/binv/bset, register and
-// 	immediate); combinational EX-stage logic that adds no flip-flop.
+// 	immediate); combinational EX-stage logic and one decode flip-flop.
 //
 // PURV32ZFINX
 // 	"Zfinx" single-precision floating-point, with operands held in the
@@ -752,7 +752,7 @@ wire iF_opZbb_stb = (iF_isZbb && iF_rdId); // rd!=x0 (mirrors iF_opClmul_stb).
 
 `ifdef PURV32ZBC
 // Zbc: clmul/clmulh/clmulr. OP-form, func7=0000101 (shared with Zbb min/max); func3[2]==0
-// distinguishes Zbc (func3 001/010/011) from Zbb min/max (func3[2]==1).
+// distinguishes Zbc (func3 001/010/011, and 000, reserved, run as clmul) from Zbb min/max.
 wire iF_isZbc = (iF_isALUreg && iF_func7 == 7'b0000101 && !iF_func3[2]);
 `ifdef PUCLMULMC
 // Multi-cycle: the result retires via the WriteBack arbiter, so clmul is a lateResultInsn (RV32M-like).
