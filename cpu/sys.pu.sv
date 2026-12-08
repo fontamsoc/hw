@@ -5,7 +5,11 @@ wire iD_isExcCsr_ = (
 	(iD_Iimm[9:8] > csrCurPriv) ||
 	(&iD_Iimm[11:10] && ( // Catch read-only CSR write.
 		iD_func3[1:0] == 2'b01 ||
-		(iD_func3[2] ? |iD_rs1Id : |iD_rs1))));
+		// csrrs and csrrc write whenever their rs1 is not x0, even when that
+		// register holds zero, and csrrsi and csrrci whenever their uimm is not
+		// null; either is the rs1 field, hence the value of the register is not
+		// read, which also keeps the forwarded operand out of the exception cone.
+		|iD_rs1Id)));
 wire iD_isExcCsr = (iD_isCSR && iD_isExcCsr_);
 
 wire iD_isCSRvalid = (iD_isCSR && iD_insn_valid && !iD_isExcCsr_);
