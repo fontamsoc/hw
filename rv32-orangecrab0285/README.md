@@ -536,8 +536,8 @@ Selected in the header of `orangecrab0285.sv`:
 | `PUPREDICTJAL` | on | JAL prediction |
 | `PUPREDICTBRANCH` | on | Branch prediction, BHT 4096 entries |
 | `PUPREDICTRET` | on | Return prediction, RAS 8 entries |
-| `PUEARLYREDIRECTFETCH` | off | Carried commented out — would fetch a mispredicted branch target one cycle earlier (one lost slot instead of two) |
-| `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four) |
+| `PUEARLYREDIRECTFETCH` | on | Fetches a mispredicted branch target one cycle earlier (one lost slot instead of two) |
+| `PUICACHEFILLBYPASS` | on | Hands the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four) |
 | `PUDCACHEREGRQST` | off | Carried commented out — would register the D-cache request path (+1 cycle), which measured slower on this device |
 | `PUDCACHEREGRESP` | on | Registers the D-cache response path (+1 cycle, better timing) |
 | `PUAMOREGWB` | off | Not carried — AMO write-back computed from the live D-cache response |
