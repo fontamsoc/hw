@@ -446,16 +446,16 @@ wire [(CLOG2INSTCNT +1) -1 : 0] usage;
 assign usage = (wridx - rdidx);
 
 wire [WORDBITSZ -1 : 0] data_w [INSTCNT -1 : 0];
-assign rslt_o = data_w[_rdidx];
+assign rslt_o = data_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 wire [CLOG2GPRCNT -1 : 0] gprid_w [INSTCNT -1 : 0];
-assign gprid_o = gprid_w[_rdidx];
+assign gprid_o = gprid_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 wire [INSTCNT -1 : 0] rdy_w;
 
-assign rdy_o = ((usage < INSTCNT) && rdy_w[_wridx]);
+assign rdy_o = ((usage < INSTCNT) && rdy_w[_wridx[CLOG2INSTCNT -1 : 0]]);
 
-assign ordy_o = ((usage != 0) && rdy_w[_rdidx]);
+assign ordy_o = ((usage != 0) && rdy_w[_rdidx[CLOG2INSTCNT -1 : 0]]);
 
 `ifdef PUIDIVCLK
 reg                                                       _stb_i;
