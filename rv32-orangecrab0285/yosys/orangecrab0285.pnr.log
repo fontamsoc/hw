@@ -1,14 +1,14 @@
-Info: Generated random seed: 14965874221203482812
+Info: Generated random seed: 10912559647693849992
 Info: constraining clock net 'clk48mhz_i' to 48.00 MHz
 
 Info: Logic utilisation before packing:
-Info:     Total LUT4s:     15119/83640    18%
-Info:         logic LUTs:  11811/83640    14%
-Info:         carry LUTs:   2048/83640     2%
+Info:     Total LUT4s:     14159/83640    16%
+Info:         logic LUTs:  10879/83640    13%
+Info:         carry LUTs:   2020/83640     2%
 Info:           RAM LUTs:    840/10455     8%
 Info:          RAMW LUTs:    420/20910     2%
 
-Info:      Total DFFs:      5438/83640     6%
+Info:      Total DFFs:      5436/83640     6%
 
 Info: Packing IOs..
 Info: $usb_d_p$iobuf_i: usb_d_p_$_TBUF__Y.Y
@@ -160,7 +160,7 @@ Info: Packing carries...
 Info: Packing LUTs...
 Info: Packing LUT5-7s...
 Info: Packing FFs...
-Info:     3128 FFs paired with LUTs.
+Info:     2910 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info:     Input frequency of PLL 'sdram_ddr3.litedram.EHXPLLL' is constrained to 48.0 MHz
 Info:     Derived frequency constraint of 96.0 MHz for net sdram_ddr3.litedram.crg_clkout0
@@ -176,7 +176,7 @@ Info: Promoting globals...
 Info:     promoting clock net sdram_ddr3_clk_w to global network
 Info:     promoting clock net sdram_ddr3.litedram.crg_clkout1 to global network
 Info:     promoting clock net clk48mhz_i$TRELLIS_IO_IN to global network
-Info: Checksum: 0xe8971cd7
+Info: Checksum: 0x9860cabc
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:      71/    118    60%
@@ -204,95 +204,95 @@ Info: 	     TRELLIS_ECLKBUF:       3/      8    37%
 Info: 	        ECLKBRIDGECS:       1/      2    50%
 Info: 	                DCSC:       0/      2     0%
 Info: 	                 GND:       1/      1   100%
-Info: 	          TRELLIS_FF:    5438/  83640     6%
+Info: 	          TRELLIS_FF:    5436/  83640     6%
 Info: 	                 VCC:       1/      1   100%
-Info: 	        TRELLIS_COMB:   15563/  83640    18%
+Info: 	        TRELLIS_COMB:   14599/  83640    17%
 Info: 	        TRELLIS_RAMW:     210/  10455     2%
 
 Info: Placed 129 cells based on constraints.
-Info: Creating initial analytic placement for 12050 cells, random placement wirelen = 1462659.
-Info:     at initial placer iter 0, wirelen = 17814
-Info:     at initial placer iter 1, wirelen = 14998
-Info:     at initial placer iter 2, wirelen = 15506
-Info:     at initial placer iter 3, wirelen = 15073
-Info: Running main analytical placer, max placement attempts per cell = 57818881.
-Info:     at iteration #1, type ALL: wirelen solved = 15253, spread = 282749, legal = 290493; time = 0.97s
-Info:     at iteration #2, type ALL: wirelen solved = 31876, spread = 219424, legal = 231011; time = 0.90s
-Info:     at iteration #3, type ALL: wirelen solved = 45015, spread = 196152, legal = 202829; time = 0.70s
-Info:     at iteration #4, type ALL: wirelen solved = 53214, spread = 187523, legal = 197660; time = 0.68s
-Info:     at iteration #5, type ALL: wirelen solved = 58603, spread = 179768, legal = 187533; time = 0.68s
-Info:     at iteration #6, type ALL: wirelen solved = 64514, spread = 172864, legal = 180423; time = 0.77s
-Info:     at iteration #7, type ALL: wirelen solved = 68017, spread = 168588, legal = 176453; time = 0.67s
-Info:     at iteration #8, type ALL: wirelen solved = 68613, spread = 165130, legal = 171131; time = 0.67s
-Info:     at iteration #9, type ALL: wirelen solved = 70852, spread = 168047, legal = 173630; time = 0.70s
-Info:     at iteration #10, type ALL: wirelen solved = 74758, spread = 165892, legal = 173272; time = 0.68s
-Info:     at iteration #11, type ALL: wirelen solved = 75675, spread = 156135, legal = 171448; time = 0.77s
-Info:     at iteration #12, type ALL: wirelen solved = 76967, spread = 155176, legal = 167911; time = 0.71s
-Info:     at iteration #13, type ALL: wirelen solved = 81226, spread = 146365, legal = 162651; time = 0.78s
-Info:     at iteration #14, type ALL: wirelen solved = 82212, spread = 141601, legal = 156845; time = 0.67s
-Info:     at iteration #15, type ALL: wirelen solved = 81130, spread = 140238, legal = 157458; time = 0.67s
-Info:     at iteration #16, type ALL: wirelen solved = 84364, spread = 131031, legal = 156468; time = 0.75s
-Info:     at iteration #17, type ALL: wirelen solved = 85824, spread = 130448, legal = 154191; time = 0.65s
-Info:     at iteration #18, type ALL: wirelen solved = 85304, spread = 130993, legal = 151603; time = 0.80s
-Info:     at iteration #19, type ALL: wirelen solved = 86348, spread = 129676, legal = 157619; time = 0.78s
-Info:     at iteration #20, type ALL: wirelen solved = 83766, spread = 131058, legal = 152475; time = 0.66s
-Info:     at iteration #21, type ALL: wirelen solved = 86695, spread = 131429, legal = 158173; time = 0.76s
-Info:     at iteration #22, type ALL: wirelen solved = 87919, spread = 131369, legal = 155416; time = 0.79s
-Info:     at iteration #23, type ALL: wirelen solved = 91605, spread = 127413, legal = 157799; time = 0.68s
-Info: HeAP Placer Time: 20.95s
-Info:   of which solving equations: 6.26s
-Info:   of which spreading cells: 0.88s
-Info:   of which strict legalisation: 10.79s
+Info: Creating initial analytic placement for 11827 cells, random placement wirelen = 1460995.
+Info:     at initial placer iter 0, wirelen = 17664
+Info:     at initial placer iter 1, wirelen = 14635
+Info:     at initial placer iter 2, wirelen = 15251
+Info:     at initial placer iter 3, wirelen = 15280
+Info: Running main analytical placer, max placement attempts per cell = 52741585.
+Info:     at iteration #1, type ALL: wirelen solved = 15139, spread = 280020, legal = 288362; time = 1.01s
+Info:     at iteration #2, type ALL: wirelen solved = 30074, spread = 224135, legal = 237010; time = 0.74s
+Info:     at iteration #3, type ALL: wirelen solved = 41251, spread = 218815, legal = 227266; time = 0.80s
+Info:     at iteration #4, type ALL: wirelen solved = 51868, spread = 206781, legal = 212701; time = 0.67s
+Info:     at iteration #5, type ALL: wirelen solved = 59560, spread = 200152, legal = 205026; time = 0.77s
+Info:     at iteration #6, type ALL: wirelen solved = 64838, spread = 191942, legal = 195898; time = 0.65s
+Info:     at iteration #7, type ALL: wirelen solved = 66651, spread = 184368, legal = 187661; time = 0.71s
+Info:     at iteration #8, type ALL: wirelen solved = 69422, spread = 177007, legal = 180163; time = 0.64s
+Info:     at iteration #9, type ALL: wirelen solved = 71225, spread = 167655, legal = 175307; time = 0.64s
+Info:     at iteration #10, type ALL: wirelen solved = 71715, spread = 169133, legal = 178055; time = 0.77s
+Info:     at iteration #11, type ALL: wirelen solved = 74830, spread = 152126, legal = 164911; time = 0.78s
+Info:     at iteration #12, type ALL: wirelen solved = 74942, spread = 152839, legal = 163394; time = 0.82s
+Info:     at iteration #13, type ALL: wirelen solved = 77532, spread = 147665, legal = 163814; time = 0.75s
+Info:     at iteration #14, type ALL: wirelen solved = 78038, spread = 143001, legal = 157889; time = 0.80s
+Info:     at iteration #15, type ALL: wirelen solved = 79850, spread = 136511, legal = 153159; time = 0.77s
+Info:     at iteration #16, type ALL: wirelen solved = 81614, spread = 126365, legal = 141860; time = 0.75s
+Info:     at iteration #17, type ALL: wirelen solved = 81930, spread = 127347, legal = 145061; time = 0.80s
+Info:     at iteration #18, type ALL: wirelen solved = 83668, spread = 124383, legal = 166711; time = 0.77s
+Info:     at iteration #19, type ALL: wirelen solved = 84376, spread = 124617, legal = 139556; time = 0.81s
+Info:     at iteration #20, type ALL: wirelen solved = 85678, spread = 123983, legal = 144764; time = 0.77s
+Info:     at iteration #21, type ALL: wirelen solved = 85122, spread = 126234, legal = 146628; time = 0.78s
+Info:     at iteration #22, type ALL: wirelen solved = 89454, spread = 122298, legal = 146718; time = 0.73s
+Info:     at iteration #23, type ALL: wirelen solved = 88216, spread = 124071, legal = 139952; time = 0.77s
+Info:     at iteration #24, type ALL: wirelen solved = 88379, spread = 123705, legal = 140178; time = 0.74s
+Info: HeAP Placer Time: 22.34s
+Info:   of which solving equations: 6.23s
+Info:   of which spreading cells: 0.90s
+Info:   of which strict legalisation: 12.17s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 1667, wirelen = 151603
-Info:   at iteration #5: temp = 0.000000, timing cost = 1199, wirelen = 136622
-Info:   at iteration #10: temp = 0.000000, timing cost = 997, wirelen = 132618
-Info:   at iteration #15: temp = 0.000000, timing cost = 1133, wirelen = 131539
-Info:   at iteration #20: temp = 0.000000, timing cost = 1051, wirelen = 131105
-Info:   at iteration #25: temp = 0.000000, timing cost = 991, wirelen = 130938
-Info:   at iteration #30: temp = 0.000000, timing cost = 1069, wirelen = 130866
-Info:   at iteration #32: temp = 0.000000, timing cost = 989, wirelen = 130854 
-Info: SA placement time 49.79s
+Info:   at iteration #1: temp = 0.000000, timing cost = 1664, wirelen = 139556
+Info:   at iteration #5: temp = 0.000000, timing cost = 1637, wirelen = 124739
+Info:   at iteration #10: temp = 0.000000, timing cost = 1614, wirelen = 120487
+Info:   at iteration #15: temp = 0.000000, timing cost = 1480, wirelen = 117766
+Info:   at iteration #20: temp = 0.000000, timing cost = 1566, wirelen = 117180
+Info:   at iteration #25: temp = 0.000000, timing cost = 1557, wirelen = 116978
+Info:   at iteration #27: temp = 0.000000, timing cost = 1556, wirelen = 116952 
+Info: SA placement time 34.46s
 
-Info: Max frequency for clock        '$glbnet$clk48mhz_i$TRELLIS_IO_IN': 304.60 MHz (PASS at 48.00 MHz)
-Info: Max frequency for clock '$glbnet$sdram_ddr3.litedram.crg_clkout1': 357.78 MHz (PASS at 48.00 MHz)
-Info: Max frequency for clock                '$glbnet$sdram_ddr3_clk_w': 39.09 MHz (FAIL at 48.00 MHz)
+Info: Max frequency for clock        '$glbnet$clk48mhz_i$TRELLIS_IO_IN': 309.89 MHz (PASS at 48.00 MHz)
+Info: Max frequency for clock '$glbnet$sdram_ddr3.litedram.crg_clkout1': 344.35 MHz (PASS at 48.00 MHz)
+Info: Max frequency for clock                '$glbnet$sdram_ddr3_clk_w': 44.24 MHz (FAIL at 48.00 MHz)
 
 Info: Max delay <async>                                         -> <async>                                        : 4.03 ns
-Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 9.36 ns
-Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3_clk_w               : 7.81 ns
-Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 8.23 ns
-Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3_clk_w               : 6.86 ns
-Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> <async>                                        : 10.93 ns
-Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> posedge $glbnet$sdram_ddr3_clk_w               : 3.16 ns
-Info: Max delay posedge $glbnet$sdram_ddr3_clk_w                -> <async>                                        : 11.18 ns
+Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 8.68 ns
+Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3_clk_w               : 8.12 ns
+Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 7.42 ns
+Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3_clk_w               : 5.62 ns
+Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> <async>                                        : 10.37 ns
+Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> posedge $glbnet$sdram_ddr3_clk_w               : 3.65 ns
+Info: Max delay posedge $glbnet$sdram_ddr3_clk_w                -> <async>                                        : 11.05 ns
 
 Info: Slack histogram:
 Info:  legend: times are in ps
-Info:          * represents 47 endpoint(s)
-Info:          + represents [1,47) endpoint(s)
-Info: [ -4751,  -3500) |+
-Info: [ -3500,  -2249) |+
-Info: [ -2249,   -998) |*+
-Info: [  -998,    253) |*+
-Info: [   253,   1504) |**+
-Info: [  1504,   2755) |******+
-Info: [  2755,   4006) |************+
-Info: [  4006,   5257) |***************+
-Info: [  5257,   6508) |**********************+
-Info: [  6508,   7759) |***********************************+
-Info: [  7759,   9010) |************************************+
-Info: [  9010,  10261) |***************************+
-Info: [ 10261,  11512) |********************************************+
-Info: [ 11512,  12763) |*****************************+
-Info: [ 12763,  14014) |***************************+
-Info: [ 14014,  15265) |*******************************+
-Info: [ 15265,  16516) |************************+
-Info: [ 16516,  17767) |***************************************+
-Info: [ 17767,  19018) |************************************************************ 
-Info: [ 19018,  20269) |******************************************************+
-Info: Checksum: 0xab276fd1
+Info:          * represents 38 endpoint(s)
+Info:          + represents [1,38) endpoint(s)
+Info: [ -1772,   -670) |+
+Info: [  -670,    432) |*+
+Info: [   432,   1534) |***+
+Info: [  1534,   2636) |********+
+Info: [  2636,   3738) |*****+
+Info: [  3738,   4840) |**********+
+Info: [  4840,   5942) |***************************+
+Info: [  5942,   7044) |*********************************+
+Info: [  7044,   8146) |***************************+
+Info: [  8146,   9248) |******************************+
+Info: [  9248,  10350) |*****************************************************+
+Info: [ 10350,  11452) |*******************************************+
+Info: [ 11452,  12554) |****************************+
+Info: [ 12554,  13656) |************************+
+Info: [ 13656,  14758) |*****************************+
+Info: [ 14758,  15860) |****************************************+
+Info: [ 15860,  16962) |**********************************+
+Info: [ 16962,  18064) |*************************************************+
+Info: [ 18064,  19166) |************************************************************ 
+Info: [ 19166,  20268) |**********************************************************+
+Info: Checksum: 0xa53eeaae
 Info: Routing globals...
 Info:     routing clock net $glbnet$clk48mhz_i$TRELLIS_IO_IN using global 8
 Info:     routing clock net $glbnet$sdram_ddr3.litedram.crg_clkout1 using global 9
@@ -305,262 +305,298 @@ Info:     trying dedicated routing for edge clock source sdram_ddr3.litedram.sys
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 71648 arcs.
+Info: Routing 68065 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      310        689 |  310   689 |     71053|       1.23       1.23|
-Info:       2000 |      598       1401 |  288   712 |     70462|       0.42       1.65|
-Info:       3000 |      693       2306 |   95   905 |     69591|       0.51       2.15|
-Info:       4000 |      806       3193 |  113   887 |     68904|       0.47       2.62|
-Info:       5000 |      922       4077 |  116   884 |     68382|       0.48       3.09|
-Info:       6000 |     1066       4933 |  144   856 |     67768|       0.48       3.57|
-Info:       7000 |     1211       5788 |  145   855 |     67072|       0.43       4.00|
-Info:       8000 |     1334       6665 |  123   877 |     66298|       0.39       4.39|
-Info:       9000 |     1433       7566 |   99   901 |     65493|       0.41       4.80|
-Info:      10000 |     1590       8409 |  157   843 |     64811|       0.55       5.35|
-Info:      11000 |     1727       9272 |  137   863 |     64127|       0.53       5.88|
-Info:      12000 |     1895      10104 |  168   832 |     63457|       0.49       6.37|
-Info:      13000 |     2058      10941 |  163   837 |     62789|       0.52       6.89|
-Info:      14000 |     2195      11804 |  137   863 |     62139|       0.43       7.32|
-Info:      15000 |     2338      12661 |  143   857 |     61524|       0.45       7.77|
-Info:      16000 |     2488      13511 |  150   850 |     60921|       0.50       8.27|
-Info:      17000 |     2633      14366 |  145   855 |     60404|       0.66       8.93|
-Info:      18000 |     2806      15193 |  173   827 |     59832|       0.49       9.42|
-Info:      19000 |     2929      16070 |  123   877 |     59089|       0.36       9.77|
-Info:      20000 |     3056      16943 |  127   873 |     58439|       0.50      10.27|
-Info:      21000 |     3183      17816 |  127   873 |     57948|       0.50      10.77|
-Info:      22000 |     3310      18689 |  127   873 |     57253|       0.55      11.32|
-Info:      23000 |     3460      19539 |  150   850 |     56574|       0.40      11.71|
-Info:      24000 |     3607      20392 |  147   853 |     55977|       0.55      12.26|
-Info:      25000 |     3765      21234 |  158   842 |     55481|       0.66      12.92|
-Info:      26000 |     3942      22057 |  177   823 |     54823|       0.63      13.55|
-Info:      27000 |     4072      22927 |  130   870 |     54288|       0.67      14.22|
-Info:      28000 |     4221      23778 |  149   851 |     53518|       0.64      14.86|
-Info:      29000 |     4353      24646 |  132   868 |     52787|       0.64      15.50|
-Info:      30000 |     4519      25480 |  166   834 |     52213|       0.45      15.95|
-Info:      31000 |     4671      26328 |  152   848 |     51498|       0.38      16.33|
-Info:      32000 |     4835      27164 |  164   836 |     50994|       0.62      16.96|
-Info:      33000 |     5014      27985 |  179   821 |     50418|       0.80      17.76|
-Info:      34000 |     5209      28790 |  195   805 |     49922|       0.76      18.52|
-Info:      35000 |     5395      29604 |  186   814 |     49270|       0.57      19.09|
-Info:      36000 |     5552      30447 |  157   843 |     48678|       0.69      19.78|
-Info:      37000 |     5740      31259 |  188   812 |     48044|       0.40      20.18|
-Info:      38000 |     5917      32082 |  177   823 |     47331|       0.60      20.78|
-Info:      39000 |     6096      32903 |  179   821 |     46890|       0.82      21.59|
-Info:      40000 |     6259      33740 |  163   837 |     46245|       0.69      22.28|
-Info:      41000 |     6417      34582 |  158   842 |     45522|       0.55      22.83|
-Info:      42000 |     6588      35411 |  171   829 |     44847|       0.84      23.67|
-Info:      43000 |     6831      36168 |  243   757 |     44438|       0.73      24.40|
-Info:      44000 |     7015      36977 |  184   809 |     44160|       0.53      24.93|
-Info:      45000 |     7200      37791 |  185   814 |     43718|       0.78      25.71|
-Info:      46000 |     7439      38551 |  239   760 |     43288|       0.62      26.33|
-Info:      47000 |     7710      39280 |  271   729 |     42811|       1.00      27.33|
-Info:      48000 |     7943      40046 |  233   766 |     42266|       0.92      28.25|
-Info:      49000 |     8193      40790 |  250   744 |     41785|       0.56      28.81|
-Info:      50000 |     8368      41615 |  175   825 |     41095|       0.47      29.28|
-Info:      51000 |     8576      42407 |  208   792 |     40599|       0.53      29.81|
-Info:      52000 |     8793      43162 |  217   755 |     39963|       0.75      30.55|
-Info:      53000 |     8964      43982 |  171   820 |     39285|       0.44      30.99|
-Info:      54000 |     9146      44790 |  182   808 |     38602|       0.56      31.55|
-Info:      55000 |     9344      45572 |  198   782 |     38062|       0.60      32.15|
-Info:      56000 |     9575      46333 |  231   761 |     37726|       0.55      32.69|
-Info:      57000 |     9808      47060 |  233   727 |     37173|       0.57      33.26|
-Info:      58000 |     9988      47868 |  180   808 |     36494|       0.42      33.69|
-Info:      59000 |    10171      48650 |  183   782 |     35745|       0.46      34.15|
-Info:      60000 |    10434      49380 |  263   730 |     35507|       0.91      35.06|
-Info:      61000 |    10658      50126 |  224   746 |     34860|       0.49      35.55|
-Info:      62000 |    10857      50875 |  199   749 |     34176|       0.54      36.08|
-Info:      63000 |    11082      51598 |  225   723 |     33564|       0.58      36.66|
-Info:      64000 |    11233      52378 |  151   780 |     32969|       0.49      37.15|
-Info:      65000 |    11400      53135 |  167   757 |     32213|       0.36      37.51|
-Info:      66000 |    11617      53864 |  217   729 |     31629|       0.39      37.90|
-Info:      67000 |    11797      54537 |  180   673 |     30870|       0.37      38.27|
-Info:      68000 |    11954      55268 |  157   731 |     30106|       0.33      38.60|
-Info:      69000 |    12154      56007 |  200   739 |     29556|       0.56      39.15|
-Info:      70000 |    12293      56805 |  139   798 |     28838|       0.36      39.51|
-Info:      71000 |    12468      57579 |  175   774 |     28109|       0.52      40.03|
-Info:      72000 |    12597      58382 |  129   803 |     27365|       0.36      40.39|
-Info:      73000 |    12721      59229 |  124   847 |     26553|       0.42      40.81|
-Info:      74000 |    12920      60007 |  199   778 |     26030|       0.44      41.25|
-Info:      75000 |    13108      60759 |  188   752 |     25399|       0.46      41.71|
-Info:      76000 |    13271      61566 |  163   807 |     24616|       0.59      42.31|
-Info:      77000 |    13405      62362 |  134   796 |     23809|       0.29      42.60|
-Info:      78000 |    13549      63138 |  144   776 |     23064|       0.40      43.00|
-Info:      79000 |    13714      63910 |  165   772 |     22353|       0.42      43.42|
-Info:      80000 |    13903      64684 |  189   774 |     21662|       0.81      44.23|
-Info:      81000 |    14052      65481 |  149   797 |     20910|       0.51      44.74|
-Info:      82000 |    14301      66215 |  249   734 |     20564|       0.61      45.35|
-Info:      83000 |    14466      66979 |  165   764 |     19796|       0.45      45.80|
-Info:      84000 |    14699      67673 |  233   694 |     19158|       0.57      46.38|
-Info:      85000 |    14859      68441 |  160   768 |     18393|       0.51      46.89|
-Info:      86000 |    14967      69215 |  108   774 |     17536|       0.29      47.18|
-Info:      87000 |    15097      70005 |  130   790 |     16711|       0.36      47.53|
-Info:      88000 |    15268      70753 |  171   748 |     15983|       0.40      47.93|
-Info:      89000 |    15446      71527 |  178   774 |     15419|       0.46      48.40|
-Info:      90000 |    15595      72342 |  149   815 |     14786|       0.46      48.85|
-Info:      91000 |    15717      73176 |  122   834 |     13948|       0.38      49.24|
-Info:      92000 |    15821      74025 |  104   849 |     13071|       0.33      49.57|
-Info:      93000 |    16055      74764 |  234   739 |     12583|       0.50      50.06|
-Info:      94000 |    16147      75616 |   92   852 |     11773|       0.32      50.38|
-Info:      95000 |    16286      76454 |  139   838 |     10964|       0.36      50.74|
-Info:      96000 |    16393      77302 |  107   848 |     10112|       0.34      51.09|
-Info:      97000 |    16534      78140 |  141   838 |      9389|       0.47      51.56|
-Info:      98000 |    16637      78976 |  103   836 |      8673|       0.48      52.04|
-Info:      99000 |    16806      79786 |  169   810 |      8060|       0.50      52.54|
-Info:     100000 |    16860      80656 |   54   870 |      7121|       0.19      52.74|
-Info:     101000 |    17048      81430 |  188   774 |      6703|       0.75      53.49|
-Info:     102000 |    17124      82330 |   76   900 |      5961|       0.38      53.87|
-Info:     103000 |    17233      83221 |  109   891 |      5092|       0.25      54.12|
-Info:     104000 |    17330      84124 |   97   903 |      4207|       0.31      54.43|
-Info:     105000 |    17555      84899 |  225   775 |      3558|       0.38      54.80|
-Info:     106000 |    17728      85647 |  173   748 |      2785|       0.35      55.16|
-Info:     107000 |    17736      86404 |    8   757 |      1802|       0.46      55.61|
-Info:     108000 |    17739      87165 |    3   761 |       805|       0.64      56.25|
-Info:     108816 |    17748      87779 |    9   614 |         0|       0.72      56.97|
+Info:       1000 |      105        894 |  105   894 |     67261|       1.27       1.27|
+Info:       2000 |      386       1613 |  281   719 |     66668|       0.46       1.72|
+Info:       3000 |      476       2523 |   90   910 |     65975|       0.55       2.28|
+Info:       4000 |      539       3460 |   63   937 |     65109|       0.43       2.71|
+Info:       5000 |      637       4362 |   98   902 |     64394|       0.45       3.16|
+Info:       6000 |      737       5262 |  100   900 |     63553|       0.41       3.57|
+Info:       7000 |      832       6167 |   95   905 |     62737|       0.33       3.90|
+Info:       8000 |      943       7056 |  111   889 |     61892|       0.31       4.21|
+Info:       9000 |     1036       7963 |   93   907 |     61058|       0.26       4.47|
+Info:      10000 |     1166       8833 |  130   870 |     60591|       0.39       4.86|
+Info:      11000 |     1285       9714 |  119   881 |     59995|       0.37       5.23|
+Info:      12000 |     1412      10587 |  127   873 |     59234|       0.33       5.57|
+Info:      13000 |     1548      11451 |  136   864 |     58647|       0.35       5.91|
+Info:      14000 |     1662      12337 |  114   886 |     57928|       0.30       6.21|
+Info:      15000 |     1798      13201 |  136   864 |     57171|       0.30       6.51|
+Info:      16000 |     1908      14091 |  110   890 |     56539|       0.31       6.82|
+Info:      17000 |     2070      14929 |  162   838 |     55973|       0.34       7.16|
+Info:      18000 |     2199      15800 |  129   871 |     55329|       0.25       7.41|
+Info:      19000 |     2312      16687 |  113   887 |     54521|       0.25       7.67|
+Info:      20000 |     2442      17557 |  130   870 |     53741|       0.26       7.93|
+Info:      21000 |     2556      18443 |  114   886 |     53046|       0.32       8.25|
+Info:      22000 |     2683      19316 |  127   873 |     52290|       0.31       8.56|
+Info:      23000 |     2862      20137 |  179   821 |     51737|       0.31       8.87|
+Info:      24000 |     2982      21017 |  120   880 |     51193|       0.45       9.32|
+Info:      25000 |     3139      21860 |  157   843 |     50610|       0.39       9.72|
+Info:      26000 |     3298      22701 |  159   841 |     50031|       0.37      10.09|
+Info:      27000 |     3475      23524 |  177   823 |     49398|       0.35      10.44|
+Info:      28000 |     3631      24368 |  156   844 |     48686|       0.32      10.76|
+Info:      29000 |     3807      25192 |  176   824 |     48157|       0.39      11.15|
+Info:      30000 |     3994      26005 |  187   813 |     47530|       0.31      11.47|
+Info:      31000 |     4209      26790 |  215   785 |     46827|       0.31      11.78|
+Info:      32000 |     4421      27578 |  212   788 |     46270|       0.29      12.07|
+Info:      33000 |     4582      28417 |  161   839 |     45708|       0.43      12.49|
+Info:      34000 |     4767      29232 |  185   815 |     45028|       0.29      12.78|
+Info:      35000 |     4948      30051 |  181   819 |     44669|       0.38      13.17|
+Info:      36000 |     5154      30845 |  206   794 |     44035|       0.40      13.57|
+Info:      37000 |     5344      31655 |  190   810 |     43408|       0.40      13.97|
+Info:      38000 |     5517      32482 |  173   827 |     42849|       0.36      14.34|
+Info:      39000 |     5720      33279 |  203   797 |     42540|       0.44      14.78|
+Info:      40000 |     5957      34042 |  237   763 |     42047|       0.41      15.19|
+Info:      41000 |     6181      34818 |  224   776 |     41464|       0.39      15.58|
+Info:      42000 |     6452      35547 |  271   729 |     40884|       0.34      15.91|
+Info:      43000 |     6650      36349 |  198   802 |     40290|       0.38      16.29|
+Info:      44000 |     6879      37096 |  229   747 |     39647|       0.29      16.58|
+Info:      45000 |     7114      37860 |  235   764 |     39351|       0.39      16.97|
+Info:      46000 |     7336      38638 |  222   778 |     38816|       0.41      17.38|
+Info:      47000 |     7577      39397 |  241   759 |     38220|       0.37      17.75|
+Info:      48000 |     7810      40157 |  233   760 |     37604|       0.28      18.03|
+Info:      49000 |     8099      40861 |  289   704 |     37137|       0.43      18.46|
+Info:      50000 |     8352      41607 |  253   746 |     36576|       0.32      18.79|
+Info:      51000 |     8588      42362 |  236   755 |     35958|       0.38      19.17|
+Info:      52000 |     8877      43038 |  289   676 |     35547|       0.39      19.56|
+Info:      53000 |     9106      43767 |  229   729 |     35129|       0.34      19.90|
+Info:      54000 |     9321      44539 |  215   772 |     34624|       0.38      20.29|
+Info:      55000 |     9566      45262 |  245   723 |     34035|       0.43      20.72|
+Info:      56000 |     9758      46031 |  192   769 |     33340|       0.28      21.00|
+Info:      57000 |     9973      46786 |  215   755 |     32713|       0.38      21.38|
+Info:      58000 |    10236      47491 |  263   705 |     32129|       0.35      21.74|
+Info:      59000 |    10411      48290 |  175   799 |     31695|       0.43      22.16|
+Info:      60000 |    10650      49000 |  239   710 |     31207|       0.36      22.53|
+Info:      61000 |    10868      49703 |  218   703 |     30601|       0.39      22.92|
+Info:      62000 |    11079      50409 |  211   706 |     29990|       0.38      23.30|
+Info:      63000 |    11307      51162 |  228   753 |     30078|       0.59      23.89|
+Info:      64000 |    11484      51932 |  177   770 |     29522|       0.39      24.28|
+Info:      65000 |    11676      52654 |  192   722 |     28785|       0.28      24.57|
+Info:      66000 |    11897      53371 |  221   717 |     28116|       0.32      24.89|
+Info:      67000 |    12118      54049 |  221   678 |     27434|       0.33      25.22|
+Info:      68000 |    12315      54800 |  197   751 |     26735|       0.27      25.49|
+Info:      69000 |    12574      55476 |  259   676 |     26112|       0.37      25.86|
+Info:      70000 |    12824      56152 |  250   676 |     25464|       0.31      26.17|
+Info:      71000 |    13062      56870 |  238   718 |     24856|       0.40      26.57|
+Info:      72000 |    13333      57575 |  271   705 |     24405|       0.53      27.10|
+Info:      73000 |    13546      58330 |  213   755 |     23847|       0.39      27.49|
+Info:      74000 |    13742      59105 |  196   775 |     23299|       0.37      27.86|
+Info:      75000 |    13968      59839 |  226   734 |     22681|       0.38      28.23|
+Info:      76000 |    14138      60627 |  170   788 |     22262|       0.57      28.81|
+Info:      77000 |    14362      61350 |  224   723 |     21613|       0.38      29.19|
+Info:      78000 |    14649      61981 |  287   631 |     21146|       0.48      29.67|
+Info:      79000 |    14901      62710 |  252   729 |     20804|       0.54      30.21|
+Info:      80000 |    15060      63498 |  159   788 |     20273|       0.43      30.64|
+Info:      81000 |    15207      64306 |  147   808 |     19534|       0.35      30.99|
+Info:      82000 |    15397      65089 |  190   783 |     18853|       0.43      31.42|
+Info:      83000 |    15617      65840 |  220   751 |     18196|       0.37      31.79|
+Info:      84000 |    15839      66605 |  222   765 |     17675|       0.62      32.40|
+Info:      85000 |    16024      67371 |  185   766 |     16944|       0.33      32.73|
+Info:      86000 |    16294      68045 |  270   674 |     16450|       0.62      33.35|
+Info:      87000 |    16542      68781 |  248   736 |     15933|       0.76      34.11|
+Info:      88000 |    16758      69501 |  216   720 |     15243|       0.57      34.68|
+Info:      89000 |    16981      70240 |  223   739 |     14551|       0.38      35.06|
+Info:      90000 |    17185      70976 |  204   736 |     14048|       0.72      35.78|
+Info:      91000 |    17358      71691 |  173   715 |     13304|       0.54      36.32|
+Info:      92000 |    17579      72426 |  221   735 |     12826|       0.64      36.95|
+Info:      93000 |    17758      73193 |  179   767 |     12281|       0.58      37.53|
+Info:      94000 |    17976      73949 |  218   756 |     11824|       0.76      38.29|
+Info:      95000 |    18153      74724 |  177   775 |     11094|       0.46      38.75|
+Info:      96000 |    18302      75516 |  149   792 |     10388|       0.39      39.14|
+Info:      97000 |    18546      76260 |  244   744 |      9763|       0.36      39.51|
+Info:      98000 |    18849      76929 |  303   669 |      9276|       0.54      40.05|
+Info:      99000 |    19014      77735 |  165   806 |      8550|       0.39      40.44|
+Info:     100000 |    19127      78569 |  113   834 |      7705|       0.26      40.69|
+Info:     101000 |    19254      79364 |  127   795 |      6877|       0.30      41.00|
+Info:     102000 |    19330      80226 |   76   862 |      5984|       0.26      41.26|
+Info:     103000 |    19493      81039 |  163   813 |      5223|       0.51      41.77|
+Info:     104000 |    19688      81844 |  195   805 |      4486|       0.30      42.07|
+Info:     105000 |    19918      82614 |  230   770 |      4229|       0.69      42.76|
+Info:     106000 |    20088      83444 |  170   830 |      4201|       0.89      43.66|
+Info:     107000 |    20330      84202 |  242   758 |      4134|       0.72      44.37|
+Info:     108000 |    20431      85101 |  101   899 |      3313|       0.34      44.72|
+Info:     109000 |    20544      85942 |  113   841 |      2506|       0.34      45.06|
+Info:     110000 |    20555      86761 |   11   819 |      1529|       0.45      45.51|
+Info:     111000 |    20582      87615 |   27   854 |       634|       0.76      46.27|
+Info:     111678 |    20605      88168 |   23   553 |         0|       0.71      46.98|
 Info: Routing complete.
-Info: Router1 time 56.97s
-Info: Checksum: 0x88ddced7
+Info: Router1 time 46.98s
+Info: Checksum: 0x836f850e
 
 Info: Critical path report for clock '$glbnet$clk48mhz_i$TRELLIS_IO_IN' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q.Q
-Info:    routing  0.49  0.88 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B (115,3) -> (115,3)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_A1_LUT4_Z.D
+Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_D_Z_TRELLIS_FF_DI.Q
+Info:    routing  0.66  1.05 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_D_Z_TRELLIS_FF_DI_Q (114,23) -> (115,23)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_LUT4_Z.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  1.06 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_A1_LUT4_Z.F
-Info:    routing  0.84  1.90 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_A1 (115,3) -> (115,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.A
-Info:      logic  0.35  2.26 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCO
-Info:    routing  0.00  2.26 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT (115,2) -> (116,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:      logic  0.18  1.23 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_LUT4_Z.F
+Info:    routing  0.67  1.90 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1 (115,23) -> (115,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.A
+Info:      logic  0.35  2.25 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  2.25 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (115,24) -> (115,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:6571.27-6571.47
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.06  2.31 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  2.31 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_FCI_INT (116,2) -> (116,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  2.31 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  2.31 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT (116,2) -> (116,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:      logic  0.06  2.31 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  2.31 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (115,24) -> (115,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  2.31 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  2.31 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (115,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:6571.27-6571.47
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.06  2.37 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  2.37 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (116,2) -> (116,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  2.37 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  2.37 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (116,2) -> (116,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:      logic  0.06  2.37 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  2.37 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (116,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  2.37 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  2.37 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (116,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:6571.27-6571.47
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.06  2.42 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  2.42 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (116,2) -> (116,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  2.42 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  2.42 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (116,2) -> (116,2)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:      logic  0.06  2.42 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  2.42 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (116,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  2.42 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  2.42 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (116,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:6571.27-6571.47
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.33  2.75 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.F
-Info:    routing  0.67  3.42 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0 (116,2) -> (117,3)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D.D
+Info:      logic  0.06  2.48 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  2.48 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (116,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  2.48 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  2.48 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT_CIN (116,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:6571.27-6571.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.06  2.53 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  2.53 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT$CCU2_FCI_INT (116,24) -> (116,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  2.53 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  2.53 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_CIN (116,24) -> (117,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:6571.27-6571.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.06  2.59 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0$CCU2_COMB0.FCO
+Info:    routing  0.00  2.59 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0$CCU2_FCI_INT (117,24) -> (117,24)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0$CCU2_COMB1.FCI
+Info:      logic  0.29  2.88 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0$CCU2_COMB1.F
+Info:    routing  0.58  3.46 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1 (117,24) -> (117,23)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  3.60 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D.F
-Info:    routing  0.12  3.72 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z (117,3) -> (117,3)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z_TRELLIS_FF_DI.DI
-Info:      setup  0.00  3.72 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z_TRELLIS_FF_DI.DI
-Info: 1.61 ns logic, 2.11 ns routing
+Info:      logic  0.18  3.64 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D.F
+Info:    routing  0.12  3.76 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D_Z (117,23) -> (117,23)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D_Z_TRELLIS_FF_DI.DI
+Info:      setup  0.00  3.76 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D_Z_TRELLIS_FF_DI.DI
+Info: 1.74 ns logic, 2.02 ns routing
 
 Info: Critical path report for clock '$glbnet$sdram_ddr3.litedram.crg_clkout1' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.ddrphy_trigger_TRELLIS_FF_Q_4.Q
-Info:    routing  0.75  1.15 Net sdram_ddr3.litedram.ddrphy_lock_d_LUT4_C_D_LUT4_Z_D[1] (82,40) -> (82,41)
-Info:                          Sink sdram_ddr3.litedram.ddrphy_update_TRELLIS_FF_Q_CE_LUT4_Z_C_LUT4_Z.D
+Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.ddrphy_trigger_TRELLIS_FF_Q_6.Q
+Info:    routing  0.69  1.08 Net sdram_ddr3.litedram.ddrphy_trigger[1] (74,41) -> (74,42)
+Info:                          Sink sdram_ddr3.litedram.ddrphy_lock_d_LUT4_B_D_LUT4_Z.C
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:906.15-906.29
-Info:      logic  0.18  1.33 Source sdram_ddr3.litedram.ddrphy_update_TRELLIS_FF_Q_CE_LUT4_Z_C_LUT4_Z.F
-Info:    routing  0.48  1.81 Net sdram_ddr3.litedram.ddrphy_update_TRELLIS_FF_Q_CE_LUT4_Z_C[1] (82,41) -> (82,41)
-Info:                          Sink sdram_ddr3.litedram.ddrphy_update_TRELLIS_FF_Q_CE_LUT4_Z_C_LUT4_B.B
+Info:      logic  0.18  1.26 Source sdram_ddr3.litedram.ddrphy_lock_d_LUT4_B_D_LUT4_Z.F
+Info:    routing  0.35  1.61 Net sdram_ddr3.litedram.ddrphy_lock_d_LUT4_B_D[3] (74,42) -> (75,42)
+Info:                          Sink sdram_ddr3.litedram.ddrphy_lock_d_LUT4_B_D_LUT4_D.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  1.99 Source sdram_ddr3.litedram.ddrphy_update_TRELLIS_FF_Q_CE_LUT4_Z_C_LUT4_B.F
-Info:    routing  0.48  2.47 Net sdram_ddr3.litedram.ddrphy_update_TRELLIS_FF_Q_CE_LUT4_Z_C_LUT4_B_Z (82,41) -> (82,40)
-Info:                          Sink sdram_ddr3.litedram.ddrphy_trigger_TRELLIS_FF_Q_5.LSR
-Info:      setup  0.29  2.76 Source sdram_ddr3.litedram.ddrphy_trigger_TRELLIS_FF_Q_5.LSR
-Info: 1.04 ns logic, 1.72 ns routing
+Info:      logic  0.31  1.91 Source sdram_ddr3.litedram.ddrphy_lock_d_LUT4_B_D_LUT4_D.OFX
+Info:    routing  0.48  2.40 Net sdram_ddr3.litedram.ddrphy_lock_d_LUT4_B_D_LUT4_D_Z_PFUMX_BLUT_Z (75,42) -> (74,41)
+Info:                          Sink sdram_ddr3.litedram.ddrphy_trigger_TRELLIS_FF_Q_4.LSR
+Info:      setup  0.29  2.68 Source sdram_ddr3.litedram.ddrphy_trigger_TRELLIS_FF_Q_4.LSR
+Info: 1.17 ns logic, 1.52 ns routing
 
 Info: Critical path report for clock '$glbnet$sdram_ddr3_clk_w' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  4.26  4.26 Source cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.1.DOB6
-Info:    routing  4.16  8.43 Net cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.1_DOB9[6] (96,22) -> (20,32)
-Info:                          Sink cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.2_DOB3_LUT4_D_Z_LUT4_Z_1.D
+Info:   clk-to-q  4.26  4.26 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_dats.0.7.DOB8
+Info:    routing  3.05  7.31 Net cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_dats.0.7_DOB8[1] (10,82) -> (13,39)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_dats.0.7_DOB8_LUT4_D.C
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/brams_map_16kd.v:46.13-46.16
+Info:      logic  0.18  7.49 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_dats.0.7_DOB8_LUT4_D.F
+Info:    routing  0.34  7.84 Net cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_dats.0.7_DOB8_LUT4_D_Z[3] (13,39) -> (13,39)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_tags.0.3_DOB3_LUT4_D_Z_LUT4_Z_2.C
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  8.61 Source cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.2_DOB3_LUT4_D_Z_LUT4_Z_1.F
-Info:    routing  0.16  8.77 Net cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.2_DOB3_LUT4_D_Z[3] (20,32) -> (20,32)
-Info:                          Sink cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB5_LUT4_D_Z_LUT4_B_D_LUT4_Z.D
+Info:      logic  0.18  8.02 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_tags.0.3_DOB3_LUT4_D_Z_LUT4_Z_2.F
+Info:    routing  1.18  9.20 Net cpu.genpu[0].pu.dCache_s_addr_o_TRELLIS_FF_Q_8_DI_LUT4_Z_C_LUT4_D_Z[2] (13,39) -> (12,29)
+Info:                          Sink cpu.genpu[0].pu.dCache_s_addr_o_TRELLIS_FF_Q_8_DI_LUT4_Z_C_LUT4_D_Z_LUT4_C_Z_PFUMX_Z_BLUT_LUT4_Z.M
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  8.95 Source cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB5_LUT4_D_Z_LUT4_B_D_LUT4_Z.F
-Info:    routing  0.31  9.26 Net cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB5_LUT4_D_Z_LUT4_B_D[3] (20,32) -> (20,32)
-Info:                          Sink cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB5_LUT4_D_Z_LUT4_B.D
+Info:      logic  0.19  9.40 Source cpu.genpu[0].pu.dCache_s_addr_o_TRELLIS_FF_Q_8_DI_LUT4_Z_C_LUT4_D_Z_LUT4_C_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.12  9.52 Net cpu.genpu[0].pu.dCache_s_addr_o_TRELLIS_FF_Q_8_DI_LUT4_Z_C_LUT4_D_Z_LUT4_C_Z[0] (12,29) -> (12,29)
+Info:                          Sink cpu.genpu[0].pu.dCache_s_addr_o_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_D_1_Z_LUT4_Z_2.A
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  9.44 Source cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB5_LUT4_D_Z_LUT4_B.F
-Info:    routing  0.53  9.97 Net cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB5_LUT4_D_Z_LUT4_B_Z[3] (20,32) -> (20,31)
-Info:                          Sink cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB7_LUT4_D_Z_LUT4_Z.D
+Info:      logic  0.18  9.70 Source cpu.genpu[0].pu.dCache_s_addr_o_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_D_1_Z_LUT4_Z_2.F
+Info:    routing  1.09  10.79 Net cpu.genpu[0].pu.dCache_s_addr_o_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_D_1_Z[3] (12,29) -> (14,39)
+Info:                          Sink cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  10.15 Source cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB7_LUT4_D_Z_LUT4_Z.F
-Info:    routing  0.32  10.47 Net cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB7_LUT4_D_Z[3] (20,31) -> (20,31)
-Info:                          Sink cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB4_LUT4_D_Z_LUT4_Z.D
+Info:      logic  0.18  10.97 Source cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z.F
+Info:    routing  1.07  12.04 Net cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z[3] (14,39) -> (12,27)
+Info:                          Sink cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_D_LUT4_Z.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  10.65 Source cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB4_LUT4_D_Z_LUT4_Z.F
-Info:    routing  0.53  11.18 Net cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.3_DOB4_LUT4_D_Z[3] (20,31) -> (20,30)
-Info:                          Sink cpu.genpu[0].pu.iF_mem_wait_LUT4_A_C_LUT4_Z_D_LUT4_Z.D
+Info:      logic  0.18  12.22 Source cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.17  12.39 Net cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_D[4] (12,27) -> (12,27)
+Info:                          Sink cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  11.36 Source cpu.genpu[0].pu.iF_mem_wait_LUT4_A_C_LUT4_Z_D_LUT4_Z.F
-Info:    routing  0.58  11.94 Net cpu.genpu[0].pu.iF_bypass_vld_TRELLIS_FF_Q_DI_LUT4_Z_C[0] (20,30) -> (19,39)
-Info:                          Sink cpu.genpu[0].pu.iF_flushed__LUT4_D_C_LUT4_Z.D
+Info:      logic  0.18  12.56 Source cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z.F
+Info:    routing  0.33  12.89 Net cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D[1] (12,27) -> (12,27)
+Info:                          Sink cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_D.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  12.12 Source cpu.genpu[0].pu.iF_flushed__LUT4_D_C_LUT4_Z.F
-Info:    routing  0.16  12.28 Net cpu.genpu[0].pu.iF_flushed__LUT4_D_C[0] (19,39) -> (19,39)
-Info:                          Sink cpu.genpu[0].pu.iF_flushed__LUT4_D.C
+Info:      logic  0.18  13.07 Source cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_D.F
+Info:    routing  0.35  13.43 Net cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_D_Z_LUT4_D_Z_LUT4_Z_1_D_LUT4_D_Z[4] (12,27) -> (11,24)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.cache_wridx_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_C0_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.M
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  12.46 Source cpu.genpu[0].pu.iF_flushed__LUT4_D.F
-Info:    routing  0.85  13.32 Net cpu.genpu[0].pu.iD_en_LUT4_Z_D[0] (19,39) -> (18,41)
-Info:                          Sink cpu.genpu[0].pu.iD_pc_plus_iD_Bimm_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z.C
+Info:      logic  0.19  13.62 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.cache_wridx_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_C0_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.36  13.98 Net cpu.genpu[0].pu.dCache_m_isAMOonly_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z[2] (11,24) -> (12,24)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  13.50 Source cpu.genpu[0].pu.iD_pc_plus_iD_Bimm_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z.F
-Info:    routing  0.57  14.07 Net cpu.genpu[0].pu.iD_isALUreg_LUT4_D_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_D_Z_LUT4_Z_D[1] (18,41) -> (17,40)
-Info:                          Sink cpu.genpu[0].pu.iD_pc_plus_iD_Bimm_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_CIN_CCU2C_COUT_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_CIN_CCU2C_COUT_S1_LUT4_B_Z_LUT4_D.B
+Info:      logic  0.18  14.16 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  14.16 Net cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT (12,24) -> (12,24)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
 Info:                          Defined in:
-Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  14.25 Source cpu.genpu[0].pu.iD_pc_plus_iD_Bimm_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_CIN_CCU2C_COUT_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_CIN_CCU2C_COUT_S1_LUT4_B_Z_LUT4_D.F
-Info:    routing  1.43  15.68 Net cpu.genpu[0].pu.iD_pc_plus_iD_Bimm_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_CIN_CCU2C_COUT_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_S0_CCU2C_S1_CIN_CCU2C_COUT_S1_LUT4_B_Z_LUT4_D_Z[3] (17,40) -> (31,45)
-Info:                          Sink cpu.genpu[0].pu.iCache.gen_ways[0].dats.addr0_i_PFUMX_Z_11_BLUT_LUT4_Z.D
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.30-157.32
+Info:      logic  0.13  14.28 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  14.28 Net cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1 (12,24) -> (12,24)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
 Info:                          Defined in:
-Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.31  15.99 Source cpu.genpu[0].pu.iCache.gen_ways[0].dats.addr0_i_PFUMX_Z_11_BLUT_LUT4_Z.OFX
-Info:    routing  4.07  20.05 Net cpu.genpu[0].pu.iCache_ridx_w[0] (31,45) -> (96,22)
-Info:                          Sink cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.1.ADB3
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.54-157.56
+Info:      logic  0.18  14.46 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  14.46 Net cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D0 (12,24) -> (12,24)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
 Info:                          Defined in:
-Info:                               ../..//cpu/./pu.sv:899.30-899.39
-Info:      setup  0.17  20.23 Source cpu.genpu[0].pu.iCache.gen_ways[0].tags.gen_no_rw_check.u.0.1.ADB3
-Info: 6.54 ns logic, 13.68 ns routing
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.66-157.68
+Info:      logic  0.18  14.64 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub._m_wb_stb_i_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  3.47  18.11 Net cpu.genpu[0].pu.dCache_s_stb_o_LUT4_B_Z_PFUMX_ALUT_Z_LUT4_C_Z_PFUMX_Z_BLUT_LUT4_Z_D[0] (12,24) -> (22,82)
+Info:                          Sink cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_dats.0.6.CEB
+Info:                          Defined in:
+Info:                               ../..//cpu/././dcache.sv:626.6-626.17
+Info:      setup  0.26  18.37 Source cpu.genpu[0].pu.gen_dCache.dCache.dCacheSub.gen_cache[0].cache_dats.0.6.CEB
+Info: 6.83 ns logic, 11.54 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> '<async>':
 Info:       type curr  total name
@@ -574,149 +610,148 @@ Info: 0.00 ns logic, 0.15 ns routing
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$sdram_ddr3.litedram.crg_clkout1':
 Info:       type curr  total name
 Info:     source  0.00  0.00 Source sdram_ddr3.litedram.DDRDLLA.LOCK
-Info:    routing  5.45  5.45 Net sdram_ddr3.litedram.ddrphy_lock0 (0,95) -> (83,43)
+Info:    routing  5.08  5.08 Net sdram_ddr3.litedram.ddrphy_lock0 (0,95) -> (72,43)
 Info:                          Sink sdram_ddr3.litedram.multiregimpl0_TRELLIS_FF_Q.M
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:837.15-837.27
-Info:      setup  0.00  5.45 Source sdram_ddr3.litedram.multiregimpl0_TRELLIS_FF_Q.M
-Info: 0.00 ns logic, 5.45 ns routing
+Info:      setup  0.00  5.08 Source sdram_ddr3.litedram.multiregimpl0_TRELLIS_FF_Q.M
+Info: 0.00 ns logic, 5.08 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$sdram_ddr3_clk_w':
 Info:       type curr  total name
 Info:     source  0.00  0.00 Source usb_d_p$tr_io.O
-Info:    routing  4.85  4.85 Net usb_d_p$TRELLIS_IO_IN (126,92) -> (44,71)
+Info:    routing  5.05  5.05 Net usb_d_p$TRELLIS_IO_IN (126,92) -> (43,63)
 Info:                          Sink serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q_DI_LUT4_Z.D
 Info:                          Defined in:
 Info:                               ../orangecrab0285.sv:123.13-123.20
-Info:      logic  0.18  5.03 Source serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q_DI_LUT4_Z.F
-Info:    routing  0.12  5.15 Net serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q_DI (44,71) -> (44,71)
+Info:      logic  0.18  5.23 Source serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q_DI_LUT4_Z.F
+Info:    routing  0.12  5.34 Net serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q_DI (43,63) -> (43,63)
 Info:                          Sink serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q.DI
-Info:      setup  0.00  5.15 Source serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q.DI
-Info: 0.18 ns logic, 4.97 ns routing
+Info:      setup  0.00  5.34 Source serial.phy.phy.usb_fs_phy0.rxd_ms_TRELLIS_FF_Q.DI
+Info: 0.18 ns logic, 5.16 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN' -> 'posedge $glbnet$sdram_ddr3.litedram.crg_clkout1':
 Info:       type curr  total name
-Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z_TRELLIS_FF_DI.Q
-Info:    routing  0.85  1.24 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z_TRELLIS_FF_DI_Q (117,2) -> (116,3)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_1.C
+Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D_Z_TRELLIS_FF_DI.Q
+Info:    routing  0.66  1.05 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D_Z_TRELLIS_FF_DI_Q (117,23) -> (116,23)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  1.42 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_1.F
-Info:    routing  0.61  2.03 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D[3] (116,3) -> (116,3)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.D
+Info:      logic  0.18  1.23 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3.F
+Info:    routing  0.80  2.04 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D[2] (116,23) -> (114,23)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.C
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  2.21 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.F
-Info:    routing  3.18  5.40 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D_Z[1] (116,3) -> (93,41)
+Info:      logic  0.18  2.22 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.F
+Info:    routing  2.23  4.45 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D_Z[1] (114,23) -> (92,42)
 Info:                          Sink sdram_ddr3.litedram.FD1S3BX_3_LSR_LUT4_Z.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  5.58 Source sdram_ddr3.litedram.FD1S3BX_3_LSR_LUT4_Z.F
-Info:    routing  0.68  6.25 Net sdram_ddr3.litedram.FD1S3BX_3_LSR (93,41) -> (86,41)
+Info:      logic  0.18  4.63 Source sdram_ddr3.litedram.FD1S3BX_3_LSR_LUT4_Z.F
+Info:    routing  0.72  5.35 Net sdram_ddr3.litedram.FD1S3BX_3_LSR (92,42) -> (78,42)
 Info:                          Sink sdram_ddr3.litedram.FD1S3BX_3.LSR
-Info:      setup  0.29  6.54 Source sdram_ddr3.litedram.FD1S3BX_3.LSR
-Info: 1.22 ns logic, 5.32 ns routing
+Info:      setup  0.29  5.64 Source sdram_ddr3.litedram.FD1S3BX_3.LSR
+Info: 1.22 ns logic, 4.41 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN' -> 'posedge $glbnet$sdram_ddr3_clk_w':
 Info:       type curr  total name
-Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z_TRELLIS_FF_DI.Q
-Info:    routing  0.85  1.24 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_B_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z_TRELLIS_FF_DI_Q (117,2) -> (116,3)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_1.C
+Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D_Z_TRELLIS_FF_DI.Q
+Info:    routing  0.66  1.05 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3_C_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1_LUT4_D_Z_TRELLIS_FF_DI_Q (117,23) -> (116,23)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  1.42 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_1.F
-Info:    routing  0.61  2.03 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D[3] (116,3) -> (116,3)
-Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.D
+Info:      logic  0.18  1.23 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_Z_3.F
+Info:    routing  0.80  2.04 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D[2] (116,23) -> (114,23)
+Info:                          Sink sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.C
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  2.21 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.F
-Info:    routing  2.75  4.96 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D_Z[1] (116,3) -> (103,41)
-Info:                          Sink sdram_ddr3.litedram.FD1S3BX_5_LSR_LUT4_Z.D
+Info:      logic  0.18  2.22 Source sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D.F
+Info:    routing  1.82  4.03 Net sdram_ddr3.litedram.crg_reset1_LUT4_Z_D_LUT4_D_Z[1] (114,23) -> (103,43)
+Info:                          Sink sdram_ddr3.litedram.FD1S3BX_4_LSR_LUT4_Z.D
 Info:                          Defined in:
 Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.18  5.14 Source sdram_ddr3.litedram.FD1S3BX_5_LSR_LUT4_Z.F
-Info:    routing  0.13  5.27 Net sdram_ddr3.litedram.FD1S3BX_5_LSR (103,41) -> (103,41)
+Info:      logic  0.18  4.21 Source sdram_ddr3.litedram.FD1S3BX_4_LSR_LUT4_Z.F
+Info:    routing  0.22  4.44 Net sdram_ddr3.litedram.FD1S3BX_4_LSR (103,43) -> (103,43)
 Info:                          Sink sdram_ddr3.litedram.FD1S3BX_5.LSR
-Info:      setup  0.29  5.56 Source sdram_ddr3.litedram.FD1S3BX_5.LSR
-Info: 1.22 ns logic, 4.34 ns routing
+Info:      setup  0.29  4.72 Source sdram_ddr3.litedram.FD1S3BX_5.LSR
+Info: 1.22 ns logic, 3.50 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$sdram_ddr3.litedram.crg_clkout1' -> '<async>':
 Info:       type curr  total name
 Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.ddrphy_update_TRELLIS_FF_Q.Q
-Info:    routing  1.51  1.91 Net sdram_ddr3.litedram.ddrphy_update (82,42) -> (71,54)
+Info:    routing  1.68  2.08 Net sdram_ddr3.litedram.ddrphy_update (73,42) -> (57,50)
 Info:                          Sink sdram_ddr3.litedram.DDRDLLA_UDDCNTLN_LUT4_Z.D
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:907.15-907.28
-Info:      logic  0.18  2.09 Source sdram_ddr3.litedram.DDRDLLA_UDDCNTLN_LUT4_Z.F
-Info:    routing  4.39  6.48 Net sdram_ddr3.litedram.DDRDLLA_UDDCNTLN (71,54) -> (0,95)
+Info:      logic  0.18  2.26 Source sdram_ddr3.litedram.DDRDLLA_UDDCNTLN_LUT4_Z.F
+Info:    routing  4.20  6.45 Net sdram_ddr3.litedram.DDRDLLA_UDDCNTLN (57,50) -> (0,95)
 Info:                          Sink sdram_ddr3.litedram.DDRDLLA.UDDCNTLN
-Info: 0.57 ns logic, 5.91 ns routing
+Info: 0.57 ns logic, 5.88 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$sdram_ddr3.litedram.crg_clkout1' -> 'posedge $glbnet$sdram_ddr3_clk_w':
 Info:       type curr  total name
 Info:   clk-to-q  0.40  0.40 Source sdram_ddr3.litedram.ddrphy_reset1_TRELLIS_FF_Q.Q
-Info:    routing  1.03  1.42 Net sdram_ddr3.litedram.crg_reset0 (83,41) -> (103,41)
-Info:                          Sink sdram_ddr3.litedram.FD1S3BX_5_LSR_LUT4_Z.B
+Info:    routing  1.62  2.02 Net sdram_ddr3.litedram.crg_reset0 (75,43) -> (103,43)
+Info:                          Sink sdram_ddr3.litedram.FD1S3BX_4_LSR_LUT4_Z.B
 Info:                          Defined in:
 Info:                               ../..//rv32-orangecrab0285/litedram/litedram.v:903.15-903.28
-Info:      logic  0.18  1.60 Source sdram_ddr3.litedram.FD1S3BX_5_LSR_LUT4_Z.F
-Info:    routing  0.13  1.73 Net sdram_ddr3.litedram.FD1S3BX_5_LSR (103,41) -> (103,41)
+Info:      logic  0.18  2.20 Source sdram_ddr3.litedram.FD1S3BX_4_LSR_LUT4_Z.F
+Info:    routing  0.22  2.42 Net sdram_ddr3.litedram.FD1S3BX_4_LSR (103,43) -> (103,43)
 Info:                          Sink sdram_ddr3.litedram.FD1S3BX_5.LSR
-Info:      setup  0.29  2.02 Source sdram_ddr3.litedram.FD1S3BX_5.LSR
-Info: 0.86 ns logic, 1.16 ns routing
+Info:      setup  0.29  2.71 Source sdram_ddr3.litedram.FD1S3BX_5.LSR
+Info: 0.86 ns logic, 1.85 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$sdram_ddr3_clk_w' -> '<async>':
 Info:       type curr  total name
-Info:   clk-to-q  0.40  0.40 Source serial.phy.phy.usb_fs_phy0.rx_en_q_TRELLIS_FF_Q.Q
-Info:    routing  2.09  2.49 Net serial.phy.phy.usb_pads_tx_oen_w (44,67) -> (53,86)
-Info:                          Sink usb_d_p_$_TBUF__Y_E_LUT4_Z.D
+Info:   clk-to-q  0.40  0.40 Source sdspi_cs_o_LUT4_Z_D_TRELLIS_FF_Q.Q
+Info:    routing  2.76  3.15 Net sdspi_cs_o_LUT4_Z_D (24,54) -> (82,55)
+Info:                          Sink sdspi_cs_o_LUT4_Z.D
 Info:                          Defined in:
-Info:                               ../..//lib/core_usb_fs_phy/src_v/usb_transceiver.sv:43.18-43.34
-Info:      logic  0.18  2.67 Source usb_d_p_$_TBUF__Y_E_LUT4_Z.F
-Info:    routing  3.59  6.26 Net usb_d_p_$_TBUF__Y_E (53,86) -> (124,90)
-Info:                          Sink usb_d_p$tr_io$invert_T.A
-Info:      logic  0.18  6.44 Source usb_d_p$tr_io$invert_T.F
-Info:    routing  0.86  7.30 Net usb_d_p$tr_io$invert_T$conn$Z (124,90) -> (126,92)
-Info:                          Sink usb_d_p$tr_io.T
-Info: 0.75 ns logic, 6.55 ns routing
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.18  3.33 Source sdspi_cs_o_LUT4_Z.F
+Info:    routing  3.93  7.26 Net sdspi_cs_o$TRELLIS_IO_OUT (82,55) -> (126,92)
+Info:                          Sink sdspi_cs_o$tr_io.I
+Info:                          Defined in:
+Info:                               ../orangecrab0285.sv:132.13-132.23
+Info: 0.57 ns logic, 6.68 ns routing
 
-Info: Max frequency for clock        '$glbnet$clk48mhz_i$TRELLIS_IO_IN': 268.89 MHz (PASS at 48.00 MHz)
-Info: Max frequency for clock '$glbnet$sdram_ddr3.litedram.crg_clkout1': 362.71 MHz (PASS at 48.00 MHz)
-Info: Max frequency for clock                '$glbnet$sdram_ddr3_clk_w': 49.44 MHz (PASS at 48.00 MHz)
+Info: Max frequency for clock        '$glbnet$clk48mhz_i$TRELLIS_IO_IN': 266.03 MHz (PASS at 48.00 MHz)
+Info: Max frequency for clock '$glbnet$sdram_ddr3.litedram.crg_clkout1': 372.58 MHz (PASS at 48.00 MHz)
+Info: Max frequency for clock                '$glbnet$sdram_ddr3_clk_w': 54.45 MHz (PASS at 48.00 MHz)
 
 Info: Max delay <async>                                         -> <async>                                        : 0.15 ns
-Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 5.45 ns
-Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3_clk_w               : 5.15 ns
-Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 6.54 ns
-Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3_clk_w               : 5.56 ns
-Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> <async>                                        : 6.48 ns
-Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> posedge $glbnet$sdram_ddr3_clk_w               : 2.02 ns
-Info: Max delay posedge $glbnet$sdram_ddr3_clk_w                -> <async>                                        : 7.30 ns
+Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 5.08 ns
+Info: Max delay <async>                                         -> posedge $glbnet$sdram_ddr3_clk_w               : 5.34 ns
+Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3.litedram.crg_clkout1: 5.64 ns
+Info: Max delay posedge $glbnet$clk48mhz_i$TRELLIS_IO_IN        -> posedge $glbnet$sdram_ddr3_clk_w               : 4.72 ns
+Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> <async>                                        : 6.45 ns
+Info: Max delay posedge $glbnet$sdram_ddr3.litedram.crg_clkout1 -> posedge $glbnet$sdram_ddr3_clk_w               : 2.71 ns
+Info: Max delay posedge $glbnet$sdram_ddr3_clk_w                -> <async>                                        : 7.26 ns
 
 Info: Slack histogram:
 Info:  legend: times are in ps
-Info:          * represents 42 endpoint(s)
-Info:          + represents [1,42) endpoint(s)
-Info: [   606,   1583) |+
-Info: [  1583,   2560) |*+
-Info: [  2560,   3537) |*+
-Info: [  3537,   4514) |*+
-Info: [  4514,   5491) |***+
-Info: [  5491,   6468) |*********+
-Info: [  6468,   7445) |***********+
-Info: [  7445,   8422) |*******************+
-Info: [  8422,   9399) |*********************************+
-Info: [  9399,  10376) |*********************************+
-Info: [ 10376,  11353) |**********************************+
-Info: [ 11353,  12330) |********************+
-Info: [ 12330,  13307) |***************************+
-Info: [ 13307,  14284) |******************************+
-Info: [ 14284,  15261) |******************************************************+
-Info: [ 15261,  16238) |**************************************+
-Info: [ 16238,  17215) |************************************+
-Info: [ 17215,  18192) |********************************************+
-Info: [ 18192,  19169) |************************************************************ 
-Info: [ 19169,  20146) |********************************************************+
+Info:          * represents 38 endpoint(s)
+Info:          + represents [1,38) endpoint(s)
+Info: [  2465,   3349) |+
+Info: [  3349,   4233) |***+
+Info: [  4233,   5117) |******+
+Info: [  5117,   6001) |*****+
+Info: [  6001,   6885) |******+
+Info: [  6885,   7769) |*******+
+Info: [  7769,   8653) |**************************+
+Info: [  8653,   9537) |*****************************+
+Info: [  9537,  10421) |*******************************+
+Info: [ 10421,  11305) |****************************+
+Info: [ 11305,  12189) |*************************************+
+Info: [ 12189,  13073) |***************************+
+Info: [ 13073,  13957) |**********************************+
+Info: [ 13957,  14841) |***********************************************+
+Info: [ 14841,  15725) |**************************************+
+Info: [ 15725,  16609) |*******************************************+
+Info: [ 16609,  17493) |*************************************+
+Info: [ 17493,  18377) |***********************************************+
+Info: [ 18377,  19261) |********************************************************+
+Info: [ 19261,  20145) |************************************************************ 
 Info: Using pin C15 as VREF for bank 7
 Info: Using pin H15 as VREF for bank 6
 
