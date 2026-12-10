@@ -15,19 +15,23 @@ wire iD_isExcCsr = (iD_isCSR && iD_isExcCsr_);
 wire iD_isCSRvalid = (iD_isCSR && iD_insn_valid && !iD_isExcCsr_);
 
 wire [WORDBITSZ -1 : 0] csrIn = (iD_func3[2] ? {{(WORDBITSZ-CLOG2GPRCNT){1'b0}}, iD_rs1Id} : iD_rs1);
+// The value that csrrw, csrrs and csrrc write, computed once for every csr from
+// the value that its read returns (eX_csrOut_i) rather than from each register;
+// a csr whose read is not the register as it is keeps its own computation, ie:
+// mstatus, mie and mip, which the S-mode views read in part, and fcsr's fields.
+// iD_isCSRvalid implies a non-null iD_func3[1:0] (cf. iF_isCSR), hence the last
+// arm is csrrc.
+wire [WORDBITSZ -1 : 0] csrWdat = (
+	(iD_func3[1:0] == 2'b01) ? csrIn :
+	(iD_func3[1:0] == 2'b10) ? (eX_csrOut_i | csrIn) :
+	                           (eX_csrOut_i & ~csrIn));
 
 wire [16 -1 : 0] csrInMedelegMask = 'b1011001111111111; // Non-null bits get modified.
 always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		csrMedeleg <= 0;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h302) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMedeleg <= ((csrMedeleg & ~csrInMedelegMask) | (csrIn[15:0] & csrInMedelegMask));
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMedeleg <= (csrMedeleg | (csrIn[15:0] & csrInMedelegMask));
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMedeleg <= (csrMedeleg & ~(csrIn[15:0] & csrInMedelegMask));
-		end
+		csrMedeleg <= ((csrMedeleg & ~csrInMedelegMask) | (csrWdat[15:0] & csrInMedelegMask));
 	end
 end
 
@@ -36,13 +40,7 @@ always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		csrMideleg <= 0;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h303) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMideleg <= ((csrMideleg & ~csrInMidelegMask) | (csrIn[15:0] & csrInMidelegMask));
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMideleg <= (csrMideleg | (csrIn[15:0] & csrInMidelegMask));
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMideleg <= (csrMideleg & ~(csrIn[15:0] & csrInMidelegMask));
-		end
+		csrMideleg <= ((csrMideleg & ~csrInMidelegMask) | (csrWdat[15:0] & csrInMidelegMask));
 	end
 end
 
@@ -101,22 +99,10 @@ always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		csrMtimecmp <= 0;
 	end else if (iD_isCSRvalid && (iD_Iimm[11:5] == h34d[11:5]) && (iD_Iimm[3:0] == h34d[3:0])) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			if (iD_Iimm[4])
-				csrMtimecmp[64-1:WORDBITSZ] <= csrIn;
-			else
-				csrMtimecmp[WORDBITSZ-1:0] <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			if (iD_Iimm[4])
-				csrMtimecmp[64-1:WORDBITSZ] <= (csrMtimecmp[64-1:WORDBITSZ] | csrIn);
-			else
-				csrMtimecmp[WORDBITSZ-1:0] <= (csrMtimecmp[WORDBITSZ-1:0] | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			if (iD_Iimm[4])
-				csrMtimecmp[64-1:WORDBITSZ] <= (csrMtimecmp[64-1:WORDBITSZ] & ~csrIn);
-			else
-				csrMtimecmp[WORDBITSZ-1:0] <= (csrMtimecmp[WORDBITSZ-1:0] & ~csrIn);
-		end
+		if (iD_Iimm[4])
+			csrMtimecmp[64-1:WORDBITSZ] <= csrWdat;
+		else
+			csrMtimecmp[WORDBITSZ-1:0] <= csrWdat;
 	end
 end
 
@@ -125,22 +111,10 @@ always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		csrStimecmp <= 0;
 	end else if (iD_isCSRvalid && (iD_Iimm[11:5] == h14d[11:5]) && (iD_Iimm[3:0] == h14d[3:0])) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			if (iD_Iimm[4])
-				csrStimecmp[64-1:WORDBITSZ] <= csrIn;
-			else
-				csrStimecmp[WORDBITSZ-1:0] <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			if (iD_Iimm[4])
-				csrStimecmp[64-1:WORDBITSZ] <= (csrStimecmp[64-1:WORDBITSZ] | csrIn);
-			else
-				csrStimecmp[WORDBITSZ-1:0] <= (csrStimecmp[WORDBITSZ-1:0] | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			if (iD_Iimm[4])
-				csrStimecmp[64-1:WORDBITSZ] <= (csrStimecmp[64-1:WORDBITSZ] & ~csrIn);
-			else
-				csrStimecmp[WORDBITSZ-1:0] <= (csrStimecmp[WORDBITSZ-1:0] & ~csrIn);
-		end
+		if (iD_Iimm[4])
+			csrStimecmp[64-1:WORDBITSZ] <= csrWdat;
+		else
+			csrStimecmp[WORDBITSZ-1:0] <= csrWdat;
 	end
 end
 
@@ -239,13 +213,7 @@ always_ff @(posedge clk_i) begin
 		// When starting from halt, mtvec must be non-null (to prevent fatalExc) and valid.
 		csrMtvec <= ((PUID != 0) ? rstaddr_i : {WORDBITSZ{1'b0}});
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h305) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMtvec <= ((csrMtvec & ~csrInMtvecMask) | (csrIn & csrInMtvecMask));
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMtvec <= (csrMtvec | (csrIn & csrInMtvecMask));
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMtvec <= (csrMtvec & ~(csrIn & csrInMtvecMask));
-		end
+		csrMtvec <= ((csrMtvec & ~csrInMtvecMask) | (csrWdat & csrInMtvecMask));
 	end
 end
 
@@ -254,13 +222,7 @@ always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		csrStvec <= 0;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h105) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrStvec <= ((csrStvec & ~csrInStvecMask) | (csrIn & csrInStvecMask));
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrStvec <= (csrStvec | (csrIn & csrInStvecMask));
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrStvec <= (csrStvec & ~(csrIn & csrInStvecMask));
-		end
+		csrStvec <= ((csrStvec & ~csrInStvecMask) | (csrWdat & csrInStvecMask));
 	end
 end
 
@@ -468,13 +430,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsM)
 			csrMepc <= excEpc;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h341) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMepc <= ((csrMepc & ~csrInMepcMask) | (csrIn & csrInMepcMask));
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMepc <= (csrMepc | (csrIn & csrInMepcMask));
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMepc <= (csrMepc & ~(csrIn & csrInMepcMask));
-		end
+		csrMepc <= ((csrMepc & ~csrInMepcMask) | (csrWdat & csrInMepcMask));
 	end
 end
 
@@ -486,13 +442,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsS)
 			csrSepc <= excEpc;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h141) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrSepc <= ((csrSepc & ~csrInSepcMask) | (csrIn & csrInSepcMask));
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrSepc <= (csrSepc | (csrIn & csrInSepcMask));
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrSepc <= (csrSepc & ~(csrIn & csrInSepcMask));
-		end
+		csrSepc <= ((csrSepc & ~csrInSepcMask) | (csrWdat & csrInSepcMask));
 	end
 end
 
@@ -503,13 +453,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsM)
 			csrMcause <= {excCause[16], {(WORDBITSZ-17){1'b0}}, excCause[15:0]};
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h342) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMcause <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMcause <= (csrMcause | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMcause <= (csrMcause & ~csrIn);
-		end
+		csrMcause <= csrWdat;
 	end
 end
 
@@ -520,13 +464,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsS)
 			csrScause <= {excCause[16], {(WORDBITSZ-17){1'b0}}, excCause[15:0]};
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h142) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrScause <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrScause <= (csrScause | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrScause <= (csrScause & ~csrIn);
-		end
+		csrScause <= csrWdat;
 	end
 end
 
@@ -537,13 +475,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsM)
 			csrMtval <= excTval;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h343) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMtval <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMtval <= (csrMtval | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMtval <= (csrMtval & ~csrIn);
-		end
+		csrMtval <= csrWdat;
 	end
 end
 
@@ -554,13 +486,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsS)
 			csrStval <= excTval;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h143) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrStval <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrStval <= (csrStval | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrStval <= (csrStval & ~csrIn);
-		end
+		csrStval <= csrWdat;
 	end
 end
 
@@ -571,13 +497,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsM)
 			csrMtval2 <= excTval2;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h34b) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMtval2 <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMtval2 <= (csrMtval2 | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMtval2 <= (csrMtval2 & ~csrIn);
-		end
+		csrMtval2 <= csrWdat;
 	end
 end
 
@@ -588,13 +508,7 @@ always_ff @(posedge clk_i) begin
 		if (excNxtPrivIsS)
 			csrStval2 <= excTval2;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h14b) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrStval2 <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrStval2 <= (csrStval2 | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrStval2 <= (csrStval2 & ~csrIn);
-		end
+		csrStval2 <= csrWdat;
 	end
 end
 
@@ -602,13 +516,7 @@ always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		csrMscratch <= 0;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h340) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrMscratch <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrMscratch <= (csrMscratch | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrMscratch <= (csrMscratch & ~csrIn);
-		end
+		csrMscratch <= csrWdat;
 	end
 end
 
@@ -616,13 +524,7 @@ always_ff @(posedge clk_i) begin
 	if (rst_i) begin
 		csrSscratch <= 0;
 	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h140) begin
-		if          (iD_func3[1:0] == 2'b01) begin // csrrw.
-			csrSscratch <= csrIn;
-		end else if (iD_func3[1:0] == 2'b10) begin // csrrs.
-			csrSscratch <= (csrSscratch | csrIn);
-		end else if (iD_func3[1:0] == 2'b11) begin // csrrc.
-			csrSscratch <= (csrSscratch & ~csrIn);
-		end
+		csrSscratch <= csrWdat;
 	end
 end
 
