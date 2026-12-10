@@ -506,10 +506,10 @@ assign usage = (wridx - rdidx);
 `endif
 
 wire [WORDBITSZ -1 : 0] rslt_w [INSTCNT -1 : 0];
-assign rslt_o = rslt_w[_rdidx];
+assign rslt_o = rslt_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 wire [CLOG2GPRCNT -1 : 0] gprid_w [INSTCNT -1 : 0];
-assign gprid_o = gprid_w[_rdidx];
+assign gprid_o = gprid_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 wire [INSTCNT -1 : 0] rdy_w;
 
@@ -527,13 +527,13 @@ wire [INSTCNT -1 : 0] rdy_w;
 // busy instance for a free one.
 wire [INSTCNT -1 : 0] ordy_w;
 
-assign rdy_o = rdy_w[_wridx];
+assign rdy_o = rdy_w[_wridx[CLOG2INSTCNT -1 : 0]];
 
-assign ordy_o = ordy_w[_rdidx];
+assign ordy_o = ordy_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 `else
-assign rdy_o = ((usage < INSTCNT) && rdy_w[_wridx]);
+assign rdy_o = ((usage < INSTCNT) && rdy_w[_wridx[CLOG2INSTCNT -1 : 0]]);
 
-assign ordy_o = ((usage != 0) && rdy_w[_rdidx]);
+assign ordy_o = ((usage != 0) && rdy_w[_rdidx[CLOG2INSTCNT -1 : 0]]);
 `endif
 
 `ifdef PUIMULCLK

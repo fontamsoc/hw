@@ -317,10 +317,10 @@ wire [(CLOG2INSTCNT +1) -1 : 0] _wridx = ((INSTCNT-1) ? wridx : 0);
 wire [(CLOG2INSTCNT +1) -1 : 0] _rdidx = ((INSTCNT-1) ? rdidx : 0);
 
 wire [WORDBITSZ -1 : 0] data_w [INSTCNT -1 : 0];
-assign rslt_o = data_w[_rdidx];
+assign rslt_o = data_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 wire [CLOG2GPRCNT -1 : 0] gprid_w [INSTCNT -1 : 0];
-assign gprid_o = gprid_w[_rdidx];
+assign gprid_o = gprid_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 wire [INSTCNT -1 : 0] rdy_w;
 
@@ -341,9 +341,9 @@ wire [INSTCNT -1 : 0] rdy_w;
 // it aliases empty and must never be re-read as an occupancy.
 wire [INSTCNT -1 : 0] ordy_w;
 
-assign rdy_o = rdy_w[_wridx];
+assign rdy_o = rdy_w[_wridx[CLOG2INSTCNT -1 : 0]];
 
-assign ordy_o = ordy_w[_rdidx];
+assign ordy_o = ordy_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 always_ff @(posedge clk_i) begin
 	if (rst_i)
