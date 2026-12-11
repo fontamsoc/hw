@@ -30,6 +30,7 @@
 //`define PURV32ZBA
 //`define PURV32ZBB
 //`define PURV32ZBC
+`define  PUCLMUL1
 //`define PURV32ZBS
 //`define PURV32ZFINX
 //`define  PUFDIVDSP
