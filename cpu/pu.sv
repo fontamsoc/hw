@@ -312,12 +312,12 @@
 `include "./imul.sv"
 `include "./idiv.sv"
 `endif
-// Zbc clmul has two implementations: PUCLMULMC = the default 2-cycle register-isolated multi-cycle
-// unit; PUCLMUL1 (opt-in) = a single-cycle combinational EX-stage clmul (no unit, retires inline).
-`ifdef PURV32ZBC
-`ifndef PUCLMUL1
+// Zbc clmul: PUCLMULMC, the 2-cycle unit (default), or PUCLMULSC, PUCLMUL1's single-cycle EX clmul.
+`ifndef PURV32ZBC
+`elsif PUCLMUL1
+`define PUCLMULSC
+`else
 `define PUCLMULMC
-`endif
 `endif
 `ifdef PUCLMULMC
 `include "./clmul.sv"
@@ -1041,7 +1041,7 @@ reg iD_isZba;
 `ifdef PURV32ZBS
 reg iD_isZbs;
 `endif
-`ifdef PUCLMUL1
+`ifdef PUCLMULSC
 reg iD_isZbc; // single-cycle EX clmul select.
 `endif
 
@@ -1350,7 +1350,7 @@ always_ff @(posedge clk_i) begin
 		`ifdef PURV32ZBS
 		iD_isZbs <= iF_isZbs;
 		`endif
-		`ifdef PUCLMUL1
+		`ifdef PUCLMULSC
 		iD_isZbc <= iF_isZbc;
 		`endif
 
@@ -1487,7 +1487,7 @@ reg [WORDBITSZ -1 : 0] eX_csrOut_i; // ### comb-block-reg.
 
 wire [WORDBITSZ -1 : 0] eX_StoreCondOut_i;
 
-`ifdef PUCLMUL1
+`ifdef PUCLMULSC
 // Single-cycle clmul: the carry-less product has no carry chains, so it's a combinational AND/XOR
 // tree computed straight in EX (clmul.sv's 2-cycle unit is not built in this mode). func3[1:0]
 // selects the slice. NOTE: this wide tree lands on the eX_rslt_i forwarding cone.
@@ -1526,7 +1526,7 @@ always_comb begin
 	`ifdef PURV32ZBS
 	else if (iD_isZbs)       eX_rslt_i = eX_zbsOut_i;
 	`endif
-	`ifdef PUCLMUL1
+	`ifdef PUCLMULSC
 	else if (iD_isZbc)       eX_rslt_i = eX_clmulOut_i;
 	`endif
 	else                     eX_rslt_i = eX_aluOut_i;
