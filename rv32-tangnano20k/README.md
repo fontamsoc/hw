@@ -855,8 +855,9 @@ Selected in the header of `tangnano20k.sv`:
 | `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly, one slot fewer of the four an I-cache miss costs here (see [Clocking](#clocking)) |
 | `PUDCACHEREGRQST` | off | Carried commented out — would register the D-cache's request path, cutting the timing cone that ends at its block RAM enables, at the cost of one added cycle of request latency |
 | `PUDCACHEREGRESP` | on | Registers the D-cache's response, so that its tag compare no longer reaches the consumers of a load combinationally, at the cost of one added cycle of response latency |
-| `PUAMOREGWB` | off | AMO write-back computed from the live memory response |
+| `PUAMOREGWB` | off | Not carried — AMO write-back computed from the live memory response |
 | `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
+| `PUCLMUL1` | on | Pre-selects the single-cycle EX-stage `clmul` over the 2-cycle unit for a Zbc build; inert while `PURV32ZBC` is off |
 | `PURV32ZFINX` | off | No FPU — software floating point |
 | `PUFDIVDSP2` / `PUFSQRTDSP2` | on | Pre-selects correctly-rounded DSP Newton-Raphson `fdiv` / `fsqrt` for a Zfinx build; inert while `PURV32ZFINX` is off |
 
