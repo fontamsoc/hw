@@ -523,6 +523,7 @@ Selected in the header of `artya7100.sv`:
 | `PUDCACHEREGRESP` | on | Registers the D-cache response path (+1 cycle, better timing) |
 | `PUAMOREGWB` | off | AMO write-back computed from the live D-cache response |
 | `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
+| `PUCLMUL1` | on | Pre-selects the single-cycle EX-stage `clmul` over the 2-cycle unit for a Zbc build; inert while `PURV32ZBC` is off |
 | `PURV32ZFINX` | off | No FPU — software floating point |
 | `PUFDIVDSP2` / `PUFSQRTDSP2` | on | Pre-selects correctly-rounded DSP Newton-Raphson `fdiv` / `fsqrt` for a Zfinx build; inert while `PURV32ZFINX` is off |
 
