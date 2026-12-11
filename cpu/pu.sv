@@ -1102,7 +1102,6 @@ reg iD_lateResultInsn;
 
 reg iD_use_rdId;
 
-wire [WORDBITSZ -1 : 0] iD_rd;
 wire [WORDBITSZ -1 : 0] iD_rs1;
 wire [WORDBITSZ -1 : 0] iD_rs2;
 
@@ -1232,13 +1231,8 @@ wire iD_rdId_eq_iD_rW_rdId  = ((iD_rdId  == iD_rW_rdId) && iD_rW_rdId_isTrue);
 wire iD_rs1Id_eq_iD_rW_rdId = ((iD_rs1Id == iD_rW_rdId) && iD_rW_rdId_isTrue);
 wire iD_rs2Id_eq_iD_rW_rdId = ((iD_rs2Id == iD_rW_rdId) && iD_rW_rdId_isTrue);
 
-reg [WORDBITSZ -1 : 0] iD_rd_;
 reg [WORDBITSZ -1 : 0] iD_rs1_;
 reg [WORDBITSZ -1 : 0] iD_rs2_;
-assign iD_rd = (
-	iD_rdId_eq_iD_eX_rdId ? iD_eX_rslt :
-	iD_rdId_eq_iD_rW_rdId ? iD_rW_rslt :
-	iD_rdId ? iD_rd_ : {WORDBITSZ{1'b0}});
 assign iD_rs1 = (
 	iD_rs1Id_eq_iD_eX_rdId ? iD_eX_rslt :
 	iD_rs1Id_eq_iD_rW_rdId ? iD_rW_rslt :
@@ -1268,7 +1262,6 @@ wire iD_insn_valid;
 wire _iF_flushed = ((iD_en ? iF_flushed : iD_flushed) || iF_eX_JumpOrBranch_i);
 
 always_ff @(posedge clk_i) begin
-	iD_rd_  <= gprDat[_iF_rdId];
 	iD_rs1_ <= gprDat[_iF_rs1Id];
 	iD_rs2_ <= gprDat[_iF_rs2Id];
 	iD_rdRdy_  <= gprRdy[_iF_rdId];
@@ -1743,9 +1736,11 @@ always_ff @(posedge clk_i) begin
 			eX_rdId_isTrue <= (|iD_rdId);
 			eX_rdId <= iD_rdId;
 		end
-		// When there is an exception, eX_rslt value is taken from
-		// the gpr being locked so that iD_rW_rslt can be properly set.
-		eX_rslt <= (excTriggered ? iD_rd : eX_rslt_i);
+		// When there is an exception, eX_rslt is never used: eX_isExc
+		// suppresses its write to the gpr, and decode is flushed in every
+		// clockcycle that it is forwarded, through iD_eX_rslt and then
+		// through iD_rW_rslt.
+		eX_rslt <= eX_rslt_i;
 	end
 end
 
@@ -1957,7 +1952,7 @@ always_ff @(posedge clk_i) begin
 		// iD_rW_rdId_isTrue and iD_rW_rdId values are needed
 		// to properly unlock the gpr of the interrupted instruction.
 		// iD_rW_rslt is the result value of the interrupted instruction,
-		// which can be needed right after the exception.
+		// which is never used, cf. eX_rslt.
 		iD_rW_rdId_isTrue <= (|eX_rdId);
 		iD_rW_rdId <= eX_rdId;
 		iD_rW_rslt <= eX_rslt;
