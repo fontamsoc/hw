@@ -1,0 +1,720 @@
+Info: Using uarch 'gowin' for device 'GW2AR-LV18QN88C8/I7'
+Info: Generated random seed: 11175144022325596838
+
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:39, MUX2_LU7:66, MUX2_LUT6:107, MUX2_LUT5:1175
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 1660 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack GW JTAG...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0xca82deb1
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:      47/     66    71%
+Info: 	                LUT4:   12631/  20736    60%
+Info: 	            IOLOGICI:       0/    384     0%
+Info: 	            IOLOGICO:       5/    384     1%
+Info: 	           MUX2_LUT5:    1965/  10368    18%
+Info: 	           MUX2_LUT6:     395/   5184     7%
+Info: 	           MUX2_LUT7:     144/   2592     5%
+Info: 	           MUX2_LUT8:      39/   2592     1%
+Info: 	                 ALU:    2724/  15552    17%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:    5294/  15552    34%
+Info: 	           RAM16SDP4:     111/    648    17%
+Info: 	               BSRAM:      39/     46    84%
+Info: 	              ALU54D:       0/     24     0%
+Info: 	     MULTADDALU18X18:       0/     24     0%
+Info: 	        MULTALU18X18:       0/     24     0%
+Info: 	        MULTALU36X18:       0/     24     0%
+Info: 	           MULT36X36:       1/     12     8%
+Info: 	           MULT18X18:       0/     48     0%
+Info: 	             MULT9X9:       0/     96     0%
+Info: 	              PADD18:       0/     48     0%
+Info: 	               PADD9:       0/     96     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       2/      2   100%
+Info: 	             GW_JTAG:       0/      1     0%
+Info: 	                BUFG:       1/     24     4%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       1/      8    12%
+Info: 	             CLKDIV2:       0/     16     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 9771 cells, random placement wirelen = 605332.
+Info:     at initial placer iter 0, wirelen = 13210
+Info:     at initial placer iter 1, wirelen = 10400
+Info:     at initial placer iter 2, wirelen = 10433
+Info:     at initial placer iter 3, wirelen = 10430
+Info: Running main analytical placer, max placement attempts per cell = 68761264.
+Info:     at iteration #1, type ALL: wirelen solved = 9956, spread = 136244, legal = 336062; time = 4.28s
+Info:     at iteration #2, type ALL: wirelen solved = 15615, spread = 130716, legal = 280466; time = 2.78s
+Info:     at iteration #3, type ALL: wirelen solved = 22808, spread = 117903, legal = 290587; time = 6.70s
+Info:     at iteration #4, type ALL: wirelen solved = 27512, spread = 114361, legal = 278977; time = 7.78s
+Info:     at iteration #5, type ALL: wirelen solved = 31671, spread = 122420, legal = 267638; time = 4.44s
+Info:     at iteration #6, type ALL: wirelen solved = 36954, spread = 121687, legal = 263631; time = 5.23s
+Info:     at iteration #7, type ALL: wirelen solved = 37269, spread = 122538, legal = 269915; time = 8.27s
+Info:     at iteration #8, type ALL: wirelen solved = 40731, spread = 110642, legal = 262316; time = 7.29s
+Info:     at iteration #9, type ALL: wirelen solved = 41867, spread = 106262, legal = 263577; time = 9.44s
+Info:     at iteration #10, type ALL: wirelen solved = 47194, spread = 117077, legal = 253203; time = 6.30s
+Info:     at iteration #11, type ALL: wirelen solved = 46511, spread = 109622, legal = 244702; time = 3.33s
+Info:     at iteration #12, type ALL: wirelen solved = 51332, spread = 105928, legal = 235929; time = 3.73s
+Info:     at iteration #13, type ALL: wirelen solved = 52157, spread = 106416, legal = 234416; time = 2.09s
+Info:     at iteration #14, type ALL: wirelen solved = 55818, spread = 108225, legal = 223801; time = 3.40s
+Info:     at iteration #15, type ALL: wirelen solved = 54978, spread = 119878, legal = 227809; time = 3.77s
+Info:     at iteration #16, type ALL: wirelen solved = 59888, spread = 106413, legal = 203829; time = 3.24s
+Info:     at iteration #17, type ALL: wirelen solved = 61729, spread = 117683, legal = 208055; time = 4.55s
+Info:     at iteration #18, type ALL: wirelen solved = 62436, spread = 108467, legal = 210615; time = 2.13s
+Info:     at iteration #19, type ALL: wirelen solved = 65730, spread = 108028, legal = 198078; time = 1.42s
+Info:     at iteration #20, type ALL: wirelen solved = 65632, spread = 117116, legal = 187384; time = 2.26s
+Info:     at iteration #21, type ALL: wirelen solved = 67500, spread = 114773, legal = 189306; time = 2.31s
+Info:     at iteration #22, type ALL: wirelen solved = 70410, spread = 114768, legal = 160908; time = 1.12s
+Info:     at iteration #23, type ALL: wirelen solved = 67415, spread = 107658, legal = 153702; time = 0.73s
+Info:     at iteration #24, type ALL: wirelen solved = 65390, spread = 112749, legal = 161270; time = 0.80s
+Info:     at iteration #25, type ALL: wirelen solved = 69466, spread = 111082, legal = 154578; time = 0.88s
+Info:     at iteration #26, type ALL: wirelen solved = 69358, spread = 104513, legal = 154011; time = 0.98s
+Info:     at iteration #27, type ALL: wirelen solved = 70079, spread = 102571, legal = 153424; time = 1.06s
+Info:     at iteration #28, type ALL: wirelen solved = 72155, spread = 115808, legal = 153032; time = 2.57s
+Info:     at iteration #29, type ALL: wirelen solved = 75155, spread = 107625, legal = 147113; time = 0.72s
+Info:     at iteration #30, type ALL: wirelen solved = 74952, spread = 116886, legal = 151595; time = 1.54s
+Info:     at iteration #31, type ALL: wirelen solved = 73933, spread = 117256, legal = 147266; time = 0.96s
+Info:     at iteration #32, type ALL: wirelen solved = 76172, spread = 119722, legal = 148816; time = 0.97s
+Info:     at iteration #33, type ALL: wirelen solved = 77562, spread = 106551, legal = 137614; time = 0.69s
+Info:     at iteration #34, type ALL: wirelen solved = 76988, spread = 106280, legal = 143747; time = 0.75s
+Info:     at iteration #35, type ALL: wirelen solved = 80060, spread = 118565, legal = 149344; time = 1.36s
+Info:     at iteration #36, type ALL: wirelen solved = 80625, spread = 107523, legal = 140518; time = 1.25s
+Info:     at iteration #37, type ALL: wirelen solved = 79329, spread = 115525, legal = 147044; time = 2.08s
+Info:     at iteration #38, type ALL: wirelen solved = 82148, spread = 110019, legal = 142959; time = 0.71s
+Info: HeAP Placer Time: 117.01s
+Info:   of which solving equations: 6.41s
+Info:   of which spreading cells: 1.17s
+Info:   of which strict legalisation: 106.81s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 2079, wirelen = 137614
+Info:   at iteration #5: temp = 0.000000, timing cost = 998, wirelen = 114209
+Info:   at iteration #10: temp = 0.000000, timing cost = 1391, wirelen = 108516
+Info:   at iteration #15: temp = 0.000000, timing cost = 1288, wirelen = 105635
+Info:   at iteration #20: temp = 0.000000, timing cost = 1317, wirelen = 104216
+Info:   at iteration #25: temp = 0.000000, timing cost = 1245, wirelen = 103882
+Info:   at iteration #27: temp = 0.000000, timing cost = 1262, wirelen = 103769 
+Info: SA placement time 34.75s
+
+Info: Max frequency for clock 'clk25mhz_w': 97.68 MHz (PASS at 54.00 MHz)
+Info: Max frequency for clock 'clk54mhz_w': 44.87 MHz (FAIL at 54.00 MHz)
+
+Info: Max delay posedge clk25mhz_w -> posedge clk54mhz_w: 1.37 ns
+Info: Max delay posedge clk54mhz_w -> posedge clk25mhz_w: 4.91 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 29 endpoint(s)
+Info:          + represents [1,29) endpoint(s)
+Info: [ -3771,  -2669) |***+
+Info: [ -2669,  -1567) |*********+
+Info: [ -1567,   -465) |*************+
+Info: [  -465,    637) |********+
+Info: [   637,   1739) |***********+
+Info: [  1739,   2841) |****************+
+Info: [  2841,   3943) |******************+
+Info: [  3943,   5045) |****************+
+Info: [  5045,   6147) |******************+
+Info: [  6147,   7249) |*************+
+Info: [  7249,   8351) |***************+
+Info: [  8351,   9453) |***************+
+Info: [  9453,  10555) |********************+
+Info: [ 10555,  11657) |*************************+
+Info: [ 11657,  12759) |*******************************+
+Info: [ 12759,  13861) |***********************************+
+Info: [ 13861,  14963) |*********************************+
+Info: [ 14963,  16065) |********************************+
+Info: [ 16065,  17167) |***********************************+
+Info: [ 17167,  18269) |************************************************************ 
+Info: Checksum: 0x02fd26d8
+Info: Routing globals...
+Info:     'pll.clk27mhz_i' net was routed.
+Info:     'clk126mhz_w' net was routed using global resources only.
+Info:     'clk25mhz_w' net was routed using global resources only.
+Info:     'clk54mhz_w' net was routed using global resources only.
+Info:     'cpu.genpu[0].pu.csrMepc_DFFRE_Q_D_LUT3_F_I1[0]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_rs1Id_DFF_Q_4_D[3]' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMtval_DFFRE_Q_23_D_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_LUT4_I2_F[0]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_rW_rslt_DFFE_Q_29_D_LUT3_F_I2_LUT4_F_I3_LUT3_F_I1_LUT4_F_I3[0]' is routed using segments.
+Info:     'cpu.genpu[0].pu.gen_skidBuf_dCache.skidBuf_dCache.skidbuf_rqst.gen_fifo_fwft.fifo_fwft.writeidx[0]' is routed using segments.
+Info:     'sdram.data_q_DFFRE_Q_CE' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_COUT_ALU_CIN_SUM_ALU_SUM_2_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_LUT3_I2_F_LUT3_I2_F_MUX2_LUT5_I0_O_LUT4_I3_F_MUX2_LUT5_O_I1_LUT3_F_I2[2]' is routed using segments.
+Info:     'cpu.genpu[0].pu.amoUnit_LrAddr_DFFE_Q_11_D[2]' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMtval2_DFFRE_Q_27_D_LUT4_F_I1[2]' is routed using segments.
+Info:     'cpu.genpu[0].pu.ldUnit_rqsts.fifobuf.gen_no_rw_check.u.0.8_DO_1_LUT4_I2_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT2_I1_F' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMtval_DFFRE_Q_23_D_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_LUT3_I2_F_LUT3_I2_F[0]' is routed using segments.
+Info:     'sdram.active_row_q[2]_DFFE_Q_D_LUT4_F_I3[3]' is routed using segments.
+Info:     'sram.ram_r_DFFE_Q_10_D_LUT3_F_I2_LUT4_I0_I2_LUT4_F_I3_MUX2_LUT5_O_S0[3]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iCache.dat_o[31]' is routed using segments.
+Info:     'cpu.genpu[0].pu.gprRdy_DFFS_Q_10_D_MUX2_LUT5_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_S0[1]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_COUT_ALU_CIN_SUM_ALU_SUM_2_CIN_ALU_COUT_I1[3]' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMstatus_DFFRE_Q_3_D_LUT4_F_I1_MUX2_LUT5_O_S0_LUT4_I2_I3[1]' is routed using segments.
+Info:     'sdram.data_rd_en_q' is routed using segments.
+Info:     'rstctrl.i_r_LUT4_I0_F[0]' is routed using segments.
+Info:     'cpu.genpu[0].pu.gen_skidBuf_dCache.skidBuf_dCache.skidbuf_rqst.gen_fifo_fwft.fifo_fwft.writeidx[2]' is routed using segments.
+Info:     'sdspi.rx_read_w_sampled_DFF_Q_D_LUT2_I0_I1_LUT3_I2_F_LUT4_I2_F' is routed using segments.
+Info:     'fbuf.fbuf.fs_r_LUT3_I0_F' is routed using segments.
+Info:     'sram.ram_r_DFFE_Q_1_D_LUT3_F_I2_LUT3_I0_I1_LUT4_F_I3_LUT4_F_1_I3[1]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_isFenceOrFencei_LUT4_I0_F_MUX2_LUT5_O_S0[1]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_isFenceOrFencei_LUT4_I0_F_MUX2_LUT5_O_S0[2]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_rW_rslt_DFFE_Q_29_D_LUT3_F_I2_LUT4_F_I3_LUT3_F_I1_LUT4_F_I3_LUT4_F_1_I2_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_LUT4_I2_F_LUT4_F_I3[0]' is routed using segments.
+Info:     'cpu.genpu[0].pu.dCache_m_sel_r_DFF_Q_3_D_LUT3_I0_F_DFF_D_Q_LUT2_F_I1_LUT4_I3_F_LUT3_I2_F_LUT4_I3_F_LUT3_F_I2_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT3_F_I1[0]' is routed using segments.
+Info:     'sdspi.spi_master.phy_misoSkipSyncBit_r_LUT4_I2_F[1]' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMstatus_DFFRE_Q_3_D_LUT4_F_I1_MUX2_LUT5_O_S0_LUT4_I2_I3_LUT4_F_I3_LUT4_F_I3_MUX2_LUT5_O_S0[2]' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMepc_DFFRE_Q_30_CE_LUT4_I3_2_F' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_isLr_LUT2_I0_I1_LUT2_I1_1_F_LUT4_I2_2_F' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMepc_DFFRE_Q_30_CE_LUT4_I3_F' is routed using segments.
+Info:     'fbuf.gen_snd.snd.pushed_DFFE_Q_11_D_LUT3_F_I1_ALU_I1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_LUT2_I0_F[2]' is routed using segments.
+Info:     'dfltdev.faultaddr_DFFRE_Q_2_D_LUT4_I1_F_LUT4_I3_F[0]' is routed using segments.
+Info:     'fbuf.gen_snd.snd.pushed_DFFE_Q_11_D_LUT3_F_I1_ALU_I1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_LUT2_I0_F[0]' is routed using segments.
+Info:     'dfltdev.faultaddr_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM[6]' is routed using segments.
+Info:     'dfltdev.faultaddr_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM[3]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_isLr_LUT2_I0_I1_LUT2_I1_1_F_LUT2_I1_F' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMepc_DFFRE_Q_30_CE_LUT4_I3_3_F' is routed using segments.
+Info:     'cpu.genpu[0].pu.amoUnit_LrAddr_DFFE_Q_22_D_LUT4_F_I3_MUX2_LUT5_O_S0[2]' is routed using segments.
+Info:     'fbuf.gen_snd.smpidx_LUT3_I2_2_F' is routed using segments.
+Info:     'fbuf.gen_snd.takecnt_LUT3_I2_F[1]' is routed using segments.
+Info:     'cpu.genpu[0].pu.gen_dCache.dCache.m_wb_ack_o_DFF_Q_D_LUT3_F_I1_LUT3_I2_F[3]' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMtval_DFFRE_Q_23_D_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_LUT3_I2_F_LUT3_I2_F_ALU_SUM_COUT_ALU_CIN_SUM_ALU_I0_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_LUT2_I1_F[3]' is routed using segments.
+Info:     'fbuf.fbuf.wb_we_r_LUT4_I2_F_MUX2_LUT5_I1_O' is routed using segments.
+Info:     'cpu.genpu[0].pu.csrMie_DFFRE_Q_3_D_MUX2_LUT5_O_S0_LUT4_I2_I3_LUT3_I2_F[1]' is routed using segments.
+Info:     'cpu.genpu[0].pu.iD_rW_rslt_DFFE_Q_29_D_LUT3_F_I2_LUT4_F_I3_LUT3_F_I1_LUT4_F_I3_LUT4_F_1_I2_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_LUT4_I2_F_LUT4_F_I3[2]' is routed using segments.
+Info:     'cpu.genpu[0].pu.eX_rslt_DFFE_Q_16_D_MUX2_LUT5_O_S0[2]' is routed using segments.
+Info:     'serial.wb_addr_r_LUT3_I1_F_LUT2_I1_F_LUT3_I2_1_F' is routed using segments.
+Info:     'cpu.genpu[0].pu.dCache_m_dat_r[31]' is routed using segments.
+Info:     'cpu.genpu[0].pu.gen_skidBuf_dCache.skidBuf_dCache.skidbuf_rqst.gen_fifo_fwft.fifo_fwft.writeidx[3]' is routed using segments.
+Info:     'sdram.command_q_DFFSE_Q_2_D_LUT3_F_I0[0]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 57740 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       26        973 |   26   973 |     56775|       0.83       0.83|
+Info:       2000 |       74       1925 |   48   952 |     55875|       0.48       1.31|
+Info:       3000 |      132       2867 |   58   942 |     54952|       0.45       1.77|
+Info:       4000 |      173       3826 |   41   959 |     54031|       0.42       2.19|
+Info:       5000 |      220       4779 |   47   953 |     53091|       0.42       2.60|
+Info:       6000 |      280       5719 |   60   940 |     52241|       0.44       3.04|
+Info:       7000 |      338       6661 |   58   942 |     51343|       0.43       3.47|
+Info:       8000 |      397       7602 |   59   941 |     50433|       0.44       3.91|
+Info:       9000 |      450       8549 |   53   947 |     49511|       0.43       4.34|
+Info:      10000 |      510       9489 |   60   940 |     48606|       0.50       4.84|
+Info:      11000 |      593      10406 |   83   917 |     47732|       0.49       5.33|
+Info:      12000 |      653      11346 |   60   940 |     46816|       0.54       5.87|
+Info:      13000 |      729      12270 |   76   924 |     45935|       0.51       6.38|
+Info:      14000 |      797      13202 |   68   932 |     45026|       0.47       6.86|
+Info:      15000 |      883      14116 |   86   914 |     44219|       0.51       7.37|
+Info:      16000 |      961      15038 |   78   922 |     43387|       0.51       7.88|
+Info:      17000 |     1061      15938 |  100   900 |     42524|       0.52       8.40|
+Info:      18000 |     1180      16819 |  119   881 |     41773|       0.56       8.97|
+Info:      19000 |     1281      17718 |  101   899 |     40925|       0.52       9.49|
+Info:      20000 |     1403      18596 |  122   878 |     40099|       0.52      10.01|
+Info:      21000 |     1514      19485 |  111   889 |     39270|       0.53      10.54|
+Info:      22000 |     1609      20390 |   95   905 |     38422|       0.52      11.06|
+Info:      23000 |     1780      21219 |  171   829 |     37693|       0.55      11.61|
+Info:      24000 |     1940      22059 |  160   840 |     37001|       0.55      12.16|
+Info:      25000 |     2113      22886 |  173   827 |     36291|       0.58      12.74|
+Info:      26000 |     2311      23688 |  198   802 |     35609|       0.65      13.39|
+Info:      27000 |     2464      24535 |  153   847 |     34833|       0.58      13.98|
+Info:      28000 |     2628      25371 |  164   836 |     34338|       0.60      14.57|
+Info:      29000 |     2838      26161 |  210   790 |     33777|       0.73      15.30|
+Info:      30000 |     3057      26942 |  219   781 |     33155|       0.71      16.01|
+Info:      31000 |     3245      27754 |  188   812 |     32541|       0.66      16.67|
+Info:      32000 |     3478      28425 |  233   671 |     31996|       0.66      17.34|
+Info:      33000 |     3668      29114 |  190   689 |     31316|       0.63      17.97|
+Info:      34000 |     3871      29729 |  203   615 |     30639|       0.68      18.65|
+Info:      35000 |     4109      30363 |  238   634 |     30065|       0.79      19.45|
+Info:      36000 |     4364      31032 |  255   669 |     29494|       0.76      20.21|
+Info:      37000 |     4565      31677 |  201   645 |     28846|       0.67      20.88|
+Info:      38000 |     4758      32312 |  193   635 |     28139|       0.68      21.56|
+Info:      39000 |     4938      32942 |  180   630 |     27396|       0.62      22.18|
+Info:      40000 |     5169      33468 |  231   526 |     26775|       0.65      22.83|
+Info:      41000 |     5357      33979 |  188   511 |     26058|       0.58      23.41|
+Info:      42000 |     5535      34506 |  178   527 |     25333|       0.55      23.96|
+Info:      43000 |     5715      35112 |  180   606 |     24663|       0.59      24.54|
+Info:      44000 |     5937      35703 |  222   591 |     24058|       0.67      25.22|
+Info:      45000 |     6048      36308 |  111   605 |     23198|       0.49      25.70|
+Info:      46000 |     6239      36863 |  191   555 |     22469|       0.62      26.33|
+Info:      47000 |     6444      37389 |  205   526 |     21833|       0.73      27.06|
+Info:      48000 |     6650      37995 |  206   606 |     21158|       0.74      27.80|
+Info:      49000 |     6953      38499 |  303   504 |     20786|       0.91      28.71|
+Info:      50000 |     7099      39035 |  146   536 |     19984|       0.55      29.25|
+Info:      51000 |     7296      39601 |  197   566 |     19314|       0.73      29.98|
+Info:      52000 |     7481      40165 |  185   564 |     18618|       0.62      30.60|
+Info:      53000 |     7636      40838 |  155   673 |     17898|       0.59      31.19|
+Info:      54000 |     7901      41424 |  265   586 |     17395|       0.90      32.09|
+Info:      55000 |     8142      42022 |  241   598 |     16749|       0.89      32.98|
+Info:      56000 |     8340      42618 |  198   596 |     16077|       0.75      33.74|
+Info:      57000 |     8612      43227 |  272   609 |     15558|       0.94      34.68|
+Info:      58000 |     8825      43792 |  213   565 |     14946|       0.84      35.52|
+Info:      59000 |     9103      44410 |  278   618 |     14461|       0.90      36.42|
+Info:      60000 |     9370      45007 |  267   597 |     13850|       0.86      37.28|
+Info:      61000 |     9560      45690 |  190   683 |     13190|       0.90      38.18|
+Info:      62000 |     9800      46354 |  240   664 |     12550|       0.81      38.99|
+Info:      63000 |    10075      46986 |  275   632 |     12038|       1.06      40.05|
+Info:      64000 |    10364      47577 |  289   591 |     11532|       0.95      41.00|
+Info:      65000 |    10640      48232 |  276   655 |     11052|       1.00      42.00|
+Info:      66000 |    10831      48910 |  191   678 |     10381|       0.71      42.71|
+Info:      67000 |    10994      49566 |  163   656 |      9647|       0.69      43.39|
+Info:      68000 |    11130      50341 |  136   775 |      8843|       0.57      43.96|
+Info:      69000 |    11297      51167 |  167   826 |      8093|       0.63      44.59|
+Info:      70000 |    11556      51901 |  259   734 |      7527|       0.78      45.38|
+Info:      71000 |    11595      52748 |   39   847 |      6599|       0.36      45.74|
+Info:      72000 |    11626      53590 |   31   842 |      5653|       0.37      46.11|
+Info:      73000 |    11672      54406 |   46   816 |      4720|       0.47      46.58|
+Info:      74000 |    11759      55203 |   87   797 |      3859|       0.56      47.14|
+Info:      75000 |    11904      55953 |  145   750 |      3081|       0.80      47.94|
+Info:      76000 |    12092      56692 |  188   739 |      2523|       0.80      48.74|
+Info:      77000 |    12204      57479 |  112   787 |      1722|       0.67      49.41|
+Info:      78000 |    12353      58237 |  149   758 |       982|       0.74      50.15|
+Info:      79000 |    12455      59034 |  102   797 |       129|       0.73      50.88|
+Info:      79131 |    12458      59143 |    3   109 |         0|       0.13      51.02|
+Info: Routing complete.
+Info: Router1 time 51.02s
+Info: Checksum: 0x438806ef
+
+Info: Critical path report for clock 'clk25mhz_w' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.23  0.23 Source fbuf.fbuf.px_green_o_DFFR_Q_6.Q
+Info:    routing  0.16  0.39 Net fbuf.fbuf.px_green_o[1] (10,42) -> (10,42)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT2_F_I1_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  0.96 Source fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT2_F_I1_LUT2_F.F
+Info:    routing  0.43  1.39 Net fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT2_F_I1[1] (10,42) -> (11,41)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  1.96 Source fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT2_F.F
+Info:    routing  0.68  2.64 Net fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2[2] (11,41) -> (11,37)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2.I2
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.46  3.10 Source fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2.F
+Info:    routing  0.26  3.37 Net fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2_F[2] (11,37) -> (11,39)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_1.I1
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  3.93 Source fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_1.F
+Info:    routing  0.17  4.11 Net fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2_F_ALU_SUM_CIN_ALU_COUT_SUM[2] (11,39) -> (11,39)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  4.67 Source fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F.F
+Info:    routing  0.21  4.88 Net fbuf.gen_gowin.gen_tmds[1].oser10_D2_LUT3_F_I2_DFFC_Q_D_LUT4_F_I2_LUT3_I2_F_ALU_SUM_CIN_ALU_COUT_SUM[3] (11,39) -> (11,40)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_I0_MUX2_LUT5_O_I0_LUT4_F.I3
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.37  5.25 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_I0_MUX2_LUT5_O_I0_LUT4_F.F
+Info:    routing  0.00  5.25 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_I0_MUX2_LUT5_O_I0 (11,40) -> (11,40)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_I0_MUX2_LUT5_O.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:151.9-151.11
+Info:      logic  0.10  5.36 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_I0_MUX2_LUT5_O.O
+Info:    routing  0.91  6.27 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_I0 (11,40) -> (11,40)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1.I0
+Info:      logic  0.55  6.82 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1.COUT
+Info:    routing  0.00  6.82 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_COUT (11,40) -> (11,40)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_1.CIN
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.47  7.28 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_1.SUM
+Info:    routing  0.19  7.48 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM[2] (11,40) -> (11,39)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_CIN_ALU_COUT_I0_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  8.05 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_CIN_ALU_COUT_I0_LUT2_F.F
+Info:    routing  0.40  8.45 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_CIN_ALU_COUT_I0 (11,39) -> (9,39)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_CIN_ALU_COUT.I0
+Info:      logic  0.55  8.99 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.99 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_CIN (9,39) -> (9,39)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.47  9.46 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM.SUM
+Info:    routing  0.66  10.13 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F[5] (9,39) -> (12,40)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2_D_MUX2_LUT6_O.S0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  10.40 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2_D_MUX2_LUT6_O.O
+Info:    routing  0.40  10.80 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2_D (12,40) -> (10,40)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2_passthrough_lut$.I3
+Info:      logic  0.37  11.17 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2_passthrough_lut$.F
+Info:    routing  0.00  11.17 Net fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2$conn$D (10,40) -> (10,40)
+Info:                          Sink fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2.D
+Info:      setup  0.04  11.21 Source fbuf.gen_gowin.gen_tmds[1].oser10_D3_LUT3_F_I2_DFFC_Q_D_LUT4_F_I3_LUT4_F_I1_ALU_I1_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_I1_F_ALU_SUM_1_COUT_ALU_CIN_SUM_MUX2_LUT6_S0_O_DFFC_D_Q_DFFC_Q_2.D
+Info: 6.72 ns logic, 4.48 ns routing
+
+Info: Critical path report for clock 'clk54mhz_w' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.23  0.23 Source cpu.genpu[0].pu.eX_rdId_isTrue_DFFRE_Q.Q
+Info:    routing  1.07  1.30 Net cpu.genpu[0].pu.eX_rdId_isTrue (42,35) -> (36,23)
+Info:                          Sink cpu.genpu[0].pu.eX_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1_I0_LUT3_F.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.55  1.85 Source cpu.genpu[0].pu.eX_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1_I0_LUT3_F.F
+Info:    routing  0.00  1.85 Net cpu.genpu[0].pu.eX_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1_I0 (36,23) -> (36,23)
+Info:                          Sink cpu.genpu[0].pu.eX_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:151.9-151.11
+Info:      logic  0.10  1.95 Source cpu.genpu[0].pu.eX_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1.O
+Info:    routing  1.26  3.22 Net cpu.genpu[0].pu.eX_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1_O[6] (36,23) -> (32,16)
+Info:                          Sink cpu.genpu[0].pu.iD_rW_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1_O_MUX2_LUT8_S0_O_MUX2_LUT7_O.S0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  3.49 Source cpu.genpu[0].pu.iD_rW_rdId_isTrue_LUT4_I0_F_MUX2_LUT5_I1_O_MUX2_LUT8_S0_O_MUX2_LUT7_O.O
+Info:    routing  0.92  4.41 Net cpu.genpu[0].pu.iD_isSystem_LUT4_I2_F_LUT3_F_I2_LUT2_I1_F_LUT3_I1_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0[3] (32,16) -> (31,12)
+Info:                          Sink cpu.genpu[0].pu.dCache_m_sel_r_DFF_Q_3_D_LUT3_I0_F_DFF_D_Q_LUT2_F_I1_LUT2_I1_F_MUX2_LUT6_O.S0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  4.68 Source cpu.genpu[0].pu.dCache_m_sel_r_DFF_Q_3_D_LUT3_I0_F_DFF_D_Q_LUT2_F_I1_LUT2_I1_F_MUX2_LUT6_O.O
+Info:    routing  1.23  5.90 Net cpu.genpu[0].pu.dCache_m_sel_r_DFF_Q_3_D_LUT3_I0_F_DFF_D_Q_LUT2_F_I1_LUT2_I1_F[2] (31,12) -> (37,16)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_I1_LUT3_F.I2
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.46  6.36 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_I1_LUT3_F.F
+Info:    routing  0.85  7.22 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_I1[2] (37,16) -> (44,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  7.79 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.79 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (44,17) -> (45,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  7.82 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.82 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (45,17) -> (45,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  7.86 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.86 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (45,17) -> (45,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  7.89 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.89 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (45,17) -> (45,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  7.93 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.93 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (45,17) -> (45,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  7.96 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.96 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (45,17) -> (45,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.00 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.00 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (45,17) -> (46,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.03 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.03 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (46,17) -> (46,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.07 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.07 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (46,17) -> (46,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.10 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.10 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_CIN (46,17) -> (46,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.14 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.14 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN (46,17) -> (46,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.17 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM.COUT
+Info:    routing  0.00  8.17 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT (46,17) -> (46,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.21 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.21 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT (46,17) -> (47,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.24 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.24 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT (47,17) -> (47,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.28 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.28 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (47,17) -> (47,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.31 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.31 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (47,17) -> (47,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.35 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.35 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (47,17) -> (47,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.38 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.38 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (47,17) -> (47,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.42 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.42 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (47,17) -> (48,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.45 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.45 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (48,17) -> (48,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//cpu/./pu.sv:1438.20-1438.47
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  8.49 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  8.49 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_TAIL_ALULC (48,17) -> (48,17)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_TAIL_ALULC.CIN
+Info:      logic  0.47  8.96 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_TAIL_ALULC.SUM
+Info:    routing  0.95  9.90 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT[3] (48,17) -> (37,19)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM_HEAD_ALULC.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.55  10.45 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM_HEAD_ALULC.COUT
+Info:    routing  0.00  10.45 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM_HEAD_ALULC (37,19) -> (37,19)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM.CIN
+Info:      logic  0.04  10.49 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM.COUT
+Info:    routing  0.00  10.49 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM_TAIL_ALULC (37,19) -> (37,19)
+Info:                          Sink cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM_TAIL_ALULC.CIN
+Info:      logic  0.47  10.96 Source cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_SUM_TAIL_ALULC.SUM
+Info:    routing  0.43  11.39 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT[4] (37,19) -> (37,20)
+Info:                          Sink cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  11.65 Source cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O.O
+Info:    routing  0.00  11.65 Net cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1_I0_MUX2_LUT6_O_I0 (37,20) -> (37,20)
+Info:                          Sink cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1_I0_MUX2_LUT6_O.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:164.41-164.66
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:157.9-157.11
+Info:      logic  0.10  11.76 Source cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1_I0_MUX2_LUT6_O.O
+Info:    routing  0.00  11.76 Net cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1_I0 (37,20) -> (37,20)
+Info:                          Sink cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:163.9-163.11
+Info:      logic  0.10  11.86 Source cpu.genpu[0].pu.iD_isJALRnotRet_LUT3_I0_F_MUX2_LUT7_O_1.O
+Info:    routing  0.90  12.76 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_COUT_ALU_CIN_SUM_ALU_SUM_2_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_LUT3_I2_F[4] (37,20) -> (32,21)
+Info:                          Sink cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O_I0_MUX2_LUT7_O_I0_MUX2_LUT6_O.S0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  13.03 Source cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O_I0_MUX2_LUT7_O_I0_MUX2_LUT6_O.O
+Info:    routing  0.00  13.03 Net cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O_I0_MUX2_LUT7_O_I0 (32,21) -> (32,21)
+Info:                          Sink cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O_I0_MUX2_LUT7_O.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:170.42-170.67
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:163.9-163.11
+Info:      logic  0.10  13.13 Source cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O_I0_MUX2_LUT7_O.O
+Info:    routing  0.00  13.13 Net cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O_I0 (32,21) -> (31,21)
+Info:                          Sink cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O.I0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:169.9-169.11
+Info:      logic  0.10  13.24 Source cpu.genpu[0].pu.iD_use_rdId_LUT4_I0_F_MUX2_LUT8_O.O
+Info:    routing  0.98  14.22 Net cpu.genpu[0].pu.gprRdy_DFFS_Q_10_D_MUX2_LUT5_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_S0[7] (31,21) -> (35,29)
+Info:                          Sink cpu.genpu[0].pu.iD_use_rdId_LUT3_I0_F_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  14.48 Source cpu.genpu[0].pu.iD_use_rdId_LUT3_I0_F_MUX2_LUT5_O.O
+Info:    routing  1.35  15.84 Net cpu.genpu[0].pu.iD_isALUreg_LUT2_I0_F_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_COUT_ALU_CIN_SUM_ALU_SUM_2_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_LUT3_I2_F_LUT3_I2_F_MUX2_LUT5_I0_O_LUT4_I3_F[4] (35,29) -> (22,28)
+Info:                          Sink cpu.genpu[0].pu.iF_mem_stb_DFFR_Q_D_MUX2_LUT6_O.S0
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  16.10 Source cpu.genpu[0].pu.iF_mem_stb_DFFR_Q_D_MUX2_LUT6_O.O
+Info:    routing  0.88  16.99 Net cpu.genpu[0].pu.iF_mem_stb_DFFR_Q_D (22,28) -> (16,28)
+Info:                          Sink cpu.genpu[0].pu.iF_mem_stb_DFFR_Q_passthrough_lut$.I3
+Info:      logic  0.37  17.36 Source cpu.genpu[0].pu.iF_mem_stb_DFFR_Q_passthrough_lut$.F
+Info:    routing  0.00  17.36 Net cpu.genpu[0].pu.iF_mem_stb_DFFR_Q$conn$D (16,28) -> (16,28)
+Info:                          Sink cpu.genpu[0].pu.iF_mem_stb_DFFR_Q.D
+Info:      setup  0.04  17.40 Source cpu.genpu[0].pu.iF_mem_stb_DFFR_Q.D
+Info: 6.57 ns logic, 10.83 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk25mhz_w' -> 'posedge clk54mhz_w':
+Info:       type curr  total name
+Info:   clk-to-q  0.23  0.23 Source fbuf.gen_snd.snd.px_mb_idle_DFFRE_Q.Q
+Info:    routing  0.16  0.39 Net fbuf.gen_snd.snd.px_mb_idle (8,25) -> (8,25)
+Info:                          Sink fbuf.gen_snd.snd.flush2_DFFRE_Q_CE_LUT4_F.I0
+Info:                          Defined in:
+Info:                               ../..//dev/fbuf/fbuf_snd.sv:344.29-344.39
+Info:      logic  0.55  0.94 Source fbuf.gen_snd.snd.flush2_DFFRE_Q_CE_LUT4_F.F
+Info:    routing  0.91  1.84 Net fbuf.gen_snd.snd.flush2_DFFRE_Q_CE (8,25) -> (9,20)
+Info:                          Sink fbuf.gen_snd.snd.flush2_DFFRE_Q.CE
+Info:      setup  0.04  1.88 Source fbuf.gen_snd.snd.flush2_DFFRE_Q.CE
+Info: 0.81 ns logic, 1.06 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk54mhz_w' -> 'posedge clk25mhz_w':
+Info:       type curr  total name
+Info:   clk-to-q  0.31  0.31 Source fbuf.fbuf.xq.fifobuf.gen_no_rw_check.u.0.6.DO[1]
+Info:    routing  0.64  0.96 Net fbuf.fbuf.px_w[25] (13,41) -> (13,37)
+Info:                          Sink fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_CIN_ALU_COUT.I1
+Info:                          Defined in:
+Info:                               ../..//lib/fifo_fwft_async.sv:131.28-131.34
+Info:      logic  0.57  1.53 Source fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_CIN_ALU_COUT.COUT
+Info:    routing  0.00  1.53 Net fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_CIN (13,37) -> (13,37)
+Info:                          Sink fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1.CIN
+Info:                          Defined in:
+Info:                               ../..//dev/fbuf/fbuf.sv:484.34-484.52
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  1.56 Source fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1.COUT
+Info:    routing  0.00  1.56 Net fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_COUT (13,37) -> (13,37)
+Info:                          Sink fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../..//dev/fbuf/fbuf.sv:484.34-484.52
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.04  1.60 Source fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_COUT_ALU_CIN.COUT
+Info:    routing  0.00  1.60 Net fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_COUT_ALU_CIN_COUT (13,37) -> (13,37)
+Info:                          Sink fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../..//dev/fbuf/fbuf.sv:484.34-484.52
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.47  2.07 Source fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM.SUM
+Info:    routing  0.15  2.22 Net fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_I3_ALU_SUM_1_COUT_ALU_CIN_SUM[3] (13,37) -> (13,37)
+Info:                          Sink fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_1.I3
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.37  2.59 Source fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3_LUT4_F_1.F
+Info:    routing  0.42  3.01 Net fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F_I3[1] (13,37) -> (14,38)
+Info:                          Sink fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F.I1
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  3.58 Source fbuf.fbuf.px_repidx_DFFRE_Q_RESET_LUT2_F_I1_LUT2_I1_F_LUT4_F.F
+Info:    routing  0.21  3.79 Net fbuf.fbuf.px_repidx_DFFRE_Q_1_D_LUT2_F_I0[1] (14,38) -> (14,39)
+Info:                          Sink fbuf.fbuf.xq.data_o_LUT3_I1_I2_LUT3_F.I2
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.46  4.25 Source fbuf.fbuf.xq.data_o_LUT3_I1_I2_LUT3_F.F
+Info:    routing  0.40  4.64 Net fbuf.fbuf.xq.data_o_LUT3_I1_I2[3] (14,39) -> (14,41)
+Info:                          Sink fbuf.fbuf.xq.data_o_LUT4_I1.I3
+Info:                          Defined in:
+Info:                               /opt/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.37  5.01 Source fbuf.fbuf.xq.data_o_LUT4_I1.F
+Info:    routing  0.44  5.45 Net fbuf.fbuf.xq.data_o_LUT4_I1_F (14,41) -> (14,42)
+Info:                          Sink fbuf.fbuf.xq.gray_readidx_DFFRE_Q_2.CE
+Info:      setup  0.04  5.49 Source fbuf.fbuf.xq.gray_readidx_DFFRE_Q_2.CE
+Info: 3.23 ns logic, 2.26 ns routing
+
+Info: Max frequency for clock 'clk25mhz_w': 89.24 MHz (PASS at 54.00 MHz)
+Info: Max frequency for clock 'clk54mhz_w': 57.48 MHz (PASS at 54.00 MHz)
+
+Info: Max delay posedge clk25mhz_w -> posedge clk54mhz_w: 1.88 ns
+Info: Max delay posedge clk54mhz_w -> posedge clk25mhz_w: 5.49 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 31 endpoint(s)
+Info:          + represents [1,31) endpoint(s)
+Info: [  1121,   1970) |*+
+Info: [  1970,   2819) |**+
+Info: [  2819,   3668) |****+
+Info: [  3668,   4517) |*************+
+Info: [  4517,   5366) |************************+
+Info: [  5366,   6215) |***************************+
+Info: [  6215,   7064) |******************************+
+Info: [  7064,   7913) |*******************+
+Info: [  7913,   8762) |*******************+
+Info: [  8762,   9611) |***********+
+Info: [  9611,  10460) |*********+
+Info: [ 10460,  11309) |*****+
+Info: [ 11309,  12158) |***************+
+Info: [ 12158,  13007) |********************+
+Info: [ 13007,  13856) |*******************+
+Info: [ 13856,  14705) |*********************+
+Info: [ 14705,  15554) |********************************+
+Info: [ 15554,  16403) |******************************************************+
+Info: [ 16403,  17252) |************************************************************ 
+Info: [ 17252,  18101) |**********************+
+
+Info: Program finished normally.
