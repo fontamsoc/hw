@@ -1488,9 +1488,9 @@ reg [WORDBITSZ -1 : 0] eX_csrOut_i; // ### comb-block-reg.
 wire [WORDBITSZ -1 : 0] eX_StoreCondOut_i;
 
 `ifdef PUCLMULSC
-// Single-cycle clmul: the carry-less product has no carry chains, so it's a combinational AND/XOR
-// tree computed straight in EX (clmul.sv's 2-cycle unit is not built in this mode). func3[1:0]
-// selects the slice. NOTE: this wide tree lands on the eX_rslt_i forwarding cone.
+// Single-cycle clmul: a combinational AND/XOR tree in EX, on the eX_rslt_i forwarding cone, as the
+// carry-less product has no carry chains (clmul.sv's 2-cycle unit is not built in this mode). Its
+// operands are held null but for a clmul, which alone reads it, else it switches on every instruction.
 function automatic [(WORDBITSZ*2) -1 : 0] clmulFull (
 		input [WORDBITSZ -1 : 0] a, input [WORDBITSZ -1 : 0] b);
 	integer i;
@@ -1502,7 +1502,7 @@ function automatic [(WORDBITSZ*2) -1 : 0] clmulFull (
 		clmulFull = p;
 	end
 endfunction
-wire [(WORDBITSZ*2) -1 : 0] eX_clmulFull_i = clmulFull(eX_aluArg1_i, eX_aluArg2_i);
+wire [(WORDBITSZ*2) -1 : 0] eX_clmulFull_i = clmulFull((eX_aluArg1_i & {WORDBITSZ{iD_isZbc}}), (eX_aluArg2_i & {WORDBITSZ{iD_isZbc}}));
 reg [WORDBITSZ -1 : 0] eX_clmulOut_i; // ### comb-block-reg.
 always_comb begin
 	case (iD_func3[1:0])
