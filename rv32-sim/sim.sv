@@ -90,22 +90,27 @@ localparam ATOMIC_COHERENCE = `ATOMIC_COHERENCE;
 localparam M_WBPI_CPU     = 0;
 localparam M_WBPI_LAST    = M_WBPI_CPU;
 
-localparam S_WBPI_IRQCTRL = 0;
+// The slaves are listed in the order that lib/wb_mux.sv walks them, from the
+// first entry whenever the master switches slave: the sram comes first, as the
+// program goes back to it far more often than it touches a device register;
+// then the interrupt controller and the serial device; the default slave must
+// remain the last entry, where the walk ends.
+localparam S_WBPI_SRAM    = 0;
+localparam S_WBPI_IRQCTRL = (S_WBPI_SRAM + 1);
 localparam S_WBPI_SERIAL  = (S_WBPI_IRQCTRL + 1);
-localparam S_WBPI_SRAM    = (S_WBPI_SERIAL + 1);
-localparam S_WBPI_DEFAULT = (S_WBPI_SRAM + 1);
+localparam S_WBPI_DEFAULT = (S_WBPI_SERIAL + 1);
 
 localparam WBPI_MDEVCOUNT = (M_WBPI_LAST + 1);
 localparam WBPI_SDEVCOUNT = (S_WBPI_DEFAULT + 1);
 
 localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
+	/* S_WBPI_SRAM    */ 32'h1000, 32'(`SRAM_KBSIZE*1024),
 	/* S_WBPI_IRQCTRL */ 32'hf00,  32'(WORDBITSZ/8),
 	/* S_WBPI_SERIAL  */ 32'hf80,  32'(2*(WORDBITSZ/8)),
-	/* S_WBPI_SRAM    */ 32'h1000, 32'(`SRAM_KBSIZE*1024),
 	/* S_WBPI_DEFAULT */ 32'h0,    32'h0};
 
 localparam WBPI_MAXPENDINGACK     = 32;
-localparam WBPI_DNSIZR            = 4'b0011;
+localparam WBPI_DNSIZR            = 4'b0110;
 localparam WBPI_WORDBITSZ         = `XWORDBITSZ;
 localparam WBPI_CLOG2WORDBITSZBY8 = clog2(WBPI_WORDBITSZ/8);
 localparam WBPI_ADDRBITSZ         = (WBPI_WORDBITSZ - WBPI_CLOG2WORDBITSZBY8);
