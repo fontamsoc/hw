@@ -212,14 +212,22 @@ localparam ATOMIC_COHERENCE = `ATOMIC_COHERENCE;
 localparam M_WBPI_CPU     = 0;
 localparam M_WBPI_LAST    = M_WBPI_CPU;
 
-localparam S_WBPI_IRQCTRL      = 0;
-localparam S_WBPI_SERIAL       = (S_WBPI_IRQCTRL + 1);
-localparam S_WBPI_SRAM         = (S_WBPI_SERIAL + 1);
+// The slaves are listed in the order that lib/wb_mux.sv walks them, from the
+// first entry whenever the master switches slave: the memories come first,
+// as the program switches between the sram and the DDR3 SDRAM far more often
+// than it touches a device register; then the SPI masters of the SD card and
+// of the flash, whose data word a transfer accesses once per word; then the
+// interrupt controller and the serial device; then the registers of litedram,
+// which only litedram_init() uses; the default slave must remain the last
+// entry, where the walk ends.
+localparam S_WBPI_SRAM         = 0;
 localparam S_WBPI_LITEDRAM     = (S_WBPI_SRAM + 1);
-localparam S_WBPI_LITEDRAMCTRL = (S_WBPI_LITEDRAM + 1);
-localparam S_WBPI_SDSPI        = (S_WBPI_LITEDRAMCTRL + 1);
+localparam S_WBPI_SDSPI        = (S_WBPI_LITEDRAM + 1);
 localparam S_WBPI_SPIFLASH     = (S_WBPI_SDSPI + 1);
-localparam S_WBPI_DEFAULT      = (S_WBPI_SPIFLASH + 1);
+localparam S_WBPI_IRQCTRL      = (S_WBPI_SPIFLASH + 1);
+localparam S_WBPI_SERIAL       = (S_WBPI_IRQCTRL + 1);
+localparam S_WBPI_LITEDRAMCTRL = (S_WBPI_SERIAL + 1);
+localparam S_WBPI_DEFAULT      = (S_WBPI_LITEDRAMCTRL + 1);
 
 localparam WBPI_MDEVCOUNT = (M_WBPI_LAST + 1);
 localparam WBPI_SDEVCOUNT = (S_WBPI_DEFAULT + 1);
@@ -229,17 +237,17 @@ localparam LITEDRAM_MAPSZ     = 'h20000000;
 localparam LITEDRAMCTRL_MAPSZ = 'h10000;
 
 localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
-	/* S_WBPI_IRQCTRL      */ 32'hf00,  32'(WORDBITSZ/8),
-	/* S_WBPI_SERIAL       */ 32'hf80,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_SRAM         */ 32'h1000, 32'(`SRAM_KBSIZE*1024),
 	/* S_WBPI_LITEDRAM     */ 32'('h1000+(`SRAM_KBSIZE*1024)), 32'(LITEDRAM_MAPSZ),
-	/* S_WBPI_LITEDRAMCTRL */ 32'('h1000+(`SRAM_KBSIZE*1024)+LITEDRAM_MAPSZ), 32'(LITEDRAMCTRL_MAPSZ),
 	/* S_WBPI_SDSPI        */ 32'he00,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_SPIFLASH     */ 32'he40,  32'(2*(WORDBITSZ/8)),
+	/* S_WBPI_IRQCTRL      */ 32'hf00,  32'(WORDBITSZ/8),
+	/* S_WBPI_SERIAL       */ 32'hf80,  32'(2*(WORDBITSZ/8)),
+	/* S_WBPI_LITEDRAMCTRL */ 32'('h1000+(`SRAM_KBSIZE*1024)+LITEDRAM_MAPSZ), 32'(LITEDRAMCTRL_MAPSZ),
 	/* S_WBPI_DEFAULT      */ 32'h0,    32'h0};
 
 localparam WBPI_MAXPENDINGACK     = 32;
-localparam WBPI_DNSIZR            = 8'b01110011;
+localparam WBPI_DNSIZR            = 8'b01111100;
 localparam WBPI_WORDBITSZ         = `XWORDBITSZ;
 localparam WBPI_CLOG2WORDBITSZBY8 = clog2(WBPI_WORDBITSZ/8);
 localparam WBPI_ADDRBITSZ         = (WBPI_WORDBITSZ - WBPI_CLOG2WORDBITSZBY8);
