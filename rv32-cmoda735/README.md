@@ -93,15 +93,17 @@ flash, so that the application changes without a new bitstream and is not bound 
 
 All bases and sizes below are **byte** addresses. The interconnect table in
 `cmoda735.sv` (`WBPI_SDEVS`) stores them as byte values and `lib/wb_mux.sv`
-converts them to word indices internally.
+converts them to word indices internally. The table below follows `WBPI_SDEVS`, whose
+order is that of the decode walk, the memories first (see
+[How the decode works](#how-the-decode-works)); the map after it is in address order.
 
 | # | Device | Module | Base | Last | Size | Cached |
 | :-: | :--- | :--- | :--- | :--- | ---: | :-: |
-| 0 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) | no |
-| 1 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) | no |
-| 2 | On-chip SRAM | `dev/sram.sv` | `0x00001000` | `0x00020FFF` | 128 KB | yes |
-| 3 | On-board SRAM | `dev/sram_is61wv5128bll.sv` | `0x00021000` | `0x000A0FFF` | 512 KB | yes |
-| 4 | SPI flash | `dev/spi.sv` | `0x00000E40` | `0x00000E47` | 8 B (2 words) | no |
+| 0 | On-chip SRAM | `dev/sram.sv` | `0x00001000` | `0x00020FFF` | 128 KB | yes |
+| 1 | On-board SRAM | `dev/sram_is61wv5128bll.sv` | `0x00021000` | `0x000A0FFF` | 512 KB | yes |
+| 2 | SPI flash | `dev/spi.sv` | `0x00000E40` | `0x00000E47` | 8 B (2 words) | no |
+| 3 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) | no |
+| 4 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) | no |
 | 5 | Default device | `dev/dfltdev.sv` | *every other address* | — | — | no |
 | ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) | no |
 
@@ -158,14 +160,17 @@ Decode is a sequential walk of `WBPI_SDEVS` (`lib/wb_mux.sv`): when an address f
 outside the currently selected device's range, the interconnect — once any
 outstanding acknowledgements have drained — restarts at entry 0 and advances one
 entry per cycle, holding the bus busy, until it finds the range containing the
-address or exhausts the table (which selects the default device). Back-to-back
-accesses within one device cost nothing extra; alternating between, say, the UART
-and the on-chip SRAM re-walks the table at every switch. The on-board SRAM is the
-entry right after the on-chip SRAM; the SPI flash, although mapped below the others,
-comes last, so that adding it left the walk to the interrupt controller, the UART and
-the two SRAMs as short as it was. The default-device selection is valid only for the
-address it was walked for: another address presented in that cycle restarts the walk
-rather than being handed the default device.
+address or exhausts the table (which selects the default device). Reaching entry *j*
+therefore costs at least *j* + 1 stalled cycles: **1 for the on-chip SRAM, 2 for the
+on-board SRAM**, 3 for the SPI flash, 4 for the interrupt controller, 5 for the UART
+and 6 for the default device. Back-to-back accesses within one device cost nothing
+extra; alternating between two devices re-walks the table at every switch, hence the
+order of the table: the program switches between the two SRAMs far more often than it
+touches a device register; the SPI flash, whose data word a transfer accesses once per
+word, comes before the interrupt controller and the UART; and the default device must
+be the last entry, where the walk ends. The default-device selection is valid only for
+the address it was walked for: another address presented in that cycle restarts the
+walk rather than being handed the default device.
 
 > [!NOTE]
 > The core marks everything outside `[0x1000, 0xA1000)`, the two SRAMs, as
@@ -388,7 +393,7 @@ request until its acknowledgement. Timing at 96 MHz with the default `PADDELAY =
 Each byte written takes a setup cycle, a `WE#` pulse and a hold cycle, `OE#` staying
 high throughout; a read following a write costs no turnaround cycle. The D-cache covers
 the whole chip, so only misses, write-backs and atomic accesses pay these costs — plus,
-the device being entry 3 of the table, the walk of [How the decode works](#how-the-decode-works)
+the device being entry 1 of the table, the walk of [How the decode works](#how-the-decode-works)
 whenever the bus switches to it from another device.
 
 `PADDELAY` is the round trip through the pads, in ns, added to the chip's 10 ns access
