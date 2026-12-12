@@ -145,13 +145,19 @@ localparam CPU_COUNT = `CPU_COUNT;
 localparam M_WBPI_CPU     = 0;
 localparam M_WBPI_LAST    = M_WBPI_CPU;
 
-localparam S_WBPI_LEDBTN  = 0;
-localparam LEDBTN_COUNT   = 8; // Count of ledbtn.
-localparam S_WBPI_IRQCTRL = (S_WBPI_LEDBTN + LEDBTN_COUNT);
-localparam S_WBPI_SERIAL  = (S_WBPI_IRQCTRL + 1);
-localparam S_WBPI_SRAM    = (S_WBPI_SERIAL + 1);
+// The slaves are listed in the order that lib/wb_mux.sv walks them, from the
+// first entry whenever the master switches slave: the memories come first,
+// as the program switches between the sram and the sdram far more often than
+// it touches a device register; then the interrupt controller, the serial
+// device and the ledbtn devices; the default slave must remain the last
+// entry, where the walk ends.
+localparam S_WBPI_SRAM    = 0;
 localparam S_WBPI_SDRAM   = (S_WBPI_SRAM + 1);
-localparam S_WBPI_DEFAULT = (S_WBPI_SDRAM + 1);
+localparam S_WBPI_IRQCTRL = (S_WBPI_SDRAM + 1);
+localparam S_WBPI_SERIAL  = (S_WBPI_IRQCTRL + 1);
+localparam S_WBPI_LEDBTN  = (S_WBPI_SERIAL + 1);
+localparam LEDBTN_COUNT   = 8; // Count of ledbtn.
+localparam S_WBPI_DEFAULT = (S_WBPI_LEDBTN + LEDBTN_COUNT);
 
 localparam WBPI_MDEVCOUNT = (M_WBPI_LAST + 1);
 localparam WBPI_SDEVCOUNT = (S_WBPI_DEFAULT + 1);
@@ -159,6 +165,10 @@ localparam WBPI_SDEVCOUNT = (S_WBPI_DEFAULT + 1);
 localparam SDRAM_MAPSZ = (32*1024*1024);
 
 localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
+	/* S_WBPI_SRAM     */ 32'h1000, 32'(`SRAM_KBSIZE*1024),
+	/* S_WBPI_SDRAM    */ 32'('h1000+(`SRAM_KBSIZE*1024)), 32'(SDRAM_MAPSZ),
+	/* S_WBPI_IRQCTRL  */ 32'hf00,  32'(WORDBITSZ/8),
+	/* S_WBPI_SERIAL   */ 32'hf80,  32'(2*(WORDBITSZ/8)),
 	/* S_WBPI_LEDBTN+0 */ 32'hd80,  32'(WORDBITSZ/8),
 	/* S_WBPI_LEDBTN+1 */ 32'hd90,  32'(WORDBITSZ/8),
 	/* S_WBPI_LEDBTN+2 */ 32'hda0,  32'(WORDBITSZ/8),
@@ -167,14 +177,10 @@ localparam [0:(WBPI_SDEVCOUNT*2*32)-1] WBPI_SDEVS = {
 	/* S_WBPI_LEDBTN+5 */ 32'hdd0,  32'(WORDBITSZ/8),
 	/* S_WBPI_LEDBTN+6 */ 32'hde0,  32'(WORDBITSZ/8),
 	/* S_WBPI_LEDBTN+7 */ 32'hdf0,  32'(WORDBITSZ/8),
-	/* S_WBPI_IRQCTRL  */ 32'hf00,  32'(WORDBITSZ/8),
-	/* S_WBPI_SERIAL   */ 32'hf80,  32'(2*(WORDBITSZ/8)),
-	/* S_WBPI_SRAM     */ 32'h1000, 32'(`SRAM_KBSIZE*1024),
-	/* S_WBPI_SDRAM    */ 32'('h1000+(`SRAM_KBSIZE*1024)), 32'(SDRAM_MAPSZ),
 	/* S_WBPI_DEFAULT  */ 32'h0,    32'h0};
 
 localparam WBPI_MAXPENDINGACK     = 32;
-localparam WBPI_DNSIZR            = 13'b0101111111111;
+localparam WBPI_DNSIZR            = 13'b0111111111110;
 localparam WBPI_WORDBITSZ         = `XWORDBITSZ;
 localparam WBPI_CLOG2WORDBITSZBY8 = clog2(WBPI_WORDBITSZ/8);
 localparam WBPI_ADDRBITSZ         = (WBPI_WORDBITSZ - WBPI_CLOG2WORDBITSZBY8);
