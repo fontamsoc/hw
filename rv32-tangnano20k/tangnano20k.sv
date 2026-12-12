@@ -227,8 +227,8 @@ localparam M_WBPI_LAST    = M_WBPI_CPU;
 
 // The slaves are listed in the order that lib/wb_mux.sv walks them, from the
 // first entry whenever the master switches slave: the memories come first,
-// as with no dcache every load and store goes to the bus, switching between
-// the sram and the sdram all the time; the framebuffer follows the interrupt
+// as the program switches between the sram and the sdram far more often than
+// it touches a device register; the framebuffer follows the interrupt
 // controller, then its sound, whose data word takes a write per sample, then
 // the SPI master of the microSD card, whose data word a transfer accesses
 // once per word; the default slave must remain the last entry, where the
