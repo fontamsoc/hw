@@ -94,17 +94,19 @@ changes without a new bitstream and can use the DDR3 SDRAM.
 
 All bases and sizes below are **byte** addresses. The interconnect table in
 `artya7100.sv` (`WBPI_SDEVS`) stores them as byte values and `lib/wb_mux.sv`
-converts them to word indices internally.
+converts them to word indices internally. The table below follows `WBPI_SDEVS`, whose
+order is that of the decode walk, the memories first (see
+[How the decode works](#how-the-decode-works)); the map after it is in address order.
 
 | # | Device | Module | Base | Last | Size | Cached |
 | :-: | :--- | :--- | :--- | :--- | ---: | :-: |
-| 0 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) | no |
-| 1 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) | no |
-| 2 | SRAM | `dev/sram.sv` | `0x00001000` | `0x00040FFF` | 256 KB | yes |
-| 3 | DDR3 SDRAM | `rv32-artya7100/dev/sdram_ddr3.v` | `0x00041000` | `0x10040FFF` | 256 MiB | yes |
-| 4 | DDR3 controller registers | `rv32-artya7100/dev/sdram_ddr3.v` | `0x10041000` | `0x10050FFF` | 64 KiB | no |
-| 5 | SPI | `dev/spi.sv` | `0x00000E00` | `0x00000E07` | 8 B (2 words) | no |
-| 6 | SPI flash | `dev/spi.sv` | `0x00000E40` | `0x00000E47` | 8 B (2 words) | no |
+| 0 | SRAM | `dev/sram.sv` | `0x00001000` | `0x00040FFF` | 256 KB | yes |
+| 1 | DDR3 SDRAM | `rv32-artya7100/dev/sdram_ddr3.v` | `0x00041000` | `0x10040FFF` | 256 MiB | yes |
+| 2 | SPI | `dev/spi.sv` | `0x00000E00` | `0x00000E07` | 8 B (2 words) | no |
+| 3 | SPI flash | `dev/spi.sv` | `0x00000E40` | `0x00000E47` | 8 B (2 words) | no |
+| 4 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) | no |
+| 5 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) | no |
+| 6 | DDR3 controller registers | `rv32-artya7100/dev/sdram_ddr3.v` | `0x10041000` | `0x10050FFF` | 64 KiB | no |
 | 7 | Default device | `dev/dfltdev.sv` | *every other address* | — | — | no |
 | ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) | no |
 
@@ -171,15 +173,19 @@ Decode is a sequential walk of `WBPI_SDEVS` (`lib/wb_mux.sv`): when an address f
 outside the currently selected device's range, the interconnect — once any
 outstanding acknowledgements have drained — restarts at entry 0 and advances one
 entry per cycle, holding the bus busy, until it finds the range containing the
-address or exhausts the table (which selects the default device). Back-to-back
-accesses within one device cost nothing extra; alternating between, say, the UART
-and the SRAM re-walks the table at every switch. The DDR3 SDRAM and the registers of
-its controller are the entries right after the SRAM; the SPI device and the SPI
-flash, although mapped below the others, come last, so that adding them left the
-walk to the interrupt controller, the UART and the SRAM as short as it was. The
-default-device selection is valid only for the address it was walked for: another
-address presented in that cycle restarts the walk rather than being handed the
-default device.
+address or exhausts the table (which selects the default device). Reaching entry *j*
+therefore costs at least *j* + 1 stalled cycles: **1 for the SRAM, 2 for the DDR3
+SDRAM**, 3 for the SPI device, 4 for the SPI flash, 5 for the interrupt controller, 6
+for the UART, 7 for the registers of the DDR3 controller and 8 for the default device.
+Back-to-back accesses within one device cost nothing extra; alternating between two
+devices re-walks the table at every switch, hence the order of the table: the program
+switches between the two memories far more often than it touches a device register;
+the SPI device and the SPI flash, whose data words a transfer accesses once per word,
+come before the interrupt controller and the UART; the registers of the DDR3
+controller, which only `litedram_init()` uses, come after them; and the default device
+must be the last entry, where the walk ends. The default-device selection is valid
+only for the address it was walked for: another address presented in that cycle
+restarts the walk rather than being handed the default device.
 
 > [!NOTE]
 > The core marks everything outside `[0x1000, 0x10041000)`, the SRAM and the DDR3
