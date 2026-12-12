@@ -92,22 +92,24 @@ so it is empty at power-up and the program itself has to fit in the 32 KB.
 
 All bases and sizes below are **byte** addresses. The interconnect table in
 `de0nano.sv` (`WBPI_SDEVS`) stores them as byte values and `lib/wb_mux.sv`
-converts them to word indices internally.
+converts them to word indices internally. The table below follows `WBPI_SDEVS`, whose
+order is that of the decode walk, the memories first (see
+[How the decode works](#how-the-decode-works)); the map after it is in address order.
 
 | # | Device | Module | Base | Last | Size |
 | :-: | :--- | :--- | :--- | :--- | ---: |
-| 0 | LED 0 / button | `dev/ledbtn.sv` | `0x00000D80` | `0x00000D83` | 4 B (1 word) |
-| 1 | LED 1 / button | `dev/ledbtn.sv` | `0x00000D90` | `0x00000D93` | 4 B (1 word) |
-| 2 | LED 2 / button | `dev/ledbtn.sv` | `0x00000DA0` | `0x00000DA3` | 4 B (1 word) |
-| 3 | LED 3 / button | `dev/ledbtn.sv` | `0x00000DB0` | `0x00000DB3` | 4 B (1 word) |
-| 4 | LED 4 / button | `dev/ledbtn.sv` | `0x00000DC0` | `0x00000DC3` | 4 B (1 word) |
-| 5 | LED 5 / button | `dev/ledbtn.sv` | `0x00000DD0` | `0x00000DD3` | 4 B (1 word) |
-| 6 | LED 6 / button | `dev/ledbtn.sv` | `0x00000DE0` | `0x00000DE3` | 4 B (1 word) |
-| 7 | LED 7 / button | `dev/ledbtn.sv` | `0x00000DF0` | `0x00000DF3` | 4 B (1 word) |
-| 8 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
-| 9 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
-| 10 | On-chip RAM | `dev/sram.sv` | `0x00001000` | `0x00008FFF` | 32 KB |
-| 11 | SDRAM | `dev/sdram_sdr.sv` | `0x00009000` | `0x02008FFF` | 32 MB |
+| 0 | On-chip RAM | `dev/sram.sv` | `0x00001000` | `0x00008FFF` | 32 KB |
+| 1 | SDRAM | `dev/sdram_sdr.sv` | `0x00009000` | `0x02008FFF` | 32 MB |
+| 2 | Interrupt controller | `dev/irqctrl.sv` | `0x00000F00` | `0x00000F03` | 4 B (1 word) |
+| 3 | UART console | `dev/serial_uart.sv` | `0x00000F80` | `0x00000F87` | 8 B (2 words) |
+| 4 | LED 0 / button | `dev/ledbtn.sv` | `0x00000D80` | `0x00000D83` | 4 B (1 word) |
+| 5 | LED 1 / button | `dev/ledbtn.sv` | `0x00000D90` | `0x00000D93` | 4 B (1 word) |
+| 6 | LED 2 / button | `dev/ledbtn.sv` | `0x00000DA0` | `0x00000DA3` | 4 B (1 word) |
+| 7 | LED 3 / button | `dev/ledbtn.sv` | `0x00000DB0` | `0x00000DB3` | 4 B (1 word) |
+| 8 | LED 4 / button | `dev/ledbtn.sv` | `0x00000DC0` | `0x00000DC3` | 4 B (1 word) |
+| 9 | LED 5 / button | `dev/ledbtn.sv` | `0x00000DD0` | `0x00000DD3` | 4 B (1 word) |
+| 10 | LED 6 / button | `dev/ledbtn.sv` | `0x00000DE0` | `0x00000DE3` | 4 B (1 word) |
+| 11 | LED 7 / button | `dev/ledbtn.sv` | `0x00000DF0` | `0x00000DF3` | 4 B (1 word) |
 | 12 | Default device | `dev/dfltdev.sv` | *every other address* | — | — |
 | ↳ | Fault address register | `dev/dfltdev.sv` | `0xFFFFFFFC` | `0xFFFFFFFF` | 4 B (1 word) |
 
@@ -170,10 +172,13 @@ falls outside the currently selected device's range, the interconnect — once a
 outstanding acknowledgements have drained — restarts at entry 0 and advances one
 entry per cycle, holding the bus busy, until it finds the range containing the
 address or exhausts the table (which selects the default device). Reaching entry *j*
-therefore costs at least *j* + 1 stalled cycles: 1 to 8 for the LED registers, 9 for
-the interrupt controller, 10 for the UART, **11 for the on-chip RAM, 12 for the SDRAM**
+therefore costs at least *j* + 1 stalled cycles: **1 for the on-chip RAM, 2 for the
+SDRAM**, 3 for the interrupt controller, 4 for the UART, 5 to 12 for the LED registers
 and 13 for the default device. Back-to-back accesses within one device cost nothing
-extra; alternating between two devices re-walks the table at every switch. The
+extra; alternating between two devices re-walks the table at every switch, hence the
+order of the table: the program switches between the two memories far more often than
+it touches a device register, and the default device must be the last entry, where
+the walk ends. The
 default-device selection is valid only for the address it was walked for: another
 address presented in that cycle restarts the walk, so two consecutive accesses to
 unmapped addresses each pay the full walk — the one exception being the word at
@@ -182,7 +187,7 @@ address 0, which the default entry's own one-word range decodes without a walk.
 > [!NOTE]
 > This SoC has no D-cache, so every load and store is a bus transaction and pays
 > that walk whenever it switches device: a stack access in the SDRAM alternating with
-> a global in the on-chip RAM costs 11 + 12 stalled cycles per round trip, before the
+> a global in the on-chip RAM costs 1 + 2 stalled cycles per round trip, before the
 > devices' own latency. The cacheable window `[0x1000, 0x2009000)` is still computed in
 > `de0nano.sv` (`cpu_dcache_miss_w`) but has nothing left to steer. Instruction
 > fetches, on the other hand, are cached from *any* address: the I-cache has no
@@ -761,8 +766,8 @@ licensed GPL-2.0-or-later) and [`lib/`](../lib) (PLL, reset, FIFOs, interconnect
   [Interrupts](#delivery)).
 - **There is no D-cache.** Every load and store is a bus transaction, the stack is in
   the SDRAM, and switching between devices re-walks the 13-entry address table —
-  11 cycles to reach the on-chip RAM, 12 the SDRAM. Alternating between the two
-  memories is the expensive pattern.
+  1 cycle to reach the on-chip RAM and 2 the SDRAM, which the table lists first for
+  that reason, but up to 12 for an LED register.
 - **Instruction fetches are cached from anywhere**, device registers and unmapped
   space included, and only `fence.i` invalidates the I-cache — issue one after writing
   code. It walks all 2048 lines, about 41 µs at 50 MHz.
