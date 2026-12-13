@@ -56,7 +56,8 @@ leaves out. The drivers use copies of the FonTamSOC drivers `hwdrvchar.h`,
 
 ## Building
 
-From a Buildroot tree:
+From a Buildroot tree, ie: a clone of its branch `2026.08.x`, which this directory last
+used 125 commits past `2026.08.1`:
 
 ```sh
 make BR2_EXTERNAL=/path/to/rv32-orangecrab0285/linux orangecrab0285_defconfig
