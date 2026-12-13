@@ -1780,6 +1780,12 @@ reg rW_opZbb_done; // ### comb-block-reg.
 reg rW_opFpu_done; // ### comb-block-reg.
 `endif
 
+// The pipeline has WriteBack priority; load/MUL/DIV hold their result and retire
+// in cycles the pipeline yields the WriteBack slot, so the pipeline never stalls
+// for WriteBack (back-pressure now lives at issue: iD_op*_bsy and load max_pending).
+wire rW_pipeWrites   = (eX_rdId_isTrue && !halted_o); // pipeline takes the slot this cycle.
+wire rW_isMulticycle = (rW_we_i && !rW_pipeWrites);   // a multicycle result retires this cycle.
+
 `ifdef PURV32M
 `include "./imul.pu.sv"
 `include "./idiv.pu.sv"
@@ -1794,12 +1800,6 @@ reg rW_opFpu_done; // ### comb-block-reg.
 `include "./fpu.pu.sv"
 `endif
 `include "./lsu.pu.sv"
-
-// The pipeline has WriteBack priority; load/MUL/DIV hold their result and retire
-// in cycles the pipeline yields the WriteBack slot, so the pipeline never stalls
-// for WriteBack (back-pressure now lives at issue: iD_op*_bsy and load max_pending).
-wire rW_pipeWrites   = (eX_rdId_isTrue && !halted_o); // pipeline takes the slot this cycle.
-wire rW_isMulticycle = (rW_we_i && !rW_pipeWrites);   // a multicycle result retires this cycle.
 
 // A completed multicycle result is held: precisely gates async traps so a held result is
 // not lost into the trap handler's context (it must retire before the trap). Uses the

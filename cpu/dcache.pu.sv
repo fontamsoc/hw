@@ -356,16 +356,6 @@ always_ff @(posedge clk_i) begin
 		dCache_m_resp_cnt <= dCache_m_resp_cnt + 1'b1;
 end
 
-// A fence ordering stores before loads (iD_isFenceWR) waits as well for the write requests that the
-// data-cache put on the coherency ring to have come back around: a store is acknowledged once made in the
-// data-cache, and the ring keeps the order of the writes of a data-cache, but a later load answered from a
-// cache-entry could otherwise be made before such a store is seen by the other data-caches, which
-// fence rw,rw forbids, and which smp_mb() relies on. A fence which syncs with the ring does not wait so, cf.
-// dCache_m_ringSync: its sync comes back around behind those write requests, and holds the later accesses
-// until then. A fence waits as well for a sync to be presented, and then acknowledged.
-assign dCache_m_pending = ((|dCache_m_pending_acks) || dCache_m_bsy_r || dCache_m_synPend_r ||
-	(iD_isFenceWR && !(dCache_m_ringSync && iD_isFenceSync) && dCache_coherency_pending));
-
 reg amoUnit_lrValid;
 
 wire [WORDBITSZ -1 : 0] dCache_m_addr_i_ = (iD_rs1 + iD_addrImm);
@@ -452,6 +442,16 @@ reg dCache_m_synPend_r; // A sync is to be presented.
 wire dCache_m_syn = (dCache_m_synPend_r && !dCache_m_max_pending && !dCache_m_lrOpen);
 // The sync is presented, ie: the leg of dCache_m_syn below is taken.
 wire dCache_m_syn_stb = (dCache_m_syn && !dCache_m_bsy_r && !dCache_m_isAMOonly);
+
+// A fence ordering stores before loads (iD_isFenceWR) waits as well for the write requests that the
+// data-cache put on the coherency ring to have come back around: a store is acknowledged once made in the
+// data-cache, and the ring keeps the order of the writes of a data-cache, but a later load answered from a
+// cache-entry could otherwise be made before such a store is seen by the other data-caches, which
+// fence rw,rw forbids, and which smp_mb() relies on. A fence which syncs with the ring does not wait so, cf.
+// dCache_m_ringSync: its sync comes back around behind those write requests, and holds the later accesses
+// until then. A fence waits as well for a sync to be presented, and then acknowledged.
+assign dCache_m_pending = ((|dCache_m_pending_acks) || dCache_m_bsy_r || dCache_m_synPend_r ||
+	(iD_isFenceWR && !(dCache_m_ringSync && iD_isFenceSync) && dCache_coherency_pending));
 
 always_comb begin
 

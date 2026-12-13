@@ -164,10 +164,14 @@ always_ff @(posedge clk_i) begin
 	irq_rdy_i_r <= irq_rdy_i; // Sampling used for edge detection.
 end
 
+// `systemc_header is deprecated by Verilator, which will drop it no sooner
+// than July 2027, DPI being its replacement: its warning is off meanwhile.
+// verilator lint_off DEPRECATED
 `systemc_header
 #include <fcntl.h>
 #include <termios.h>
 `verilog
+// verilator lint_on DEPRECATED
 
 integer stdIn, stdOut;
 
