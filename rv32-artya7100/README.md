@@ -370,7 +370,7 @@ of the [SPI](#spi--0x00000e00) above, with these differences:
 | Clock | `sclk` reaches the flash as the configuration clock `CCLK` (pin `E9`), a dedicated pin which no xdc places, through the `STARTUPE2` primitive; its first three cycles after configuration are not output (AMD answer record 52626), which the cycles of the first control word, `cs` high, absorb |
 | Control bit 0 | Must remain `1`: the wait for a `0` bit would happen with `cs` high, on a flash not selected, until the 100 ms timeout, and the bit would be sampled on the wrong edge |
 
-The driver `hwdrvspiflash.h` (in `ftpu/sw`) reads with READ (`03h`), writes with
+The driver `hwdrvspiflash.h` (in `ftsoc/sw`) reads with READ (`03h`), writes with
 PAGE PROGRAM (`02h`), each page preceded by WRITE ENABLE (`06h`), and checks the
 status register with READ STATUS REGISTER (`05h`), sending WRITE DISABLE (`04h`)
 where a write is refused; it never erases. A page program only clears bits, so a
