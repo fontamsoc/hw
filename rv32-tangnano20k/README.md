@@ -275,7 +275,7 @@ command, a subsequent **read** retrieves its result.
 The device has accepted a command only when the `cmd` field read back is `CMDDEVRDY`;
 otherwise resend `CMDDEVRDY`. Any non-`CMDDEVRDY` command written while a transaction is
 in flight is silently dropped, so use an atomic read-modify-write to stay thread-safe,
-which `hwdrvfbuf.h` (in `ftpu/sw`) does.
+which `hwdrvfbuf.h` (in `ftsoc/sw`) does.
 
 **Buffers.** Buffer *n* starts at `0x5B1000` + *n* × 1228800, ie: buffer 0 at
 `0x005B1000` and buffer 1 at `0x006DD000`: 640 × 480 32-bit pixel words each, line after
@@ -396,7 +396,7 @@ its transmitter sends within HDMI. Its two 32-bit words are laid out as the UART
 | 44100 | 571 | 23.2 ms | 6272 | 28000 |
 | 32000 | 787 | 32.0 ms | 4096 | 25200 |
 
-The commands are the UART's, hence `hwdrvchar.h` (in `ftpu/sw`) drives the device as it
+The commands are the UART's, hence `hwdrvchar.h` (in `ftsoc/sw`) drives the device as it
 is, `HWDRVCHAR_DATATYPE` being `uint32_t`: `hwdrvchar_init()` waits for the buffer to
 empty, turns sound off, then on at the rate given, and reads the size of the buffer;
 `hwdrvchar_writable()` returns the bytes free, which `hwdrvchar_write()` writes a sample
@@ -594,7 +594,7 @@ it before each wait, from the thread, the handler only waking the thread, as
 An access to the data register costs the walk to entry 5 of the interconnect (see
 [How the decode works](#how-the-decode-works)) when it follows an access to another
 device, ie: the memory a transfer reads its words from or stores them to: 6 stalled
-cycles. The driver `hwdrvsdspi.h` (in `ftpu/sw`) drives an SD card through the device,
+cycles. The driver `hwdrvsdspi.h` (in `ftsoc/sw`) drives an SD card through the device,
 a transaction per command; [the SD card test](#the-sd-card-test) uses it.
 
 ### Interrupt controller — `0x00000F00`
@@ -1225,7 +1225,7 @@ loading the bitstream again restores the bootloader.
 `apps/ledbtn/ledbtn.c` is a small underLineOS program: `main()` turns the six LEDs off,
 starts a 1 ms software-PWM timer that drives them, creates a `blink()` thread and then
 polls S1, the button on pin 88, every millisecond, both GPIOs through the driver
-`hwdrvgpio.h` (in `ftpu/sw`), of which `apps/ledbtn/` keeps a copy; S2, on pin 87, goes
+`hwdrvgpio.h` (in `ftsoc/sw`), of which `apps/ledbtn/` keeps a copy; S2, on pin 87, goes
 unused. Each press toggles the sweep: `blink()` ramps one LED's duty cycle up in 20 %
 steps and down in 10 % steps, one step every 1/16 s (about a second per LED), walking
 from LED 0 up to LED 5 and back down again. It prints `🚀 main() thread started`,
@@ -1269,7 +1269,7 @@ The committed `ledbtn.elf.objdump` and `ledbtn.elf.readelf` show the exact layou
 ### The framebuffer test
 
 `apps/fbuftest/fbuftest.c` exercises the framebuffer on an HDMI display, through the
-driver `hwdrvfbuf.h` (in `ftpu/sw`), of which `apps/fbuftest/` keeps a copy, with
+driver `hwdrvfbuf.h` (in `ftsoc/sw`), of which `apps/fbuftest/` keeps a copy, with
 `hwdrvirqctrl.h`. It draws in buffer 0 eight uncompressed color bars within a 1-pixel
 gray border, and in buffer 1 a checkerboard of 8 × 8 squares encoded as runs, computes
 their frame sums, then alternates them every 2 s: each switch is waited for through the
@@ -1297,7 +1297,7 @@ in `apps/fbuftest/`.
 ### The sound test
 
 `apps/sndtest/sndtest.c` exercises the sound on an HDMI display, through the driver
-`hwdrvchar.h` (in `ftpu/sw`), with `hwdrvirqctrl.h` and `hwdrvfbuf.h`, of which
+`hwdrvchar.h` (in `ftsoc/sw`), with `hwdrvirqctrl.h` and `hwdrvfbuf.h`, of which
 `apps/sndtest/` keeps copies, the framebuffer showing eight uncompressed color bars. At
 each of the rates 48000, 44100 and 32000, it plays a tone of 440 Hz on the left channel
 for 2 s, the buffer refilled from its interrupt, source 4, at half of it free, then a
@@ -1326,7 +1326,7 @@ are `#ifndef` options, given as `CFLAGS="-DSNDTEST_PERIOD_MS=100" make` in
 ### The SD card test
 
 `apps/sdcardtest/sdcardtest.c` benchmarks a microSD card through the driver
-`hwdrvsdspi.h` (in `ftpu/sw`), with `hwdrvchar.h` and `hwdrvirqctrl.h`, of which
+`hwdrvsdspi.h` (in `ftsoc/sw`), with `hwdrvchar.h` and `hwdrvirqctrl.h`, of which
 `apps/sdcardtest/` keeps copies: it is the
 [`sdcardtest`](../rv32-nexysa7100/apps/sdcardtest) of the Nexys A7-100T in SPI mode
 only. It reads the 32 MiB which follow the first 32 MiB of the card, 128 blocks per call

@@ -120,7 +120,7 @@
 // A failure prints a line beginning with "❌ ERROR:" and stops bootldr, nothing
 // at 0x1000 having been changed: a reset runs bootldr again.
 //
-// The drivers hwdrv*.h next to this file are copies of those of ftpu/sw, their
+// The drivers hwdrv*.h next to this file are copies of those of ftsoc/sw, their
 // canonical location.
 //
 // The defines BOOTLDR_* which follow are set through the environment, ie: for

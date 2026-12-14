@@ -65,7 +65,7 @@
 // is needed since the makefile does not rebuild when only the defines change;
 // FATFS_MAXFD and FATFS_MAXDIR have their defaults in ffconf.h, which sizes
 // the lock table of FatFs from them. The drivers hwdrv*.h next to this file
-// are copies of those of ftpu/sw, their canonical location.
+// are copies of those of ftsoc/sw, their canonical location.
 
 #include <stdio.h>
 #include <stdlib.h>

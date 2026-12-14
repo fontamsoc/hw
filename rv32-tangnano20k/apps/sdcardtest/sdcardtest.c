@@ -19,7 +19,7 @@
 // computes using zlib.crc32() over the same blocks read on a PC, a reference
 // which detects it.
 //
-// The drivers hwdrv*.h next to this file are copies of those of ftpu/sw, their
+// The drivers hwdrv*.h next to this file are copies of those of ftsoc/sw, their
 // canonical location.
 //
 // The defines SDCARDTEST_* which follow are set through the environment,
