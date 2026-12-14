@@ -10,11 +10,11 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x1000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          2277472 (bytes into file)
+  Start of section headers:          2274452 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
-  Number of program headers:         7
+  Number of program headers:         8
   Size of section headers:           40 (bytes)
   Number of section headers:         26
   Section header string table index: 25
@@ -22,17 +22,17 @@ ELF Header:
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        00001000 000118 092278 00  AX  0   0  4
-  [ 2] .rodata           PROGBITS        00093278 092390 03d470 00   A  0   0  8
-  [ 3] .eh_frame         PROGBITS        000d06e8 0cf800 000068 00   A  0   0  4
-  [ 4] .tdata            PROGBITS        000d0750 0cf868 00005c 00 WAT  0   0  4
-  [ 5] .tbss             NOBITS          000d07ac 0cf8c4 000014 00 WAT  0   0  4
-  [ 6] .init_array       INIT_ARRAY      000d07ac 0cf8c4 00000c 04  WA  0   0  4
-  [ 7] .fini_array       FINI_ARRAY      000d07b8 0cf8d0 000004 04  WA  0   0  4
-  [ 8] .data             PROGBITS        000d07c0 0cf8e0 000310 00  WA  0   0  8
-  [ 9] .persistent       PROGBITS        000d0ad0 0cfbf0 000000 00  WA  0   0  4
-  [10] .bss              NOBITS          000d0ad0 0cfbf0 234684 00  WA  0   0 16
-  [11] .noinit           NOBITS          00305160 0cfbf0 002000 00  WA  0   0 16
+  [ 1] .text             PROGBITS        00001000 000138 092278 00  AX  0   0  4
+  [ 2] .rodata           PROGBITS        00093278 0923b0 03d458 00   A  0   0  8
+  [ 3] .eh_frame         PROGBITS        000d06d0 0cf808 000068 00   A  0   0  4
+  [ 4] .tdata            PROGBITS        000d0738 0cf870 00005c 00 WAT  0   0  4
+  [ 5] .tbss             NOBITS          000d0794 0cf8cc 000014 00 WAT  0   0  4
+  [ 6] .init_array       INIT_ARRAY      000d0794 0cf8cc 00000c 04  WA  0   0  4
+  [ 7] .fini_array       FINI_ARRAY      000d07a0 0cf8d8 000004 04  WA  0   0  4
+  [ 8] .data             PROGBITS        000d07a8 0cf8e0 000310 00  WA  0   0  8
+  [ 9] .persistent       PROGBITS        000d0ab8 0cfbf0 000000 00  WA  0   0  4
+  [10] .bss              NOBITS          000d0ac0 0cfbf0 234684 00  WA  0   0 16
+  [11] .noinit           NOBITS          00305150 0cfbf0 002000 00  WA  0   0 16
   [12] .comment          PROGBITS        00000000 0cfbf0 00001b 01  MS  0   0  1
   [13] .riscv.attributes RISCV_ATTRIBUTE 00000000 0cfc0b 00005b 00      0   0  1
   [14] .debug_aranges    PROGBITS        00000000 0cfc68 0026e8 00      0   0  8
@@ -40,13 +40,13 @@ Section Headers:
   [16] .debug_abbrev     PROGBITS        00000000 132152 01593f 00      0   0  1
   [17] .debug_line       PROGBITS        00000000 147a91 06598c 00      0   0  1
   [18] .debug_frame      PROGBITS        00000000 1ad420 006be4 00      0   0  4
-  [19] .debug_str        PROGBITS        00000000 1b4004 00bc58 01  MS  0   0  1
-  [20] .debug_line_str   PROGBITS        00000000 1bfc5c 0060ad 01  MS  0   0  1
-  [21] .debug_loclists   PROGBITS        00000000 1c5d09 04d560 00      0   0  1
-  [22] .debug_rnglists   PROGBITS        00000000 213269 0071ad 00      0   0  1
-  [23] .symtab           SYMTAB          00000000 21a418 00b830 10     24 2017  4
-  [24] .strtab           STRTAB          00000000 225c48 006309 00      0   0  1
-  [25] .shstrtab         STRTAB          00000000 22bf51 00010f 00      0   0  1
+  [19] .debug_str        PROGBITS        00000000 1b4004 00bc40 01  MS  0   0  1
+  [20] .debug_line_str   PROGBITS        00000000 1bfc44 0054f8 01  MS  0   0  1
+  [21] .debug_loclists   PROGBITS        00000000 1c513c 04d560 00      0   0  1
+  [22] .debug_rnglists   PROGBITS        00000000 21269c 0071ad 00      0   0  1
+  [23] .symtab           SYMTAB          00000000 21984c 00b830 10     24 2017  4
+  [24] .strtab           STRTAB          00000000 22507c 006309 00      0   0  1
+  [25] .shstrtab         STRTAB          00000000 22b385 00010f 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -58,11 +58,12 @@ There are no section groups in this file.
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
   RISCV_ATTRIBUT 0x0cfc0b 0x00000000 0x00000000 0x0005b 0x00000 R   0x1
-  LOAD           0x000000 0x00000ee8 0x00000ee8 0xcf868 0xcf868 R E 0x8
-  LOAD           0x0cf868 0x000d0750 0x000d0750 0x0006c 0x0006c RW  0x4
-  LOAD           0x0cf8e0 0x000d07c0 0x000d07c0 0x00310 0x234994 RW  0x10
-  LOAD           0x000010 0x00305160 0x00305160 0x00000 0x02000 RW  0x10
-  TLS            0x0cf868 0x000d0750 0x000d0750 0x0005c 0x00070 R   0x4
+  LOAD           0x000000 0x00000ec8 0x00000ec8 0xcf870 0xcf870 R E 0x8
+  LOAD           0x0cf870 0x000d0738 0x000d0738 0x0006c 0x0006c RW  0x4
+  LOAD           0x0cf8e0 0x000d07a8 0x000d07a8 0x00310 0x00310 RW  0x8
+  LOAD           0x000010 0x000d0ac0 0x000d0ac0 0x00000 0x234684 RW  0x10
+  LOAD           0x000010 0x00305150 0x00305150 0x00000 0x02000 RW  0x10
+  TLS            0x0cf870 0x000d0738 0x000d0738 0x0005c 0x00070 R   0x4
   GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
 
  Section to Segment mapping:
@@ -70,10 +71,11 @@ Program Headers:
    00     .riscv.attributes 
    01     .text .rodata .eh_frame 
    02     .tdata .init_array .fini_array 
-   03     .data .bss 
-   04     .noinit 
-   05     .tdata .tbss 
-   06     
+   03     .data 
+   04     .bss 
+   05     .noinit 
+   06     .tdata .tbss 
+   07     
 
 There is no dynamic section in this file.
 
@@ -86,15 +88,15 @@ Symbol table '.symtab' contains 2947 entries:
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
      1: 00001000     0 SECTION LOCAL  DEFAULT    1 .text
      2: 00093278     0 SECTION LOCAL  DEFAULT    2 .rodata
-     3: 000d06e8     0 SECTION LOCAL  DEFAULT    3 .eh_frame
-     4: 000d0750     0 SECTION LOCAL  DEFAULT    4 .tdata
-     5: 000d07ac     0 SECTION LOCAL  DEFAULT    5 .tbss
-     6: 000d07ac     0 SECTION LOCAL  DEFAULT    6 .init_array
-     7: 000d07b8     0 SECTION LOCAL  DEFAULT    7 .fini_array
-     8: 000d07c0     0 SECTION LOCAL  DEFAULT    8 .data
-     9: 000d0ad0     0 SECTION LOCAL  DEFAULT    9 .persistent
-    10: 000d0ad0     0 SECTION LOCAL  DEFAULT   10 .bss
-    11: 00305160     0 SECTION LOCAL  DEFAULT   11 .noinit
+     3: 000d06d0     0 SECTION LOCAL  DEFAULT    3 .eh_frame
+     4: 000d0738     0 SECTION LOCAL  DEFAULT    4 .tdata
+     5: 000d0794     0 SECTION LOCAL  DEFAULT    5 .tbss
+     6: 000d0794     0 SECTION LOCAL  DEFAULT    6 .init_array
+     7: 000d07a0     0 SECTION LOCAL  DEFAULT    7 .fini_array
+     8: 000d07a8     0 SECTION LOCAL  DEFAULT    8 .data
+     9: 000d0ab8     0 SECTION LOCAL  DEFAULT    9 .persistent
+    10: 000d0ac0     0 SECTION LOCAL  DEFAULT   10 .bss
+    11: 00305150     0 SECTION LOCAL  DEFAULT   11 .noinit
     12: 00000000     0 SECTION LOCAL  DEFAULT   12 .comment
     13: 00000000     0 SECTION LOCAL  DEFAULT   13 .riscv.attributes
     14: 00000000     0 SECTION LOCAL  DEFAULT   14 .debug_aranges
@@ -118,9 +120,9 @@ Symbol table '.symtab' contains 2947 entries:
     32: 00018770     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     33: 0001877c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     34: 000187f4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-    35: 000b6384     4 OBJECT  LOCAL  DEFAULT    2 offset_tab
-    36: 000b6388    20 OBJECT  LOCAL  DEFAULT    2 alpha_mode_tab
-    37: 000b639c    20 OBJECT  LOCAL  DEFAULT    2 color_range_tab
+    35: 000b636c     4 OBJECT  LOCAL  DEFAULT    2 offset_tab
+    36: 000b6370    20 OBJECT  LOCAL  DEFAULT    2 alpha_mode_tab
+    37: 000b6384    20 OBJECT  LOCAL  DEFAULT    2 color_range_tab
     38: 00018a74     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     39: 00000000     0 FILE    LOCAL  DEFAULT  ABS source.c
     40: 00019c84     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -133,9 +135,9 @@ Symbol table '.symtab' contains 2947 entries:
     47: 0000149c    12 FUNC    LOCAL  DEFAULT    1 uninit
     48: 000014a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     49: 000014a8    52 FUNC    LOCAL  DEFAULT    1 preinit
-    50: 000b6598    48 OBJECT  LOCAL  DEFAULT    2 buffer_class
-    51: 000b6580    24 OBJECT  LOCAL  DEFAULT    2 source_outputs
-    52: 000b65c8    96 OBJECT  LOCAL  DEFAULT    2 buffer_options
+    50: 000b6580    48 OBJECT  LOCAL  DEFAULT    2 buffer_class
+    51: 000b6568    24 OBJECT  LOCAL  DEFAULT    2 source_outputs
+    52: 000b65b0    96 OBJECT  LOCAL  DEFAULT    2 buffer_options
     53: 00000000     0 FILE    LOCAL  DEFAULT  ABS decode.c
     54: 0001c2a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     55: 0001c2a8    20 FUNC    LOCAL  DEFAULT    1 decode_data_free
@@ -160,7 +162,7 @@ Symbol table '.symtab' contains 2947 entries:
     74: 0001ddbc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     75: 0001df28     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     76: 0001df70     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-    77: 000ba3b4    88 OBJECT  LOCAL  DEFAULT    2 sd.0
+    77: 000ba39c    88 OBJECT  LOCAL  DEFAULT    2 sd.0
     78: 0001e094     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     79: 0001e1f8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     80: 0000154c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -177,9 +179,9 @@ Symbol table '.symtab' contains 2947 entries:
     91: 000274cc  2416 FUNC    LOCAL  DEFAULT    1 decode_residuals
     92: 00027e3c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     93: 00027e3c 17292 FUNC    LOCAL  DEFAULT    1 flac_decode_frame
-    94: 000bbb18    48 OBJECT  LOCAL  DEFAULT    2 flac_decoder_class
-    95: 000bbb04    20 OBJECT  LOCAL  DEFAULT    2 __compound_literal.0
-    96: 000bbb48    96 OBJECT  LOCAL  DEFAULT    2 options
+    94: 000bbb00    48 OBJECT  LOCAL  DEFAULT    2 flac_decoder_class
+    95: 000bbaec    20 OBJECT  LOCAL  DEFAULT    2 __compound_literal.0
+    96: 000bbb30    96 OBJECT  LOCAL  DEFAULT    2 options
     97: 00000000     0 FILE    LOCAL  DEFAULT  ABS flac_parser.c
     98: 00001acc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     99: 00001acc   100 FUNC    LOCAL  DEFAULT    1 flac_parse_close
@@ -206,19 +208,19 @@ Symbol table '.symtab' contains 2947 entries:
    120: 00000000     0 FILE    LOCAL  DEFAULT  ABS mpegaudiodec_common.c
    121: 00001bb4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    122: 00001bb4  1048 FUNC    LOCAL  DEFAULT    1 mpegaudiodec_com[...]
-   123: 002c4f44 14984 OBJECT  LOCAL  DEFAULT   10 huff_vlc_tables
-   124: 000bc668  1378 OBJECT  LOCAL  DEFAULT    2 mpa_hufflens
-   125: 000bc104  1378 OBJECT  LOCAL  DEFAULT    2 mpa_huffsymbols
-   126: 000bc0f4    15 OBJECT  LOCAL  DEFAULT    2 mpa_huff_sizes_m[...]
-   127: 000bc074    32 OBJECT  LOCAL  DEFAULT    2 mpa_quad_bits
-   128: 000bc094    32 OBJECT  LOCAL  DEFAULT    2 mpa_quad_codes
-   129: 002c4de4   320 OBJECT  LOCAL  DEFAULT   10 huff_quad_vlc_tables
-   130: 000bbee8    32 OBJECT  LOCAL  DEFAULT    2 exp2_lut.0
+   123: 002c4f34 14984 OBJECT  LOCAL  DEFAULT   10 huff_vlc_tables
+   124: 000bc650  1378 OBJECT  LOCAL  DEFAULT    2 mpa_hufflens
+   125: 000bc0ec  1378 OBJECT  LOCAL  DEFAULT    2 mpa_huffsymbols
+   126: 000bc0dc    15 OBJECT  LOCAL  DEFAULT    2 mpa_huff_sizes_m[...]
+   127: 000bc05c    32 OBJECT  LOCAL  DEFAULT    2 mpa_quad_bits
+   128: 000bc07c    32 OBJECT  LOCAL  DEFAULT    2 mpa_quad_codes
+   129: 002c4dd4   320 OBJECT  LOCAL  DEFAULT   10 huff_quad_vlc_tables
+   130: 000bbed0    32 OBJECT  LOCAL  DEFAULT    2 exp2_lut.0
    131: 00001fcc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   132: 002c4c40     1 OBJECT  LOCAL  DEFAULT   10 init_static_once.1
-   133: 002c9c0c   128 OBJECT  LOCAL  DEFAULT   10 division_tab3
-   134: 002c9a0c   512 OBJECT  LOCAL  DEFAULT   10 division_tab5
-   135: 002c8a0c  4096 OBJECT  LOCAL  DEFAULT   10 division_tab9
+   132: 002c4c30     1 OBJECT  LOCAL  DEFAULT   10 init_static_once.1
+   133: 002c9bfc   128 OBJECT  LOCAL  DEFAULT   10 division_tab3
+   134: 002c99fc   512 OBJECT  LOCAL  DEFAULT   10 division_tab5
+   135: 002c89fc  4096 OBJECT  LOCAL  DEFAULT   10 division_tab9
    136: 00000000     0 FILE    LOCAL  DEFAULT  ABS mpegaudiodec_fixed.c
    137: 0002e50c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    138: 0002e50c   236 FUNC    LOCAL  DEFAULT    1 imdct12
@@ -230,30 +232,30 @@ Symbol table '.symtab' contains 2947 entries:
    144: 0002eb84   296 FUNC    LOCAL  DEFAULT    1 handle_crc.part.0
    145: 0000205c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    146: 0000205c  1044 FUNC    LOCAL  DEFAULT    1 decode_init
-   147: 002f1e38     1 OBJECT  LOCAL  DEFAULT   10 init_static_once.1
-   148: 002f1e3c   180 OBJECT  LOCAL  DEFAULT   10 scale_factor_mult
-   149: 002f1ff0 32768 OBJECT  LOCAL  DEFAULT   10 expval_table_fixed
-   150: 002f9ff0  2048 OBJECT  LOCAL  DEFAULT   10 exp_table_fixed
-   151: 000bcc48    32 OBJECT  LOCAL  DEFAULT    2 exp2_lut.0
-   152: 002f1ef0   256 OBJECT  LOCAL  DEFAULT   10 is_table_lsf
+   147: 002f1e28     1 OBJECT  LOCAL  DEFAULT   10 init_static_once.1
+   148: 002f1e2c   180 OBJECT  LOCAL  DEFAULT   10 scale_factor_mult
+   149: 002f1fe0 32768 OBJECT  LOCAL  DEFAULT   10 expval_table_fixed
+   150: 002f9fe0  2048 OBJECT  LOCAL  DEFAULT   10 exp_table_fixed
+   151: 000bcc30    32 OBJECT  LOCAL  DEFAULT    2 exp2_lut.0
+   152: 002f1ee0   256 OBJECT  LOCAL  DEFAULT   10 is_table_lsf
    153: 0002ecac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    154: 0002ecac  6432 FUNC    LOCAL  DEFAULT    1 mp_decode_layer2
-   155: 000bcd20    36 OBJECT  LOCAL  DEFAULT    2 scale_factor_mult2
+   155: 000bcd08    36 OBJECT  LOCAL  DEFAULT    2 scale_factor_mult2
    156: 000305cc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    157: 000305cc 15652 FUNC    LOCAL  DEFAULT    1 mp_decode_layer3
-   158: 000bcc68    64 OBJECT  LOCAL  DEFAULT    2 idxtab.2
-   159: 000bcd44   128 OBJECT  LOCAL  DEFAULT    2 is_table
+   158: 000bcc50    64 OBJECT  LOCAL  DEFAULT    2 idxtab.2
+   159: 000bcd2c   128 OBJECT  LOCAL  DEFAULT    2 is_table
    160: 000342f0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    161: 000342f0  4704 FUNC    LOCAL  DEFAULT    1 decode_frame
-   162: 000bcd14    12 OBJECT  LOCAL  DEFAULT    2 __compound_literal.0
+   162: 000bccfc    12 OBJECT  LOCAL  DEFAULT    2 __compound_literal.0
    163: 00000000     0 FILE    LOCAL  DEFAULT  ABS mpegaudiodsp.c
    164: 00002470     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   165: 002fa7f0     1 OBJECT  LOCAL  DEFAULT   10 mpadsp_table_init
+   165: 002fa7e0     1 OBJECT  LOCAL  DEFAULT   10 mpadsp_table_init
    166: 00000000     0 FILE    LOCAL  DEFAULT  ABS mpegaudiodsp_fixed.c
    167: 00035c3c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    168: 00036ab4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    169: 000028ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   170: 002fa7f1     1 OBJECT  LOCAL  DEFAULT   10 init_static_once.0
+   170: 002fa7e1     1 OBJECT  LOCAL  DEFAULT   10 init_static_once.0
    171: 00036b44     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    172: 00000000     0 FILE    LOCAL  DEFAULT  ABS parser.c
    173: 000029a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -265,7 +267,7 @@ Symbol table '.symtab' contains 2947 entries:
    179: 00000000     0 FILE    LOCAL  DEFAULT  ABS pcm.c
    180: 00002af0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    181: 00002af0   100 FUNC    LOCAL  DEFAULT    1 pcm_decode_init
-   182: 000c1ed8   224 OBJECT  LOCAL  DEFAULT    2 codec_id_to_samp[...]
+   182: 000c1ec0   224 OBJECT  LOCAL  DEFAULT    2 codec_id_to_samp[...]
    183: 0003b4d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    184: 0003b4d8  2288 FUNC    LOCAL  DEFAULT    1 pcm_decode_frame
    185: 00000000     0 FILE    LOCAL  DEFAULT  ABS threadprogress.c
@@ -338,29 +340,29 @@ Symbol table '.symtab' contains 2947 entries:
    252: 00000000     0 FILE    LOCAL  DEFAULT  ABS mplayer.c
    253: 00004b54     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    254: 00004b54   624 FUNC    LOCAL  DEFAULT    1 btncb
-   255: 000d07d1     1 OBJECT  LOCAL  DEFAULT    8 cand.5
-   256: 000d07d0     1 OBJECT  LOCAL  DEFAULT    8 stable.3
-   257: 000d0af1     1 OBJECT  LOCAL  DEFAULT   10 cnt.4
-   258: 000d0af0     1 OBJECT  LOCAL  DEFAULT   10 armed.2
-   259: 000d0aec     4 OBJECT  LOCAL  DEFAULT   10 held.1
-   260: 00233cb4     4 OBJECT  LOCAL  DEFAULT   10 s2held
-   261: 00233cb8     4 OBJECT  LOCAL  DEFAULT   10 prevsteps
-   262: 00233cbc     4 OBJECT  LOCAL  DEFAULT   10 events
+   255: 000d07b9     1 OBJECT  LOCAL  DEFAULT    8 cand.5
+   256: 000d07b8     1 OBJECT  LOCAL  DEFAULT    8 stable.3
+   257: 000d0ae1     1 OBJECT  LOCAL  DEFAULT   10 cnt.4
+   258: 000d0ae0     1 OBJECT  LOCAL  DEFAULT   10 armed.2
+   259: 000d0adc     4 OBJECT  LOCAL  DEFAULT   10 held.1
+   260: 00233ca4     4 OBJECT  LOCAL  DEFAULT   10 s2held
+   261: 00233ca8     4 OBJECT  LOCAL  DEFAULT   10 prevsteps
+   262: 00233cac     4 OBJECT  LOCAL  DEFAULT   10 events
    263: 00004dc4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    264: 00004dc4   296 FUNC    LOCAL  DEFAULT    1 waitnext
    265: 00004eec     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    266: 00004eec   604 FUNC    LOCAL  DEFAULT    1 uiyield
-   267: 001fcc00     8 OBJECT  LOCAL  DEFAULT   10 uiyieldt
-   268: 00232c88     4 OBJECT  LOCAL  DEFAULT   10 decoding
-   269: 00232c8c     4 OBJECT  LOCAL  DEFAULT   10 paused
+   267: 001fcbf0     8 OBJECT  LOCAL  DEFAULT   10 uiyieldt
+   268: 00232c78     4 OBJECT  LOCAL  DEFAULT   10 decoding
+   269: 00232c7c     4 OBJECT  LOCAL  DEFAULT   10 paused
    270: 00005148     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    271: 00005148  1216 FUNC    LOCAL  DEFAULT    1 uithread
-   272: 000d07f0    28 OBJECT  LOCAL  DEFAULT    8 fb
-   273: 000d0af4 0x12c000 OBJECT  LOCAL  DEFAULT   10 canvasbuf.0
-   274: 00204fdc 0x2dcac OBJECT  LOCAL  DEFAULT   10 lay
-   275: 00204c08   980 OBJECT  LOCAL  DEFAULT   10 sp
-   276: 00232c94  4128 OBJECT  LOCAL  DEFAULT   10 recs
-   277: 00232c90     4 OBJECT  LOCAL  DEFAULT   10 recseq
+   272: 000d07d8    28 OBJECT  LOCAL  DEFAULT    8 fb
+   273: 000d0ae4 0x12c000 OBJECT  LOCAL  DEFAULT   10 canvasbuf.0
+   274: 00204fcc 0x2dcac OBJECT  LOCAL  DEFAULT   10 lay
+   275: 00204bf8   980 OBJECT  LOCAL  DEFAULT   10 sp
+   276: 00232c84  4128 OBJECT  LOCAL  DEFAULT   10 recs
+   277: 00232c80     4 OBJECT  LOCAL  DEFAULT   10 recseq
    278: 00005608     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    279: 00005608    12 FUNC    LOCAL  DEFAULT    1 cmpname
    280: 00005614     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -371,12 +373,12 @@ Symbol table '.symtab' contains 2947 entries:
    285: 000056c8    28 FUNC    LOCAL  DEFAULT    1 logcb
    286: 000056e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    287: 000056e4  1904 FUNC    LOCAL  DEFAULT    1 topen
-   288: 001fcaf8     4 OBJECT  LOCAL  DEFAULT   10 names
-   289: 001fcafc   256 OBJECT  LOCAL  DEFAULT   10 dirpath
-   290: 001fcaf4     4 OBJECT  LOCAL  DEFAULT   10 ntracks
+   288: 001fcae8     4 OBJECT  LOCAL  DEFAULT   10 names
+   289: 001fcaec   256 OBJECT  LOCAL  DEFAULT   10 dirpath
+   290: 001fcae4     4 OBJECT  LOCAL  DEFAULT   10 ntracks
    291: 00002e90     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   292: 000d07d8    24 OBJECT  LOCAL  DEFAULT    8 btntimer
-   293: 001fcc08 32768 OBJECT  LOCAL  DEFAULT   10 uistack
+   292: 000d07c0    24 OBJECT  LOCAL  DEFAULT    8 btntimer
+   293: 001fcbf8 32768 OBJECT  LOCAL  DEFAULT   10 uistack
    294: 00000000     0 FILE    LOCAL  DEFAULT  ABS fatfs.c
    295: 00009fb8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    296: 00009fb8   168 FUNC    LOCAL  DEFAULT    1 hwdrvchar_init
@@ -384,7 +386,7 @@ Symbol table '.symtab' contains 2947 entries:
    298: 0000a060   380 FUNC    LOCAL  DEFAULT    1 fat2time
    299: 0000a1dc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    300: 0000a1dc   344 FUNC    LOCAL  DEFAULT    1 sdwait
-   301: 002c4b58    12 OBJECT  LOCAL  DEFAULT   10 sdwq
+   301: 002c4b48    12 OBJECT  LOCAL  DEFAULT   10 sdwq
    302: 0000a334     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    303: 0000a334   148 FUNC    LOCAL  DEFAULT    1 __hwdrvsdspi_take
    304: 0000a3c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -395,25 +397,25 @@ Symbol table '.symtab' contains 2947 entries:
    309: 0000a520   152 FUNC    LOCAL  DEFAULT    1 __hwdrvsdspi_put
    310: 0000a5b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    311: 0000a5b8   432 FUNC    LOCAL  DEFAULT    1 fillstat
-   312: 002c4920   568 OBJECT  LOCAL  DEFAULT   10 fs
-   313: 000b56d0    20 OBJECT  LOCAL  DEFAULT    2 errtab
+   312: 002c4910   568 OBJECT  LOCAL  DEFAULT   10 fs
+   313: 000b56b8    20 OBJECT  LOCAL  DEFAULT    2 errtab
    314: 0000a768     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    315: 0000a768   380 FUNC    LOCAL  DEFAULT    1 fatfs_exit
-   316: 002c26e4  4608 OBJECT  LOCAL  DEFAULT   10 fds
+   316: 002c26d4  4608 OBJECT  LOCAL  DEFAULT   10 fds
    317: 0000a8e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    318: 0000a8e4    12 FUNC    LOCAL  DEFAULT    1 sdirqcb
    319: 0000a8f0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    320: 0000a8f0   200 FUNC    LOCAL  DEFAULT    1 fileread
-   321: 002c38e8     4 OBJECT  LOCAL  DEFAULT   10 fdbase
+   321: 002c38d8     4 OBJECT  LOCAL  DEFAULT   10 fdbase
    322: 00004380     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    323: 00004380   196 FUNC    LOCAL  DEFAULT    1 hrstr
-   324: 000b56c8     7 OBJECT  LOCAL  DEFAULT    2 units.0
+   324: 000b56b0     7 OBJECT  LOCAL  DEFAULT    2 units.0
    325: 0000a9b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    326: 0000a9b8   208 FUNC    LOCAL  DEFAULT    1 __hwdrvsdspi_rxw[...]
-   327: 000d082c    36 OBJECT  LOCAL  DEFAULT    8 sd
+   327: 000d0814    36 OBJECT  LOCAL  DEFAULT    8 sd
    328: 0000aa88     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    329: 0000aa88   568 FUNC    LOCAL  DEFAULT    1 __hwdrvsdspi_bus[...]
-   330: 000d086c    64 OBJECT  LOCAL  DEFAULT    8 __hwdrvsdspi_ff
+   330: 000d0854    64 OBJECT  LOCAL  DEFAULT    8 __hwdrvsdspi_ff
    331: 0000acc0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    332: 0000acc0   504 FUNC    LOCAL  DEFAULT    1 __hwdrvsdspi_clo[...]
    333: 0000aeb8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -422,7 +424,7 @@ Symbol table '.symtab' contains 2947 entries:
    336: 0000af84   276 FUNC    LOCAL  DEFAULT    1 __hwdrvsdspi_sto[...]
    337: 0000b098     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    338: 0000b098  2332 FUNC    LOCAL  DEFAULT    1 hwdrvsdspi_write[...]
-   339: 000b56e4  2048 OBJECT  LOCAL  DEFAULT    2 __hwdrvsdspi_crc16tab
+   339: 000b56cc  2048 OBJECT  LOCAL  DEFAULT    2 __hwdrvsdspi_crc16tab
    340: 0000b9b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    341: 0000b9b4  4212 FUNC    LOCAL  DEFAULT    1 __hwdrvsdspi_dat[...]
    342: 0000ca28     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -434,11 +436,11 @@ Symbol table '.symtab' contains 2947 entries:
    348: 0000df00     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    349: 0000df1c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    350: 0000e528     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   351: 002c391c  4096 OBJECT  LOCAL  DEFAULT   10 bounce
+   351: 002c390c  4096 OBJECT  LOCAL  DEFAULT   10 bounce
    352: 0000e694     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    353: 0000e884     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    354: 0000e894     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   355: 002c38ec    48 OBJECT  LOCAL  DEFAULT   10 ffmtx
+   355: 002c38dc    48 OBJECT  LOCAL  DEFAULT   10 ffmtx
    356: 0000e8e0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    357: 0000e8e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    358: 0000e920     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -447,75 +449,75 @@ Symbol table '.symtab' contains 2947 entries:
    361: 0000e944     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    362: 0000ea50     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    363: 0000ea50   596 FUNC    LOCAL  DEFAULT    1 filewrite
-   364: 002c1fcc   512 OBJECT  LOCAL  DEFAULT   10 zeros.1
+   364: 002c1fbc   512 OBJECT  LOCAL  DEFAULT   10 zeros.1
    365: 0000eca4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    366: 0000eca8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   367: 002c38e4     4 OBJECT  LOCAL  DEFAULT   10 fdsadded
-   368: 002c21cc    24 OBJECT  LOCAL  DEFAULT   10 slotmtx
+   367: 002c38d4     4 OBJECT  LOCAL  DEFAULT   10 fdsadded
+   368: 002c21bc    24 OBJECT  LOCAL  DEFAULT   10 slotmtx
    369: 0000f1a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    370: 0000f324     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    371: 0000f418     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    372: 0000f6c4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   373: 002c21e4  1280 OBJECT  LOCAL  DEFAULT   10 dirs
+   373: 002c21d4  1280 OBJECT  LOCAL  DEFAULT   10 dirs
    374: 0000f880     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    375: 0000f9c4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    376: 00004444     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    377: 00004444   880 FUNC    LOCAL  DEFAULT    1 fatfs_init
-   378: 000d0850    16 OBJECT  LOCAL  DEFAULT    8 sdirq
-   379: 000d0860    12 OBJECT  LOCAL  DEFAULT    8 sdc
+   378: 000d0838    16 OBJECT  LOCAL  DEFAULT    8 sdirq
+   379: 000d0848    12 OBJECT  LOCAL  DEFAULT    8 sdc
    380: 00000000     0 FILE    LOCAL  DEFAULT  ABS __call_atexit.c
    381: 000047b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    382: 000047b4    24 FUNC    LOCAL  DEFAULT    1 register_fini
    383: 0008d8ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    384: 00000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
-   385: 000d06e8     0 OBJECT  LOCAL  DEFAULT    3 __EH_FRAME_BEGIN__
+   385: 000d06d0     0 OBJECT  LOCAL  DEFAULT    3 __EH_FRAME_BEGIN__
    386: 00004ae8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    387: 00004ae8     0 FUNC    LOCAL  DEFAULT    1 __do_global_dtors_aux
-   388: 000d0ad0     1 OBJECT  LOCAL  DEFAULT   10 completed.1
-   389: 000d07b8     0 OBJECT  LOCAL  DEFAULT    7 __do_global_dtor[...]
+   388: 000d0ac0     1 OBJECT  LOCAL  DEFAULT   10 completed.1
+   389: 000d07a0     0 OBJECT  LOCAL  DEFAULT    7 __do_global_dtor[...]
    390: 00004b30     0 FUNC    LOCAL  DEFAULT    1 frame_dummy
-   391: 000d0ad4    24 OBJECT  LOCAL  DEFAULT   10 object.0
-   392: 000d07b4     0 OBJECT  LOCAL  DEFAULT    6 __frame_dummy_in[...]
+   391: 000d0ac4    24 OBJECT  LOCAL  DEFAULT   10 object.0
+   392: 000d079c     0 OBJECT  LOCAL  DEFAULT    6 __frame_dummy_in[...]
    393: 00000000     0 FILE    LOCAL  DEFAULT  ABS snd.c
    394: 00005e54     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    395: 00005e54   216 FUNC    LOCAL  DEFAULT    1 sndirq
-   396: 00233cd0     4 OBJECT  LOCAL  DEFAULT   10 ridx
-   397: 00233ccc     4 OBJECT  LOCAL  DEFAULT   10 paused
-   398: 000d0820    12 OBJECT  LOCAL  DEFAULT    8 dev
-   399: 00233cd4     4 OBJECT  LOCAL  DEFAULT   10 widx
-   400: 000d081c     4 OBJECT  LOCAL  DEFAULT    8 starved
+   396: 00233cc0     4 OBJECT  LOCAL  DEFAULT   10 ridx
+   397: 00233cbc     4 OBJECT  LOCAL  DEFAULT   10 paused
+   398: 000d0808    12 OBJECT  LOCAL  DEFAULT    8 dev
+   399: 00233cc4     4 OBJECT  LOCAL  DEFAULT   10 widx
+   400: 000d0804     4 OBJECT  LOCAL  DEFAULT    8 starved
    401: 00005f2c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    402: 00005f2c   176 FUNC    LOCAL  DEFAULT    1 hwdrvchar_init.c[...]
    403: 00005fdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   404: 00233cc8     4 OBJECT  LOCAL  DEFAULT   10 rate
-   405: 000d080c    16 OBJECT  LOCAL  DEFAULT    8 sndirqdef
+   404: 00233cb8     4 OBJECT  LOCAL  DEFAULT   10 rate
+   405: 000d07f4    16 OBJECT  LOCAL  DEFAULT    8 sndirqdef
    406: 00006044     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    407: 00006094     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    408: 00006220     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    409: 0000622c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    410: 00006238     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    411: 00006260     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   412: 00233cc0     4 OBJECT  LOCAL  DEFAULT   10 pausez
-   413: 00233cc4     4 OBJECT  LOCAL  DEFAULT   10 pausesil
+   412: 00233cb0     4 OBJECT  LOCAL  DEFAULT   10 pausez
+   413: 00233cb4     4 OBJECT  LOCAL  DEFAULT   10 pausesil
    414: 00006490     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    415: 00006620     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    416: 0000662c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    417: 00006674     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    418: 00000000     0 FILE    LOCAL  DEFAULT  ABS spectrum.c
    419: 000066e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   420: 000a61e4  2048 OBJECT  LOCAL  DEFAULT    2 fft_hann
-   421: 000a55e4  1024 OBJECT  LOCAL  DEFAULT    2 fft_rev
-   422: 000a59e4  2048 OBJECT  LOCAL  DEFAULT    2 fft_tw
-   423: 000a51e0  1028 OBJECT  LOCAL  DEFAULT    2 fft_log2
+   420: 000a61cc  2048 OBJECT  LOCAL  DEFAULT    2 fft_hann
+   421: 000a55cc  1024 OBJECT  LOCAL  DEFAULT    2 fft_rev
+   422: 000a59cc  2048 OBJECT  LOCAL  DEFAULT    2 fft_tw
+   423: 000a51c8  1028 OBJECT  LOCAL  DEFAULT    2 fft_log2
    424: 00006e08     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   425: 00275cec     4 OBJECT  LOCAL  DEFAULT   10 attack
-   426: 00275ce8     4 OBJECT  LOCAL  DEFAULT   10 release
-   427: 00275ce4     4 OBJECT  LOCAL  DEFAULT   10 fall
-   428: 00275ce0     1 OBJECT  LOCAL  DEFAULT   10 holdframes
+   425: 00275cdc     4 OBJECT  LOCAL  DEFAULT   10 attack
+   426: 00275cd8     4 OBJECT  LOCAL  DEFAULT   10 release
+   427: 00275cd4     4 OBJECT  LOCAL  DEFAULT   10 fall
+   428: 00275cd0     1 OBJECT  LOCAL  DEFAULT   10 holdframes
    429: 00007064     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   430: 002754e0  2048 OBJECT  LOCAL  DEFAULT   10 in.2
-   431: 00273cd8  4104 OBJECT  LOCAL  DEFAULT   10 pw.0
-   432: 00274ce0  2048 OBJECT  LOCAL  DEFAULT   10 z.1
+   430: 002754d0  2048 OBJECT  LOCAL  DEFAULT   10 in.2
+   431: 00273cc8  4104 OBJECT  LOCAL  DEFAULT   10 pw.0
+   432: 00274cd0  2048 OBJECT  LOCAL  DEFAULT   10 z.1
    433: 00000000     0 FILE    LOCAL  DEFAULT  ABS draw.c
    434: 0000789c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    435: 0000789c   468 FUNC    LOCAL  DEFAULT    1 drawglyph.isra.0
@@ -525,8 +527,8 @@ Symbol table '.symtab' contains 2947 entries:
    439: 00007cd0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    440: 00007ec0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    441: 00008400     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   442: 002b5cf0 40960 OBJECT  LOCAL  DEFAULT   10 cnt.1
-   443: 00275cf0 0x40000 OBJECT  LOCAL  DEFAULT   10 rec.0
+   442: 002b5ce0 40960 OBJECT  LOCAL  DEFAULT   10 cnt.1
+   443: 00275ce0 0x40000 OBJECT  LOCAL  DEFAULT   10 rec.0
    444: 00008824     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    445: 00000000     0 FILE    LOCAL  DEFAULT  ABS rack.c
    446: 000088a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -534,16 +536,16 @@ Symbol table '.symtab' contains 2947 entries:
    448: 000089d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    449: 000089d4   320 FUNC    LOCAL  DEFAULT    1 badge.constprop.0
    450: 00008b14     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   451: 000a7020    20 OBJECT  LOCAL  DEFAULT    2 dbs.2
-   452: 000a6ff8    40 OBJECT  LOCAL  DEFAULT    2 hz.1
+   451: 000a7008    20 OBJECT  LOCAL  DEFAULT    2 dbs.2
+   452: 000a6fe0    40 OBJECT  LOCAL  DEFAULT    2 hz.1
    453: 00009538     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    454: 00009724     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   455: 002c1fb4    24 OBJECT  LOCAL  DEFAULT   10 shown
-   456: 002bfcf4  8896 OBJECT  LOCAL  DEFAULT   10 px.0
+   455: 002c1fa4    24 OBJECT  LOCAL  DEFAULT   10 shown
+   456: 002bfce4  8896 OBJECT  LOCAL  DEFAULT   10 px.0
    457: 00000000     0 FILE    LOCAL  DEFAULT  ABS ff.c
    458: 0000fa8c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    459: 0000fa8c   884 FUNC    LOCAL  DEFAULT    1 inc_share
-   460: 002c4b68   208 OBJECT  LOCAL  DEFAULT   10 Files
+   460: 002c4b58   208 OBJECT  LOCAL  DEFAULT   10 Files
    461: 0000fe00     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    462: 0000fe00   452 FUNC    LOCAL  DEFAULT    1 dir_clear
    463: 0000ffc4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -562,21 +564,21 @@ Symbol table '.symtab' contains 2947 entries:
    476: 00010bbc   544 FUNC    LOCAL  DEFAULT    1 check_fs
    477: 00010ddc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    478: 00010ddc  2256 FUNC    LOCAL  DEFAULT    1 mount_volume
-   479: 002c4c38     1 OBJECT  LOCAL  DEFAULT   10 CurrVol
-   480: 002c4c3c     4 OBJECT  LOCAL  DEFAULT   10 FatFs
-   481: 002c4b64     1 OBJECT  LOCAL  DEFAULT   10 SysLockVolume
-   482: 002c4b65     1 OBJECT  LOCAL  DEFAULT   10 SysLock
-   483: 002c4c3a     2 OBJECT  LOCAL  DEFAULT   10 Fsid
+   479: 002c4c28     1 OBJECT  LOCAL  DEFAULT   10 CurrVol
+   480: 002c4c2c     4 OBJECT  LOCAL  DEFAULT   10 FatFs
+   481: 002c4b54     1 OBJECT  LOCAL  DEFAULT   10 SysLockVolume
+   482: 002c4b55     1 OBJECT  LOCAL  DEFAULT   10 SysLock
+   483: 002c4c2a     2 OBJECT  LOCAL  DEFAULT   10 Fsid
    484: 000116ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    485: 000116ac  1756 FUNC    LOCAL  DEFAULT    1 dir_read.constprop.0
    486: 00011d88     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    487: 00011d88   612 FUNC    LOCAL  DEFAULT    1 dir_sdi.constprop.0
    488: 00011fec     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    489: 00011fec  1232 FUNC    LOCAL  DEFAULT    1 dir_find
-   490: 000b5f64    13 OBJECT  LOCAL  DEFAULT    2 LfnOfs
+   490: 000b5f4c    13 OBJECT  LOCAL  DEFAULT    2 LfnOfs
    491: 000124bc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    492: 000124bc  1932 FUNC    LOCAL  DEFAULT    1 follow_path
-   493: 000b5ee4   128 OBJECT  LOCAL  DEFAULT    2 ExCvt
+   493: 000b5ecc   128 OBJECT  LOCAL  DEFAULT    2 ExCvt
    494: 00012c48     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    495: 00012c48   744 FUNC    LOCAL  DEFAULT    1 dir_sdi
    496: 00012f30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -602,25 +604,25 @@ Symbol table '.symtab' contains 2947 entries:
    516: 000173a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    517: 00000000     0 FILE    LOCAL  DEFAULT  ABS ffunicode.c
    518: 00017540     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   519: 000b6248   256 OBJECT  LOCAL  DEFAULT    2 uc437
+   519: 000b6230   256 OBJECT  LOCAL  DEFAULT    2 uc437
    520: 000175ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    521: 000175e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   522: 000b5f98   188 OBJECT  LOCAL  DEFAULT    2 cvt2.0
-   523: 000b6054   498 OBJECT  LOCAL  DEFAULT    2 cvt1.1
+   522: 000b5f80   188 OBJECT  LOCAL  DEFAULT    2 cvt2.0
+   523: 000b603c   498 OBJECT  LOCAL  DEFAULT    2 cvt1.1
    524: 00000000     0 FILE    LOCAL  DEFAULT  ABS fastmem.c
    525: 00017740     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    526: 0001793c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    527: 00017a18     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    528: 00000000     0 FILE    LOCAL  DEFAULT  ABS allcodecs.c
    529: 00017b70     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   530: 000b6348    24 OBJECT  LOCAL  DEFAULT    2 codec_list
+   530: 000b6330    24 OBJECT  LOCAL  DEFAULT    2 codec_list
    531: 00017b9c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    532: 00017cc0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    533: 00000000     0 FILE    LOCAL  DEFAULT  ABS bitstreamfilter.c
    534: 00018ac4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    535: 00018b60     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    536: 00000000     0 FILE    LOCAL  DEFAULT  ABS bitstream_filters.c
-   537: 000b6430    12 OBJECT  LOCAL  DEFAULT    2 bitstream_filters
+   537: 000b6418    12 OBJECT  LOCAL  DEFAULT    2 bitstream_filters
    538: 00018b68     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    539: 00018bdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    540: 00000000     0 FILE    LOCAL  DEFAULT  ABS bsf.c
@@ -637,15 +639,15 @@ Symbol table '.symtab' contains 2947 entries:
    551: 000193a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    552: 0001949c    92 FUNC    LOCAL  DEFAULT    1 bsf_list_close
    553: 0001949c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   554: 000b64a8    48 OBJECT  LOCAL  DEFAULT    2 bsf_class
+   554: 000b6490    48 OBJECT  LOCAL  DEFAULT    2 bsf_class
    555: 000194f8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    556: 000195f4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    557: 00019758   248 FUNC    LOCAL  DEFAULT    1 bsf_list_init
    558: 00019758     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    559: 00019850     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    560: 0001991c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   561: 000b643c    60 OBJECT  LOCAL  DEFAULT    2 list_bsf
-   562: 000b6478    48 OBJECT  LOCAL  DEFAULT    2 bsf_list_class
+   561: 000b6424    60 OBJECT  LOCAL  DEFAULT    2 list_bsf
+   562: 000b6460    48 OBJECT  LOCAL  DEFAULT    2 bsf_list_class
    563: 00019938     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    564: 00000000     0 FILE    LOCAL  DEFAULT  ABS sink.c
    565: 00019bcc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -654,37 +656,37 @@ Symbol table '.symtab' contains 2947 entries:
    568: 00019be0    12 FUNC    LOCAL  DEFAULT    1 uninit
    569: 00019bec     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    570: 00019bec   152 FUNC    LOCAL  DEFAULT    1 activate
-   571: 000b6514    48 OBJECT  LOCAL  DEFAULT    2 sink_class
+   571: 000b64fc    48 OBJECT  LOCAL  DEFAULT    2 sink_class
    572: 00000000     0 FILE    LOCAL  DEFAULT  ABS codec_desc.c
    573: 00019d50     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    574: 00019d50    16 FUNC    LOCAL  DEFAULT    1 descriptor_compare
    575: 00019d60     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   576: 000b6628 15288 OBJECT  LOCAL  DEFAULT    2 codec_descriptors
-   577: 000ba2a8     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.0
-   578: 000ba2a0     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.1
-   579: 000ba298     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.2
-   580: 000ba290     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.3
-   581: 000ba288     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.4
-   582: 000ba27c    12 OBJECT  LOCAL  DEFAULT    2 __compound_literal.5
-   583: 000ba274     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.6
-   584: 000ba26c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.7
-   585: 000ba264     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.8
-   586: 000ba25c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.9
-   587: 000ba254     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.10
-   588: 000ba24c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.11
-   589: 000ba244     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.12
-   590: 000ba23c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.13
-   591: 000ba234     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.14
-   592: 000ba22c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.15
-   593: 000ba224     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.16
-   594: 000ba21c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.17
-   595: 000ba214     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.18
-   596: 000ba20c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.19
-   597: 000ba204     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.20
-   598: 000ba1f8    12 OBJECT  LOCAL  DEFAULT    2 __compound_literal.21
-   599: 000ba1f0     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.22
-   600: 000ba1e8     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.23
-   601: 000ba1e0     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.24
+   576: 000b6610 15288 OBJECT  LOCAL  DEFAULT    2 codec_descriptors
+   577: 000ba290     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.0
+   578: 000ba288     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.1
+   579: 000ba280     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.2
+   580: 000ba278     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.3
+   581: 000ba270     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.4
+   582: 000ba264    12 OBJECT  LOCAL  DEFAULT    2 __compound_literal.5
+   583: 000ba25c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.6
+   584: 000ba254     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.7
+   585: 000ba24c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.8
+   586: 000ba244     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.9
+   587: 000ba23c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.10
+   588: 000ba234     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.11
+   589: 000ba22c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.12
+   590: 000ba224     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.13
+   591: 000ba21c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.14
+   592: 000ba214     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.15
+   593: 000ba20c     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.16
+   594: 000ba204     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.17
+   595: 000ba1fc     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.18
+   596: 000ba1f4     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.19
+   597: 000ba1ec     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.20
+   598: 000ba1e0    12 OBJECT  LOCAL  DEFAULT    2 __compound_literal.21
+   599: 000ba1d8     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.22
+   600: 000ba1d0     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.23
+   601: 000ba1c8     8 OBJECT  LOCAL  DEFAULT    2 __compound_literal.24
    602: 00000000     0 FILE    LOCAL  DEFAULT  ABS codec_par.c
    603: 00019d98     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    604: 00019e28     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -707,21 +709,21 @@ Symbol table '.symtab' contains 2947 entries:
    621: 0001f21c   340 FUNC    LOCAL  DEFAULT    1 exif_get_entry.isra.0
    622: 0001f370     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    623: 0001f370  1328 FUNC    LOCAL  DEFAULT    1 exif_ifd_to_dict[...]
-   624: 000ba64c  4862 OBJECT  LOCAL  DEFAULT    2 tag_list
+   624: 000ba634  4862 OBJECT  LOCAL  DEFAULT    2 tag_list
    625: 0001f8a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    626: 0001f8a0   616 FUNC    LOCAL  DEFAULT    1 av_exif_free.part.0
    627: 0001fb08     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    628: 0001fb08  2992 FUNC    LOCAL  DEFAULT    1 exif_parse_ifd_list
-   629: 000ba614    56 OBJECT  LOCAL  DEFAULT    2 exif_sizes
-   630: 000ba604    14 OBJECT  LOCAL  DEFAULT    2 apple_header
-   631: 000ba5fc     6 OBJECT  LOCAL  DEFAULT    2 casio_header
-   632: 000ba5f4     8 OBJECT  LOCAL  DEFAULT    2 foveon_header
-   633: 000ba5e4     6 OBJECT  LOCAL  DEFAULT    2 olympus1_header
-   634: 000ba5d8    10 OBJECT  LOCAL  DEFAULT    2 olympus2_header
-   635: 000ba5cc    12 OBJECT  LOCAL  DEFAULT    2 panasonic_header
-   636: 000ba5c4     8 OBJECT  LOCAL  DEFAULT    2 sigma_header
-   637: 000ba5b8    12 OBJECT  LOCAL  DEFAULT    2 sony_header
-   638: 000ba5ec     6 OBJECT  LOCAL  DEFAULT    2 nikon_header
+   629: 000ba5fc    56 OBJECT  LOCAL  DEFAULT    2 exif_sizes
+   630: 000ba5ec    14 OBJECT  LOCAL  DEFAULT    2 apple_header
+   631: 000ba5e4     6 OBJECT  LOCAL  DEFAULT    2 casio_header
+   632: 000ba5dc     8 OBJECT  LOCAL  DEFAULT    2 foveon_header
+   633: 000ba5cc     6 OBJECT  LOCAL  DEFAULT    2 olympus1_header
+   634: 000ba5c0    10 OBJECT  LOCAL  DEFAULT    2 olympus2_header
+   635: 000ba5b4    12 OBJECT  LOCAL  DEFAULT    2 panasonic_header
+   636: 000ba5ac     8 OBJECT  LOCAL  DEFAULT    2 sigma_header
+   637: 000ba5a0    12 OBJECT  LOCAL  DEFAULT    2 sony_header
+   638: 000ba5d4     6 OBJECT  LOCAL  DEFAULT    2 nikon_header
    639: 000206b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    640: 000206b8   456 FUNC    LOCAL  DEFAULT    1 exif_remove_entr[...]
    641: 00020880     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -739,18 +741,18 @@ Symbol table '.symtab' contains 2947 entries:
    653: 00024bdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    654: 00024da0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    655: 0002507c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   656: 000ba598    16 OBJECT  LOCAL  DEFAULT    2 CSWTCH.178
-   657: 000ba5a8    16 OBJECT  LOCAL  DEFAULT    2 CSWTCH.177
-   658: 000ba588    16 OBJECT  LOCAL  DEFAULT    2 CSWTCH.179
+   656: 000ba580    16 OBJECT  LOCAL  DEFAULT    2 CSWTCH.178
+   657: 000ba590    16 OBJECT  LOCAL  DEFAULT    2 CSWTCH.177
+   658: 000ba570    16 OBJECT  LOCAL  DEFAULT    2 CSWTCH.179
    659: 00025af0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    660: 00025ee4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    661: 0002645c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    662: 00000000     0 FILE    LOCAL  DEFAULT  ABS flac.c
    663: 00026548     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   664: 000bba10     8 OBJECT  LOCAL  DEFAULT    2 sample_size_table
+   664: 000bb9f8     8 OBJECT  LOCAL  DEFAULT    2 sample_size_table
    665: 00026e70     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    666: 00026f54     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   667: 000bb950   192 OBJECT  LOCAL  DEFAULT    2 flac_channel_layouts
+   667: 000bb938   192 OBJECT  LOCAL  DEFAULT    2 flac_channel_layouts
    668: 00027010     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    669: 00000000     0 FILE    LOCAL  DEFAULT  ABS get_buffer.c
    670: 0002dd3c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -778,9 +780,9 @@ Symbol table '.symtab' contains 2947 entries:
    692: 000390d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    693: 000390d4    36 FUNC    LOCAL  DEFAULT    1 codec_child_next
    694: 000390f8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   695: 000bd2e4    48 OBJECT  LOCAL  DEFAULT    2 av_codec_context[...]
+   695: 000bd2cc    48 OBJECT  LOCAL  DEFAULT    2 av_codec_context[...]
    696: 000392d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   697: 000bd318 19056 OBJECT  LOCAL  DEFAULT    2 avcodec_options
+   697: 000bd300 19056 OBJECT  LOCAL  DEFAULT    2 avcodec_options
    698: 00000000     0 FILE    LOCAL  DEFAULT  ABS packet.c
    699: 0003935c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    700: 000393b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -791,7 +793,7 @@ Symbol table '.symtab' contains 2947 entries:
    705: 000397f4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    706: 00039934     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    707: 00039988     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   708: 000c1d88   176 OBJECT  LOCAL  DEFAULT    2 CSWTCH.75
+   708: 000c1d70   176 OBJECT  LOCAL  DEFAULT    2 CSWTCH.75
    709: 000399b0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    710: 00039abc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    711: 00039d3c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -803,7 +805,7 @@ Symbol table '.symtab' contains 2947 entries:
    717: 0003a230     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    718: 00000000     0 FILE    LOCAL  DEFAULT  ABS parsers.c
    719: 0003b4ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   720: 000c1e38    12 OBJECT  LOCAL  DEFAULT    2 parser_list
+   720: 000c1e20    12 OBJECT  LOCAL  DEFAULT    2 parser_list
    721: 00000000     0 FILE    LOCAL  DEFAULT  ABS tiff_common.c
    722: 0003bdc8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    723: 0003be0c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -828,10 +830,10 @@ Symbol table '.symtab' contains 2947 entries:
    742: 0003da20     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    743: 00000000     0 FILE    LOCAL  DEFAULT  ABS allformats.c
    744: 0003f134     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   745: 002fbe00     4 OBJECT  LOCAL  DEFAULT   10 outdev_list
+   745: 002fbdf0     4 OBJECT  LOCAL  DEFAULT   10 outdev_list
    746: 0003f174     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   747: 000c2e58    16 OBJECT  LOCAL  DEFAULT    2 demuxer_list
-   748: 002fbe04     4 OBJECT  LOCAL  DEFAULT   10 indev_list
+   747: 000c2e40    16 OBJECT  LOCAL  DEFAULT    2 demuxer_list
+   748: 002fbdf4     4 OBJECT  LOCAL  DEFAULT   10 indev_list
    749: 00000000     0 FILE    LOCAL  DEFAULT  ABS avformat.c
    750: 0003f1d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    751: 0003f28c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -892,7 +894,7 @@ Symbol table '.symtab' contains 2947 entries:
    806: 00042e80    20 FUNC    LOCAL  DEFAULT    1 avio_child_next
    807: 00042e94     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    808: 00042e94    44 FUNC    LOCAL  DEFAULT    1 child_class_iterate
-   809: 000c2f20    48 OBJECT  LOCAL  DEFAULT    2 url_context_class
+   809: 000c2f08    48 OBJECT  LOCAL  DEFAULT    2 url_context_class
    810: 00042ec0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    811: 00042ee8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    812: 00042f08     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -906,15 +908,15 @@ Symbol table '.symtab' contains 2947 entries:
    820: 00043b00     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    821: 00043ca8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    822: 00043e88     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   823: 000c2ec0    96 OBJECT  LOCAL  DEFAULT    2 avio_options
-   824: 000c2f50   240 OBJECT  LOCAL  DEFAULT    2 urlcontext_options
+   823: 000c2ea8    96 OBJECT  LOCAL  DEFAULT    2 avio_options
+   824: 000c2f38   240 OBJECT  LOCAL  DEFAULT    2 urlcontext_options
    825: 00000000     0 FILE    LOCAL  DEFAULT  ABS avlanguage.c
    826: 0004415c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    827: 0004415c     4 FUNC    LOCAL  DEFAULT    1 lang_table_compare
    828: 00044160     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   829: 000c408c     6 OBJECT  LOCAL  DEFAULT    2 lang_table_offsets
-   830: 000c4094     6 OBJECT  LOCAL  DEFAULT    2 lang_table_counts
-   831: 000c3040  4170 OBJECT  LOCAL  DEFAULT    2 lang_table
+   829: 000c4074     6 OBJECT  LOCAL  DEFAULT    2 lang_table_offsets
+   830: 000c407c     6 OBJECT  LOCAL  DEFAULT    2 lang_table_counts
+   831: 000c3028  4170 OBJECT  LOCAL  DEFAULT    2 lang_table
    832: 00000000     0 FILE    LOCAL  DEFAULT  ABS demux.c
    833: 00044314     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    834: 00044314   540 FUNC    LOCAL  DEFAULT    1 select_from_pts_[...]
@@ -930,7 +932,7 @@ Symbol table '.symtab' contains 2947 entries:
    844: 000450dc   504 FUNC    LOCAL  DEFAULT    1 extract_extradat[...]
    845: 000452d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    846: 000452d4   988 FUNC    LOCAL  DEFAULT    1 probe_codec.part.0
-   847: 000c409c   228 OBJECT  LOCAL  DEFAULT    2 fmt_id_type.1
+   847: 000c4084   228 OBJECT  LOCAL  DEFAULT    2 fmt_id_type.1
    848: 000456b0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    849: 000456b0   304 FUNC    LOCAL  DEFAULT    1 codec_close
    850: 000457e0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -965,13 +967,13 @@ Symbol table '.symtab' contains 2947 entries:
    879: 0004a1cc   380 FUNC    LOCAL  DEFAULT    1 flac_probe
    880: 0004a348     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    881: 0004a348  2224 FUNC    LOCAL  DEFAULT    1 flac_read_header
-   882: 000c41d0    32 OBJECT  LOCAL  DEFAULT    2 sr_table
+   882: 000c41b8    32 OBJECT  LOCAL  DEFAULT    2 sr_table
    883: 00000000     0 FILE    LOCAL  DEFAULT  ABS flac_picture.c
    884: 0004abf8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    885: 00000000     0 FILE    LOCAL  DEFAULT  ABS format.c
    886: 0004b410     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    887: 0004b410  1284 FUNC    LOCAL  DEFAULT    1 probe_input_form[...]
-   888: 000c41f0    32 OBJECT  LOCAL  DEFAULT    2 zerobuffer.0
+   888: 000c41d8    32 OBJECT  LOCAL  DEFAULT    2 zerobuffer.0
    889: 0004b914     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    890: 0004b91c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    891: 0004b96c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1004,8 +1006,8 @@ Symbol table '.symtab' contains 2947 entries:
    918: 0004d4f0   536 FUNC    LOCAL  DEFAULT    1 read_geobtag
    919: 0004d708     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    920: 0004d708  3888 FUNC    LOCAL  DEFAULT    1 id3v2_read_internal
-   921: 000c4740    80 OBJECT  LOCAL  DEFAULT    2 id3v2_2_metadata_conv
-   922: 000c4510    80 OBJECT  LOCAL  DEFAULT    2 id3v2_extra_meta[...]
+   921: 000c4728    80 OBJECT  LOCAL  DEFAULT    2 id3v2_2_metadata_conv
+   922: 000c44f8    80 OBJECT  LOCAL  DEFAULT    2 id3v2_extra_meta[...]
    923: 0004e638     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    924: 0004e6a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    925: 0004e6f4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1029,10 +1031,10 @@ Symbol table '.symtab' contains 2947 entries:
    943: 0004f4c4  1668 FUNC    LOCAL  DEFAULT    1 mp3_seek
    944: 0004fb48     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    945: 0004fb48  3252 FUNC    LOCAL  DEFAULT    1 mp3_read_header
-   946: 000c4880    32 OBJECT  LOCAL  DEFAULT    2 xing_offtbl.1
-   947: 000c4868    17 OBJECT  LOCAL  DEFAULT    2 comment.0
-   948: 000c48f0    48 OBJECT  LOCAL  DEFAULT    2 demuxer_class
-   949: 000c4920    96 OBJECT  LOCAL  DEFAULT    2 options
+   946: 000c4868    32 OBJECT  LOCAL  DEFAULT    2 xing_offtbl.1
+   947: 000c4850    17 OBJECT  LOCAL  DEFAULT    2 comment.0
+   948: 000c48d8    48 OBJECT  LOCAL  DEFAULT    2 demuxer_class
+   949: 000c4908    96 OBJECT  LOCAL  DEFAULT    2 options
    950: 00000000     0 FILE    LOCAL  DEFAULT  ABS oggparsevorbis.c
    951: 000507fc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    952: 00000000     0 FILE    LOCAL  DEFAULT  ABS options.c
@@ -1049,11 +1051,11 @@ Symbol table '.symtab' contains 2947 entries:
    963: 00050ed8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    964: 00050ed8   292 FUNC    LOCAL  DEFAULT    1 format_child_cla[...]
    965: 00050ffc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   966: 000c4f20    48 OBJECT  LOCAL  DEFAULT    2 av_format_contex[...]
-   967: 000c4980    48 OBJECT  LOCAL  DEFAULT    2 stream_class
+   966: 000c4f08    48 OBJECT  LOCAL  DEFAULT    2 av_format_contex[...]
+   967: 000c4968    48 OBJECT  LOCAL  DEFAULT    2 stream_class
    968: 000510a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   969: 000c49b0  1392 OBJECT  LOCAL  DEFAULT    2 stream_options
-   970: 000c4f50  3552 OBJECT  LOCAL  DEFAULT    2 avformat_options
+   969: 000c4998  1392 OBJECT  LOCAL  DEFAULT    2 stream_options
+   970: 000c4f38  3552 OBJECT  LOCAL  DEFAULT    2 avformat_options
    971: 00000000     0 FILE    LOCAL  DEFAULT  ABS packet_list.c
    972: 0005131c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    973: 00051464     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1066,7 +1068,7 @@ Symbol table '.symtab' contains 2947 entries:
    980: 000519ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    981: 00000000     0 FILE    LOCAL  DEFAULT  ABS rawdec.c
    982: 000519b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   983: 000c5d60    96 OBJECT  LOCAL  DEFAULT    2 raw_options
+   983: 000c5d48    96 OBJECT  LOCAL  DEFAULT    2 raw_options
    984: 00000000     0 FILE    LOCAL  DEFAULT  ABS replaygain.c
    985: 00051a88     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    986: 00051a88   380 FUNC    LOCAL  DEFAULT    1 parse_value
@@ -1099,9 +1101,9 @@ Symbol table '.symtab' contains 2947 entries:
   1013: 000539a8  1056 FUNC    LOCAL  DEFAULT    1 wav_read_packet
   1014: 00053dc8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1015: 00053dc8  6280 FUNC    LOCAL  DEFAULT    1 wav_read_header
-  1016: 000c6264    40 OBJECT  LOCAL  DEFAULT    2 wav_metadata_conv
-  1017: 000c6234    48 OBJECT  LOCAL  DEFAULT    2 wav_demuxer_class
-  1018: 000c6290   144 OBJECT  LOCAL  DEFAULT    2 demux_options
+  1016: 000c624c    40 OBJECT  LOCAL  DEFAULT    2 wav_metadata_conv
+  1017: 000c621c    48 OBJECT  LOCAL  DEFAULT    2 wav_demuxer_class
+  1018: 000c6278   144 OBJECT  LOCAL  DEFAULT    2 demux_options
   1019: 00000000     0 FILE    LOCAL  DEFAULT  ABS avsscanf.c
   1020: 00055650     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1021: 00055650   164 FUNC    LOCAL  DEFAULT    1 ffstring_read
@@ -1112,8 +1114,8 @@ Symbol table '.symtab' contains 2947 entries:
   1026: 0005587c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1027: 0005587c   692 FUNC    LOCAL  DEFAULT    1 scanexp.constprop.0
   1028: 00055b30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1029: 000c6450   257 OBJECT  LOCAL  DEFAULT    2 table
-  1030: 000c6430    32 OBJECT  LOCAL  DEFAULT    2 p10s.1
+  1029: 000c6438   257 OBJECT  LOCAL  DEFAULT    2 table
+  1030: 000c6418    32 OBJECT  LOCAL  DEFAULT    2 p10s.1
   1031: 00000000     0 FILE    LOCAL  DEFAULT  ABS avstring.c
   1032: 00058be4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1033: 00058c14     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1126,7 +1128,7 @@ Symbol table '.symtab' contains 2947 entries:
   1040: 000591f8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1041: 00000000     0 FILE    LOCAL  DEFAULT  ABS base64.c
   1042: 000592d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1043: 000c6554   256 OBJECT  LOCAL  DEFAULT    2 map2
+  1043: 000c653c   256 OBJECT  LOCAL  DEFAULT    2 map2
   1044: 00000000     0 FILE    LOCAL  DEFAULT  ABS bprint.c
   1045: 000595ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1046: 000595ac   392 FUNC    LOCAL  DEFAULT    1 av_bprint_chars.[...]
@@ -1137,7 +1139,7 @@ Symbol table '.symtab' contains 2947 entries:
   1051: 00059a38     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1052: 00059bd4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1053: 00059d68     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1054: 000c66c8    28 OBJECT  LOCAL  DEFAULT    2 txt.0
+  1054: 000c66b0    28 OBJECT  LOCAL  DEFAULT    2 txt.0
   1055: 0005a048     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1056: 0005a11c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1057: 00000000     0 FILE    LOCAL  DEFAULT  ABS buffer.c
@@ -1160,14 +1162,14 @@ Symbol table '.symtab' contains 2947 entries:
   1074: 0005b0c0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1075: 0005b19c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1076: 00000000     0 FILE    LOCAL  DEFAULT  ABS channel_layout.c
-  1077: 000c6c28   504 OBJECT  LOCAL  DEFAULT    2 channel_names
+  1077: 000c6c10   504 OBJECT  LOCAL  DEFAULT    2 channel_names
   1078: 0005b324     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1079: 0005b488     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1080: 0005b548     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1081: 0005b594     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1082: 0005b660     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1083: 0005b7c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1084: 000c66e8  1344 OBJECT  LOCAL  DEFAULT    2 channel_layout_map
+  1084: 000c66d0  1344 OBJECT  LOCAL  DEFAULT    2 channel_layout_map
   1085: 0005bda8   588 FUNC    LOCAL  DEFAULT    1 try_describe_amb[...]
   1086: 0005bda8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1087: 0005bff4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1185,15 +1187,15 @@ Symbol table '.symtab' contains 2947 entries:
   1099: 0005d618     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1100: 0005d618   296 FUNC    LOCAL  DEFAULT    1 av_crc_init.part[...]
   1101: 0005d740     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1102: 002fbe0e     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_8_EBU_onc[...]
-  1103: 002fbe10 32768 OBJECT  LOCAL  DEFAULT   10 av_crc_table
-  1104: 002fbe0d     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_16_ANSI_o[...]
-  1105: 002fbe0a     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_32_IEEE_o[...]
-  1106: 002fbe09     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_32_IEEE_L[...]
-  1107: 002fbe08     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_16_ANSI_L[...]
-  1108: 002fbe0b     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_24_IEEE_o[...]
-  1109: 002fbe0c     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_16_CCITT_[...]
-  1110: 002fbe0f     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_8_ATM_onc[...]
+  1102: 002fbdfe     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_8_EBU_onc[...]
+  1103: 002fbe00 32768 OBJECT  LOCAL  DEFAULT   10 av_crc_table
+  1104: 002fbdfd     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_16_ANSI_o[...]
+  1105: 002fbdfa     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_32_IEEE_o[...]
+  1106: 002fbdf9     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_32_IEEE_L[...]
+  1107: 002fbdf8     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_16_ANSI_L[...]
+  1108: 002fbdfb     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_24_IEEE_o[...]
+  1109: 002fbdfc     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_16_CCITT_[...]
+  1110: 002fbdff     1 OBJECT  LOCAL  DEFAULT   10 AV_CRC_8_ATM_onc[...]
   1111: 0005de54     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1112: 00000000     0 FILE    LOCAL  DEFAULT  ABS dict.c
   1113: 0005df64     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1212,8 +1214,8 @@ Symbol table '.symtab' contains 2947 entries:
   1126: 0005eae0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1127: 00000000     0 FILE    LOCAL  DEFAULT  ABS error.c
   1128: 0005eb60     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1129: 000c6e40   232 OBJECT  LOCAL  DEFAULT    2 error_entries
-  1130: 000c6f28   786 OBJECT  LOCAL  DEFAULT    2 error_stringtable
+  1129: 000c6e28   232 OBJECT  LOCAL  DEFAULT    2 error_entries
+  1130: 000c6f10   786 OBJECT  LOCAL  DEFAULT    2 error_stringtable
   1131: 00000000     0 FILE    LOCAL  DEFAULT  ABS eval.c
   1132: 0005ec28     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1133: 0005ec28   100 FUNC    LOCAL  DEFAULT    1 strmatch
@@ -1224,21 +1226,21 @@ Symbol table '.symtab' contains 2947 entries:
   1138: 0005edf4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1139: 0005edf4  8348 FUNC    LOCAL  DEFAULT    1 eval_expr
   1140: 00060e90     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1141: 000c7480  1296 OBJECT  LOCAL  DEFAULT    2 si_prefixes
+  1141: 000c7468  1296 OBJECT  LOCAL  DEFAULT    2 si_prefixes
   1142: 00060ffc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1143: 000616fc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1144: 000616fc   924 FUNC    LOCAL  DEFAULT    1 parse_expr
   1145: 00062f40   828 FUNC    LOCAL  DEFAULT    1 parse_subexpr
   1146: 00061a98     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1147: 00061a98  3536 FUNC    LOCAL  DEFAULT    1 parse_primary
-  1148: 000c7440    64 OBJECT  LOCAL  DEFAULT    2 constants
+  1148: 000c7428    64 OBJECT  LOCAL  DEFAULT    2 constants
   1149: 00062868     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1150: 00062868   908 FUNC    LOCAL  DEFAULT    1 parse_factor
   1151: 00062bf4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1152: 00062bf4   844 FUNC    LOCAL  DEFAULT    1 parse_term
   1153: 00062f40     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1154: 0006327c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1155: 000c7990    48 OBJECT  LOCAL  DEFAULT    2 eval_class
+  1155: 000c7978    48 OBJECT  LOCAL  DEFAULT    2 eval_class
   1156: 00063864     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1157: 00000000     0 FILE    LOCAL  DEFAULT  ABS fifo.c
   1158: 00063cbc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1265,8 +1267,8 @@ Symbol table '.symtab' contains 2947 entries:
   1179: 00065064     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1180: 00065350     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1181: 00065360     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1182: 000c7a00    32 OBJECT  LOCAL  DEFAULT    2 debruijn_ctz32.1
-  1183: 000c79c0    64 OBJECT  LOCAL  DEFAULT    2 debruijn_ctz64.0
+  1182: 000c79e8    32 OBJECT  LOCAL  DEFAULT    2 debruijn_ctz32.1
+  1183: 000c79a8    64 OBJECT  LOCAL  DEFAULT    2 debruijn_ctz64.0
   1184: 00000000     0 FILE    LOCAL  DEFAULT  ABS hwcontext.c
   1185: 00065774     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1186: 00065774    32 FUNC    LOCAL  DEFAULT    1 transfer_pool_free
@@ -1285,7 +1287,7 @@ Symbol table '.symtab' contains 2947 entries:
   1199: 000661a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1200: 00066570     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1201: 000666c4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1202: 000c7a20    48 OBJECT  LOCAL  DEFAULT    2 imgutils_class
+  1202: 000c7a08    48 OBJECT  LOCAL  DEFAULT    2 imgutils_class
   1203: 000667cc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1204: 000668f4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1205: 000669c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1294,24 +1296,24 @@ Symbol table '.symtab' contains 2947 entries:
   1208: 00066dc0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1209: 00066dcc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1210: 00066dcc   636 FUNC    LOCAL  DEFAULT    1 colored_fputs.part.0
-  1211: 000d08b4     4 OBJECT  LOCAL  DEFAULT    8 use_color
-  1212: 000c7c54   248 OBJECT  LOCAL  DEFAULT    2 color
+  1211: 000d089c     4 OBJECT  LOCAL  DEFAULT    8 use_color
+  1212: 000c7c3c   248 OBJECT  LOCAL  DEFAULT    2 color
   1213: 00067048     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1214: 000d08b8     4 OBJECT  LOCAL  DEFAULT    8 av_log_level
-  1215: 00304218     4 OBJECT  LOCAL  DEFAULT   10 av_log_flags
-  1216: 000d08ac     4 OBJECT  LOCAL  DEFAULT    8 print_prefix.3
-  1217: 000c7b50   260 OBJECT  LOCAL  DEFAULT    2 CSWTCH.40
-  1218: 00304214     4 OBJECT  LOCAL  DEFAULT   10 is_atty.2
-  1219: 00303e14  1024 OBJECT  LOCAL  DEFAULT   10 prev.1
-  1220: 00303e10     4 OBJECT  LOCAL  DEFAULT   10 count.0
+  1214: 000d08a0     4 OBJECT  LOCAL  DEFAULT    8 av_log_level
+  1215: 00304208     4 OBJECT  LOCAL  DEFAULT   10 av_log_flags
+  1216: 000d0894     4 OBJECT  LOCAL  DEFAULT    8 print_prefix.3
+  1217: 000c7b38   260 OBJECT  LOCAL  DEFAULT    2 CSWTCH.40
+  1218: 00304204     4 OBJECT  LOCAL  DEFAULT   10 is_atty.2
+  1219: 00303e04  1024 OBJECT  LOCAL  DEFAULT   10 prev.1
+  1220: 00303e00     4 OBJECT  LOCAL  DEFAULT   10 count.0
   1221: 00067990     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1222: 000d08b0     4 OBJECT  LOCAL  DEFAULT    8 av_log_callback
+  1222: 000d0898     4 OBJECT  LOCAL  DEFAULT    8 av_log_callback
   1223: 00067a24     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1224: 00067a34     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1225: 00067b04     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1226: 00000000     0 FILE    LOCAL  DEFAULT  ABS mathematics.c
   1227: 00067bbc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1228: 000c7d4c    64 OBJECT  LOCAL  DEFAULT    2 debruijn_ctz64.4
+  1228: 000c7d34    64 OBJECT  LOCAL  DEFAULT    2 debruijn_ctz64.4
   1229: 00067e08     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1230: 00068308     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1231: 00068310     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1322,7 +1324,7 @@ Symbol table '.symtab' contains 2947 entries:
   1236: 00000000     0 FILE    LOCAL  DEFAULT  ABS mem.c
   1237: 00068770     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1238: 00068770    52 FUNC    LOCAL  DEFAULT    1 fast_malloc.part.0
-  1239: 000d08bc     4 OBJECT  LOCAL  DEFAULT    8 max_alloc_size
+  1239: 000d08a4     4 OBJECT  LOCAL  DEFAULT    8 max_alloc_size
   1240: 000687a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1241: 000687fc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1242: 00068820     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1346,7 +1348,7 @@ Symbol table '.symtab' contains 2947 entries:
   1260: 0006930c  1580 FUNC    LOCAL  DEFAULT    1 write_number
   1261: 00069938     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1262: 00069938  1056 FUNC    LOCAL  DEFAULT    1 format_duration
-  1263: 000c7f84   168 OBJECT  LOCAL  DEFAULT    2 opt_type_desc
+  1263: 000c7f6c   168 OBJECT  LOCAL  DEFAULT    2 opt_type_desc
   1264: 00069d58     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1265: 00069d58  1048 FUNC    LOCAL  DEFAULT    1 opt_get_elem.con[...]
   1266: 0006a170     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1379,27 +1381,27 @@ Symbol table '.symtab' contains 2947 entries:
   1293: 0006d1d0     8 FUNC    LOCAL  DEFAULT    1 color_table_compare
   1294: 0006d1d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1295: 0006d2c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1296: 000c864c   660 OBJECT  LOCAL  DEFAULT    2 video_size_abbrs
+  1296: 000c8634   660 OBJECT  LOCAL  DEFAULT    2 video_size_abbrs
   1297: 0006d3d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1298: 000c85ec    96 OBJECT  LOCAL  DEFAULT    2 video_rate_abbrs
+  1298: 000c85d4    96 OBJECT  LOCAL  DEFAULT    2 video_rate_abbrs
   1299: 0006d5a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1300: 000c815c  1120 OBJECT  LOCAL  DEFAULT    2 color_table
+  1300: 000c8144  1120 OBJECT  LOCAL  DEFAULT    2 color_table
   1301: 0006d8dc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1302: 000c85bc    48 OBJECT  LOCAL  DEFAULT    2 months
+  1302: 000c85a4    48 OBJECT  LOCAL  DEFAULT    2 months
   1303: 0006dd60     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1304: 000c8150    12 OBJECT  LOCAL  DEFAULT    2 tz_fmt.0
+  1304: 000c8138    12 OBJECT  LOCAL  DEFAULT    2 tz_fmt.0
   1305: 00000000     0 FILE    LOCAL  DEFAULT  ABS pixdesc.c
-  1306: 000c88f0 28080 OBJECT  LOCAL  DEFAULT    2 av_pix_fmt_descr[...]
+  1306: 000c88d8 28080 OBJECT  LOCAL  DEFAULT    2 av_pix_fmt_descr[...]
   1307: 0006e614     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1308: 0006e640     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1309: 0006e78c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1310: 0006e7b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1311: 0006e87c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1312: 000c88e0    12 OBJECT  LOCAL  DEFAULT    2 alpha_mode_names
+  1312: 000c88c8    12 OBJECT  LOCAL  DEFAULT    2 alpha_mode_names
   1313: 00000000     0 FILE    LOCAL  DEFAULT  ABS random_seed.c
   1314: 0006e8a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1315: 00304a20     8 OBJECT  LOCAL  DEFAULT   10 i.1
-  1316: 0030421c  2048 OBJECT  LOCAL  DEFAULT   10 buffer.0
+  1315: 00304a10     8 OBJECT  LOCAL  DEFAULT   10 i.1
+  1316: 0030420c  2048 OBJECT  LOCAL  DEFAULT   10 buffer.0
   1317: 00000000     0 FILE    LOCAL  DEFAULT  ABS rational.c
   1318: 0006ed9c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1319: 0006f174     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1415,7 +1417,7 @@ Symbol table '.symtab' contains 2947 entries:
   1329: 0006f5b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1330: 00000000     0 FILE    LOCAL  DEFAULT  ABS samplefmt.c
   1331: 0006f6dc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1332: 000cf7a0   260 OBJECT  LOCAL  DEFAULT    2 sample_fmt_info
+  1332: 000cf788   260 OBJECT  LOCAL  DEFAULT    2 sample_fmt_info
   1333: 0006f708     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1334: 0006f8a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1335: 0006f8dc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1424,7 +1426,7 @@ Symbol table '.symtab' contains 2947 entries:
   1338: 0006fa44     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1339: 0006fb44     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1340: 00000000     0 FILE    LOCAL  DEFAULT  ABS side_data.c
-  1341: 000cf8a8   312 OBJECT  LOCAL  DEFAULT    2 sd_props
+  1341: 000cf890   312 OBJECT  LOCAL  DEFAULT    2 sd_props
   1342: 00075ad8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1343: 00075bc0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1344: 00075c4c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1462,8 +1464,8 @@ Symbol table '.symtab' contains 2947 entries:
   1376: 00079594     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1377: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_atan.c
   1378: 00079638     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1379: 000cfa48    32 OBJECT  LOCAL  DEFAULT    2 atanlo
-  1380: 000cfa68    32 OBJECT  LOCAL  DEFAULT    2 atanhi
+  1379: 000cfa30    32 OBJECT  LOCAL  DEFAULT    2 atanlo
+  1380: 000cfa50    32 OBJECT  LOCAL  DEFAULT    2 atanhi
   1381: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_ceil.c
   1382: 00079a8c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1383: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_cos.c
@@ -1478,9 +1480,9 @@ Symbol table '.symtab' contains 2947 entries:
   1392: 00079ff8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1393: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_tanh.c
   1394: 0007a074     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1395: 000cfa98     8 OBJECT  LOCAL  DEFAULT    2 one
-  1396: 000cfa90     8 OBJECT  LOCAL  DEFAULT    2 two
-  1397: 000cfa88     8 OBJECT  LOCAL  DEFAULT    2 tiny
+  1395: 000cfa80     8 OBJECT  LOCAL  DEFAULT    2 one
+  1396: 000cfa78     8 OBJECT  LOCAL  DEFAULT    2 two
+  1397: 000cfa70     8 OBJECT  LOCAL  DEFAULT    2 tiny
   1398: 00000000     0 FILE    LOCAL  DEFAULT  ABS w_exp2.c
   1399: 0007a248     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1400: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_scalbn.c
@@ -1504,15 +1506,15 @@ Symbol table '.symtab' contains 2947 entries:
   1418: 0007aec8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1419: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_sqrt.c
   1420: 0007aed8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1421: 000cfaa8     8 OBJECT  LOCAL  DEFAULT    2 one
-  1422: 000cfaa0     8 OBJECT  LOCAL  DEFAULT    2 tiny
+  1421: 000cfa90     8 OBJECT  LOCAL  DEFAULT    2 one
+  1422: 000cfa88     8 OBJECT  LOCAL  DEFAULT    2 tiny
   1423: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_fabs.c
   1424: 0007b1b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1425: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_finite.c
   1426: 0007b1c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1427: 00000000     0 FILE    LOCAL  DEFAULT  ABS s_llrint.c
   1428: 0007b1e0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1429: 000cfab0    16 OBJECT  LOCAL  DEFAULT    2 TWO52
+  1429: 000cfa98    16 OBJECT  LOCAL  DEFAULT    2 TWO52
   1430: 00000000     0 FILE    LOCAL  DEFAULT  ABS k_cos.c
   1431: 0007b3d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1432: 00000000     0 FILE    LOCAL  DEFAULT  ABS k_sin.c
@@ -1525,37 +1527,37 @@ Symbol table '.symtab' contains 2947 entries:
   1439: 0007c4b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1440: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_atan2.c
   1441: 0007ca74     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1442: 000cfad8    24 OBJECT  LOCAL  DEFAULT    2 CSWTCH.6
-  1443: 000cfac0    24 OBJECT  LOCAL  DEFAULT    2 CSWTCH.7
+  1442: 000cfac0    24 OBJECT  LOCAL  DEFAULT    2 CSWTCH.6
+  1443: 000cfaa8    24 OBJECT  LOCAL  DEFAULT    2 CSWTCH.7
   1444: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_cosh.c
   1445: 0007ccbc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1446: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_exp.c
   1447: 0007ced0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1448: 000cfb00    16 OBJECT  LOCAL  DEFAULT    2 ln2HI
-  1449: 000cfaf0    16 OBJECT  LOCAL  DEFAULT    2 ln2LO
-  1450: 000cfb10    16 OBJECT  LOCAL  DEFAULT    2 halF
+  1448: 000cfae8    16 OBJECT  LOCAL  DEFAULT    2 ln2HI
+  1449: 000cfad8    16 OBJECT  LOCAL  DEFAULT    2 ln2LO
+  1450: 000cfaf8    16 OBJECT  LOCAL  DEFAULT    2 halF
   1451: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_fmod.c
   1452: 0007d384     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1453: 000cfb20    16 OBJECT  LOCAL  DEFAULT    2 Zero
+  1453: 000cfb08    16 OBJECT  LOCAL  DEFAULT    2 Zero
   1454: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_hypot.c
   1455: 0007d660     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1456: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_log.c
   1457: 0007da20     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1458: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_pow.c
   1459: 0007dfbc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1460: 000cfb50    16 OBJECT  LOCAL  DEFAULT    2 bp
-  1461: 000cfb30    16 OBJECT  LOCAL  DEFAULT    2 dp_l
-  1462: 000cfb40    16 OBJECT  LOCAL  DEFAULT    2 dp_h
+  1460: 000cfb38    16 OBJECT  LOCAL  DEFAULT    2 bp
+  1461: 000cfb18    16 OBJECT  LOCAL  DEFAULT    2 dp_l
+  1462: 000cfb28    16 OBJECT  LOCAL  DEFAULT    2 dp_h
   1463: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_rem_pio2.c
   1464: 0007eed0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1465: 000cfb60   128 OBJECT  LOCAL  DEFAULT    2 npio2_hw
-  1466: 000cfbe0   264 OBJECT  LOCAL  DEFAULT    2 two_over_pi
+  1465: 000cfb48   128 OBJECT  LOCAL  DEFAULT    2 npio2_hw
+  1466: 000cfbc8   264 OBJECT  LOCAL  DEFAULT    2 two_over_pi
   1467: 00000000     0 FILE    LOCAL  DEFAULT  ABS e_sinh.c
   1468: 0007f4fc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1469: 00000000     0 FILE    LOCAL  DEFAULT  ABS k_rem_pio2.c
   1470: 0007f748     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1471: 000cfd28    16 OBJECT  LOCAL  DEFAULT    2 init_jk
-  1472: 000cfce8    64 OBJECT  LOCAL  DEFAULT    2 PIo2
+  1471: 000cfd10    16 OBJECT  LOCAL  DEFAULT    2 init_jk
+  1472: 000cfcd0    64 OBJECT  LOCAL  DEFAULT    2 PIo2
   1473: 00000000     0 FILE    LOCAL  DEFAULT  ABS libgcc2.c
   1474: 000801bc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1475: 00000000     0 FILE    LOCAL  DEFAULT  ABS libgcc2.c
@@ -1648,9 +1650,9 @@ Symbol table '.symtab' contains 2947 entries:
   1562: 00087424     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1563: 00087424   116 FUNC    LOCAL  DEFAULT    1 sulp
   1564: 00087498     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1565: 000cfe78    20 OBJECT  LOCAL  DEFAULT    2 fpi.1
-  1566: 000cfe64    20 OBJECT  LOCAL  DEFAULT    2 fpinan.0
-  1567: 000cfe90    40 OBJECT  LOCAL  DEFAULT    2 tinytens
+  1565: 000cfe60    20 OBJECT  LOCAL  DEFAULT    2 fpi.1
+  1566: 000cfe4c    20 OBJECT  LOCAL  DEFAULT    2 fpinan.0
+  1567: 000cfe78    40 OBJECT  LOCAL  DEFAULT    2 tinytens
   1568: 00088608     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1569: 00000000     0 FILE    LOCAL  DEFAULT  ABS strtol.c
   1570: 00088620     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1780,9 +1782,9 @@ Symbol table '.symtab' contains 2947 entries:
   1694: 00000000     0 FILE    LOCAL  DEFAULT  ABS mktime.c
   1695: 0008b520     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1696: 0008b520   600 FUNC    LOCAL  DEFAULT    1 validate_structure
-  1697: 000cffec    48 OBJECT  LOCAL  DEFAULT    2 DAYS_IN_MONTH
+  1697: 000cffd4    48 OBJECT  LOCAL  DEFAULT    2 DAYS_IN_MONTH
   1698: 0008b778     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1699: 000cffbc    48 OBJECT  LOCAL  DEFAULT    2 _DAYS_BEFORE_MONTH
+  1699: 000cffa4    48 OBJECT  LOCAL  DEFAULT    2 _DAYS_BEFORE_MONTH
   1700: 00000000     0 FILE    LOCAL  DEFAULT  ABS strftime.c
   1701: 0008bbd0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1702: 0008bbd0   232 FUNC    LOCAL  DEFAULT    1 iso_year_adjust
@@ -1800,9 +1802,9 @@ Symbol table '.symtab' contains 2947 entries:
   1714: 0008ccac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1715: 00000000     0 FILE    LOCAL  DEFAULT  ABS tzset_r.c
   1716: 0008ccb4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1717: 00304b6c     4 OBJECT  LOCAL  DEFAULT   10 prev_tzenv
-  1718: 00304b7c    12 OBJECT  LOCAL  DEFAULT   10 __tzname_std
-  1719: 00304b70    12 OBJECT  LOCAL  DEFAULT   10 __tzname_dst
+  1717: 00304b5c     4 OBJECT  LOCAL  DEFAULT   10 prev_tzenv
+  1718: 00304b6c    12 OBJECT  LOCAL  DEFAULT   10 __tzname_std
+  1719: 00304b60    12 OBJECT  LOCAL  DEFAULT   10 __tzname_dst
   1720: 00000000     0 FILE    LOCAL  DEFAULT  ABS closer.c
   1721: 0008d338     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1722: 00000000     0 FILE    LOCAL  DEFAULT  ABS gettimeofdayr.c
@@ -1889,7 +1891,7 @@ Symbol table '.symtab' contains 2947 entries:
   1803: 0008ea28     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1804: 0008ea7c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1805: 0008eca0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1806: 000d02d0    12 OBJECT  LOCAL  DEFAULT    2 p05.0
+  1806: 000d02b8    12 OBJECT  LOCAL  DEFAULT    2 p05.0
   1807: 0008ed9c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1808: 0008ef20     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1809: 0008ef74     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1934,7 +1936,7 @@ Symbol table '.symtab' contains 2947 entries:
   1848: 0009166c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1849: 00000000     0 FILE    LOCAL  DEFAULT  ABS gettzinfo.c
   1850: 00091674     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1851: 000d0a48    88 OBJECT  LOCAL  DEFAULT    8 tzinfo
+  1851: 000d0a30    88 OBJECT  LOCAL  DEFAULT    8 tzinfo
   1852: 00000000     0 FILE    LOCAL  DEFAULT  ABS fstatr.c
   1853: 00091680     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1854: 00000000     0 FILE    LOCAL  DEFAULT  ABS isattyr.c
@@ -1957,7 +1959,7 @@ Symbol table '.symtab' contains 2947 entries:
   1871: 00091828     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1872: 00091828    60 FUNC    LOCAL  DEFAULT    1 __read_stdin
   1873: 00091864     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1874: 000d0aa8     4 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
+  1874: 000d0a90     4 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
   1875: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_sbrk.c
   1876: 000918a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1877: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_times.c
@@ -1966,7 +1968,7 @@ Symbol table '.symtab' contains 2947 entries:
   1880: 000918f0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1881: 000918f0    40 FUNC    LOCAL  DEFAULT    1 __write_stdout
   1882: 00091918     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1883: 000d0ab4    12 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
+  1883: 000d0a9c    12 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
   1884: 00000000     0 FILE    LOCAL  DEFAULT  ABS mlock.c
   1885: 00091954     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1886: 00091974     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1987,7 +1989,7 @@ Symbol table '.symtab' contains 2947 entries:
   1901: 00091ac8    28 FUNC    LOCAL  DEFAULT    1 __halt
   1902: 00091ae4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1903: 00091ae4    76 FUNC    LOCAL  DEFAULT    1 __irq_ipi
-  1904: 00305108     4 OBJECT  LOCAL  DEFAULT   10 irqctrl_lock
+  1904: 003050f8     4 OBJECT  LOCAL  DEFAULT   10 irqctrl_lock
   1905: 00091b30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1906: 00091b30    80 FUNC    LOCAL  DEFAULT    1 __thread_removefromwq
   1907: 00091b80     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -1999,32 +2001,32 @@ Symbol table '.symtab' contains 2947 entries:
   1913: 00091ca4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1914: 00091cd4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1915: 00091ce8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1916: 00305114    64 OBJECT  LOCAL  DEFAULT   10 __timer_list
+  1916: 00305104    64 OBJECT  LOCAL  DEFAULT   10 __timer_list
   1917: 00091e04     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1918: 00091eb4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1919: 00091eb4   380 FUNC    LOCAL  DEFAULT    1 __thread_cur_preempt
-  1920: 00304e00   768 OBJECT  LOCAL  DEFAULT   10 __runq
-  1921: 00304dfc     4 OBJECT  LOCAL  DEFAULT   10 schedlrhz
+  1920: 00304df0   768 OBJECT  LOCAL  DEFAULT   10 __runq
+  1921: 00304dec     4 OBJECT  LOCAL  DEFAULT   10 schedlrhz
   1922: 00092030     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1923: 00092030     8 FUNC    LOCAL  DEFAULT    1 __timeslice_preempt
   1924: 00092038     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1925: 00092040     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1926: 00092040   544 FUNC    LOCAL  DEFAULT    1 __thread_wakeup
   1927: 00092260     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1928: 0030510c     8 OBJECT  LOCAL  DEFAULT   10 __irqs
+  1928: 003050fc     8 OBJECT  LOCAL  DEFAULT   10 __irqs
   1929: 000922e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1930: 000923a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1931: 000923a8     8 FUNC    LOCAL  DEFAULT    1 __dfltdev_irq
   1932: 000923b0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1933: 0009251c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1934: 00092548     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1935: 000d0ac0    16 OBJECT  LOCAL  DEFAULT    8 __dfltdev
+  1935: 000d0aa8    16 OBJECT  LOCAL  DEFAULT    8 __dfltdev
   1936: 0009273c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1937: 00092740     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1938: 0009289c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1939: 00092a7c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  1940: 00304de8     4 OBJECT  LOCAL  DEFAULT   10 lock.5
-  1941: 00304da8    64 OBJECT  LOCAL  DEFAULT   10 pnd.4
+  1940: 00304dd8     4 OBJECT  LOCAL  DEFAULT   10 lock.5
+  1941: 00304d98    64 OBJECT  LOCAL  DEFAULT   10 pnd.4
   1942: 00092bc8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1943: 00092cc4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1944: 00092cf0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -2051,25 +2053,25 @@ Symbol table '.symtab' contains 2947 entries:
   1965: 00093270     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1966: 00093274     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1967: 00000000     0 FILE    LOCAL  DEFAULT  ABS font_rdigit11.c
-  1968: 000a71dc   192 OBJECT  LOCAL  DEFAULT    2 glyphs
-  1969: 000a70c0   284 OBJECT  LOCAL  DEFAULT    2 bits
+  1968: 000a71c4   192 OBJECT  LOCAL  DEFAULT    2 glyphs
+  1969: 000a70a8   284 OBJECT  LOCAL  DEFAULT    2 bits
   1970: 00000000     0 FILE    LOCAL  DEFAULT  ABS font_rlabel11.c
-  1971: 000a7b68  1536 OBJECT  LOCAL  DEFAULT    2 glyphs
-  1972: 000a72b0  2231 OBJECT  LOCAL  DEFAULT    2 bits
+  1971: 000a7b50  1536 OBJECT  LOCAL  DEFAULT    2 glyphs
+  1972: 000a7298  2231 OBJECT  LOCAL  DEFAULT    2 bits
   1973: 00000000     0 FILE    LOCAL  DEFAULT  ABS font_rsub13.c
-  1974: 000ab0d0  5184 OBJECT  LOCAL  DEFAULT    2 glyphs
-  1975: 000a817c 12114 OBJECT  LOCAL  DEFAULT    2 bits
+  1974: 000ab0b8  5184 OBJECT  LOCAL  DEFAULT    2 glyphs
+  1975: 000a8164 12114 OBJECT  LOCAL  DEFAULT    2 bits
   1976: 00000000     0 FILE    LOCAL  DEFAULT  ABS font_rtime18.c
-  1977: 000ac7a8   176 OBJECT  LOCAL  DEFAULT    2 glyphs
-  1978: 000ac524   642 OBJECT  LOCAL  DEFAULT    2 bits
+  1977: 000ac790   176 OBJECT  LOCAL  DEFAULT    2 glyphs
+  1978: 000ac50c   642 OBJECT  LOCAL  DEFAULT    2 bits
   1979: 00000000     0 FILE    LOCAL  DEFAULT  ABS font_rtitle22.c
-  1980: 000b4288  5184 OBJECT  LOCAL  DEFAULT    2 glyphs
-  1981: 000ac86c 31258 OBJECT  LOCAL  DEFAULT    2 bits
+  1980: 000b4270  5184 OBJECT  LOCAL  DEFAULT    2 glyphs
+  1981: 000ac854 31258 OBJECT  LOCAL  DEFAULT    2 bits
   1982: 00000000     0 FILE    LOCAL  DEFAULT  ABS flacdata.c
   1983: 00000000     0 FILE    LOCAL  DEFAULT  ABS mpegaudiodata.c
-  1984: 000bbd1c   300 OBJECT  LOCAL  DEFAULT    2 alloc_table_1
-  1985: 000bbcac   112 OBJECT  LOCAL  DEFAULT    2 alloc_table_3
-  1986: 000bbbe8   196 OBJECT  LOCAL  DEFAULT    2 alloc_table_4
+  1984: 000bbd04   300 OBJECT  LOCAL  DEFAULT    2 alloc_table_1
+  1985: 000bbc94   112 OBJECT  LOCAL  DEFAULT    2 alloc_table_3
+  1986: 000bbbd0   196 OBJECT  LOCAL  DEFAULT    2 alloc_table_4
   1987: 00000000     0 FILE    LOCAL  DEFAULT  ABS mpegaudiodsp_data.c
   1988: 00000000     0 FILE    LOCAL  DEFAULT  ABS mpegaudiotabs.c
   1989: 00000000     0 FILE    LOCAL  DEFAULT  ABS profiles.c
@@ -2082,26 +2084,26 @@ Symbol table '.symtab' contains 2947 entries:
   1996: 00000000     0 FILE    LOCAL  DEFAULT  ABS month_lengths.c
   1997: 00000000     0 FILE    LOCAL  DEFAULT  ABS timelocal.c
   1998: 00000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
-  1999: 000d074c     0 OBJECT  LOCAL  DEFAULT    3 __FRAME_END__
+  1999: 000d0734     0 OBJECT  LOCAL  DEFAULT    3 __FRAME_END__
   2000: 00000000     0 FILE    LOCAL  DEFAULT  ABS tzvars.c
   2001: 00000000     0 FILE    LOCAL  DEFAULT  ABS locale.c
   2002: 00000000     0 FILE    LOCAL  DEFAULT  ABS environ.c
-  2003: 00304d28     4 OBJECT  LOCAL  DEFAULT   10 initial_env
+  2003: 00304d18     4 OBJECT  LOCAL  DEFAULT   10 initial_env
   2004: 00000000     0 FILE    LOCAL  DEFAULT  ABS reent.c
   2005: 00000000     0 FILE    LOCAL  DEFAULT  ABS errno.c
   2006: 00000000     0 FILE    LOCAL  DEFAULT  ABS 
-  2007: 000d07bc     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_end
-  2008: 000d07ac     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_start
-  2009: 000d07b8     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_start
-  2010: 000d07a0     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_start
-  2011: 000d07ac     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_end
-  2012: 000d07b8     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_end
-  2013: 000d07ac     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_end
-  2014: 000d07c0     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_end
-  2015: 000d07ac     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_start
-  2016: 000d07ac     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_start
-  2017: 000c61e4    80 OBJECT  GLOBAL DEFAULT    2 ff_wav_demuxer
-  2018: 000bcc14    32 OBJECT  GLOBAL HIDDEN     2 ff_slen_table
+  2007: 000d07a4     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_end
+  2008: 000d0794     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_start
+  2009: 000d07a0     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_start
+  2010: 000d0788     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_start
+  2011: 000d0794     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_end
+  2012: 000d07a0     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_end
+  2013: 000d0794     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_end
+  2014: 000d07a8     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_end
+  2015: 000d0794     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_start
+  2016: 000d0794     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_start
+  2017: 000c61cc    80 OBJECT  GLOBAL DEFAULT    2 ff_wav_demuxer
+  2018: 000bcbfc    32 OBJECT  GLOBAL HIDDEN     2 ff_slen_table
   2019: 0008f5b0    28 FUNC    GLOBAL DEFAULT    1 _malloc_usable_size_r
   2020: 0005c640  1608 FUNC    GLOBAL DEFAULT    1 av_channel_layou[...]
   2021: 00091ca4    48 FUNC    GLOBAL DEFAULT    1 _preempt_enable
@@ -2148,14 +2150,14 @@ Symbol table '.symtab' contains 2947 entries:
   2062: 0008d378    68 FUNC    GLOBAL DEFAULT    1 _gettimeofday_r
   2063: 0005eb60   200 FUNC    GLOBAL DEFAULT    1 av_strerror
   2064: 00092548   500 FUNC    GLOBAL DEFAULT    1 __init_multithreading
-  2065: 000bbed0    20 OBJECT  GLOBAL HIDDEN     2 ff_mpa_sblimit_table
+  2065: 000bbeb8    20 OBJECT  GLOBAL HIDDEN     2 ff_mpa_sblimit_table
   2066: 0007f4fc   588 FUNC    GLOBAL DEFAULT    1 __ieee754_sinh
   2067: 00017f84  2028 FUNC    GLOBAL DEFAULT    1 avcodec_open2
-  2068: 000bba58    64 OBJECT  GLOBAL DEFAULT    2 ff_flac_sample_r[...]
-  2069: 000a729c    20 OBJECT  GLOBAL DEFAULT    2 font_rlabel11
+  2068: 000bba40    64 OBJECT  GLOBAL DEFAULT    2 ff_flac_sample_r[...]
+  2069: 000a7284    20 OBJECT  GLOBAL DEFAULT    2 font_rlabel11
   2070: 00083470   496 FUNC    GLOBAL HIDDEN     1 __floatdidf
   2071: 00001964     4 FUNC    GLOBAL DEFAULT    1 ff_decode_intern[...]
-  2072: 002fb900  1280 OBJECT  GLOBAL HIDDEN    10 ff_mdct_win_float
+  2072: 002fb8f0  1280 OBJECT  GLOBAL HIDDEN    10 ff_mdct_win_float
   2073: 00026f54   188 FUNC    GLOBAL DEFAULT    1 ff_flac_set_chan[...]
   2074: 00051ca4   364 FUNC    GLOBAL DEFAULT    1 ff_replaygain_export
   2075: 00065e1c   172 FUNC    GLOBAL DEFAULT    1 av_iamf_audio_el[...]
@@ -2167,24 +2169,24 @@ Symbol table '.symtab' contains 2947 entries:
   2081: 00058c98   188 FUNC    GLOBAL DEFAULT    1 av_asprintf
   2082: 00092a7c   332 FUNC    GLOBAL DEFAULT    1 _thread_sched
   2083: 0008a0dc    72 FUNC    GLOBAL DEFAULT    1 printf
-  2084: 000d12d0     0 NOTYPE  GLOBAL DEFAULT  ABS __global_pointer$
-  2085: 00304d78    24 OBJECT  GLOBAL DEFAULT   10 __lock___atexit_[...]
-  2086: 000c21a4    56 OBJECT  GLOBAL DEFAULT    2 ff_prores_profiles
+  2084: 000d12b8     0 NOTYPE  GLOBAL DEFAULT  ABS __global_pointer$
+  2085: 00304d68    24 OBJECT  GLOBAL DEFAULT   10 __lock___atexit_[...]
+  2086: 000c218c    56 OBJECT  GLOBAL DEFAULT    2 ff_prores_profiles
   2087: 00083810  4896 FUNC    GLOBAL HIDDEN     1 __addtf3
-  2088: 000a7034   116 OBJECT  GLOBAL DEFAULT    2 view_edges
-  2089: 000b64d8    60 OBJECT  GLOBAL DEFAULT    2 ff_sink_bsf
+  2088: 000a701c   116 OBJECT  GLOBAL DEFAULT    2 view_edges
+  2089: 000b64c0    60 OBJECT  GLOBAL DEFAULT    2 ff_sink_bsf
   2090: 0008a8c8    88 FUNC    GLOBAL DEFAULT    1 __sseek
   2091: 00089c2c    64 FUNC    GLOBAL DEFAULT    1 __sinit
   2092: 0007d660   960 FUNC    GLOBAL DEFAULT    1 __ieee754_hypot
   2093: 0006e614    44 FUNC    GLOBAL DEFAULT    1 av_get_pix_fmt_name
   2094: 0009325c     4 FUNC    WEAK   DEFAULT    1 __trap_exc_ecall_u
   2095: 0008a9c8   248 FUNC    GLOBAL DEFAULT    1 __swbuf_r
-  2096: 00304b8c     4 OBJECT  GLOBAL DEFAULT   10 _daylight
+  2096: 00304b7c     4 OBJECT  GLOBAL DEFAULT   10 _daylight
   2097: 0005a11c  1324 FUNC    GLOBAL DEFAULT    1 av_bprint_escape
-  2098: 000c2224    40 OBJECT  GLOBAL DEFAULT    2 ff_vc1_profiles
+  2098: 000c220c    40 OBJECT  GLOBAL DEFAULT    2 ff_vc1_profiles
   2099: 0001877c   120 FUNC    GLOBAL DEFAULT    1 avcodec_receive_frame
   2100: 0001f214     8 FUNC    GLOBAL DEFAULT    1 ff_encode_intern[...]
-  2101: 002e9dfc 32828 OBJECT  GLOBAL HIDDEN    10 ff_table_4_3_exp
+  2101: 002e9dec 32828 OBJECT  GLOBAL HIDDEN    10 ff_table_4_3_exp
   2102: 000923b0   364 FUNC    GLOBAL DEFAULT    1 __trap_irq
   2103: 000193a4   248 FUNC    GLOBAL DEFAULT    1 av_bsf_free
   2104: 00091974    32 FUNC    GLOBAL DEFAULT    1 __malloc_unlock
@@ -2192,7 +2194,7 @@ Symbol table '.symtab' contains 2947 entries:
   2106: 0005b0c0   220 FUNC    GLOBAL DEFAULT    1 av_buffer_pool_uninit
   2107: 00049a9c   268 FUNC    GLOBAL DEFAULT    1 ff_add_attached_pic
   2108: 0000e894    76 FUNC    GLOBAL DEFAULT    1 ff_mutex_create
-  2109: 000c2e8c    48 OBJECT  GLOBAL DEFAULT    2 ff_avio_class
+  2109: 000c2e74    48 OBJECT  GLOBAL DEFAULT    2 ff_avio_class
   2110: 0008dc20    80 FUNC    GLOBAL DEFAULT    1 __hexdig_fun
   2111: 00068bfc   164 FUNC    GLOBAL DEFAULT    1 av_memdup
   2112: 000661a8   968 FUNC    GLOBAL DEFAULT    1 av_image_fill_li[...]
@@ -2200,7 +2202,7 @@ Symbol table '.symtab' contains 2947 entries:
   2114: 0005c34c   636 FUNC    GLOBAL DEFAULT    1 av_channel_layou[...]
   2115: 0004ed60   284 FUNC    GLOBAL DEFAULT    1 ff_metadata_conv
   2116: 00092f50   404 FUNC    GLOBAL DEFAULT    1 _mutex_lock
-  2117: 000ac510    20 OBJECT  GLOBAL DEFAULT    2 font_rtime18
+  2117: 000ac4f8    20 OBJECT  GLOBAL DEFAULT    2 font_rtime18
   2118: 00040db0   672 FUNC    GLOBAL DEFAULT    1 avio_r8
   2119: 0009251c    44 FUNC    GLOBAL DEFAULT    1 _sysreset
   2120: 0001793c   220 FUNC    GLOBAL DEFAULT    1 memmove
@@ -2225,16 +2227,16 @@ Symbol table '.symtab' contains 2947 entries:
   2139: 00026548  2344 FUNC    GLOBAL DEFAULT    1 ff_flac_decode_f[...]
   2140: 00024a54    12 FUNC    GLOBAL DEFAULT    1 av_exif_ifd_to_dict
   2141: 000821c8   212 FUNC    GLOBAL HIDDEN     1 __gtdf2
-  2142: 000d0a40     4 OBJECT  GLOBAL DEFAULT    8 __atexit_recursi[...]
+  2142: 000d0a28     4 OBJECT  GLOBAL DEFAULT    8 __atexit_recursi[...]
   2143: 00064b7c   108 FUNC    GLOBAL DEFAULT    1 av_frame_new_sid[...]
   2144: 00093264     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
   2145: 00060ffc  1792 FUNC    GLOBAL DEFAULT    1 av_expr_free
-  2146: 00304d2c     4 OBJECT  WEAK   DEFAULT   10 _stdin_echo
+  2146: 00304d1c     4 OBJECT  WEAK   DEFAULT   10 _stdin_echo
   2147: 00042a9c   224 FUNC    GLOBAL DEFAULT    1 avio_open_dyn_buf
-  2148: 000bbba8    44 OBJECT  GLOBAL DEFAULT    2 ff_flac_parser
+  2148: 000bbb90    44 OBJECT  GLOBAL DEFAULT    2 ff_flac_parser
   2149: 000931c4    72 FUNC    GLOBAL DEFAULT    1 _thread_preempt
   2150: 0005e0a4   824 FUNC    GLOBAL DEFAULT    1 av_dict_set
-  2151: 00304b68     4 OBJECT  GLOBAL DEFAULT   10 __stdio_exit_handler
+  2151: 00304b58     4 OBJECT  GLOBAL DEFAULT   10 __stdio_exit_handler
   2152: 0003f7bc   264 FUNC    GLOBAL DEFAULT    1 avpriv_set_pts_info
   2153: 00043b00   424 FUNC    GLOBAL DEFAULT    1 avio_close
   2154: 00059820    56 FUNC    GLOBAL DEFAULT    1 av_bprint_init_f[...]
@@ -2243,29 +2245,29 @@ Symbol table '.symtab' contains 2947 entries:
   2157: 00040d58    64 FUNC    GLOBAL DEFAULT    1 ffio_get_checksum
   2158: 00091680    68 FUNC    GLOBAL DEFAULT    1 _fstat_r
   2159: 0007d384   732 FUNC    GLOBAL DEFAULT    1 __ieee754_fmod
-  2160: 00304b90     4 OBJECT  GLOBAL DEFAULT   10 errno
+  2160: 00304b80     4 OBJECT  GLOBAL DEFAULT   10 errno
   2161: 00079ce0   444 FUNC    GLOBAL DEFAULT    1 floor
   2162: 00090bf0   880 FUNC    GLOBAL DEFAULT    1 _scanf_i
   2163: 0008a83c     8 FUNC    GLOBAL DEFAULT    1 __seofread
   2164: 0003f174    92 FUNC    GLOBAL DEFAULT    1 av_demuxer_iterate
   2165: 000357a0   680 FUNC    GLOBAL DEFAULT    1 avpriv_mpegaudio[...]
   2166: 0005e9b8   296 FUNC    GLOBAL DEFAULT    1 av_display_rotat[...]
-  2167: 000d07c4     4 NOTYPE  GLOBAL DEFAULT    8 __rst_sp
+  2167: 000d07ac     4 NOTYPE  GLOBAL DEFAULT    8 __rst_sp
   2168: 0008e5a0    16 FUNC    GLOBAL DEFAULT    1 labs
   2169: 00068354   432 FUNC    GLOBAL DEFAULT    1 av_compare_ts
   2170: 0003f28c   344 FUNC    GLOBAL DEFAULT    1 ff_free_stream_group
   2171: 00093240     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
   2172: 0003d938    84 FUNC    GLOBAL DEFAULT    1 av_get_audio_fra[...]
   2173: 00088ec8   176 FUNC    GLOBAL DEFAULT    1 bsearch
-  2174: 00305160  8192 OBJECT  GLOBAL DEFAULT   11 __trap_stacks
+  2174: 00305150  8192 OBJECT  GLOBAL DEFAULT   11 __trap_stacks
   2175: 0003935c    92 FUNC    GLOBAL DEFAULT    1 av_init_packet
   2176: 00065ec8   308 FUNC    GLOBAL DEFAULT    1 av_iamf_mix_pres[...]
   2177: 000862c0  1084 FUNC    GLOBAL HIDDEN     1 __subsf3
   2178: 000175e4   348 FUNC    GLOBAL DEFAULT    1 ff_wtoupper
-  2179: 000d0ad0     0 NOTYPE  GLOBAL DEFAULT    8 __SDATA_BEGIN__
+  2179: 000d0ab8     0 NOTYPE  GLOBAL DEFAULT    8 __SDATA_BEGIN__
   2180: 00049ba8   164 FUNC    GLOBAL DEFAULT    1 ff_get_extradata
   2181: 0003738c  3092 FUNC    GLOBAL HIDDEN     1 ff_mpadsp_apply_[...]
-  2182: 000c4180    80 OBJECT  GLOBAL DEFAULT    2 ff_flac_demuxer
+  2182: 000c4168    80 OBJECT  GLOBAL DEFAULT    2 ff_flac_demuxer
   2183: 00089070  1056 FUNC    GLOBAL DEFAULT    1 qsort
   2184: 00006674   112 FUNC    GLOBAL DEFAULT    1 snd_silent
   2185: 00067990   148 FUNC    GLOBAL DEFAULT    1 av_log
@@ -2274,11 +2276,11 @@ Symbol table '.symtab' contains 2947 entries:
   2188: 00068b8c   112 FUNC    GLOBAL DEFAULT    1 av_strdup
   2189: 00009724  2196 FUNC    GLOBAL DEFAULT    1 view_update
   2190: 00091ce8   284 FUNC    GLOBAL DEFAULT    1 _timer_arm
-  2191: 00305104     4 OBJECT  GLOBAL DEFAULT   10 __ncpu
+  2191: 003050f4     4 OBJECT  GLOBAL DEFAULT   10 __ncpu
   2192: 0008ae58   160 FUNC    GLOBAL DEFAULT    1 __xpg_strerror_r
   2193: 00006044    80 FUNC    GLOBAL DEFAULT    1 snd_space
   2194: 0006f8a4    56 FUNC    GLOBAL DEFAULT    1 av_get_planar_sa[...]
-  2195: 000bba98   108 OBJECT  GLOBAL DEFAULT    2 ff_flac_decoder
+  2195: 000bba80   108 OBJECT  GLOBAL DEFAULT    2 ff_flac_decoder
   2196: 000011fc    12 FUNC    GLOBAL DEFAULT    1 __oops_ram
   2197: 0007eed0  1580 FUNC    GLOBAL DEFAULT    1 __ieee754_rem_pio2
   2198: 0005ae54   424 FUNC    GLOBAL DEFAULT    1 av_buffer_replace
@@ -2312,7 +2314,7 @@ Symbol table '.symtab' contains 2947 entries:
   2226: 00040980     8 FUNC    GLOBAL DEFAULT    1 avio_skip
   2227: 00091e04   176 FUNC    GLOBAL DEFAULT    1 _timer_disarm
   2228: 00018b60     8 FUNC    GLOBAL DEFAULT    1 ff_bsf_outlink_g[...]
-  2229: 000c22d4    64 OBJECT  GLOBAL DEFAULT    2 ff_mpeg2_video_p[...]
+  2229: 000c22bc    64 OBJECT  GLOBAL DEFAULT    2 ff_mpeg2_video_p[...]
   2230: 000870f0    12 FUNC    GLOBAL DEFAULT    1 malloc
   2231: 0008d6d8     4 FUNC    GLOBAL DEFAULT    1 isatty
   2232: 00007ec0  1344 FUNC    GLOBAL DEFAULT    1 draw_text
@@ -2321,16 +2323,16 @@ Symbol table '.symtab' contains 2947 entries:
   2235: 0005e448   348 FUNC    GLOBAL DEFAULT    1 av_dict_parse_string
   2236: 00091704    76 FUNC    GLOBAL DEFAULT    1 __assert_func
   2237: 00068330    36 FUNC    GLOBAL DEFAULT    1 av_rescale_q
-  2238: 000d0308   200 OBJECT  GLOBAL DEFAULT    2 __mprec_tens
+  2238: 000d02f0   200 OBJECT  GLOBAL DEFAULT    2 __mprec_tens
   2239: 00000068     4 TLS     GLOBAL DEFAULT    5 _tls_mp_p5s
   2240: 0006f6dc    44 FUNC    GLOBAL DEFAULT    1 av_get_sample_fm[...]
   2241: 0007b3d8   612 FUNC    GLOBAL DEFAULT    1 __kernel_cos
-  2242: 000c61b4    48 OBJECT  GLOBAL DEFAULT    2 ff_vorbiscomment[...]
+  2242: 000c619c    48 OBJECT  GLOBAL DEFAULT    2 ff_vorbiscomment[...]
   2243: 00088b50     4 FUNC    GLOBAL DEFAULT    1 strtoll
   2244: 0008a9b0    24 FUNC    GLOBAL DEFAULT    1 vsnprintf
   2245: 0005eae0   128 FUNC    GLOBAL DEFAULT    1 av_display_matri[...]
   2246: 0004ee7c   240 FUNC    GLOBAL DEFAULT    1 ff_metadata_conv_ctx
-  2247: 000bbf08    44 OBJECT  GLOBAL HIDDEN     2 ff_mpa_pretab
+  2247: 000bbef0    44 OBJECT  GLOBAL HIDDEN     2 ff_mpa_pretab
   2248: 00083178   116 FUNC    GLOBAL HIDDEN     1 __fixunsdfsi
   2249: 00076798     8 FUNC    GLOBAL DEFAULT    1 av_usleep
   2250: 0000e920    28 FUNC    GLOBAL DEFAULT    1 ff_mutex_give
@@ -2345,18 +2347,18 @@ Symbol table '.symtab' contains 2947 entries:
   2259: 0000e8e0     4 FUNC    GLOBAL DEFAULT    1 ff_mutex_delete
   2260: 0008ea28    84 FUNC    GLOBAL DEFAULT    1 __i2b
   2261: 0003a028   168 FUNC    GLOBAL DEFAULT    1 av_packet_make_r[...]
-  2262: 000bbe8c    68 OBJECT  GLOBAL HIDDEN     2 ff_mpa_quant_steps
+  2262: 000bbe74    68 OBJECT  GLOBAL HIDDEN     2 ff_mpa_quant_steps
   2263: 00068310    32 FUNC    GLOBAL DEFAULT    1 av_rescale_q_rnd
   2264: 0009273c     4 FUNC    GLOBAL DEFAULT    1 __init_secondary_cpu
   2265: 0008d4dc    64 FUNC    GLOBAL DEFAULT    1 _sbrk_r
   2266: 00006e08   604 FUNC    GLOBAL DEFAULT    1 spectrum_init
-  2267: 000c48a0    80 OBJECT  GLOBAL DEFAULT    2 ff_mp3_demuxer
-  2268: 002c89cc    64 OBJECT  GLOBAL HIDDEN    10 ff_huff_vlc
+  2267: 000c4888    80 OBJECT  GLOBAL DEFAULT    2 ff_mp3_demuxer
+  2268: 002c89bc    64 OBJECT  GLOBAL HIDDEN    10 ff_huff_vlc
   2269: 00068820    92 FUNC    GLOBAL DEFAULT    1 av_realloc_f
   2270: 0000f880   324 FUNC    GLOBAL DEFAULT    1 readdir
   2271: 00019938   660 FUNC    GLOBAL DEFAULT    1 av_bsf_list_parse_str
   2272: 00006260   560 FUNC    GLOBAL DEFAULT    1 snd_pause
-  2273: 000c2394   128 OBJECT  GLOBAL DEFAULT    2 ff_h264_profiles
+  2273: 000c237c   128 OBJECT  GLOBAL DEFAULT    2 ff_h264_profiles
   2274: 00016a74   396 FUNC    GLOBAL DEFAULT    1 f_closedir
   2275: 0008d44c    72 FUNC    GLOBAL DEFAULT    1 _read_r
   2276: 00017b70    44 FUNC    GLOBAL DEFAULT    1 av_codec_iterate
@@ -2382,41 +2384,41 @@ Symbol table '.symtab' contains 2947 entries:
   2296: 000812fc  1868 FUNC    GLOBAL HIDDEN     1 __adddf3
   2297: 0004b914     8 FUNC    GLOBAL DEFAULT    1 av_probe_input_f[...]
   2298: 00007b38   408 FUNC    GLOBAL DEFAULT    1 draw_fill
-  2299: 000c2474    16 OBJECT  GLOBAL DEFAULT    2 ff_truehd_profiles
+  2299: 000c245c    16 OBJECT  GLOBAL DEFAULT    2 ff_truehd_profiles
   2300: 00024980   212 FUNC    GLOBAL DEFAULT    1 av_exif_free
   2301: 0008f1dc   260 FUNC    GLOBAL DEFAULT    1 __b2d
   2302: 00075fac   676 FUNC    GLOBAL DEFAULT    1 av_frame_side_da[...]
-  2303: 00304d48    24 OBJECT  GLOBAL DEFAULT   10 __lock___env_rec[...]
+  2303: 00304d38    24 OBJECT  GLOBAL DEFAULT   10 __lock___env_rec[...]
   2304: 00080ee0  1052 FUNC    GLOBAL HIDDEN     1 __umoddi3
   2305: 0001dbf0   460 FUNC    GLOBAL DEFAULT    1 ff_decode_receiv[...]
   2306: 0008d6dc    20 FUNC    GLOBAL DEFAULT    1 lseek
   2307: 000917e0    56 FUNC    GLOBAL DEFAULT    1 _isatty
   2308: 00008400  1060 FUNC    GLOBAL DEFAULT    1 draw_encode
-  2309: 000bbfac   198 OBJECT  GLOBAL HIDDEN     2 ff_band_size_long
+  2309: 000bbf94   198 OBJECT  GLOBAL HIDDEN     2 ff_band_size_long
   2310: 00042918   388 FUNC    GLOBAL DEFAULT    1 ffio_rewind_with[...]
   2311: 0005affc   108 FUNC    GLOBAL DEFAULT    1 av_buffer_pool_init2
-  2312: 002c491c     2 OBJECT  GLOBAL DEFAULT   10 VolToPart
+  2312: 002c490c     2 OBJECT  GLOBAL DEFAULT   10 VolToPart
   2313: 0008736c   184 FUNC    GLOBAL DEFAULT    1 _realloc_r
   2314: 0008acd4   108 FUNC    GLOBAL DEFAULT    1 strncasecmp
   2315: 0008d5b0   148 FUNC    GLOBAL DEFAULT    1 __libc_init_array
-  2316: 00305154     0 NOTYPE  GLOBAL DEFAULT   10 __bss_end
+  2316: 00305144     0 NOTYPE  GLOBAL DEFAULT   10 __bss_end
   2317: 0000662c    72 FUNC    GLOBAL DEFAULT    1 snd_window
   2318: 0007ced0  1204 FUNC    GLOBAL DEFAULT    1 __ieee754_exp
-  2319: 000bd228     6 OBJECT  GLOBAL HIDDEN     2 ff_mpa_freq_tab
-  2320: 000c21dc    32 OBJECT  GLOBAL DEFAULT    2 ff_av1_profiles
+  2319: 000bd210     6 OBJECT  GLOBAL HIDDEN     2 ff_mpa_freq_tab
+  2320: 000c21c4    32 OBJECT  GLOBAL DEFAULT    2 ff_av1_profiles
   2321: 00064aac    12 FUNC    GLOBAL DEFAULT    1 av_frame_unref
-  2322: 000c2494    72 OBJECT  GLOBAL DEFAULT    2 ff_dca_profiles
-  2323: 000c215c    48 OBJECT  GLOBAL DEFAULT    2 ff_mjpeg_profiles
+  2322: 000c247c    72 OBJECT  GLOBAL DEFAULT    2 ff_dca_profiles
+  2323: 000c2144    48 OBJECT  GLOBAL DEFAULT    2 ff_mjpeg_profiles
   2324: 00080b1c   964 FUNC    GLOBAL HIDDEN     1 __udivdi3
   2325: 00040874   268 FUNC    GLOBAL DEFAULT    1 avio_flush
-  2326: 000c2024   108 OBJECT  GLOBAL DEFAULT    2 ff_pcm_s24le_decoder
-  2327: 000bcdf8  1028 OBJECT  GLOBAL HIDDEN     2 ff_mpa_enwindow
-  2328: 000d02e0    40 OBJECT  GLOBAL DEFAULT    2 __mprec_bigtens
+  2326: 000c200c   108 OBJECT  GLOBAL DEFAULT    2 ff_pcm_s24le_decoder
+  2327: 000bcde0  1028 OBJECT  GLOBAL HIDDEN     2 ff_mpa_enwindow
+  2328: 000d02c8    40 OBJECT  GLOBAL DEFAULT    2 __mprec_bigtens
   2329: 0008e7f0   296 FUNC    GLOBAL DEFAULT    1 __s2b
   2330: 00086f98    24 FUNC    GLOBAL DEFAULT    1 abort
   2331: 0000eca8  1280 FUNC    GLOBAL DEFAULT    1 _open
   2332: 0008328c   124 FUNC    GLOBAL HIDDEN     1 __floatunsidf
-  2333: 000c212c    24 OBJECT  GLOBAL DEFAULT    2 ff_evc_profiles
+  2333: 000c2114    24 OBJECT  GLOBAL DEFAULT    2 ff_evc_profiles
   2334: 000918a0    64 FUNC    WEAK   DEFAULT    1 _sbrk
   2335: 0008ef20    84 FUNC    GLOBAL DEFAULT    1 __mcmp
   2336: 0003d1ac    20 FUNC    GLOBAL DEFAULT    1 av_codec_is_encoder
@@ -2430,7 +2432,7 @@ Symbol table '.symtab' contains 2947 entries:
   2344: 000887ac     4 FUNC    GLOBAL DEFAULT    1 strtol
   2345: 0005347c   124 FUNC    GLOBAL DEFAULT    1 ff_alloc_extradata
   2346: 0003f1d0   188 FUNC    GLOBAL DEFAULT    1 ff_free_stream
-  2347: 000d01d4   252 OBJECT  GLOBAL DEFAULT    2 _C_time_locale
+  2347: 000d01bc   252 OBJECT  GLOBAL DEFAULT    2 _C_time_locale
   2348: 00002aa4    68 FUNC    GLOBAL DEFAULT    1 av_parser_close
   2349: 000248c8   184 FUNC    GLOBAL DEFAULT    1 av_exif_get_tag_id
   2350: 00000064     4 TLS     GLOBAL DEFAULT    5 _tls_errno
@@ -2446,7 +2448,7 @@ Symbol table '.symtab' contains 2947 entries:
   2360: 00092740   348 FUNC    GLOBAL DEFAULT    1 _thread_create
   2361: 00017cc0   292 FUNC    GLOBAL DEFAULT    1 avcodec_find_decoder
   2362: 0003d748   496 FUNC    GLOBAL DEFAULT    1 av_get_bits_per_[...]
-  2363: 000c2484    16 OBJECT  GLOBAL DEFAULT    2 ff_eac3_profiles
+  2363: 000c246c    16 OBJECT  GLOBAL DEFAULT    2 ff_eac3_profiles
   2364: 0005131c   328 FUNC    GLOBAL DEFAULT    1 ff_packet_list_put
   2365: 000918e0    16 FUNC    WEAK   DEFAULT    1 _times
   2366: 0009326c     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
@@ -2459,39 +2461,39 @@ Symbol table '.symtab' contains 2947 entries:
   2373: 0008ad7c    92 FUNC    GLOBAL DEFAULT    1 strrchr
   2374: 00017b9c   292 FUNC    GLOBAL DEFAULT    1 avcodec_find_encoder
   2375: 0004ea9c   232 FUNC    GLOBAL DEFAULT    1 ff_id3v2_parse_c[...]
-  2376: 000bd1fc    44 OBJECT  GLOBAL DEFAULT    2 ff_mpegaudio_parser
+  2376: 000bd1e4    44 OBJECT  GLOBAL DEFAULT    2 ff_mpegaudio_parser
   2377: 0008e918   100 FUNC    GLOBAL DEFAULT    1 __hi0bits
-  2378: 000ac858    20 OBJECT  GLOBAL DEFAULT    2 font_rtitle22
+  2378: 000ac840    20 OBJECT  GLOBAL DEFAULT    2 font_rtitle22
   2379: 000830fc   124 FUNC    GLOBAL HIDDEN     1 __fixdfsi
   2380: 00051e10  2512 FUNC    GLOBAL DEFAULT    1 ff_get_wav_header
-  2381: 000c2344    56 OBJECT  GLOBAL DEFAULT    2 ff_hevc_profiles
+  2381: 000c232c    56 OBJECT  GLOBAL DEFAULT    2 ff_hevc_profiles
   2382: 0001eb5c  1628 FUNC    GLOBAL DEFAULT    1 ff_encode_preinit
-  2383: 000c47e0   136 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_34_meta[...]
+  2383: 000c47c8   136 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_34_meta[...]
   2384: 00041930   980 FUNC    GLOBAL DEFAULT    1 avio_rl64
   2385: 00041de0   328 FUNC    GLOBAL DEFAULT    1 avio_rb24
   2386: 0006b67c   548 FUNC    GLOBAL DEFAULT    1 av_opt_find2
   2387: 0005b660   360 FUNC    GLOBAL DEFAULT    1 av_channel_layou[...]
   2388: 00059734   236 FUNC    GLOBAL DEFAULT    1 av_bprint_init
   2389: 00068a30    68 FUNC    GLOBAL DEFAULT    1 av_freep
-  2390: 00304d60    24 OBJECT  GLOBAL DEFAULT   10 __lock___malloc_[...]
+  2390: 00304d50    24 OBJECT  GLOBAL DEFAULT   10 __lock___malloc_[...]
   2391: 00051464   120 FUNC    GLOBAL DEFAULT    1 ff_packet_list_get
   2392: 0003d98c    84 FUNC    GLOBAL DEFAULT    1 av_get_audio_fra[...]
   2393: 00088608    24 FUNC    GLOBAL DEFAULT    1 strtod
   2394: 00006620    12 FUNC    GLOBAL DEFAULT    1 snd_rate
-  2395: 000a8168    20 OBJECT  GLOBAL DEFAULT    2 font_rsub13
+  2395: 000a8150    20 OBJECT  GLOBAL DEFAULT    2 font_rsub13
   2396: 00068a2c     4 FUNC    GLOBAL DEFAULT    1 av_free
-  2397: 00304a30   312 OBJECT  GLOBAL DEFAULT   10 __sf
+  2397: 00304a20   312 OBJECT  GLOBAL DEFAULT   10 __sf
   2398: 00092260   132 FUNC    GLOBAL DEFAULT    1 _irq_register
   2399: 0003d5dc   364 FUNC    GLOBAL DEFAULT    1 av_get_exact_bit[...]
   2400: 00019d60    56 FUNC    GLOBAL DEFAULT    1 avcodec_descript[...]
   2401: 00002b7c   124 FUNC    GLOBAL DEFAULT    1 ff_vlc_init_tabl[...]
   2402: 0007ca74   584 FUNC    GLOBAL DEFAULT    1 __ieee754_atan2
-  2403: 000d08cc     8 OBJECT  GLOBAL DEFAULT    8 _tzname
-  2404: 000d0a44     4 OBJECT  GLOBAL DEFAULT    8 environ
+  2403: 000d08b4     8 OBJECT  GLOBAL DEFAULT    8 _tzname
+  2404: 000d0a2c     4 OBJECT  GLOBAL DEFAULT    8 environ
   2405: 00063cbc    44 FUNC    GLOBAL DEFAULT    1 av_fifo_can_read
   2406: 0008d6b8    16 FUNC    GLOBAL DEFAULT    1 fstat
   2407: 00089d14    68 FUNC    GLOBAL DEFAULT    1 fprintf
-  2408: 000b6544    60 OBJECT  GLOBAL DEFAULT    2 ff_source_bsf
+  2408: 000b652c    60 OBJECT  GLOBAL DEFAULT    2 ff_source_bsf
   2409: 00040104   228 FUNC    GLOBAL DEFAULT    1 avio_w8
   2410: 000801bc    60 FUNC    GLOBAL HIDDEN     1 __lshrdi3
   2411: 00091be4   160 FUNC    GLOBAL DEFAULT    1 __trap_exc_ecall_m
@@ -2502,21 +2504,21 @@ Symbol table '.symtab' contains 2947 entries:
   2416: 0007aec8    16 FUNC    GLOBAL HIDDEN     1 __math_oflow
   2417: 00066030   376 FUNC    GLOBAL DEFAULT    1 av_image_get_linesize
   2418: 0008eca0   252 FUNC    GLOBAL DEFAULT    1 __pow5mult
-  2419: 000bba18    64 OBJECT  GLOBAL DEFAULT    2 ff_flac_blocksiz[...]
-  2420: 000bbbd4    20 OBJECT  GLOBAL HIDDEN     2 ff_mpa_alloc_tables
+  2419: 000bba00    64 OBJECT  GLOBAL DEFAULT    2 ff_flac_blocksiz[...]
+  2420: 000bbbbc    20 OBJECT  GLOBAL HIDDEN     2 ff_mpa_alloc_tables
   2421: 000487b4   492 FUNC    GLOBAL DEFAULT    1 ff_read_packet
   2422: 00000054     4 TLS     GLOBAL DEFAULT    4 _tls_stdout
   2423: 00039f98   144 FUNC    GLOBAL DEFAULT    1 av_packet_move_ref
   2424: 0003da20     4 FUNC    GLOBAL DEFAULT    1 ff_thread_get_buffer
   2425: 0003f134    64 FUNC    GLOBAL DEFAULT    1 av_muxer_iterate
   2426: 0008a654   160 FUNC    GLOBAL DEFAULT    1 sniprintf
-  2427: 000c21fc    40 OBJECT  GLOBAL DEFAULT    2 ff_vp9_profiles
+  2427: 000c21e4    40 OBJECT  GLOBAL DEFAULT    2 ff_vp9_profiles
   2428: 00001260   380 FUNC    GLOBAL DEFAULT    1 ff_codec_close
   2429: 0001cde0  1308 FUNC    GLOBAL DEFAULT    1 ff_decode_get_packet
   2430: 000427a4   372 FUNC    GLOBAL DEFAULT    1 ffio_limit
   2431: 00019ecc   460 FUNC    GLOBAL DEFAULT    1 avcodec_paramete[...]
   2432: 00091a5c     4 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
-  2433: 000c4560   396 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_mime_tags
+  2433: 000c4548   396 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_mime_tags
   2434: 0008f5f8   368 FUNC    GLOBAL DEFAULT    1 __ssputs_r
   2435: 00006094   396 FUNC    GLOBAL DEFAULT    1 snd_commit
   2436: 0006ac38   108 FUNC    GLOBAL DEFAULT    1 av_opt_get_dict_val
@@ -2524,7 +2526,7 @@ Symbol table '.symtab' contains 2947 entries:
   2438: 0006a8d8   428 FUNC    GLOBAL DEFAULT    1 av_opt_set_dict_val
   2439: 00063864  1112 FUNC    GLOBAL DEFAULT    1 av_expr_parse_an[...]
   2440: 0007c4b8  1468 FUNC    GLOBAL DEFAULT    1 __ieee754_asin
-  2441: 000c237c    24 OBJECT  GLOBAL DEFAULT    2 ff_vvc_profiles
+  2441: 000c2364    24 OBJECT  GLOBAL DEFAULT    2 ff_vvc_profiles
   2442: 00058d54   416 FUNC    GLOBAL DEFAULT    1 av_get_token
   2443: 0001991c    28 FUNC    GLOBAL DEFAULT    1 av_bsf_receive_packet
   2444: 0004e638   104 FUNC    GLOBAL DEFAULT    1 ff_id3v2_match
@@ -2547,11 +2549,11 @@ Symbol table '.symtab' contains 2947 entries:
   2461: 00036b44  2120 FUNC    GLOBAL HIDDEN     1 ff_imdct36_block[...]
   2462: 00042b7c   652 FUNC    GLOBAL DEFAULT    1 avio_close_dyn_buf
   2463: 0008da3c   252 FUNC    GLOBAL DEFAULT    1 _free_r
-  2464: 000a70a8     4 OBJECT  GLOBAL DEFAULT    2 view_bands
+  2464: 000a7090     4 OBJECT  GLOBAL DEFAULT    2 view_bands
   2465: 00039604   496 FUNC    GLOBAL DEFAULT    1 av_grow_packet
   2466: 000399b0   268 FUNC    GLOBAL DEFAULT    1 av_packet_unpack[...]
   2467: 0008d8ac   336 FUNC    GLOBAL DEFAULT    1 __call_exitprocs
-  2468: 00304b94   400 OBJECT  GLOBAL DEFAULT   10 __atexit0
+  2468: 00304b84   400 OBJECT  GLOBAL DEFAULT   10 __atexit0
   2469: 00068a74   136 FUNC    GLOBAL DEFAULT    1 av_mallocz
   2470: 00076250  1100 FUNC    GLOBAL DEFAULT    1 av_frame_side_da[...]
   2471: 0008fae4   244 FUNC    GLOBAL DEFAULT    1 _sungetc_r
@@ -2580,7 +2582,7 @@ Symbol table '.symtab' contains 2947 entries:
   2494: 000866fc   256 FUNC    GLOBAL HIDDEN     1 __floatsisf
   2495: 000592d0   732 FUNC    GLOBAL DEFAULT    1 av_base64_decode
   2496: 0008d404    72 FUNC    GLOBAL DEFAULT    1 _open_r
-  2497: 000c5dc0   160 OBJECT  GLOBAL DEFAULT    2 ff_codec_wav_guids
+  2497: 000c5da8   160 OBJECT  GLOBAL DEFAULT    2 ff_codec_wav_guids
   2498: 0008d7d8   212 FUNC    GLOBAL DEFAULT    1 __register_exitproc
   2499: 00067bbc   588 FUNC    GLOBAL DEFAULT    1 av_gcd
   2500: 000152b0  1252 FUNC    GLOBAL DEFAULT    1 f_read
@@ -2592,15 +2594,15 @@ Symbol table '.symtab' contains 2947 entries:
   2506: 0008ea7c   548 FUNC    GLOBAL DEFAULT    1 __multiply
   2507: 00016c00   632 FUNC    GLOBAL DEFAULT    1 f_readdir
   2508: 0007dfbc  3860 FUNC    GLOBAL DEFAULT    1 __ieee754_pow
-  2509: 000c2314    48 OBJECT  GLOBAL DEFAULT    2 ff_jpeg2000_profiles
+  2509: 000c22fc    48 OBJECT  GLOBAL DEFAULT    2 ff_jpeg2000_profiles
   2510: 00079370   384 FUNC    GLOBAL DEFAULT    1 pow
-  2511: 000d001c    96 OBJECT  GLOBAL DEFAULT    2 __month_lengths
+  2511: 000d0004    96 OBJECT  GLOBAL DEFAULT    2 __month_lengths
   2512: 00026e70   228 FUNC    GLOBAL DEFAULT    1 ff_flac_is_extra[...]
   2513: 000794f0   164 FUNC    GLOBAL DEFAULT    1 sinh
   2514: 0005a648     8 FUNC    GLOBAL DEFAULT    1 av_buffer_defaul[...]
   2515: 00039508   216 FUNC    GLOBAL DEFAULT    1 av_new_packet
   2516: 0008f2e0   328 FUNC    GLOBAL DEFAULT    1 __d2b
-  2517: 002c4f24    32 OBJECT  GLOBAL HIDDEN    10 ff_huff_quad_vlc
+  2517: 002c4f14    32 OBJECT  GLOBAL HIDDEN    10 ff_huff_quad_vlc
   2518: 0006d1d8   240 FUNC    GLOBAL DEFAULT    1 av_parse_ratio
   2519: 00035c3c  3704 FUNC    GLOBAL HIDDEN     1 ff_mpadsp_apply_[...]
   2520: 00006220    12 FUNC    GLOBAL DEFAULT    1 snd_readidx
@@ -2612,12 +2614,12 @@ Symbol table '.symtab' contains 2947 entries:
   2526: 00059858   420 FUNC    GLOBAL DEFAULT    1 av_vbprintf
   2527: 000687a4    88 FUNC    GLOBAL DEFAULT    1 av_malloc
   2528: 0008735c    16 FUNC    GLOBAL DEFAULT    1 realloc
-  2529: 000c46ec    84 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_picture[...]
-  2530: 000b63b0   104 OBJECT  GLOBAL DEFAULT    2 ff_sd_global_map
+  2529: 000c46d4    84 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_picture[...]
+  2530: 000b6398   104 OBJECT  GLOBAL DEFAULT    2 ff_sd_global_map
   2531: 00088904    16 FUNC    GLOBAL DEFAULT    1 _strtoul_r
   2532: 000895cc   220 FUNC    GLOBAL DEFAULT    1 _fdopen_r
   2533: 00093254     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
-  2534: 000c24dc    80 OBJECT  GLOBAL DEFAULT    2 ff_aac_profiles
+  2534: 000c24c4    80 OBJECT  GLOBAL DEFAULT    2 ff_aac_profiles
   2535: 00064be8    20 FUNC    GLOBAL DEFAULT    1 av_frame_get_sid[...]
   2536: 000868dc   504 FUNC    GLOBAL HIDDEN     1 __extenddftf2
   2537: 000692ec    32 FUNC    GLOBAL DEFAULT    1 av_size_mult
@@ -2632,7 +2634,7 @@ Symbol table '.symtab' contains 2947 entries:
   2546: 00092bc8   252 FUNC    GLOBAL DEFAULT    1 _thread_stop
   2547: 0004146c   300 FUNC    GLOBAL DEFAULT    1 avio_read_partial
   2548: 00051c04   160 FUNC    GLOBAL DEFAULT    1 ff_replaygain_ex[...]
-  2549: 000c5ed0     8 OBJECT  GLOBAL DEFAULT    2 ff_wav_codec_tag[...]
+  2549: 000c5eb8     8 OBJECT  GLOBAL DEFAULT    2 ff_wav_codec_tag[...]
   2550: 0008abd8    48 FUNC    GLOBAL DEFAULT    1 memcmp
   2551: 000919ec     4 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
   2552: 00008824   132 FUNC    GLOBAL DEFAULT    1 draw_box
@@ -2647,12 +2649,12 @@ Symbol table '.symtab' contains 2947 entries:
   2561: 00042ee8    32 FUNC    GLOBAL DEFAULT    1 ffurl_get_short_seek
   2562: 00052df4   600 FUNC    GLOBAL DEFAULT    1 av_add_index_entry
   2563: 00081a48  1796 FUNC    GLOBAL HIDDEN     1 __divdf3
-  2564: 000c2090   108 OBJECT  GLOBAL DEFAULT    2 ff_pcm_s16le_decoder
+  2564: 000c2078   108 OBJECT  GLOBAL DEFAULT    2 ff_pcm_s16le_decoder
   2565: 00089b0c   288 FUNC    GLOBAL DEFAULT    1 __sfp
   2566: 0008f4dc   112 FUNC    GLOBAL DEFAULT    1 __copybits
-  2567: 00307160     0 NOTYPE  GLOBAL DEFAULT   11 __BSS_END__
+  2567: 00307150     0 NOTYPE  GLOBAL DEFAULT   11 __BSS_END__
   2568: 0005304c    36 FUNC    GLOBAL DEFAULT    1 av_index_search_[...]
-  2569: 00304d24     4 OBJECT  GLOBAL DEFAULT   10 __atexit
+  2569: 00304d14     4 OBJECT  GLOBAL DEFAULT   10 __atexit
   2570: 0006887c   268 FUNC    GLOBAL DEFAULT    1 av_reallocp
   2571: 00066dc0    12 FUNC    GLOBAL DEFAULT    1 av_default_item_name
   2572: 0004bc88  1204 FUNC    GLOBAL DEFAULT    1 ff_id3v1_read
@@ -2662,9 +2664,9 @@ Symbol table '.symtab' contains 2947 entries:
   2576: 0008a7ec    80 FUNC    GLOBAL DEFAULT    1 __sread
   2577: 0000e944   268 FUNC    GLOBAL DEFAULT    1 get_fattime
   2578: 0008a01c    24 FUNC    GLOBAL DEFAULT    1 fread
-  2579: 000c5e60   112 OBJECT  GLOBAL DEFAULT    2 ff_riff_info_conv
+  2579: 000c5e48   112 OBJECT  GLOBAL DEFAULT    2 ff_riff_info_conv
   2580: 0006b2bc   952 FUNC    GLOBAL DEFAULT    1 av_opt_set_dict2
-  2581: 002fb400  1280 OBJECT  GLOBAL HIDDEN    10 ff_mdct_win_fixed
+  2581: 002fb3f0  1280 OBJECT  GLOBAL HIDDEN    10 ff_mdct_win_fixed
   2582: 00000000    80 TLS     GLOBAL DEFAULT    4 __thread_cur
   2583: 000499c8   212 FUNC    GLOBAL DEFAULT    1 avformat_queue_a[...]
   2584: 00091954    32 FUNC    GLOBAL DEFAULT    1 __malloc_lock
@@ -2682,17 +2684,17 @@ Symbol table '.symtab' contains 2947 entries:
   2596: 000527e0   712 FUNC    GLOBAL DEFAULT    1 ff_read_riff_info
   2597: 00088d70     4 FUNC    GLOBAL DEFAULT    1 strtoull
   2598: 0008cc94    12 FUNC    GLOBAL DEFAULT    1 __tz_lock
-  2599: 000d07c8     4 NOTYPE  GLOBAL DEFAULT    8 __heap_ptr
+  2599: 000d07b0     4 NOTYPE  GLOBAL DEFAULT    8 __heap_ptr
   2600: 00068dbc   316 FUNC    GLOBAL DEFAULT    1 av_dynarray2_add
-  2601: 000bcbcc    72 OBJECT  GLOBAL HIDDEN     2 ff_lsf_nsf_table
-  2602: 000c218c    24 OBJECT  GLOBAL DEFAULT    2 ff_prores_raw_pr[...]
+  2601: 000bcbb4    72 OBJECT  GLOBAL HIDDEN     2 ff_lsf_nsf_table
+  2602: 000c2174    24 OBJECT  GLOBAL DEFAULT    2 ff_prores_raw_pr[...]
   2603: 0008d6c8    16 FUNC    GLOBAL DEFAULT    1 gettimeofday
   2604: 00042ec0    40 FUNC    GLOBAL DEFAULT    1 ffurl_seek2
   2605: 00091a24    52 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
   2606: 00076728   112 FUNC    GLOBAL DEFAULT    1 av_gettime_relative
   2607: 00036ab4   144 FUNC    GLOBAL HIDDEN     1 ff_mpa_synth_fil[...]
   2608: 0003a104   300 FUNC    GLOBAL DEFAULT    1 av_packet_side_d[...]
-  2609: 000d0ad0     0 NOTYPE  GLOBAL DEFAULT   10 __bss_start
+  2609: 000d0ac0     0 NOTYPE  GLOBAL DEFAULT   10 __bss_start
   2610: 0005e83c   380 FUNC    GLOBAL DEFAULT    1 av_dict_get_string
   2611: 00007064  2104 FUNC    GLOBAL DEFAULT    1 spectrum_frame
   2612: 00017a18   344 FUNC    GLOBAL DEFAULT    1 memset
@@ -2701,7 +2703,7 @@ Symbol table '.symtab' contains 2947 entries:
   2615: 0004b91c    80 FUNC    GLOBAL DEFAULT    1 av_probe_input_f[...]
   2616: 0005bff4   100 FUNC    GLOBAL DEFAULT    1 av_channel_layou[...]
   2617: 000919e8     4 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
-  2618: 002c9d0c 0x200f0 OBJECT  GLOBAL HIDDEN    10 ff_table_4_3_value
+  2618: 002c9cfc 0x200f0 OBJECT  GLOBAL HIDDEN    10 ff_table_4_3_value
   2619: 0006913c   432 FUNC    GLOBAL DEFAULT    1 av_fast_mallocz
   2620: 00015c04   740 FUNC    GLOBAL DEFAULT    1 f_sync
   2621: 0005b324   356 FUNC    GLOBAL DEFAULT    1 av_channel_from_[...]
@@ -2710,7 +2712,7 @@ Symbol table '.symtab' contains 2947 entries:
   2624: 0009320c    48 FUNC    GLOBAL DEFAULT    1 _thread_exit
   2625: 00027010   920 FUNC    GLOBAL DEFAULT    1 ff_flac_parse_st[...]
   2626: 0008a920     8 FUNC    GLOBAL DEFAULT    1 __sclose
-  2627: 002c9c8c   128 OBJECT  GLOBAL HIDDEN    10 ff_scale_factor_[...]
+  2627: 002c9c7c   128 OBJECT  GLOBAL HIDDEN    10 ff_scale_factor_[...]
   2628: 00017de4   208 FUNC    GLOBAL DEFAULT    1 avcodec_default_[...]
   2629: 000895c0    12 FUNC    GLOBAL DEFAULT    1 fclose
   2630: 0002e48c   128 FUNC    GLOBAL DEFAULT    1 ff_mpa_l2_select[...]
@@ -2719,7 +2721,7 @@ Symbol table '.symtab' contains 2947 entries:
   2633: 00086ad4   376 FUNC    GLOBAL HIDDEN     1 __truncdfsf2
   2634: 00086fe8   236 FUNC    GLOBAL DEFAULT    1 _findenv_r
   2635: 0005e3dc   108 FUNC    GLOBAL DEFAULT    1 av_dict_set_int
-  2636: 000c5ed8   696 OBJECT  GLOBAL DEFAULT    2 ff_codec_wav_tags
+  2636: 000c5ec0   696 OBJECT  GLOBAL DEFAULT    2 ff_codec_wav_tags
   2637: 00087190   460 FUNC    GLOBAL DEFAULT    1 _malloc_r
   2638: 00043ca8   480 FUNC    GLOBAL DEFAULT    1 ffio_fdopen
   2639: 0006d2c8   264 FUNC    GLOBAL DEFAULT    1 av_parse_video_size
@@ -2736,12 +2738,12 @@ Symbol table '.symtab' contains 2947 entries:
   2650: 0008da30    12 FUNC    GLOBAL DEFAULT    1 __env_unlock
   2651: 00048054   228 FUNC    GLOBAL DEFAULT    1 ff_wrap_timestamp
   2652: 00067a34   208 FUNC    GLOBAL DEFAULT    1 avpriv_request_sample
-  2653: 000d07c0     4 NOTYPE  GLOBAL DEFAULT    8 __rst_flg
+  2653: 000d07a8     4 NOTYPE  GLOBAL DEFAULT    8 __rst_flg
   2654: 00058ef4   200 FUNC    GLOBAL DEFAULT    1 av_strtok
   2655: 000434c8   848 FUNC    GLOBAL DEFAULT    1 ffurl_connect
   2656: 00007cd0   496 FUNC    GLOBAL DEFAULT    1 draw_textwidth
   2657: 000167b8   700 FUNC    GLOBAL DEFAULT    1 f_opendir
-  2658: 000cf6a0   256 OBJECT  GLOBAL DEFAULT    2 ff_reverse
+  2658: 000cf688   256 OBJECT  GLOBAL DEFAULT    2 ff_reverse
   2659: 00079078   192 FUNC    GLOBAL DEFAULT    1 exp
   2660: 0003be80   184 FUNC    GLOBAL DEFAULT    1 ff_tget_long
   2661: 00075bc0   140 FUNC    GLOBAL DEFAULT    1 av_frame_side_da[...]
@@ -2754,23 +2756,23 @@ Symbol table '.symtab' contains 2947 entries:
   2668: 0008ccac     8 FUNC    GLOBAL DEFAULT    1 _tzset_unlocked
   2669: 0004b96c   796 FUNC    GLOBAL DEFAULT    1 av_probe_input_b[...]
   2670: 0008d794    32 FUNC    GLOBAL DEFAULT    1 strcmp
-  2671: 000bc0b4    64 OBJECT  GLOBAL HIDDEN     2 ff_mpa_huff_data
+  2671: 000bc09c    64 OBJECT  GLOBAL HIDDEN     2 ff_mpa_huff_data
   2672: 0008a768   132 FUNC    GLOBAL DEFAULT    1 siscanf
-  2673: 000d07cc     4 NOTYPE  GLOBAL DEFAULT    8 __heap_end
-  2674: 000c1fb8   108 OBJECT  GLOBAL DEFAULT    2 ff_pcm_s32le_decoder
+  2673: 000d07b4     4 NOTYPE  GLOBAL DEFAULT    8 __heap_end
+  2674: 000c1fa0   108 OBJECT  GLOBAL DEFAULT    2 ff_pcm_s32le_decoder
   2675: 00079ff8   124 FUNC    GLOBAL DEFAULT    1 tan
   2676: 00091994    84 FUNC    GLOBAL DEFAULT    1 __retarget_lock_init
-  2677: 000c7a50   256 OBJECT  GLOBAL DEFAULT    2 ff_log2_tab
+  2677: 000c7a38   256 OBJECT  GLOBAL DEFAULT    2 ff_log2_tab
   2678: 0000005c     4 TLS     GLOBAL DEFAULT    5 _tls_cleanup
   2679: 0005e050    12 FUNC    GLOBAL DEFAULT    1 av_dict_count
   2680: 00084b30  3920 FUNC    GLOBAL HIDDEN     1 __multf3
   2681: 000833cc   164 FUNC    GLOBAL HIDDEN     1 __fixunsdfdi
   2682: 0008214c   124 FUNC    GLOBAL HIDDEN     1 __nedf2
   2683: 0005abec   616 FUNC    GLOBAL DEFAULT    1 av_buffer_realloc
-  2684: 000d0aa4     4 OBJECT  WEAK   DEFAULT    8 _read_fdtbl
+  2684: 000d0a8c     4 OBJECT  WEAK   DEFAULT    8 _read_fdtbl
   2685: 00043e88   724 FUNC    GLOBAL DEFAULT    1 ffio_open_whitelist2
   2686: 00058be4    48 FUNC    GLOBAL DEFAULT    1 av_strstart
-  2687: 000d0aac     4 OBJECT  WEAK   DEFAULT    8 _write_fdtblcnt
+  2687: 000d0a94     4 OBJECT  WEAK   DEFAULT    8 _write_fdtblcnt
   2688: 00042e08    92 FUNC    GLOBAL DEFAULT    1 ffio_free_dyn_buf
   2689: 00053318   356 FUNC    GLOBAL DEFAULT    1 ff_get_pcm_codec_id
   2690: 0008a0dc    72 FUNC    GLOBAL DEFAULT    1 iprintf
@@ -2780,7 +2782,7 @@ Symbol table '.symtab' contains 2947 entries:
   2694: 000162a0  1304 FUNC    GLOBAL DEFAULT    1 f_lseek
   2695: 00088d74    16 FUNC    GLOBAL DEFAULT    1 memalign
   2696: 0008a6f4   116 FUNC    GLOBAL DEFAULT    1 sprintf
-  2697: 000cfd50   256 OBJECT  GLOBAL HIDDEN     2 __clz_tab
+  2697: 000cfd38   256 OBJECT  GLOBAL HIDDEN     2 __clz_tab
   2698: 00000060     4 TLS     GLOBAL DEFAULT    5 _tls_sig_func
   2699: 0005900c   100 FUNC    GLOBAL DEFAULT    1 av_strncasecmp
   2700: 0006f174    80 FUNC    GLOBAL DEFAULT    1 av_mul_q
@@ -2801,13 +2803,13 @@ Symbol table '.symtab' contains 2947 entries:
   2715: 00093268     4 FUNC    WEAK   DEFAULT    1 __trap_exc_load_[...]
   2716: 00078f24   180 FUNC    GLOBAL DEFAULT    1 asin
   2717: 00065cc8   340 FUNC    GLOBAL DEFAULT    1 av_hwframe_get_buffer
-  2718: 00233cd8 0x40000 OBJECT  GLOBAL DEFAULT   10 snd_ring
+  2718: 00233cc8 0x40000 OBJECT  GLOBAL DEFAULT   10 snd_ring
   2719: 0001ea8c   208 FUNC    GLOBAL DEFAULT    1 avcodec_default_[...]
   2720: 00075c4c   208 FUNC    GLOBAL DEFAULT    1 ff_frame_side_da[...]
   2721: 00067e08  1280 FUNC    GLOBAL DEFAULT    1 av_rescale_rnd
   2722: 00075ad8   232 FUNC    GLOBAL DEFAULT    1 av_frame_side_da[...]
   2723: 00090530   428 FUNC    GLOBAL DEFAULT    1 _printf_common
-  2724: 000bd230   180 OBJECT  GLOBAL HIDDEN     2 ff_mpa_bitrate_tab
+  2724: 000bd218   180 OBJECT  GLOBAL HIDDEN     2 ff_mpa_bitrate_tab
   2725: 0005d740  1812 FUNC    GLOBAL DEFAULT    1 av_crc_get_table
   2726: 00092cf0   608 FUNC    GLOBAL DEFAULT    1 _thread_sleeponw[...]
   2727: 0006aa84   436 FUNC    GLOBAL DEFAULT    1 av_opt_get
@@ -2815,13 +2817,13 @@ Symbol table '.symtab' contains 2947 entries:
   2729: 0007a260   380 FUNC    GLOBAL DEFAULT    1 scalbn
   2730: 0008a034   168 FUNC    GLOBAL DEFAULT    1 _fwalk_sglue
   2731: 0007da20  1436 FUNC    GLOBAL DEFAULT    1 __ieee754_log
-  2732: 000a70ac    20 OBJECT  GLOBAL DEFAULT    2 font_rdigit11
+  2732: 000a7094    20 OBJECT  GLOBAL DEFAULT    2 font_rdigit11
   2733: 000510a8   628 FUNC    GLOBAL DEFAULT    1 avformat_new_stream
   2734: 00067b04   184 FUNC    GLOBAL DEFAULT    1 avpriv_report_mi[...]
   2735: 00066a40   896 FUNC    GLOBAL DEFAULT    1 av_image_copy
   2736: 0008f768   892 FUNC    GLOBAL DEFAULT    1 _svfiprintf_r
   2737: 0008a2a8   376 FUNC    GLOBAL DEFAULT    1 __srefill_r
-  2738: 000d0ab0     4 OBJECT  WEAK   DEFAULT    8 _write_fdtbl
+  2738: 000d0a98     4 OBJECT  WEAK   DEFAULT    8 _write_fdtbl
   2739: 00040d1c    60 FUNC    GLOBAL DEFAULT    1 ff_crcA001_update
   2740: 00001208    88 FUNC    GLOBAL DEFAULT    1 __oops
   2741: 0000e940     4 FUNC    GLOBAL DEFAULT    1 ff_memfree
@@ -2829,23 +2831,23 @@ Symbol table '.symtab' contains 2947 entries:
   2743: 0008e5b0    92 FUNC    GLOBAL DEFAULT    1 __ascii_mbtowc
   2744: 00059bd4   404 FUNC    GLOBAL DEFAULT    1 av_bprint_append_data
   2745: 00064bfc   608 FUNC    GLOBAL DEFAULT    1 av_frame_copy
-  2746: 000c5d30    48 OBJECT  GLOBAL DEFAULT    2 ff_raw_demuxer_class
-  2747: 000bbf34   117 OBJECT  GLOBAL HIDDEN     2 ff_band_size_short
+  2746: 000c5d18    48 OBJECT  GLOBAL DEFAULT    2 ff_raw_demuxer_class
+  2747: 000bbf1c   117 OBJECT  GLOBAL HIDDEN     2 ff_band_size_short
   2748: 00063ce8   148 FUNC    GLOBAL DEFAULT    1 avpriv_open
   2749: 0008f17c    96 FUNC    GLOBAL DEFAULT    1 __ulp
   2750: 00016e78   444 FUNC    GLOBAL DEFAULT    1 f_stat
-  2751: 000d0aa0     4 OBJECT  WEAK   DEFAULT    8 _read_fdtblcnt
+  2751: 000d0a88     4 OBJECT  WEAK   DEFAULT    8 _read_fdtblcnt
   2752: 0006a728   432 FUNC    GLOBAL DEFAULT    1 av_opt_set
-  2753: 000cf8a4     4 OBJECT  GLOBAL DEFAULT    2 av_sha_size
-  2754: 002c4c44   414 OBJECT  GLOBAL HIDDEN    10 ff_band_index_long
-  2755: 000c224c   136 OBJECT  GLOBAL DEFAULT    2 ff_mpeg4_video_p[...]
+  2753: 000cf88c     4 OBJECT  GLOBAL DEFAULT    2 av_sha_size
+  2754: 002c4c34   414 OBJECT  GLOBAL HIDDEN    10 ff_band_index_long
+  2755: 000c2234   136 OBJECT  GLOBAL DEFAULT    2 ff_mpeg4_video_p[...]
   2756: 0001ddbc   364 FUNC    GLOBAL DEFAULT    1 avcodec_default_[...]
   2757: 0009314c    76 FUNC    GLOBAL DEFAULT    1 _mutex_unlock
   2758: 0008a928   136 FUNC    GLOBAL DEFAULT    1 _vsniprintf_r
-  2759: 000b6418    24 OBJECT  GLOBAL DEFAULT    2 ff_default_bsf_pad
-  2760: 000bbe48    68 OBJECT  GLOBAL HIDDEN     2 ff_mpa_quant_bits
+  2759: 000b6400    24 OBJECT  GLOBAL DEFAULT    2 ff_default_bsf_pad
+  2760: 000bbe30    68 OBJECT  GLOBAL HIDDEN     2 ff_mpa_quant_bits
   2761: 0006ae10   800 FUNC    GLOBAL DEFAULT    1 av_opt_set_from_[...]
-  2762: 00304b88     4 OBJECT  GLOBAL DEFAULT   10 _timezone
+  2762: 00304b78     4 OBJECT  GLOBAL DEFAULT   10 _timezone
   2763: 0008b210   784 FUNC    GLOBAL DEFAULT    1 localtime_r
   2764: 00068308     8 FUNC    GLOBAL DEFAULT    1 av_rescale
   2765: 0006f4a0   152 FUNC    GLOBAL DEFAULT    1 av_refstruct_unref
@@ -2856,20 +2858,20 @@ Symbol table '.symtab' contains 2947 entries:
   2770: 0008ca30     4 FUNC    GLOBAL DEFAULT    1 strftime
   2771: 0004ed58     8 FUNC    GLOBAL DEFAULT    1 ff_id3v2_parse_priv
   2772: 0006ed9c   984 FUNC    GLOBAL DEFAULT    1 av_reduce
-  2773: 000bcca8   108 OBJECT  GLOBAL DEFAULT    2 ff_mp3_decoder
+  2773: 000bcc90   108 OBJECT  GLOBAL DEFAULT    2 ff_mp3_decoder
   2774: 0007aed8   736 FUNC    GLOBAL DEFAULT    1 __ieee754_sqrt
   2775: 0006585c   652 FUNC    GLOBAL DEFAULT    1 av_hwframe_trans[...]
   2776: 00090f60   136 FUNC    GLOBAL DEFAULT    1 __swhatbuf_r
-  2777: 000d07c0     0 NOTYPE  GLOBAL DEFAULT    8 __DATA_BEGIN__
+  2777: 000d07a8     0 NOTYPE  GLOBAL DEFAULT    8 __DATA_BEGIN__
   2778: 0008d74c    16 FUNC    GLOBAL DEFAULT    1 stat
   2779: 000534f8   396 FUNC    GLOBAL DEFAULT    1 ff_bprint_get_fr[...]
-  2780: 000d08c0    12 OBJECT  GLOBAL DEFAULT    8 __sglue
+  2780: 000d08a8    12 OBJECT  GLOBAL DEFAULT    8 __sglue
   2781: 00093244     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
   2782: 00091918    60 FUNC    WEAK   DEFAULT    1 _write
-  2783: 000d0ad0     0 NOTYPE  GLOBAL DEFAULT    8 _edata
+  2783: 000d0ab8     0 NOTYPE  GLOBAL DEFAULT    8 _edata
   2784: 00018a74    80 FUNC    GLOBAL DEFAULT    1 avcodec_get_supp[...]
   2785: 00053684    84 FUNC    GLOBAL DEFAULT    1 av_filename_numb[...]
-  2786: 00307160     0 NOTYPE  GLOBAL DEFAULT   11 _end
+  2786: 00307150     0 NOTYPE  GLOBAL DEFAULT   11 _end
   2787: 00002b54    32 FUNC    GLOBAL DEFAULT    1 ff_thread_progre[...]
   2788: 0002507c  2676 FUNC    GLOBAL DEFAULT    1 av_exif_write
   2789: 0005d414     8 FUNC    GLOBAL DEFAULT    1 av_container_fif[...]
@@ -2879,7 +2881,7 @@ Symbol table '.symtab' contains 2947 entries:
   2793: 00015794  1136 FUNC    GLOBAL DEFAULT    1 f_write
   2794: 00089d58   320 FUNC    GLOBAL DEFAULT    1 _fputs_r
   2795: 0008ccb4  1668 FUNC    GLOBAL DEFAULT    1 _tzset_unlocked_r
-  2796: 000c244c    40 OBJECT  GLOBAL DEFAULT    2 ff_mpegh_3da_profiles
+  2796: 000c2434    40 OBJECT  GLOBAL DEFAULT    2 ff_mpegh_3da_profiles
   2797: 000066e4  1828 FUNC    GLOBAL DEFAULT    1 spectrum_fft
   2798: 00041660   304 FUNC    GLOBAL DEFAULT    1 avio_rl24
   2799: 0003b4ac    44 FUNC    GLOBAL DEFAULT    1 av_parser_iterate
@@ -2911,17 +2913,17 @@ Symbol table '.symtab' contains 2947 entries:
   2825: 000666c4   264 FUNC    GLOBAL DEFAULT    1 av_image_fill_po[...]
   2826: 0005c1a8   420 FUNC    GLOBAL DEFAULT    1 av_channel_layou[...]
   2827: 00009538   492 FUNC    GLOBAL DEFAULT    1 view_message
-  2828: 000c2414    56 OBJECT  GLOBAL DEFAULT    2 ff_dnxhd_profiles
+  2828: 000c23fc    56 OBJECT  GLOBAL DEFAULT    2 ff_dnxhd_profiles
   2829: 00024a60   380 FUNC    GLOBAL DEFAULT    1 av_exif_get_entry
   2830: 0008a6f4   116 FUNC    GLOBAL DEFAULT    1 siprintf
   2831: 0001b130  4472 FUNC    GLOBAL DEFAULT    1 ff_dct32_float
   2832: 00042214   856 FUNC    GLOBAL DEFAULT    1 avio_get_str
   2833: 000910b4   216 FUNC    GLOBAL DEFAULT    1 __sccl
   2834: 000917d0    16 FUNC    WEAK   DEFAULT    1 _gettimeofday
-  2835: 000cfeb8   257 OBJECT  GLOBAL DEFAULT    2 _ctype_
+  2835: 000cfea0   257 OBJECT  GLOBAL DEFAULT    2 _ctype_
   2836: 00041d04   220 FUNC    GLOBAL DEFAULT    1 avio_rb16
   2837: 00091864    60 FUNC    WEAK   DEFAULT    1 _read
-  2838: 000c2144    24 OBJECT  GLOBAL DEFAULT    2 ff_arib_caption_[...]
+  2838: 000c212c    24 OBJECT  GLOBAL DEFAULT    2 ff_arib_caption_[...]
   2839: 000919f0    52 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
   2840: 000830b4    72 FUNC    GLOBAL HIDDEN     1 __unorddf2
   2841: 0008068c  1168 FUNC    GLOBAL HIDDEN     1 __moddi3
@@ -2930,11 +2932,11 @@ Symbol table '.symtab' contains 2947 entries:
   2844: 0003be0c   116 FUNC    GLOBAL DEFAULT    1 ff_tget_short
   2845: 00055b30 12468 FUNC    GLOBAL DEFAULT    1 av_sscanf
   2846: 00065064   748 FUNC    GLOBAL DEFAULT    1 av_frame_replace
-  2847: 000bcc34    16 OBJECT  GLOBAL HIDDEN     2 ff_division_tabs
+  2847: 000bcc1c    16 OBJECT  GLOBAL HIDDEN     2 ff_division_tabs
   2848: 0006e8a4  1272 FUNC    GLOBAL DEFAULT    1 av_get_random_seed
   2849: 00064ab8   196 FUNC    GLOBAL DEFAULT    1 av_frame_move_ref
   2850: 000917ac    28 FUNC    WEAK   DEFAULT    1 _exit
-  2851: 00305100     4 OBJECT  GLOBAL DEFAULT   10 __ncpu_rendezvous
+  2851: 003050f0     4 OBJECT  GLOBAL DEFAULT   10 __ncpu_rendezvous
   2852: 00052aa8   168 FUNC    GLOBAL DEFAULT    1 avpriv_update_cur_dts
   2853: 0008add8    52 FUNC    GLOBAL DEFAULT    1 strspn
   2854: 0006d3d0   468 FUNC    GLOBAL DEFAULT    1 av_parse_video_rate
@@ -2944,18 +2946,18 @@ Symbol table '.symtab' contains 2947 entries:
   2858: 00019850   204 FUNC    GLOBAL DEFAULT    1 av_bsf_send_packet
   2859: 00090fe8   204 FUNC    GLOBAL DEFAULT    1 __smakebuf_r
   2860: 00002ae8     8 FUNC    GLOBAL DEFAULT    1 ff_parse_close
-  2861: 00304d30    24 OBJECT  GLOBAL DEFAULT   10 __lock___tz_mutex
+  2861: 00304d20    24 OBJECT  GLOBAL DEFAULT   10 __lock___tz_mutex
   2862: 00002d28   312 FUNC    GLOBAL DEFAULT    1 ff_flacdsp_init
   2863: 0008d75c    28 FUNC    GLOBAL DEFAULT    1 strlen
   2864: 0000e528   364 FUNC    GLOBAL DEFAULT    1 disk_read
   2865: 000906dc   908 FUNC    GLOBAL DEFAULT    1 _printf_i
-  2866: 000c4790    80 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_4_metad[...]
+  2866: 000c4778    80 OBJECT  GLOBAL DEFAULT    2 ff_id3v2_4_metad[...]
   2867: 0008d6f0    72 FUNC    GLOBAL DEFAULT    1 open
   2868: 00068560   528 FUNC    GLOBAL DEFAULT    1 av_add_stable
   2869: 0003d268   816 FUNC    GLOBAL DEFAULT    1 avcodec_align_di[...]
   2870: 000821c8   212 FUNC    GLOBAL HIDDEN     1 __gedf2
   2871: 0008dc70  1664 FUNC    GLOBAL DEFAULT    1 __gethex
-  2872: 00304a28     4 OBJECT  GLOBAL DEFAULT   10 __malloc_sbrk_start
+  2872: 00304a18     4 OBJECT  GLOBAL DEFAULT   10 __malloc_sbrk_start
   2873: 0008afb0    68 FUNC    GLOBAL DEFAULT    1 clock
   2874: 00005fdc   104 FUNC    GLOBAL DEFAULT    1 snd_init
   2875: 000922e4   196 FUNC    WEAK   DEFAULT    1 __irq_dfltdev
@@ -2971,7 +2973,7 @@ Symbol table '.symtab' contains 2947 entries:
   2885: 000028ac   244 FUNC    GLOBAL HIDDEN     1 ff_mpa_synth_ini[...]
   2886: 00064490   820 FUNC    GLOBAL DEFAULT    1 ff_frame_get_vid[...]
   2887: 0003a230   116 FUNC    GLOBAL DEFAULT    1 av_packet_side_d[...]
-  2888: 00304a2c     4 OBJECT  GLOBAL DEFAULT   10 __malloc_free_list
+  2888: 00304a1c     4 OBJECT  GLOBAL DEFAULT   10 __malloc_free_list
   2889: 00050ffc   172 FUNC    GLOBAL DEFAULT    1 avformat_alloc_c[...]
   2890: 0005b7c8  1504 FUNC    GLOBAL DEFAULT    1 av_channel_layou[...]
   2891: 0000f9c4   200 FUNC    GLOBAL DEFAULT    1 closedir
@@ -2979,7 +2981,7 @@ Symbol table '.symtab' contains 2947 entries:
   2893: 00078e70   180 FUNC    GLOBAL DEFAULT    1 acos
   2894: 00035550   592 FUNC    GLOBAL DEFAULT    1 ff_mpegaudio_dec[...]
   2895: 0008da24    12 FUNC    GLOBAL DEFAULT    1 __env_lock
-  2896: 00304dec    16 OBJECT  GLOBAL DEFAULT   10 __ipi
+  2896: 00304ddc    16 OBJECT  GLOBAL DEFAULT   10 __ipi
   2897: 00093258     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
   2898: 000049cc   284 FUNC    GLOBAL DEFAULT    1 __switchctx
   2899: 000791f4   164 FUNC    GLOBAL DEFAULT    1 hypot
@@ -2997,26 +2999,26 @@ Symbol table '.symtab' contains 2947 entries:
   2911: 0007669c    52 FUNC    GLOBAL DEFAULT    1 av_frame_side_da[...]
   2912: 000029a0   260 FUNC    GLOBAL DEFAULT    1 av_parser_init
   2913: 0000e8e4    60 FUNC    GLOBAL DEFAULT    1 ff_mutex_take
-  2914: 000c20fc    48 OBJECT  GLOBAL DEFAULT    2 ff_astc_profiles
+  2914: 000c20e4    48 OBJECT  GLOBAL DEFAULT    2 ff_astc_profiles
   2915: 0008e97c   172 FUNC    GLOBAL DEFAULT    1 __lo0bits
   2916: 00065360  1044 FUNC    GLOBAL DEFAULT    1 av_frame_apply_c[...]
   2917: 0008caa4   496 FUNC    GLOBAL DEFAULT    1 __tzcalc_limits
   2918: 0003bdc8    68 FUNC    GLOBAL DEFAULT    1 ff_tis_ifd
   2919: 0007b898  1520 FUNC    GLOBAL DEFAULT    1 __kernel_tan
-  2920: 002fa800  3072 OBJECT  GLOBAL HIDDEN    10 ff_mpa_synth_win[...]
+  2920: 002fa7f0  3072 OBJECT  GLOBAL HIDDEN    10 ff_mpa_synth_win[...]
   2921: 00093270     4 FUNC    WEAK   DEFAULT    1 __trap_exc_inv
   2922: 00079e9c   184 FUNC    GLOBAL DEFAULT    1 frexp
   2923: 00019d98   144 FUNC    GLOBAL DEFAULT    1 avcodec_paramete[...]
   2924: 0008d69c    12 FUNC    GLOBAL DEFAULT    1 close
   2925: 00085b7c  1064 FUNC    GLOBAL HIDDEN     1 __addsf3
-  2926: 000d08d4   364 OBJECT  GLOBAL DEFAULT    8 __global_locale
+  2926: 000d08bc   364 OBJECT  GLOBAL DEFAULT    8 __global_locale
   2927: 000194f8   252 FUNC    GLOBAL DEFAULT    1 av_bsf_alloc
   2928: 00018ac4   156 FUNC    GLOBAL DEFAULT    1 ff_bsf_link_set_[...]
-  2929: 002bfcf0     4 OBJECT  GLOBAL DEFAULT   10 draw_yield
+  2929: 002bfce0     4 OBJECT  GLOBAL DEFAULT   10 draw_yield
   2930: 0001a098   664 FUNC    GLOBAL DEFAULT    1 avcodec_paramete[...]
   2931: 00086c4c   844 FUNC    GLOBAL HIDDEN     1 __trunctfdf2
-  2932: 00304d90    24 OBJECT  GLOBAL DEFAULT   10 __lock___sfp_rec[...]
-  2933: 000c4210   768 OBJECT  GLOBAL DEFAULT    2 ff_id3v1_genre_str
+  2932: 00304d80    24 OBJECT  GLOBAL DEFAULT   10 __lock___sfp_rec[...]
+  2933: 000c41f8   768 OBJECT  GLOBAL DEFAULT    2 ff_id3v1_genre_str
   2934: 0001e094   356 FUNC    GLOBAL DEFAULT    1 ff_decode_frame_props
   2935: 0000154c  1040 FUNC    GLOBAL DEFAULT    1 ff_decode_preinit
   2936: 00091674    12 FUNC    GLOBAL DEFAULT    1 __gettzinfo
