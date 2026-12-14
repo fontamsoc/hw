@@ -365,7 +365,7 @@ discard.
 > each access would move a whole word, and the reads beyond the words received would
 > wait for a word which, once nothing written remains to be received, never comes.
 
-The driver `hwdrvsdspi.h` (in `ftpu/sw`) drives an SD card through it, a transaction
+The driver `hwdrvsdspi.h` (in `ftsoc/sw`) drives an SD card through it, a transaction
 per command. [`rv32-nexysa7100/apps/sdcardtest`](../rv32-nexysa7100/apps/sdcardtest),
 the benchmark of an SD card, uses it once built with `SDCARDTEST_MODE=0`, its other
 defaults, the address `0xe00` and the interrupt source 2, being those of this top.
@@ -385,7 +385,7 @@ buffers, control word and transactions are those of the
 | Clock | `sclk` reaches the flash as the configuration pin `MCLK` (pin `U16`), a dedicated pin which the lpf does not place, through the `USRMCLK` primitive |
 | Control bit 0 | Must remain `1`: the wait for a `0` bit would happen with `cs` high, on a flash not selected, until the 100 ms timeout, and the bit would be sampled on the wrong edge |
 
-The driver `hwdrvspiflash.h` (in `ftpu/sw`) reads with READ (`03h`), writes with
+The driver `hwdrvspiflash.h` (in `ftsoc/sw`) reads with READ (`03h`), writes with
 PAGE PROGRAM (`02h`), each page preceded by WRITE ENABLE (`06h`), and checks the
 status register with READ STATUS REGISTER (`05h`), sending WRITE DISABLE (`04h`)
 where a write is refused; it never erases. A page program only clears bits, so a

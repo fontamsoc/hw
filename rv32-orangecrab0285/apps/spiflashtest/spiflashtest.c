@@ -28,7 +28,7 @@
 // computes using zlib.crc32() over the same words read on a PC, a reference which
 // detects it: ie: 0x7d5b6975 for 4 MiB erased, 0x956bac74 for 1 MiB erased.
 //
-// The drivers hwdrv*.h next to this file are copies of those of ftpu/sw, their
+// The drivers hwdrv*.h next to this file are copies of those of ftsoc/sw, their
 // canonical location.
 //
 // The defines SPIFLASHTEST_* which follow are set through the environment,
