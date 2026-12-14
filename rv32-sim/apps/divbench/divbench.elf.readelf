@@ -10,7 +10,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x1000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          517864 (bytes into file)
+  Start of section headers:          516668 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -23,30 +23,30 @@ Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
   [ 1] .text             PROGBITS        00001000 000134 00d80c 00  AX  0   0  4
-  [ 2] .rodata           PROGBITS        0000e810 00d940 0008bc 00   A  0   0  8
-  [ 3] .eh_frame         PROGBITS        0000f0cc 00e1fc 00002c 00   A  0   0  4
-  [ 4] .tdata            PROGBITS        0000f0f8 00e228 00005c 00 WAT  0   0  4
-  [ 5] .tbss             NOBITS          0000f154 00e284 00001c 00 WAT  0   0  4
-  [ 6] .init_array       INIT_ARRAY      0000f154 00e284 000008 04  WA  0   0  4
-  [ 7] .fini_array       FINI_ARRAY      0000f15c 00e28c 000004 04  WA  0   0  4
-  [ 8] .data             PROGBITS        0000f160 00e290 0005cc 00  WA  0   0  4
-  [ 9] .persistent       PROGBITS        0000f72c 00e85c 000000 00  WA  0   0  4
-  [10] .bss              NOBITS          0000f730 00e860 00071c 00  WA  0   0  8
-  [11] .noinit           NOBITS          0000fe50 00e860 002000 00  WA  0   0 16
-  [12] .comment          PROGBITS        00000000 00e85c 00001b 01  MS  0   0  1
-  [13] .riscv.attributes RISCV_ATTRIBUTE 00000000 00e877 00005b 00      0   0  1
-  [14] .debug_aranges    PROGBITS        00000000 00e8d8 000df8 00      0   0  8
-  [15] .debug_info       PROGBITS        00000000 00f6d0 01c3ad 00      0   0  1
-  [16] .debug_abbrev     PROGBITS        00000000 02ba7d 007da2 00      0   0  1
-  [17] .debug_line       PROGBITS        00000000 03381f 022dda 00      0   0  1
-  [18] .debug_frame      PROGBITS        00000000 0565fc 0021f8 00      0   0  4
-  [19] .debug_str        PROGBITS        00000000 0587f4 002641 01  MS  0   0  1
-  [20] .debug_line_str   PROGBITS        00000000 05ae35 0026e0 01  MS  0   0  1
-  [21] .debug_loclists   PROGBITS        00000000 05d515 01bad9 00      0   0  1
-  [22] .debug_rnglists   PROGBITS        00000000 078fee 00285a 00      0   0  1
-  [23] .symtab           SYMTAB          00000000 07b848 001e80 10     24 300  4
-  [24] .strtab           STRTAB          00000000 07d6c8 000f11 00      0   0  1
-  [25] .shstrtab         STRTAB          00000000 07e5d9 00010f 00      0   0  1
+  [ 2] .rodata           PROGBITS        0000e810 00d940 0008a4 00   A  0   0  8
+  [ 3] .eh_frame         PROGBITS        0000f0b4 00e1e4 00002c 00   A  0   0  4
+  [ 4] .tdata            PROGBITS        0000f0e0 00e210 00005c 00 WAT  0   0  4
+  [ 5] .tbss             NOBITS          0000f13c 00e26c 00001c 00 WAT  0   0  4
+  [ 6] .init_array       INIT_ARRAY      0000f13c 00e26c 000008 04  WA  0   0  4
+  [ 7] .fini_array       FINI_ARRAY      0000f144 00e274 000004 04  WA  0   0  4
+  [ 8] .data             PROGBITS        0000f148 00e278 0005cc 00  WA  0   0  4
+  [ 9] .persistent       PROGBITS        0000f714 00e844 000000 00  WA  0   0  4
+  [10] .bss              NOBITS          0000f718 00e848 00071c 00  WA  0   0  8
+  [11] .noinit           NOBITS          0000fe40 00e850 002000 00  WA  0   0 16
+  [12] .comment          PROGBITS        00000000 00e844 00001b 01  MS  0   0  1
+  [13] .riscv.attributes RISCV_ATTRIBUTE 00000000 00e85f 00005b 00      0   0  1
+  [14] .debug_aranges    PROGBITS        00000000 00e8c0 000df8 00      0   0  8
+  [15] .debug_info       PROGBITS        00000000 00f6b8 01c3ad 00      0   0  1
+  [16] .debug_abbrev     PROGBITS        00000000 02ba65 007da2 00      0   0  1
+  [17] .debug_line       PROGBITS        00000000 033807 022dda 00      0   0  1
+  [18] .debug_frame      PROGBITS        00000000 0565e4 0021f8 00      0   0  4
+  [19] .debug_str        PROGBITS        00000000 0587dc 002629 01  MS  0   0  1
+  [20] .debug_line_str   PROGBITS        00000000 05ae05 002262 01  MS  0   0  1
+  [21] .debug_loclists   PROGBITS        00000000 05d067 01bad9 00      0   0  1
+  [22] .debug_rnglists   PROGBITS        00000000 078b40 00285a 00      0   0  1
+  [23] .symtab           SYMTAB          00000000 07b39c 001e80 10     24 300  4
+  [24] .strtab           STRTAB          00000000 07d21c 000f11 00      0   0  1
+  [25] .shstrtab         STRTAB          00000000 07e12d 00010f 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -57,13 +57,13 @@ There are no section groups in this file.
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  RISCV_ATTRIBUT 0x00e877 0x00000000 0x00000000 0x0005b 0x00000 R   0x1
+  RISCV_ATTRIBUT 0x00e85f 0x00000000 0x00000000 0x0005b 0x00000 R   0x1
   LOAD           0x000000 0x00000ecc 0x00000ecc 0x0d940 0x0d940 R E 0x4
-  LOAD           0x00d940 0x0000e810 0x0000e810 0x008e8 0x008e8 R   0x8
-  LOAD           0x00e228 0x0000f0f8 0x0000f0f8 0x00634 0x00634 RW  0x4
-  LOAD           0x000008 0x0000f730 0x0000f730 0x00000 0x0071c RW  0x8
-  LOAD           0x000010 0x0000fe50 0x0000fe50 0x00000 0x02000 RW  0x10
-  TLS            0x00e228 0x0000f0f8 0x0000f0f8 0x0005c 0x00078 R   0x4
+  LOAD           0x00d940 0x0000e810 0x0000e810 0x008d0 0x008d0 R   0x8
+  LOAD           0x00e210 0x0000f0e0 0x0000f0e0 0x00634 0x00634 RW  0x4
+  LOAD           0x000008 0x0000f718 0x0000f718 0x00000 0x0071c RW  0x8
+  LOAD           0x000010 0x0000fe40 0x0000fe40 0x00000 0x02000 RW  0x10
+  TLS            0x00e210 0x0000f0e0 0x0000f0e0 0x0005c 0x00078 R   0x4
   GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
 
  Section to Segment mapping:
@@ -88,15 +88,15 @@ Symbol table '.symtab' contains 488 entries:
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
      1: 00001000     0 SECTION LOCAL  DEFAULT    1 .text
      2: 0000e810     0 SECTION LOCAL  DEFAULT    2 .rodata
-     3: 0000f0cc     0 SECTION LOCAL  DEFAULT    3 .eh_frame
-     4: 0000f0f8     0 SECTION LOCAL  DEFAULT    4 .tdata
-     5: 0000f154     0 SECTION LOCAL  DEFAULT    5 .tbss
-     6: 0000f154     0 SECTION LOCAL  DEFAULT    6 .init_array
-     7: 0000f15c     0 SECTION LOCAL  DEFAULT    7 .fini_array
-     8: 0000f160     0 SECTION LOCAL  DEFAULT    8 .data
-     9: 0000f72c     0 SECTION LOCAL  DEFAULT    9 .persistent
-    10: 0000f730     0 SECTION LOCAL  DEFAULT   10 .bss
-    11: 0000fe50     0 SECTION LOCAL  DEFAULT   11 .noinit
+     3: 0000f0b4     0 SECTION LOCAL  DEFAULT    3 .eh_frame
+     4: 0000f0e0     0 SECTION LOCAL  DEFAULT    4 .tdata
+     5: 0000f13c     0 SECTION LOCAL  DEFAULT    5 .tbss
+     6: 0000f13c     0 SECTION LOCAL  DEFAULT    6 .init_array
+     7: 0000f144     0 SECTION LOCAL  DEFAULT    7 .fini_array
+     8: 0000f148     0 SECTION LOCAL  DEFAULT    8 .data
+     9: 0000f714     0 SECTION LOCAL  DEFAULT    9 .persistent
+    10: 0000f718     0 SECTION LOCAL  DEFAULT   10 .bss
+    11: 0000fe40     0 SECTION LOCAL  DEFAULT   11 .noinit
     12: 00000000     0 SECTION LOCAL  DEFAULT   12 .comment
     13: 00000000     0 SECTION LOCAL  DEFAULT   13 .riscv.attributes
     14: 00000000     0 SECTION LOCAL  DEFAULT   14 .debug_aranges
@@ -121,14 +121,14 @@ Symbol table '.symtab' contains 488 entries:
     33: 000013a8    24 FUNC    LOCAL  DEFAULT    1 register_fini
     34: 000026ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     35: 00000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
-    36: 0000f0cc     0 OBJECT  LOCAL  DEFAULT    3 __EH_FRAME_BEGIN__
+    36: 0000f0b4     0 OBJECT  LOCAL  DEFAULT    3 __EH_FRAME_BEGIN__
     37: 000016dc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     38: 000016dc     0 FUNC    LOCAL  DEFAULT    1 __do_global_dtors_aux
-    39: 0000f730     1 OBJECT  LOCAL  DEFAULT   10 completed.1
-    40: 0000f15c     0 OBJECT  LOCAL  DEFAULT    7 __do_global_dtor[...]
+    39: 0000f718     1 OBJECT  LOCAL  DEFAULT   10 completed.1
+    40: 0000f144     0 OBJECT  LOCAL  DEFAULT    7 __do_global_dtor[...]
     41: 00001724     0 FUNC    LOCAL  DEFAULT    1 frame_dummy
-    42: 0000f734    24 OBJECT  LOCAL  DEFAULT   10 object.0
-    43: 0000f158     0 OBJECT  LOCAL  DEFAULT    6 __frame_dummy_in[...]
+    42: 0000f71c    24 OBJECT  LOCAL  DEFAULT   10 object.0
+    43: 0000f140     0 OBJECT  LOCAL  DEFAULT    6 __frame_dummy_in[...]
     44: 00000000     0 FILE    LOCAL  DEFAULT  ABS atexit.c
     45: 00001748     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     46: 00000000     0 FILE    LOCAL  DEFAULT  ABS findfp.c
@@ -185,15 +185,15 @@ Symbol table '.symtab' contains 488 entries:
     97: 00005330     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     98: 00005400     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     99: 000056d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   100: 0000eaa8    12 OBJECT  LOCAL  DEFAULT    2 p05.0
+   100: 0000ea90    12 OBJECT  LOCAL  DEFAULT    2 p05.0
    101: 00005890     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    102: 00005abc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    103: 00005b14     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    104: 00005e40     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    105: 00000000     0 FILE    LOCAL  DEFAULT  ABS vfprintf.c
    106: 00006280     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   107: 0000ed0c    16 OBJECT  LOCAL  DEFAULT    2 zeroes.0
-   108: 0000ed1c    16 OBJECT  LOCAL  DEFAULT    2 blanks.1
+   107: 0000ecf4    16 OBJECT  LOCAL  DEFAULT    2 zeroes.0
+   108: 0000ed04    16 OBJECT  LOCAL  DEFAULT    2 blanks.1
    109: 00000000     0 FILE    LOCAL  DEFAULT  ABS sfputs_r.c
    110: 00007f38     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    111: 00000000     0 FILE    LOCAL  DEFAULT  ABS fclose.c
@@ -225,8 +225,8 @@ Symbol table '.symtab' contains 488 entries:
    137: 00008bfc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    138: 00000000     0 FILE    LOCAL  DEFAULT  ABS vfiprintf.c
    139: 00008c48     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   140: 0000ee90    16 OBJECT  LOCAL  DEFAULT    2 zeroes.0
-   141: 0000eea0    16 OBJECT  LOCAL  DEFAULT    2 blanks.1
+   140: 0000ee78    16 OBJECT  LOCAL  DEFAULT    2 zeroes.0
+   141: 0000ee88    16 OBJECT  LOCAL  DEFAULT    2 blanks.1
    142: 00000000     0 FILE    LOCAL  DEFAULT  ABS makebuf.c
    143: 00009a90     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    144: 00000000     0 FILE    LOCAL  DEFAULT  ABS fstatr.c
@@ -262,14 +262,14 @@ Symbol table '.symtab' contains 488 entries:
    174: 00009ef0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    175: 00009ef0    72 FUNC    LOCAL  DEFAULT    1 __read_stdin
    176: 00009f38     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   177: 0000f704     4 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
+   177: 0000f6ec     4 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
    178: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_sbrk.c
    179: 00009f74     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    180: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_write.c
    181: 00009fb4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    182: 00009fb4    40 FUNC    LOCAL  DEFAULT    1 __write_stdout
    183: 00009fdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   184: 0000f710    12 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
+   184: 0000f6f8    12 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
    185: 00000000     0 FILE    LOCAL  DEFAULT  ABS mlock.c
    186: 0000a018     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    187: 0000a034     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -287,7 +287,7 @@ Symbol table '.symtab' contains 488 entries:
    199: 0000a170    28 FUNC    LOCAL  DEFAULT    1 __halt
    200: 0000a18c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    201: 0000a18c   212 FUNC    LOCAL  DEFAULT    1 _timer_disarm.part.0
-   202: 0000fe0c    64 OBJECT  LOCAL  DEFAULT   10 __timer_list
+   202: 0000fdf4    64 OBJECT  LOCAL  DEFAULT   10 __timer_list
    203: 0000a260     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    204: 0000a3c4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    205: 0000a3e8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -295,28 +295,28 @@ Symbol table '.symtab' contains 488 entries:
    207: 0000a430     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    208: 0000a5c0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    209: 0000a5c0   600 FUNC    LOCAL  DEFAULT    1 __thread_cur_preempt
-   210: 0000faf8   768 OBJECT  LOCAL  DEFAULT   10 __runq
-   211: 0000faf4     4 OBJECT  LOCAL  DEFAULT   10 schedlrhz
+   210: 0000fae0   768 OBJECT  LOCAL  DEFAULT   10 __runq
+   211: 0000fadc     4 OBJECT  LOCAL  DEFAULT   10 schedlrhz
    212: 0000a818     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    213: 0000a818     8 FUNC    LOCAL  DEFAULT    1 __timeslice_preempt
    214: 0000a820     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    215: 0000a828     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    216: 0000a828   604 FUNC    LOCAL  DEFAULT    1 __thread_wakeup
-   217: 0000fe04     8 OBJECT  LOCAL  DEFAULT   10 __irqs
+   217: 0000fdec     8 OBJECT  LOCAL  DEFAULT   10 __irqs
    218: 0000aa84     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    219: 0000ad10     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    220: 0000ad10     8 FUNC    LOCAL  DEFAULT    1 __dfltdev_irq
    221: 0000ad18     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   222: 0000fe00     4 OBJECT  LOCAL  DEFAULT   10 irqctrl_lock
+   222: 0000fde8     4 OBJECT  LOCAL  DEFAULT   10 irqctrl_lock
    223: 0000aef4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    224: 0000af24     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   225: 0000f71c    16 OBJECT  LOCAL  DEFAULT    8 __dfltdev
+   225: 0000f704    16 OBJECT  LOCAL  DEFAULT    8 __dfltdev
    226: 0000b454     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    227: 0000b494     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    228: 0000b76c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    229: 0000b76c   364 FUNC    LOCAL  DEFAULT    1 _thread_sched.part.0
-   230: 0000fae0     4 OBJECT  LOCAL  DEFAULT   10 lock.5
-   231: 0000faa0    64 OBJECT  LOCAL  DEFAULT   10 pnd.4
+   230: 0000fac8     4 OBJECT  LOCAL  DEFAULT   10 lock.5
+   231: 0000fa88    64 OBJECT  LOCAL  DEFAULT   10 pnd.4
    232: 0000b8d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    233: 0000baa8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    234: 0000bdf0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -370,21 +370,21 @@ Symbol table '.symtab' contains 488 entries:
    282: 00000000     0 FILE    LOCAL  DEFAULT  ABS ctype_.c
    283: 00000000     0 FILE    LOCAL  DEFAULT  ABS libgcc2.c
    284: 00000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
-   285: 0000f0f4     0 OBJECT  LOCAL  DEFAULT    3 __FRAME_END__
+   285: 0000f0dc     0 OBJECT  LOCAL  DEFAULT    3 __FRAME_END__
    286: 00000000     0 FILE    LOCAL  DEFAULT  ABS locale.c
    287: 00000000     0 FILE    LOCAL  DEFAULT  ABS reent.c
    288: 00000000     0 FILE    LOCAL  DEFAULT  ABS errno.c
    289: 00000000     0 FILE    LOCAL  DEFAULT  ABS 
-   290: 0000f160     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_end
-   291: 0000f154     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_start
-   292: 0000f15c     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_start
-   293: 0000f148     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_start
-   294: 0000f154     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_end
-   295: 0000f15c     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_end
-   296: 0000f154     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_end
-   297: 0000f170     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_end
-   298: 0000f154     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_start
-   299: 0000f154     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_start
+   290: 0000f148     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_end
+   291: 0000f13c     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_start
+   292: 0000f144     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_start
+   293: 0000f130     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_start
+   294: 0000f13c     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_end
+   295: 0000f144     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_end
+   296: 0000f13c     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_end
+   297: 0000f158     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_end
+   298: 0000f13c     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_start
+   299: 0000f13c     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_start
    300: 0000a3e8    52 FUNC    GLOBAL DEFAULT    1 _preempt_enable
    301: 00009c5c    76 FUNC    GLOBAL DEFAULT    1 _isatty_r
    302: 00009e88     8 FUNC    WEAK   DEFAULT    1 _getpid
@@ -395,8 +395,8 @@ Symbol table '.symtab' contains 488 entries:
    307: 00009df8    80 FUNC    GLOBAL DEFAULT    1 _kill_r
    308: 00000050     4 TLS     GLOBAL DEFAULT    4 _tls_stderr
    309: 00001a78    72 FUNC    GLOBAL DEFAULT    1 printf
-   310: 0000ff2c     0 NOTYPE  GLOBAL DEFAULT  ABS __global_pointer$
-   311: 0000fa70    24 OBJECT  GLOBAL DEFAULT   10 __lock___atexit_[...]
+   310: 0000ff14     0 NOTYPE  GLOBAL DEFAULT  ABS __global_pointer$
+   311: 0000fa58    24 OBJECT  GLOBAL DEFAULT   10 __lock___atexit_[...]
    312: 00001ba4   100 FUNC    GLOBAL DEFAULT    1 __sseek
    313: 00001958    92 FUNC    GLOBAL DEFAULT    1 __sinit
    314: 0000c0e4     4 FUNC    WEAK   DEFAULT    1 __trap_exc_ecall_u
@@ -407,18 +407,18 @@ Symbol table '.symtab' contains 488 entries:
    319: 0000aef4    48 FUNC    GLOBAL DEFAULT    1 _sysreset
    320: 00004fd4   188 FUNC    GLOBAL DEFAULT    1 _Balloc
    321: 0000d3a8   212 FUNC    GLOBAL HIDDEN     1 __gtdf2
-   322: 0000f17c     4 OBJECT  GLOBAL DEFAULT    8 __atexit_recursi[...]
+   322: 0000f164     4 OBJECT  GLOBAL DEFAULT    8 __atexit_recursi[...]
    323: 0000c0ec     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
-   324: 0000fa54     4 OBJECT  WEAK   DEFAULT   10 _stdin_echo
-   325: 0000f884     4 OBJECT  GLOBAL DEFAULT   10 __stdio_exit_handler
+   324: 0000fa3c     4 OBJECT  WEAK   DEFAULT   10 _stdin_echo
+   325: 0000f86c     4 OBJECT  GLOBAL DEFAULT   10 __stdio_exit_handler
    326: 00009c0c    80 FUNC    GLOBAL DEFAULT    1 _fstat_r
-   327: 0000f888     4 OBJECT  GLOBAL DEFAULT   10 errno
-   328: 0000f164     4 NOTYPE  GLOBAL DEFAULT    8 __rst_sp
+   327: 0000f870     4 OBJECT  GLOBAL DEFAULT   10 errno
+   328: 0000f14c     4 NOTYPE  GLOBAL DEFAULT    8 __rst_sp
    329: 0000c0c8     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
-   330: 0000fe50  8192 OBJECT  GLOBAL DEFAULT   11 __trap_stacks
-   331: 0000f72c     0 NOTYPE  GLOBAL DEFAULT    8 __SDATA_BEGIN__
+   330: 0000fe40  8192 OBJECT  GLOBAL DEFAULT   11 __trap_stacks
+   331: 0000f714     0 NOTYPE  GLOBAL DEFAULT    8 __SDATA_BEGIN__
    332: 0000a430   400 FUNC    GLOBAL DEFAULT    1 _timer_arm
-   333: 0000fdfc     4 OBJECT  GLOBAL DEFAULT   10 __ncpu
+   333: 0000fde4     4 OBJECT  GLOBAL DEFAULT   10 __ncpu
    334: 000011f4    12 FUNC    GLOBAL DEFAULT    1 __oops_ram
    335: 00001fec  1504 FUNC    GLOBAL DEFAULT    1 memcpy
    336: 0000e358   160 FUNC    GLOBAL HIDDEN     1 __floatsidf
@@ -427,9 +427,9 @@ Symbol table '.symtab' contains 488 entries:
    339: 0000c100    12 FUNC    GLOBAL DEFAULT    1 malloc
    340: 00009e78    16 FUNC    WEAK   DEFAULT    1 _fstat
    341: 00008ae8    76 FUNC    GLOBAL DEFAULT    1 __assert_func
-   342: 0000eae0   200 OBJECT  GLOBAL DEFAULT    2 __mprec_tens
+   342: 0000eac8   200 OBJECT  GLOBAL DEFAULT    2 __mprec_tens
    343: 0000006c     4 TLS     GLOBAL DEFAULT    5 _tls_mp_p5s
-   344: 0000fa50     4 OBJECT  GLOBAL DEFAULT   10 __malloc_top_pad
+   344: 0000fa38     4 OBJECT  GLOBAL DEFAULT   10 __malloc_top_pad
    345: 00009e48     4 FUNC    GLOBAL DEFAULT    1 _getpid_r
    346: 000088d8    12 FUNC    GLOBAL DEFAULT    1 _localeconv_r
    347: 00005330   208 FUNC    GLOBAL DEFAULT    1 __i2b
@@ -437,14 +437,14 @@ Symbol table '.symtab' contains 488 entries:
    349: 000088e4    76 FUNC    GLOBAL DEFAULT    1 _sbrk_r
    350: 00001cb0    84 FUNC    GLOBAL DEFAULT    1 _read_r
    351: 00007fd0   356 FUNC    GLOBAL DEFAULT    1 _fclose_r
-   352: 0000fa4c     4 OBJECT  GLOBAL DEFAULT   10 __malloc_max_sbr[...]
+   352: 0000fa34     4 OBJECT  GLOBAL DEFAULT   10 __malloc_max_sbr[...]
    353: 0000c4dc  1868 FUNC    GLOBAL HIDDEN     1 __adddf3
    354: 00000068     4 TLS     GLOBAL DEFAULT    5 _tls_mp_result
    355: 00009e90    64 FUNC    GLOBAL DEFAULT    1 _isatty
    356: 00001d58   148 FUNC    GLOBAL DEFAULT    1 __libc_init_array
-   357: 0000fe4c     0 NOTYPE  GLOBAL DEFAULT   10 __bss_end
+   357: 0000fe34     0 NOTYPE  GLOBAL DEFAULT   10 __bss_end
    358: 0000c118   964 FUNC    GLOBAL HIDDEN     1 __udivdi3
-   359: 0000eab8    40 OBJECT  GLOBAL DEFAULT    2 __mprec_bigtens
+   359: 0000eaa0    40 OBJECT  GLOBAL DEFAULT    2 __mprec_bigtens
    360: 00009ca8    24 FUNC    GLOBAL DEFAULT    1 abort
    361: 0000e3f8   124 FUNC    GLOBAL HIDDEN     1 __floatunsidf
    362: 00009f74    64 FUNC    WEAK   DEFAULT    1 _sbrk
@@ -455,8 +455,8 @@ Symbol table '.symtab' contains 488 entries:
    367: 0000c0f4     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
    368: 0000529c   148 FUNC    GLOBAL DEFAULT    1 __hi0bits
    369: 0000e2dc   124 FUNC    GLOBAL HIDDEN     1 __fixdfsi
-   370: 0000fa58    24 OBJECT  GLOBAL DEFAULT   10 __lock___malloc_[...]
-   371: 0000f74c   312 OBJECT  GLOBAL DEFAULT   10 __sf
+   370: 0000fa40    24 OBJECT  GLOBAL DEFAULT   10 __lock___malloc_[...]
+   371: 0000f734   312 OBJECT  GLOBAL DEFAULT   10 __sf
    372: 00008438   204 FUNC    GLOBAL DEFAULT    1 _fputc_r
    373: 00008504   264 FUNC    GLOBAL DEFAULT    1 _putc_r
    374: 0000a260   356 FUNC    GLOBAL DEFAULT    1 __trap_exc_ecall_m
@@ -471,15 +471,15 @@ Symbol table '.symtab' contains 488 entries:
    383: 0000a41c    20 FUNC    GLOBAL DEFAULT    1 _clkcycles
    384: 00004478   748 FUNC    GLOBAL DEFAULT    1 _free_r
    385: 000026ac   568 FUNC    GLOBAL DEFAULT    1 __call_exitprocs
-   386: 0000f88c   400 OBJECT  GLOBAL DEFAULT   10 __atexit0
-   387: 0000f180     4 OBJECT  GLOBAL DEFAULT    8 __malloc_sbrk_base
+   386: 0000f874   400 OBJECT  GLOBAL DEFAULT   10 __atexit0
+   387: 0000f168     4 OBJECT  GLOBAL DEFAULT    8 __malloc_sbrk_base
    388: 00001000   500 FUNC    GLOBAL DEFAULT    1 _start
    389: 00009ee0    16 FUNC    WEAK   DEFAULT    1 _lseek
    390: 00005890   556 FUNC    GLOBAL DEFAULT    1 __lshift
    391: 000025cc   224 FUNC    GLOBAL DEFAULT    1 __register_exitproc
    392: 0000c098    44 FUNC    GLOBAL DEFAULT    1 _mutex_lock_recursive
    393: 00005400   724 FUNC    GLOBAL DEFAULT    1 __multiply
-   394: 0000fa20    40 OBJECT  GLOBAL DEFAULT   10 __malloc_current[...]
+   394: 0000fa08    40 OBJECT  GLOBAL DEFAULT   10 __malloc_current[...]
    395: 00005e40  1088 FUNC    GLOBAL DEFAULT    1 __d2b
    396: 0000b8d8   464 FUNC    GLOBAL DEFAULT    1 _mutex_unlock_re[...]
    397: 0000c0dc     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
@@ -488,9 +488,9 @@ Symbol table '.symtab' contains 488 entries:
    400: 0000a0a4     4 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
    401: 00008724   436 FUNC    GLOBAL DEFAULT    1 __swsetup_r
    402: 0000cc28  1796 FUNC    GLOBAL HIDDEN     1 __divdf3
-   403: 00011e50     0 NOTYPE  GLOBAL DEFAULT   11 __BSS_END__
-   404: 0000f188  1032 OBJECT  GLOBAL DEFAULT    8 __malloc_av_
-   405: 0000fa1c     4 OBJECT  GLOBAL DEFAULT   10 __atexit
+   403: 00011e40     0 NOTYPE  GLOBAL DEFAULT   11 __BSS_END__
+   404: 0000f170  1032 OBJECT  GLOBAL DEFAULT    8 __malloc_av_
+   405: 0000fa04     4 OBJECT  GLOBAL DEFAULT   10 __atexit
    406: 0000c0fc     4 FUNC    WEAK   DEFAULT    1 __gdbstub_boot
    407: 0000d550  1512 FUNC    GLOBAL HIDDEN     1 __muldf3
    408: 00001ac0    92 FUNC    GLOBAL DEFAULT    1 __sread
@@ -498,28 +498,28 @@ Symbol table '.symtab' contains 488 entries:
    410: 0000a018    28 FUNC    GLOBAL DEFAULT    1 __malloc_lock
    411: 00008378   192 FUNC    GLOBAL DEFAULT    1 _fflush_r
    412: 00008b34   200 FUNC    GLOBAL DEFAULT    1 _calloc_r
-   413: 0000f168     4 NOTYPE  GLOBAL DEFAULT    8 __heap_ptr
+   413: 0000f150     4 NOTYPE  GLOBAL DEFAULT    8 __heap_ptr
    414: 0000a0a8    52 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
-   415: 0000f730     0 NOTYPE  GLOBAL DEFAULT   10 __bss_start
+   415: 0000f718     0 NOTYPE  GLOBAL DEFAULT   10 __bss_start
    416: 00001e48   420 FUNC    GLOBAL DEFAULT    1 memset
    417: 00001284   292 FUNC    GLOBAL DEFAULT    1 main
-   418: 0000fa48     4 OBJECT  GLOBAL DEFAULT   10 __malloc_max_tot[...]
+   418: 0000fa30     4 OBJECT  GLOBAL DEFAULT   10 __malloc_max_tot[...]
    419: 0000a050    84 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
    420: 0000b494   728 FUNC    GLOBAL DEFAULT    1 _thread_schedoncpu
    421: 00001c08     8 FUNC    GLOBAL DEFAULT    1 __sclose
    422: 00002acc  6276 FUNC    GLOBAL DEFAULT    1 _dtoa_r
    423: 00004764  2160 FUNC    GLOBAL DEFAULT    1 _malloc_r
    424: 00009d28    48 FUNC    GLOBAL DEFAULT    1 __ascii_wctomb
-   425: 0000f160     4 NOTYPE  GLOBAL DEFAULT    8 __rst_flg
+   425: 0000f148     4 NOTYPE  GLOBAL DEFAULT    8 __rst_flg
    426: 00004350   296 FUNC    GLOBAL DEFAULT    1 _malloc_trim_r
    427: 0000c0d8     4 FUNC    WEAK   DEFAULT    1 __trap_exc_load_[...]
    428: 00000070     4 TLS     GLOBAL DEFAULT    5 _tls_mp_freelist
-   429: 0000f16c     4 NOTYPE  GLOBAL DEFAULT    8 __heap_end
+   429: 0000f154     4 NOTYPE  GLOBAL DEFAULT    8 __heap_end
    430: 0000005c     4 TLS     GLOBAL DEFAULT    5 _tls_cleanup
    431: 0000d32c   124 FUNC    GLOBAL HIDDEN     1 __nedf2
-   432: 0000f700     4 OBJECT  WEAK   DEFAULT    8 _read_fdtbl
-   433: 0000f708     4 OBJECT  WEAK   DEFAULT    8 _write_fdtblcnt
-   434: 0000efcc   256 OBJECT  GLOBAL HIDDEN     2 __clz_tab
+   432: 0000f6e8     4 OBJECT  WEAK   DEFAULT    8 _read_fdtbl
+   433: 0000f6f0     4 OBJECT  WEAK   DEFAULT    8 _write_fdtblcnt
+   434: 0000efb4   256 OBJECT  GLOBAL HIDDEN     2 __clz_tab
    435: 00000074     4 TLS     GLOBAL DEFAULT    5 _tls_sig_func
    436: 0000a820     8 FUNC    GLOBAL DEFAULT    1 __ipi_preempt
    437: 00001748    20 FUNC    GLOBAL DEFAULT    1 atexit
@@ -528,19 +528,19 @@ Symbol table '.symtab' contains 488 entries:
    440: 0000baa8   840 FUNC    GLOBAL DEFAULT    1 _thread_sleeponw[...]
    441: 00008134   580 FUNC    GLOBAL DEFAULT    1 __sflush_r
    442: 000019c4   180 FUNC    GLOBAL DEFAULT    1 _fwalk_sglue
-   443: 0000f70c     4 OBJECT  WEAK   DEFAULT    8 _write_fdtbl
+   443: 0000f6f4     4 OBJECT  WEAK   DEFAULT    8 _write_fdtbl
    444: 00001200    88 FUNC    GLOBAL DEFAULT    1 __oops
    445: 00009cc0   104 FUNC    GLOBAL DEFAULT    1 __ascii_mbtowc
-   446: 0000f6fc     4 OBJECT  WEAK   DEFAULT    8 _read_fdtblcnt
-   447: 0000f160     0 NOTYPE  GLOBAL DEFAULT    8 __DATA_BEGIN__
-   448: 0000f170    12 OBJECT  GLOBAL DEFAULT    8 __sglue
+   446: 0000f6e4     4 OBJECT  WEAK   DEFAULT    8 _read_fdtblcnt
+   447: 0000f148     0 NOTYPE  GLOBAL DEFAULT    8 __DATA_BEGIN__
+   448: 0000f158    12 OBJECT  GLOBAL DEFAULT    8 __sglue
    449: 0000c0cc     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
    450: 00009fdc    60 FUNC    WEAK   DEFAULT    1 _write
-   451: 0000f72c     0 NOTYPE  GLOBAL DEFAULT    8 _edata
-   452: 00011e50     0 NOTYPE  GLOBAL DEFAULT   11 _end
+   451: 0000f714     0 NOTYPE  GLOBAL DEFAULT    8 _edata
+   452: 00011e40     0 NOTYPE  GLOBAL DEFAULT   11 _end
    453: 0000a3c4    36 FUNC    GLOBAL DEFAULT    1 _preempt_disable
    454: 00001b1c   136 FUNC    GLOBAL DEFAULT    1 __swrite
-   455: 0000f184     4 OBJECT  GLOBAL DEFAULT    8 __malloc_trim_th[...]
+   455: 0000f16c     4 OBJECT  GLOBAL DEFAULT    8 __malloc_trim_th[...]
    456: 00001258    44 FUNC    GLOBAL DEFAULT    1 exit
    457: 00008bfc    76 FUNC    GLOBAL DEFAULT    1 fiprintf
    458: 00008c48  3656 FUNC    GLOBAL DEFAULT    1 _vfiprintf_r
@@ -548,16 +548,16 @@ Symbol table '.symtab' contains 488 entries:
    460: 00009ed0    16 FUNC    WEAK   DEFAULT    1 _kill
    461: 0000c0c4     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
    462: 000019bc     8 FUNC    GLOBAL DEFAULT    1 __sfp_lock_release
-   463: 0000eeb0   257 OBJECT  GLOBAL DEFAULT    2 _ctype_
+   463: 0000ee98   257 OBJECT  GLOBAL DEFAULT    2 _ctype_
    464: 00009f38    60 FUNC    WEAK   DEFAULT    1 _read
    465: 0000e294    72 FUNC    GLOBAL HIDDEN     1 __unorddf2
    466: 00009e5c    28 FUNC    WEAK   DEFAULT    1 _exit
-   467: 0000fdf8     4 OBJECT  GLOBAL DEFAULT   10 __ncpu_rendezvous
+   467: 0000fde0     4 OBJECT  GLOBAL DEFAULT   10 __ncpu_rendezvous
    468: 00009a90   380 FUNC    GLOBAL DEFAULT    1 __smakebuf_r
    469: 00008930   140 FUNC    GLOBAL DEFAULT    1 strlen
    470: 0000d3a8   212 FUNC    GLOBAL HIDDEN     1 __gedf2
    471: 0000aa84   652 FUNC    WEAK   DEFAULT    1 __irq_dfltdev
-   472: 0000fae4    16 OBJECT  GLOBAL DEFAULT   10 __ipi
+   472: 0000facc    16 OBJECT  GLOBAL DEFAULT   10 __ipi
    473: 0000c0e0     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
    474: 000015c0   284 FUNC    GLOBAL DEFAULT    1 __switchctx
    475: 0000c0d4     4 FUNC    WEAK   DEFAULT    1 __trap_exc_load_[...]
@@ -565,9 +565,9 @@ Symbol table '.symtab' contains 488 entries:
    477: 00006280  7352 FUNC    GLOBAL DEFAULT    1 _vfprintf_r
    478: 000013c0   512 FUNC    GLOBAL DEFAULT    1 __trap
    479: 0000c0f8     4 FUNC    WEAK   DEFAULT    1 __trap_exc_inv
-   480: 0000f590   364 OBJECT  GLOBAL DEFAULT    8 __global_locale
+   480: 0000f578   364 OBJECT  GLOBAL DEFAULT    8 __global_locale
    481: 0000e474   844 FUNC    GLOBAL HIDDEN     1 __trunctfdf2
-   482: 0000fa88    24 OBJECT  GLOBAL DEFAULT   10 __lock___sfp_rec[...]
+   482: 0000fa70    24 OBJECT  GLOBAL DEFAULT   10 __lock___sfp_rec[...]
    483: 00009d58   160 FUNC    GLOBAL DEFAULT    1 raise
    484: 00009e4c    16 FUNC    WEAK   DEFAULT    1 _close
    485: 0000c10c    12 FUNC    GLOBAL DEFAULT    1 free

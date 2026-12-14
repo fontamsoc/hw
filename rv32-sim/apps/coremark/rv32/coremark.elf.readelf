@@ -10,7 +10,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x1000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          425416 (bytes into file)
+  Start of section headers:          424564 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -42,13 +42,13 @@ Section Headers:
   [18] .debug_abbrev     PROGBITS        00000000 026b8a 006b38 00      0   0  1
   [19] .debug_line       PROGBITS        00000000 02d6c2 01d29c 00      0   0  1
   [20] .debug_frame      PROGBITS        00000000 04a960 001efc 00      0   0  4
-  [21] .debug_str        PROGBITS        00000000 04c85c 002880 01  MS  0   0  1
-  [22] .debug_line_str   PROGBITS        00000000 04f0dc 001c48 01  MS  0   0  1
-  [23] .debug_loclists   PROGBITS        00000000 050d24 0121b4 00      0   0  1
-  [24] .debug_rnglists   PROGBITS        00000000 062ed8 001d72 00      0   0  1
-  [25] .symtab           SYMTAB          00000000 064c4c 002050 10     26 321  4
-  [26] .strtab           STRTAB          00000000 066c9c 001010 00      0   0  1
-  [27] .shstrtab         STRTAB          00000000 067cac 00011c 00      0   0  1
+  [21] .debug_str        PROGBITS        00000000 04c85c 00284e 01  MS  0   0  1
+  [22] .debug_line_str   PROGBITS        00000000 04f0aa 001928 01  MS  0   0  1
+  [23] .debug_loclists   PROGBITS        00000000 0509d2 0121b4 00      0   0  1
+  [24] .debug_rnglists   PROGBITS        00000000 062b86 001d72 00      0   0  1
+  [25] .symtab           SYMTAB          00000000 0648f8 002050 10     26 321  4
+  [26] .strtab           STRTAB          00000000 066948 001010 00      0   0  1
+  [27] .shstrtab         STRTAB          00000000 067958 00011c 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
