@@ -351,7 +351,7 @@ This instance is set up for the flash rather than for the plain mode 0 device ab
 | Clock | `sclk` leaves on the user pin `E19`, which the board wires to the clock of the flash along with the configuration clock `CCLK`, tri-stated once the FPGA is configured; no `STARTUPE2` is needed |
 | Control bit 0 | Must remain `1`: the wait for a `0` bit would happen with `cs` high, on a flash not selected, until the 100 ms timeout, and the bit would be sampled on the wrong edge |
 
-The driver `hwdrvspiflash.h` (in `ftpu/sw`) reads with READ (`03h`), writes with
+The driver `hwdrvspiflash.h` (in `ftsoc/sw`) reads with READ (`03h`), writes with
 PAGE PROGRAM (`02h`), each page preceded by WRITE ENABLE (`06h`), and checks the
 status register with READ STATUS REGISTER (`05h`), sending WRITE DISABLE (`04h`)
 where a write is refused; it never erases. A page program only clears bits, so a
