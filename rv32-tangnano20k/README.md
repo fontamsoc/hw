@@ -1043,9 +1043,9 @@ Four things the makefile does beyond the defaults:
 `make` leaves in `yosys/` the logs of synthesis and of placement
 (`tangnano20k.synth.log`, `tangnano20k.pnr.log`), the placed and routed netlist with
 the placeholder contents of the SRAM (`tangnano20k.bak.json`, `tangnano20k.sram.hex`),
-which `make updsram` reuses (see [Loading a program](#loading-a-program)), and the
-bitstream, `tangnano20k.fs`, deleting the synthesized netlist as an intermediate file;
-none of them is committed.
+and the bitstream, `tangnano20k.fs`, deleting the synthesized netlist as an
+intermediate file. The logs, the netlist and its placeholder are committed, so that
+`make updsram` works from a checkout (see [Loading a program](#loading-a-program)).
 
 **Gowin EDA** opens `gowin/tangnano20k.gprj`, whose settings
 (`gowin/impl/project_process_config.json`) select SystemVerilog 2017, the top module
@@ -1074,9 +1074,8 @@ replaces with the words of `SRAM_INITFILE` in the placed and routed netlist, as
 `ecpbram` does for an ECP5 design:
 being random, the bits of its words over each range of addresses identify the column of
 a block RAM holding them. Hence **changing the program takes neither synthesis nor
-placement**: once `make` has run, `make updsram` takes its netlist,
-`tangnano20k.bak.json`, and its placeholder, swaps the program in and packs the
-bitstream again, in seconds:
+placement**: `make updsram` takes the committed netlist, `tangnano20k.bak.json`, and
+its placeholder, swaps the program in and packs the bitstream again, in seconds:
 
 ```sh
 cd rv32-tangnano20k/yosys
@@ -1608,6 +1607,9 @@ SDXC cards come, does not mount.
 | `tangnano20k.cst` | Every pin of the board (the unused ones commented out), I/O standards and pulls; read by both flows |
 | `tangnano20k.sdc` | Clock constraint for Gowin EDA (`create_clock` on the 27 MHz input), and a `set_clock_groups` template, commented out |
 | `yosys/makefile` | The open-source flow: yosys, nextpnr-himbaechel, gowinbram.py, gowin_pack, openFPGALoader |
+| `yosys/tangnano20k.bak.json` | The committed placed and routed netlist, with the placeholder contents of the SRAM, which `make updsram` reuses |
+| `yosys/tangnano20k.sram.hex` | That placeholder |
+| `yosys/tangnano20k.synth.log`, `yosys/tangnano20k.pnr.log` | The logs of the committed build |
 | `gowin/tangnano20k.gprj` | Gowin EDA project: device and source files |
 | `gowin/impl/project_process_config.json` | Gowin EDA settings: top module, language, include paths, pin and bitstream options |
 | `apps/ledbtn/` | The shipped program: source, a copy of the driver `hwdrvgpio.h`, makefile and committed build products, `ledbtn.32.hex` included |
@@ -1720,9 +1722,12 @@ of `apps/mplayer/view/fonts/`, Chakra Petch and IBM Plex, and the glyph tables
   on an unmapped access where this SoC reports one.
 - **`make clean` deletes the committed program image** (see
   [Loading a program](#loading-a-program)).
-- **`make updsram` reuses the last `make`**, its netlist and placeholder, which
-  `make clean` in `yosys/` deletes, and it rebuilds nothing: after a change to the
-  sources or to a knob other than `SRAM_INITFILE`, run `make -B` first.
+- **`make updsram` reuses the netlist and placeholder in `yosys/`**, the committed ones
+  until a `make` replaces them, and it rebuilds nothing: after a change to the sources
+  or to a knob other than `SRAM_INITFILE`, run `make -B` first.
+- **`make clean` in `yosys/` deletes the committed build** — `tangnano20k.bak.json` and
+  `tangnano20k.sram.hex`, which `make updsram` needs, and the logs — along with the
+  rest: restore them with git, or rebuild them with `make`.
 
 ---
 
