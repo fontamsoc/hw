@@ -104,6 +104,19 @@ instructions. 110 do not multiply: 35 on bytes, 51 on halfwords, 20 on the word
 (`sadd`, `aadd`, `mseq`, `ssha`, `sslai`, `srari`, `sati`, ...), and `rev`, `abs`,
 `cls`, `pack`. 50 multiply.
 
+The add/subtract and the shift families are each computed once for every width of
+element. One adder serves the first: it holds a byte of each operand every 9 bits, the
+9th being a separator which, at the boundary of two elements, takes the carry out of the
+byte below and gives the element above its carry in, the one of a subtract, and which
+inside an element lets the carry through; the top bit of the exact sum of each element
+follows from its carry out. A second adder of the same layout negates, after the first,
+the elements of an absolute difference (4.3 says why not beside it). One shifter of the
+word serves the second: in each element, the bits which come from another element are
+among its n lowest for a shift left, and among its n highest for a shift right, where
+the fill replaces them, and its n highest are also the bits which a shift left takes out
+of it; a third adder of the same layout adds the rounding bit of each element. The
+clips, the reductions and the unary operations keep a copy for each width.
+
 The multiplies have four 17 by 17 bits signed multipliers of their own in the unit,
 four MULT18X18D on the ECP5, which is as many as `PUIMULDSP` uses for its 32 by 32, but
 with their products apart and not summed. Each takes its operands from where the
@@ -186,9 +199,9 @@ has to be kept from emitting it.
 What each mechanism cost, in the pu of 4.3 before it had the multiplies, and when its
 decoder still matched each of the instructions exactly, which was 195 LUT4 more than
 without, as measured on the prototypes before their removal, by the flow of 4.3 in
-earlier runs, which give the pu without P 63 to 66 MHz where those of 4.3 give 60 to 65
-(the last step includes what the unit computed only for the halves; for Fmax see the
-caution of 4.3):
+earlier runs, which give the pu without P 63 to 66 MHz where those of 4.3 give 60 to 65,
+the median being 62.8 (the last step includes what the unit computed only for the
+halves; for Fmax see the caution of 4.3):
 
 | `PURV32P` with | LUT4 | FF | Register-file RAM cells | Fmax |
 |---|---:|---:|---:|---:|
@@ -247,36 +260,56 @@ rewritten every time):
 | `mul` (imul unit) | 2 | 2 |
 
 *Size and timing* (Yosys 0.71 `synth_ecp5`, then nextpnr-ecp5 0.11.1 out of context on
-an LFE5U-85F speed 8, four seeds, one for the `zbb` unit; estimates, not sign-off):
+an LFE5U-85F speed 8; the median Fmax over 16 seeds, 4 for the pu without P, 1 for the
+`zbb` unit; estimates, not sign-off):
 
 | | LUT4 | FF | Fmax |
 |---|---:|---:|---:|
-| `zbb` unit | 563 | 75 | 83 MHz |
-| `psimd` unit | 5823 | 229 | 59 to 60 MHz |
-| `pu`, OrangeCrab defines (M, predictors), 256-set caches | 6429 | 2230 | 60 to 65 MHz |
-| the same with `PURV32P` | 10955 | 2465 | 55 to 56 MHz |
+| `zbb` unit | 563 | 75 | 83.1 MHz |
+| `psimd` unit | 3474 | 229 | 58.3 MHz |
+| `pu`, OrangeCrab defines (M, predictors), 256-set caches | 6429 | 2230 | 62.8 MHz |
+| the same with `PURV32P` | 8732 | 2465 | 55.5 MHz |
 
-`PURV32P` adds 4526 LUT4, 235 flip-flops and four MULT18X18D to that pu, which had
-four: 70% of its LUT4 again. Of that the multiplies are 1396 LUT4, 137 flip-flops, the
-four products of 34 bits being most of them, and the four multipliers. The rest of the
-unit computes every family three times, once per element width, with a shifter twice
-the element width for the saturating shifts; of its 4777 LUT4, by module before
-flattening: shifts 41%, add/subtract family 35%, clip 8%, and 16% for the rest (the
-reductions, the pair operations, the result selection). With `PURV32P` the critical
-path is in the pipeline for three seeds of four, from the registers of ID which select
-the bypass to the pc of fetch or to the halt, about 13 ns of it routing for 4 ns of
-logic, and for one in the unit, from its decode to its result, in what does not
-multiply; without it, it is in the data cache.
+Before the add/subtract and the shift families were shared by the widths (4.1), over
+the same 16 seeds, the unit was 5823 LUT4 at 60.3 MHz, and the pu with P 10955 LUT4
+at 56.4 MHz.
+
+`PURV32P` adds 2303 LUT4, 235 flip-flops and four MULT18X18D to that pu, which had four:
+36% of its LUT4 again. Of that, in the earlier runs (4.2), the multiplies were 1396 LUT4
+and 137 flip-flops, the four products of 34 bits being most of them, and the four
+multipliers. By module before flattening, the unit is 4088 LUT4: 672 for the shift
+family and 596 for the add/subtract family, which were 2960 and 2488 when every width
+had a copy of its own, 552 for the clips, and 2268 for the rest (the decode, the
+multiplies, the reductions, the pair operations, the result selection); that count is
+the stable one, the flattened ones moving by hundreds of LUT4 between equivalent
+netlists. With `PURV32P` the critical path is in the pipeline for 15 seeds of 16, from
+the registers of ID which select the bypass to the scoreboard, about 13 ns of it routing
+for 5 ns of logic, and for one in the unit; before the sharing, it was in the unit for
+10 seeds of 16. Without P, it is in the data cache. Two other forms of the absolute
+difference, equivalent and of the same size by module, were measured: computing b - a
+beside the first adder rather than negating after it gives the unit 3939 LUT4 at 60.9
+MHz, and the pu 9641 LUT4 at 52.1 MHz; splitting the negation in two halfwords, which no
+instruction on the word needs, gives the unit 3474 LUT4 at 53.8 MHz, and the pu 9394
+LUT4. These are single netlists each, whose differences are within the caution below.
+
+On the OrangeCrab top itself, which leaves P out, built with `PURV32P` defined in a
+copy of it and placed with its constraints, the sharing took the top from 15428 to 13116
+LUT4, and the median Fmax of its core clock over 16 seeds from 46.6 to 50.3 MHz: 15
+seeds of 16 met the 48 MHz at which the board runs it, rather than 4. In neither is the
+critical path in the unit: before the sharing, it went from the registers of ID to the
+addresses of the branch predictor and of the instruction cache; after it, to the
+scoreboard, the register file, ID and the requests of the data cache. These are single
+netlists again, and out of context the pu went the other way.
 
 A caution on Fmax. In the earlier runs of 4.2, with the decoder which matched each of
 the 110 instructions, and so made the rest trap, the same flow gave 55 to 59 MHz over
 eight seeds; with the decode by major opcode it gave 50 to 54, on a path which the
 decode is not on, its logic delay the same and its routing longer. Mapped with
 `-nowidelut` instead, the two were alike: 52 to 54 and 49 to 53 over three seeds. And
-with the multiplies added it gave 54 to 57 over four seeds, 55 to 56 in the runs of the
-table above, more than without them. So in this flow a change which is not on the
-critical path can move the estimate by 5 MHz, which is more than its seeds do, and no
-Fmax in these notes is known better than that.
+with the multiplies added it gave 54 to 57 over four seeds, more than without them, and
+54.8 to 58.6 over the 16 of the runs of 4.3, before the sharing. So in this flow a
+change which is not on the critical path can move the estimate by 5 MHz, which is more
+than its seeds do, and no Fmax in these notes is known better than that.
 
 ### 4.4 Sequences for what is left out
 
@@ -347,11 +380,10 @@ the register pairs (235).
 
 In what is there, three things:
 
-- **The unit.** One segmented 32 bits adder and one shifter shared by the three widths
-  instead of three copies, and the third cycle which the multiplies already have. Less
-  than half the LUTs of what does not multiply is to be expected; that is an estimate,
-  not a measurement. The multipliers could be those of `imul`, at the price of the two
-  units waiting on each other.
+- **The unit.** The clips, the reductions and the unary operations could be computed
+  once for every width, as the add/subtract and the shift families are (4.1). The
+  multipliers could be those of `imul`, at the price of the two units waiting on each
+  other.
 - **The oracle.** The model and the RTL were written by the same reader of the spec.
   That the pseudocode of the spec, run as it is written, agrees with the model on the
   160 (4.4) removes a misreading of what an instruction does; it leaves the reading of
