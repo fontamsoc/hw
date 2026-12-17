@@ -9,9 +9,9 @@
 // own, off the scoreboard/forwarding cone.
 //
 // What differs from zbb: a saturation flag which accumulates in the vxsat csr
-// when the result retires, and the decode of the operation, which is done here
-// from the captured instruction fields rather than at iD: nothing but this
-// unit consumes it. The operands are rs1 and rs2, as for zbb.
+// when the result retires. As zbb's, the operation is decoded at iD, by
+// psimd_dec, into a control word captured with the operands, which are rs1 and
+// rs2.
 //
 // Covered: the 160 single-register RV32 instructions of riscv-p-spec v0.6
 // which do not read their destination, ie: all that an instruction of this pu
@@ -372,72 +372,31 @@ assign sat_o = (uns_i ? (neg || !hiOk) : (neg ? !loOk : !hiOk));
 
 endmodule
 
-module psimd (
-
-	 rst_i
-
-	,clk_i
-
-	,stb_i
-
-	,args_i
-	,rslt_o
-	,gprid_o
-	,sat_o
-
-	,rdy_o
+// The decode of an instruction into the control word which psimd computes from.
+// It is done at iD (psimd.pu.sv), as the operation of zbb is decoded, rather
+// than by the unit from the fields of the instruction which it captures: the
+// controls of the unit are then registers, and the decode is off its
+// register-to-register paths. fld_i is {maj, insn[31:25], insn[14:12],
+// insn[24:20], insn[19:15]}, maj being the major opcode, 0: OP-32,
+// 1: OP-IMM-32, 2: OP, 3: OP-IMM; ctl_o is the control word, whose fields psimd
+// unpacks in the same order.
+module psimd_dec (
+	 fld_i
+	,ctl_o
 );
 
-`include "lib/clog2.sv"
+localparam PSIMDFLDBITSZ = 22;
+localparam PSIMDCTLBITSZ = 88; // As in psimd.
 
-parameter WORDBITSZ = 32; // Only 32 is supported.
-parameter GPRCNT    = 32;
+input wire [PSIMDFLDBITSZ -1 : 0] fld_i;
 
-localparam CLOG2GPRCNT = clog2(GPRCNT);
+output wire [PSIMDCTLBITSZ -1 : 0] ctl_o;
 
-// ctl field within args_i: {maj[1:0], insn[31:25], insn[14:12], insn[24:20], insn[19:15]}.
-// maj is the major opcode, 0: OP-32, 1: OP-IMM-32, 2: OP, 3: OP-IMM.
-localparam PSIMDCTLBITSZ = 22;
-
-input wire rst_i;
-
-input wire clk_i;
-
-input wire stb_i;
-
-// bits[...+PSIMDCTLBITSZ-1 : ...] = ctl,
-// bits[((WORDBITSZ*2)+CLOG2GPRCNT)-1 : WORDBITSZ*2] = destination gpr id,
-// bits[(WORDBITSZ*2)-1 : WORDBITSZ] = rs1, bits[WORDBITSZ-1 : 0] = rs2.
-input wire [(((WORDBITSZ*2)+CLOG2GPRCNT)+PSIMDCTLBITSZ) -1 : 0] args_i;
-
-// Registered result, as in zbb.sv; rs1Slot doubles as the result register.
-output wire [WORDBITSZ -1 : 0] rslt_o;
-
-output wire [CLOG2GPRCNT -1 : 0] gprid_o;
-
-// High with the result when it saturated; accumulates into the vxsat csr.
-output reg sat_o;
-
-output reg rdy_o;
-
-reg [PSIMDCTLBITSZ -1 : 0] ctlSlot;
-reg [CLOG2GPRCNT   -1 : 0] gpridSlot;
-reg [WORDBITSZ     -1 : 0] rs1Slot; // ### pipeline reg: rs1, then the result (clocked below).
-reg [WORDBITSZ     -1 : 0] rs2Slot;
-
-reg mulStage; // High once the products of a multiply are registered.
-
-assign rslt_o  = rs1Slot;
-assign gprid_o = gpridSlot;
-
-wire [WORDBITSZ -1 : 0] rs1 = rs1Slot;
-wire [WORDBITSZ -1 : 0] rs2 = rs2Slot;
-
-wire [2 -1 : 0] maj = ctlSlot[21:20];
-wire [7 -1 : 0] f7  = ctlSlot[19:13]; // insn[31:25].
-wire [3 -1 : 0] f3  = ctlSlot[12:10]; // insn[14:12].
-wire [5 -1 : 0] i5  = ctlSlot[9:5];   // insn[24:20].
-wire [5 -1 : 0] r1  = ctlSlot[4:0];   // insn[19:15].
+wire [2 -1 : 0] maj = fld_i[21:20];
+wire [7 -1 : 0] f7  = fld_i[19:13]; // insn[31:25].
+wire [3 -1 : 0] f3  = fld_i[12:10]; // insn[14:12].
+wire [5 -1 : 0] i5  = fld_i[9:5];   // insn[24:20].
+wire [5 -1 : 0] r1  = fld_i[4:0];   // insn[19:15].
 
 wire isOp32    = (maj == 2'd0);
 wire isOpImm32 = (maj == 2'd1);
@@ -542,16 +501,292 @@ always_comb begin
 	end
 end
 
+// The crossed forms subtract in one halfword and add in the other.
+wire elSub0 = (isCross ? !wf[1] : elSub);
+wire elSub1 = (isCross ?  wf[1] : elSub);
+
+// ---- Shift family ----
+
+// OP-IMM-32 funct3 010: f 000 shift left, 101 saturating shift left by an immediate,
+//   and, with a register second source, 010/011 pssh(l/lr) and 110/111 pssh(a/ar),
+//   which shift by a signed amount, right when it is negative, rounding when f[0].
+// OP-IMM-32 funct3 100: f 000 shift right logical, 100 arithmetic, and 101 rounding
+//   arithmetic by an immediate.
+wire isShL    = (isOpImm32 && f3 == 3'b010 && f3b == 3'b000);
+wire isShLSat = (isImmForm && f3 == 3'b010 && f3b == 3'b101);
+wire isShSgn  = (isScalar2 && f3 == 3'b010 && f3b[1]);
+wire isShR    = (isOpImm32 && f3 == 3'b100 && (f3b == 3'b000 || f3b == 3'b100));
+wire isShRRnd = (isImmForm && f3 == 3'b100 && f3b == 3'b101);
+wire isShift  = (isShL || isShLSat || isShSgn || isShR || isShRRnd);
+
+// Whether the shift is right, when the amount is not signed (isShSgn), which
+// gives it otherwise with its sign.
+wire shRightImm = (isShR || isShRRnd);
+wire shArith    = (isShSgn ? f3b[2] : (isShLSat || isShRRnd || (isShR && f3b[2])));
+wire shRnd      = (isShSgn ? f3b[0] : isShRRnd);
+wire shSat      = (isShSgn || isShLSat);
+
+// ---- Clip family ----
+
+// OP-IMM-32 funct3 100 with an immediate: f 110 psati, 010 pusati.
+wire isClip = (isImmForm && f3 == 3'b100 && (f3b == 3'b110 || f3b == 3'b010));
+wire clUns  = !f3b[2];
+
+// ---- Unary operations ----
+
+// OP-IMM-32 funct3 010 f 110, selected by insn[24:20] as the unary operations of
+// Zbb are: 00100 sign-extend the low byte of each halfword (psext.h.b), 00111
+// saturating absolute value.
+wire isSextB = (isUnaryF && i5 == 5'b00100);
+wire isSAbs  = (isUnaryF && i5 == 5'b00111);
+
+// ---- Reductions ----
+
+// OP-IMM-32 funct3 100 with a register second source: f 001 predsum, 011 predsumu.
+wire isRedSum = (isScalar2 && f3 == 3'b100 && f3b[0]);
+wire redUns   = f3b[1];
+
+// ---- Pair operations ----
+
+// OP-32 funct3 100: f4[2] and f4[1] say odd for rs1 and for rs2.
+wire prAOdd = f4[2];
+wire prBOdd = f4[1];
+
+// ---- Load immediate ----
+
+// OP-IMM-32 funct3 010 with an immediate: f 011 pli, f 111 plui.
+wire isPli  = (isImmForm && f3 == 3'b010 && f3b == 3'b011);
+wire isPlui = (isImmForm && f3 == 3'b010 && f3b == 3'b111);
+
+// ---- Scalar instructions of OP and OP-IMM ----
+
+wire isPack = isOp;
+wire isRev  = (isOpImm && f3 == 3'b101);
+wire isAbs  = (isOpImm && f3 == 3'b001 && i5 == 5'b00111);
+wire isCls  = (isOpImm && f3 == 3'b001 && i5 == 5'b00011);
+
+// ---- Multiplies ----
+
+// OP-32 funct3 says which kind: 111 the high part of a product, 101 a sum of
+// products, 011 and 001 a product; insn[25] says scalar, ie: one result of 32 bits.
+wire isMul = (isOp32 && (f3 == 3'b011 || f3 == 3'b101 || f3 == 3'b111 || (f3 == 3'b001 && !wf[1])));
+
+wire mulHi  = (f3 == 3'b111);
+wire mulSum = (f3 == 3'b101);
+wire mulPrd = !f3[2];
+
+wire mulPart = (mulHi && f3b[1]);                       // by a part of rs2: mulh.h0, pmulh.h.b0.
+wire mulQ    = (mulHi && !f3b[1] && f3b[2] && f3b[0]);  // mulq, mulqr, pmulq.h, pmulqr.h.
+wire mulQ2   = (mulSum && f3b == 3'b011);               // pmq2add.h, pmqr2add.h.
+wire mulSubs = (mulSum && f3b[2:1] == 2'b10);           // pm2sub.h*, with insn[26] pm2sadd.h*.
+wire mulCls4 = (mulSum && wf[1] && !mulSubs && !mulQ2); // pm4add*.b.
+
+wire mulClsW  = (mulHi && !mulPart &&  wf[0]); // a word by a word.
+wire mulClsLn = (mulHi && !mulPart && !wf[0]); // halfwords, a result per halfword.
+wire mulClsWH = (mulHi &&  mulPart &&  wf[0]); // a word by a halfword.
+wire mulClsHB = (mulHi &&  mulPart && !wf[0]); // halfwords by a byte each.
+wire mulClsH1 = (mulPrd &&  wf[0]);            // a halfword by a halfword.
+wire mulClsB2 = (mulPrd && !wf[0]);            // in each halfword, a byte by a byte.
+wire mulClsD2 = (mulSum && !mulCls4);          // a sum of two products of halfwords.
+
+// Signedness of what is taken from rs1 and from rs2.
+wire mulSa = (mulHi ? (mulPart || !(!f3b[2] && f3b[0])) : (mulQ2 || !(!f3b[2] && f3b[1])));
+wire mulSb = (mulHi ? (mulPart ? !wf[1] : (f3b[2] == f3b[0])) : (mulQ2 || !f3b[1]));
+
+// Which halfword, or which byte of each halfword: of rs1 and of rs2 for a product,
+// of rs2 when it is a part of it, and the crossed sums.
+wire mulX     = (f3[1] && f3b[0]);
+wire mulY     = f3b[0];
+wire mulCross = (mulClsD2 && f3b[0] && !mulQ2);
+
+wire mulByA = (mulClsB2 || mulCls4);
+wire mulByB = (mulClsHB || mulClsB2 || mulCls4);
+wire mulLoU = (mulClsW || mulClsWH); // the low halfword of a word is unsigned.
+
+// The operands of the multiplies as mulElem of psimd takes them, where they are
+// not constant: of each, the halfword, whether a byte of it and which, and
+// whether signed.
+wire mulA0Lane = (mulClsH1 && mulX);
+wire mulA0Byte = (mulClsB2 && mulX);
+wire mulA0Sgn  = (mulSa && !mulLoU);
+wire mulB0Lane = ((mulClsWH && mulY) || (mulClsH1 && mulY) || mulCross);
+wire mulB0Byte = ((mulClsHB && mulY) || (mulClsB2 && mulY));
+wire mulB0Sgn  = (mulSb && !mulClsW);
+wire mulB1Lane = (mulClsWH && mulY);
+wire mulA2Sgn  = (mulSa && !mulClsW);
+wire mulA3Byte = ((mulClsB2 && mulX) || mulCls4);
+wire mulB3Lane = !mulCross;
+wire mulB3Byte = ((mulClsHB && mulY) || (mulClsB2 && mulY) || mulCls4);
+
+// What is made of the products: the rounding constant of a result per halfword,
+// 0x4000 for Q15, else 0x8000; the terms of the sum, and the result, from
+// selects which are one-hot, the first which holds in the order of psimd.
+wire mulRnd14  = (wf[1] &&  (mulQ || mulQ2));
+wire mulRnd15  = (wf[1] && !(mulQ || mulQ2));
+wire mulT0WH   = (!mulClsW && mulClsWH);
+wire mulT0Q2   = (!mulClsW && !mulClsWH && mulQ2);
+wire mulT0P    = (!mulClsW && !mulClsWH && !mulQ2);
+wire mulT1En   = (mulClsW || mulClsWH || mulCls4);
+wire mulT2En   = (mulClsW || mulCls4);
+wire mulSub    = (mulSubs && !wf[1]);
+wire mulT3C14  = (mulClsW && wf[1] &&  mulQ);
+wire mulT3C15  = (mulClsW && wf[1] && !mulQ);
+wire mulDSatEn = (mulSubs && wf[1]);
+wire mulRLn    = (!mulClsW && mulClsLn);
+wire mulRHB    = (!mulClsW && !mulClsLn && mulClsHB);
+wire mulRH1    = (!mulClsW && !mulClsLn && !mulClsHB && mulClsH1);
+wire mulRB2    = (!mulClsW && !mulClsLn && !mulClsHB && !mulClsH1 && mulClsB2);
+wire mulRElse  = !(mulClsW || mulClsLn || mulClsHB || mulClsH1 || mulClsB2);
+
+// ---- Result ----
+
+// The family which gives the result, one-hot: the first of these which the
+// instruction is; none for an encoding which is none of them.
+reg selMul, selAbdSum, selElem, selShift, selClip, selSAbs, selSextB; // ### comb-block-reg.
+reg selRedSum, selPair, selPli, selPack, selRev, selAbs, selCls;      // ### comb-block-reg.
+always_comb begin
+	{selMul, selAbdSum, selElem, selShift, selClip, selSAbs, selSextB,
+	 selRedSum, selPair, selPli, selPack, selRev, selAbs, selCls} = 14'd0;
+	if      (isMul)           selMul    = 1'b1;
+	else if (isAbdSum)        selAbdSum = 1'b1;
+	else if (isElem)          selElem   = 1'b1;
+	else if (isShift)         selShift  = 1'b1;
+	else if (isClip)          selClip   = 1'b1;
+	else if (isSAbs)          selSAbs   = 1'b1;
+	else if (isSextB)         selSextB  = 1'b1;
+	else if (isRedSum)        selRedSum = 1'b1;
+	else if (isPairF)         selPair   = 1'b1;
+	else if (isPli || isPlui) selPli    = 1'b1;
+	else if (isPack)          selPack   = 1'b1;
+	else if (isRev)           selRev    = 1'b1;
+	else if (isAbs)           selAbs    = 1'b1;
+	else if (isCls)           selCls    = 1'b1;
+end
+
+assign ctl_o = {
+	selMul, selAbdSum, selElem, selShift, selClip, selSAbs, selSextB,
+	selRedSum, selPair, selPli, selPack, selRev, selAbs, selCls,
+	wB, wH, uimm,
+	elSub1, elSub0, elUns, elMode, elSh1, isCross, isAddS,
+	isShSgn, b27, shRightImm, shArith, shRnd, shSat,
+	clUns, redUns, prAOdd, prBOdd,
+	isPlui, wf, i5, r1,
+	mulByA, mulByB, mulCls4, mulSa, mulSb,
+	mulA0Lane, mulA0Byte, mulA0Sgn, mulB0Lane, mulB0Byte, mulB0Sgn,
+	mulB1Lane, mulA2Sgn, mulA3Byte, mulB3Lane, mulB3Byte,
+	mulQ, mulClsW, mulRnd14, mulRnd15, mulT0WH, mulT0Q2, mulT0P, mulT1En, mulT2En,
+	mulSub, mulT3C14, mulT3C15, mulDSatEn, mulRLn, mulRHB, mulRH1, mulRB2, mulRElse};
+
+endmodule
+
+module psimd (
+
+	 rst_i
+
+	,clk_i
+
+	,stb_i
+
+	,args_i
+	,rslt_o
+	,gprid_o
+	,sat_o
+
+	,rdy_o
+);
+
+`include "lib/clog2.sv"
+
+parameter WORDBITSZ = 32; // Only 32 is supported.
+parameter GPRCNT    = 32;
+
+localparam CLOG2GPRCNT = clog2(GPRCNT);
+
+// The control word within args_i, decoded at iD by psimd_dec.
+localparam PSIMDCTLBITSZ = 88;
+
+input wire rst_i;
+
+input wire clk_i;
+
+input wire stb_i;
+
+// bits[...+PSIMDCTLBITSZ-1 : ...] = control word,
+// bits[((WORDBITSZ*2)+CLOG2GPRCNT)-1 : WORDBITSZ*2] = destination gpr id,
+// bits[(WORDBITSZ*2)-1 : WORDBITSZ] = rs1, bits[WORDBITSZ-1 : 0] = rs2.
+input wire [(((WORDBITSZ*2)+CLOG2GPRCNT)+PSIMDCTLBITSZ) -1 : 0] args_i;
+
+// Registered result, as in zbb.sv; rs1Slot doubles as the result register.
+output wire [WORDBITSZ -1 : 0] rslt_o;
+
+output wire [CLOG2GPRCNT -1 : 0] gprid_o;
+
+// High with the result when it saturated; accumulates into the vxsat csr.
+output reg sat_o;
+
+output reg rdy_o;
+
+reg [PSIMDCTLBITSZ -1 : 0] ctlSlot;
+reg [CLOG2GPRCNT   -1 : 0] gpridSlot;
+reg [WORDBITSZ     -1 : 0] rs1Slot; // ### pipeline reg: rs1, then the result (clocked below).
+reg [WORDBITSZ     -1 : 0] rs2Slot;
+
+reg mulStage; // High once the products of a multiply are registered.
+
+assign rslt_o  = rs1Slot;
+assign gprid_o = gpridSlot;
+
+wire [WORDBITSZ -1 : 0] rs1 = rs1Slot;
+wire [WORDBITSZ -1 : 0] rs2 = rs2Slot;
+
+// The fields of the control word, in the order of psimd_dec, which says what
+// each one is:
+// - the family which gives the result, one-hot;
+// - wB and wH, the width of the elements, as psimd_add takes it, and uimm, the
+//   immediate of the immediate forms;
+// - the controls of the add/subtract family, of the shift family, of the clips,
+//   the reductions and the pair operations, and the fields of pli and plui;
+// - the operands of the multiplies, and what is made of their products.
+wire selMul, selAbdSum, selElem, selShift, selClip, selSAbs, selSextB;
+wire selRedSum, selPair, selPli, selPack, selRev, selAbs, selCls;
+wire            wB, wH;
+wire [5 -1 : 0] uimm;
+wire            elSub1, elSub0, elUns;
+wire [3 -1 : 0] elMode;
+wire [2 -1 : 0] elSh1;
+wire            isCross, isAddS;
+wire            isShSgn, b27, shRightImm, shArith, shRnd, shSat;
+wire            clUns, redUns, prAOdd, prBOdd;
+wire            isPlui;
+wire [2 -1 : 0] wf;
+wire [5 -1 : 0] i5, r1;
+wire mulByA, mulByB, mulCls4, mulSa, mulSb;
+wire mulA0Lane, mulA0Byte, mulA0Sgn, mulB0Lane, mulB0Byte, mulB0Sgn;
+wire mulB1Lane, mulA2Sgn, mulA3Byte, mulB3Lane, mulB3Byte;
+wire mulQ, mulClsW, mulRnd14, mulRnd15, mulT0WH, mulT0Q2, mulT0P, mulT1En, mulT2En;
+wire mulSub, mulT3C14, mulT3C15, mulDSatEn, mulRLn, mulRHB, mulRH1, mulRB2, mulRElse;
+assign {
+	selMul, selAbdSum, selElem, selShift, selClip, selSAbs, selSextB,
+	selRedSum, selPair, selPli, selPack, selRev, selAbs, selCls,
+	wB, wH, uimm,
+	elSub1, elSub0, elUns, elMode, elSh1, isCross, isAddS,
+	isShSgn, b27, shRightImm, shArith, shRnd, shSat,
+	clUns, redUns, prAOdd, prBOdd,
+	isPlui, wf, i5, r1,
+	mulByA, mulByB, mulCls4, mulSa, mulSb,
+	mulA0Lane, mulA0Byte, mulA0Sgn, mulB0Lane, mulB0Byte, mulB0Sgn,
+	mulB1Lane, mulA2Sgn, mulA3Byte, mulB3Lane, mulB3Byte,
+	mulQ, mulClsW, mulRnd14, mulRnd15, mulT0WH, mulT0Q2, mulT0P, mulT1En, mulT2En,
+	mulSub, mulT3C14, mulT3C15, mulDSatEn, mulRLn, mulRHB, mulRH1, mulRB2, mulRElse} = ctlSlot;
+
+// ---- Add/subtract family ----
+
 // The second operand: the second source, or its lowest element replicated, or its
 // halfwords swapped.
 wire [WORDBITSZ -1 : 0] elB = (
 	isCross ? {rs2[15:0], rs2[31:16]} :
 	isAddS  ? (wB ? {4{rs2[7:0]}} : {2{rs2[15:0]}}) :
 	          rs2);
-
-// The crossed forms subtract in one halfword and add in the other.
-wire elSub0 = (isCross ? !wf[1] : elSub);
-wire elSub1 = (isCross ?  wf[1] : elSub);
 
 wire [WORDBITSZ -1 : 0] elRes;
 wire                    elSat;
@@ -576,27 +811,14 @@ wire [WORDBITSZ -1 : 0] abdSumRes = {{(WORDBITSZ-10){1'b0}},
 
 // ---- Shift family ----
 
-// OP-IMM-32 funct3 010: f 000 shift left, 101 saturating shift left by an immediate,
-//   and, with a register second source, 010/011 pssh(l/lr) and 110/111 pssh(a/ar),
-//   which shift by a signed amount, right when it is negative, rounding when f[0].
-// OP-IMM-32 funct3 100: f 000 shift right logical, 100 arithmetic, and 101 rounding
-//   arithmetic by an immediate.
-wire isShL    = (isOpImm32 && f3 == 3'b010 && f3b == 3'b000);
-wire isShLSat = (isImmForm && f3 == 3'b010 && f3b == 3'b101);
-wire isShSgn  = (isScalar2 && f3 == 3'b010 && f3b[1]);
-wire isShR    = (isOpImm32 && f3 == 3'b100 && (f3b == 3'b000 || f3b == 3'b100));
-wire isShRRnd = (isImmForm && f3 == 3'b100 && f3b == 3'b101);
-wire isShift  = (isShL || isShLSat || isShSgn || isShR || isShRRnd);
-
+// The amount: the magnitude of a signed amount, whose sign says whether the shift
+// is right, else the low bits of rs2 or the immediate.
 wire [8 -1 : 0] shSgnAmt = rs2[7:0];
 wire [8 -1 : 0] shN = (
 	isShSgn ? (shSgnAmt[7] ? (8'd0 - shSgnAmt) : shSgnAmt) :
 	b27     ? {3'b000, rs2[4:0]} :
 	          {3'b000, uimm});
-wire shRight = (isShSgn ? shSgnAmt[7] : (isShR || isShRRnd));
-wire shArith = (isShSgn ? f3b[2] : (isShLSat || isShRRnd || (isShR && f3b[2])));
-wire shRnd   = (isShSgn ? f3b[0] : isShRRnd);
-wire shSat   = (isShSgn || isShLSat);
+wire shRight = (isShSgn ? shSgnAmt[7] : shRightImm);
 
 wire [WORDBITSZ -1 : 0] shRes;
 wire                    shSatRes;
@@ -616,10 +838,6 @@ psimd_shift shift (
 );
 
 // ---- Clip family ----
-
-// OP-IMM-32 funct3 100 with an immediate: f 110 psati, 010 pusati.
-wire isClip = (isImmForm && f3 == 3'b100 && (f3b == 3'b110 || f3b == 3'b010));
-wire clUns  = !f3b[2];
 
 wire [WORDBITSZ -1 : 0] clH16, clW32;
 wire [2 -1 : 0] clH16Sat;
@@ -654,12 +872,8 @@ wire                    clSat = (wH ? (|clH16Sat) : clW32Sat);
 
 // ---- Unary operations ----
 
-// OP-IMM-32 funct3 010 f 110, selected by insn[24:20] as the unary operations of
-// Zbb are: 00100 sign-extend the low byte of each halfword (psext.h.b), 00111
+// psext.h.b sign-extends the low byte of each halfword; the other is the
 // saturating absolute value.
-wire isSextB = (isUnaryF && i5 == 5'b00100);
-wire isSAbs  = (isUnaryF && i5 == 5'b00111);
-
 wire [WORDBITSZ -1 : 0] sextRes = {{8{rs1[23]}}, rs1[23:16], {8{rs1[7]}}, rs1[7:0]};
 
 function automatic bit [(8+1) -1 : 0] sabs8;
@@ -683,12 +897,9 @@ wire sabsSat = (wB ?
 
 // ---- Reductions ----
 
-// OP-IMM-32 funct3 100 with a register second source: f 001 predsum, 011 predsumu:
-// the sum of the elements of rs1, sign- or zero-extended, added to rs2.
-wire isRedSum = (isScalar2 && f3 == 3'b100 && f3b[0]);
-wire redUns   = f3b[1];
-// The elements are extended by enough bits for the top bit of their sum to be its sign,
-// which is null when they are unsigned.
+// The sum of the elements of rs1, sign- or zero-extended, added to rs2. The elements
+// are extended by enough bits for the top bit of their sum to be its sign, which is
+// null when they are unsigned.
 wire [11 -1 : 0] redB = (
 	({{3{!redUns && rs1[7]}},  rs1[7:0]}   + {{3{!redUns && rs1[15]}}, rs1[15:8]}) +
 	({{3{!redUns && rs1[23]}}, rs1[23:16]} + {{3{!redUns && rs1[31]}}, rs1[31:24]}));
@@ -700,10 +911,8 @@ wire [WORDBITSZ -1 : 0] redRes = (rs2 + (wB ?
 
 // ---- Pair operations ----
 
-// OP-32 funct3 100: the even or odd elements of rs1 into the even elements of the
-// result, those of rs2 into its odd elements; f4[2] and f4[1] say odd for each.
-wire prAOdd = f4[2];
-wire prBOdd = f4[1];
+// The even or odd elements of rs1 into the even elements of the result, those of
+// rs2 into its odd elements.
 wire [WORDBITSZ -1 : 0] prRes = (wB ?
 	{(prBOdd ? rs2[31:24] : rs2[23:16]), (prAOdd ? rs1[31:24] : rs1[23:16]),
 	 (prBOdd ? rs2[15:8]  : rs2[7:0]),   (prAOdd ? rs1[15:8]  : rs1[7:0])} :
@@ -711,9 +920,7 @@ wire [WORDBITSZ -1 : 0] prRes = (wB ?
 
 // ---- Load immediate ----
 
-// OP-IMM-32 funct3 010 with an immediate: f 011 pli, f 111 plui.
-wire isPli  = (isImmForm && f3 == 3'b010 && f3b == 3'b011);
-wire isPlui = (isImmForm && f3 == 3'b010 && f3b == 3'b111);
+// pli and plui hold their immediate in insn[24:15].
 wire [8 -1 : 0]  pliB = {i5[3:0], r1[4:1]};               // insn[23:16].
 wire [10 -1 : 0] pliH = {r1[0], i5[4:0], r1[4:1]};        // {insn[15], insn[24:16]}.
 wire [10 -1 : 0] pluiH = {i5[3:0], r1[4:0], i5[4]};       // {insn[23:15], insn[24]}.
@@ -749,11 +956,6 @@ function automatic bit [WORDBITSZ -1 : 0] countLeadingSigns;
 	end
 endfunction
 
-wire isPack = isOp;
-wire isRev  = (isOpImm && f3 == 3'b101);
-wire isAbs  = (isOpImm && f3 == 3'b001 && i5 == 5'b00111);
-wire isCls  = (isOpImm && f3 == 3'b001 && i5 == 5'b00011);
-
 // ---- Multiplies ----
 // The 50 which neither accumulate nor write a pair. Four 17 by 17 bits signed
 // multiplies, which is four MULT18X18D on the ECP5, take their operands from where
@@ -766,38 +968,6 @@ wire isCls  = (isOpImm && f3 == 3'b001 && i5 == 5'b00011);
 // - halfwords, or bytes within halfwords (pmulh.h, pmul.h.b00, pm2add.h, ...): m0 is
 //   of the low halfword of rs1, m3 of its high halfword;
 // - pm4add: the four products of bytes.
-// OP-32 funct3 says which kind: 111 the high part of a product, 101 a sum of
-// products, 011 and 001 a product; insn[25] says scalar, ie: one result of 32 bits.
-
-wire isMul = (isOp32 && (f3 == 3'b011 || f3 == 3'b101 || f3 == 3'b111 || (f3 == 3'b001 && !wf[1])));
-
-wire mulHi  = (f3 == 3'b111);
-wire mulSum = (f3 == 3'b101);
-wire mulPrd = !f3[2];
-
-wire mulPart = (mulHi && f3b[1]);                       // by a part of rs2: mulh.h0, pmulh.h.b0.
-wire mulQ    = (mulHi && !f3b[1] && f3b[2] && f3b[0]);  // mulq, mulqr, pmulq.h, pmulqr.h.
-wire mulQ2   = (mulSum && f3b == 3'b011);               // pmq2add.h, pmqr2add.h.
-wire mulSubs = (mulSum && f3b[2:1] == 2'b10);           // pm2sub.h*, with insn[26] pm2sadd.h*.
-wire mulCls4 = (mulSum && wf[1] && !mulSubs && !mulQ2); // pm4add*.b.
-
-wire mulClsW  = (mulHi && !mulPart &&  wf[0]); // a word by a word.
-wire mulClsLn = (mulHi && !mulPart && !wf[0]); // halfwords, a result per halfword.
-wire mulClsWH = (mulHi &&  mulPart &&  wf[0]); // a word by a halfword.
-wire mulClsHB = (mulHi &&  mulPart && !wf[0]); // halfwords by a byte each.
-wire mulClsH1 = (mulPrd &&  wf[0]);            // a halfword by a halfword.
-wire mulClsB2 = (mulPrd && !wf[0]);            // in each halfword, a byte by a byte.
-wire mulClsD2 = (mulSum && !mulCls4);          // a sum of two products of halfwords.
-
-// Signedness of what is taken from rs1 and from rs2.
-wire mulSa = (mulHi ? (mulPart || !(!f3b[2] && f3b[0])) : (mulQ2 || !(!f3b[2] && f3b[1])));
-wire mulSb = (mulHi ? (mulPart ? !wf[1] : (f3b[2] == f3b[0])) : (mulQ2 || !f3b[1]));
-
-// Which halfword, or which byte of each halfword: of rs1 and of rs2 for a product,
-// of rs2 when it is a part of it, and the crossed sums.
-wire mulX     = (f3[1] && f3b[0]);
-wire mulY     = f3b[0];
-wire mulCross = (mulClsD2 && f3b[0] && !mulQ2);
 
 function automatic [17 -1 : 0] mulElem (
 	input [WORDBITSZ -1 : 0] v, input lane, input isByte, input byteSel, input sgn);
@@ -810,23 +980,14 @@ function automatic [17 -1 : 0] mulElem (
 	end
 endfunction
 
-wire mulByA = (mulClsB2 || mulCls4);
-wire mulByB = (mulClsHB || mulClsB2 || mulCls4);
-wire mulLoU = (mulClsW || mulClsWH); // the low halfword of a word is unsigned.
-
-wire signed [17 -1 : 0] mulA0 = mulElem(rs1,
-	(mulClsH1 && mulX), mulByA, (mulClsB2 && mulX), (mulSa && !mulLoU));
-wire signed [17 -1 : 0] mulB0 = mulElem(rs2,
-	((mulClsWH && mulY) || (mulClsH1 && mulY) || mulCross), mulByB,
-	((mulClsHB && mulY) || (mulClsB2 && mulY)), (mulSb && !mulClsW));
+wire signed [17 -1 : 0] mulA0 = mulElem(rs1, mulA0Lane, mulByA, mulA0Byte, mulA0Sgn);
+wire signed [17 -1 : 0] mulB0 = mulElem(rs2, mulB0Lane, mulByB, mulB0Byte, mulB0Sgn);
 wire signed [17 -1 : 0] mulA1 = mulElem(rs1, !mulCls4, mulCls4, 1'b1, mulSa);
-wire signed [17 -1 : 0] mulB1 = mulElem(rs2,
-	(mulClsWH && mulY), mulCls4, 1'b1, (mulSb && !mulClsW));
-wire signed [17 -1 : 0] mulA2 = mulElem(rs1, mulCls4, mulCls4, 1'b0, (mulSa && !mulClsW));
+wire signed [17 -1 : 0] mulB1 = mulElem(rs2, mulB1Lane, mulCls4, 1'b1, mulB0Sgn);
+wire signed [17 -1 : 0] mulA2 = mulElem(rs1, mulCls4, mulCls4, 1'b0, mulA2Sgn);
 wire signed [17 -1 : 0] mulB2 = mulElem(rs2, 1'b1, mulCls4, 1'b0, mulSb);
-wire signed [17 -1 : 0] mulA3 = mulElem(rs1, 1'b1, mulByA, ((mulClsB2 && mulX) || mulCls4), mulSa);
-wire signed [17 -1 : 0] mulB3 = mulElem(rs2, !mulCross, mulByB,
-	((mulClsHB && mulY) || (mulClsB2 && mulY) || mulCls4), mulSb);
+wire signed [17 -1 : 0] mulA3 = mulElem(rs1, 1'b1, mulByA, mulA3Byte, mulSa);
+wire signed [17 -1 : 0] mulB3 = mulElem(rs2, mulB3Lane, mulByB, mulB3Byte, mulSb);
 
 wire signed [34 -1 : 0] mulM0 = (mulA0 * mulB0);
 wire signed [34 -1 : 0] mulM1 = (mulA1 * mulB1);
@@ -841,7 +1002,7 @@ reg signed [34 -1 : 0] mulP3;
 // A result per halfword: bits 31 to 16 of each product, rounded when insn[26]; for
 // Q15, bits 30 to 15, and 0x7fff when that does not hold the product, which is only
 // for the product of the two most negative values.
-wire [34 -1 : 0] mulRndLn = (wf[1] ? ((mulQ || mulQ2) ? 34'h4000 : 34'h8000) : 34'h0);
+wire [34 -1 : 0] mulRndLn = {18'h0, mulRnd15, mulRnd14, 14'h0};
 wire [34 -1 : 0] mulQ0 = (mulP0 + mulRndLn);
 wire [34 -1 : 0] mulQ3 = (mulP3 + mulRndLn);
 wire mulQ0Sat = (mulQ0[31] != mulQ0[30]);
@@ -857,69 +1018,53 @@ wire [16 -1 : 0] mulLn3 = (mulQ ? (mulQ3Sat ? 16'h7fff : mulQ3[30:15]) : mulQ3[3
 // - The sums and differences of two products, of four for pm4add; pmq2add sums the
 //   products shifted right by 15, rounded.
 wire [48 -1 : 0] mulT0 = (
-	mulClsW  ? {mulP3[31:0], mulP0[31:16]} :
-	mulClsWH ? {{30{mulP0[33]}}, mulP0[33:16]} :
-	mulQ2    ? {{29{mulQ0[33]}}, mulQ0[33:15]} :
-	           {{14{mulP0[33]}}, mulP0});
-wire [48 -1 : 0] mulT1 = ((mulClsW || mulClsWH || mulCls4) ? {{14{mulP1[33]}}, mulP1} : 48'h0);
-wire [48 -1 : 0] mulT2 = ((mulClsW || mulCls4) ? {{14{mulP2[33]}}, mulP2} : 48'h0);
-wire mulSub = (mulSubs && !wf[1]);
+	({48{mulClsW}} & {mulP3[31:0], mulP0[31:16]}) |
+	({48{mulT0WH}} & {{30{mulP0[33]}}, mulP0[33:16]}) |
+	({48{mulT0Q2}} & {{29{mulQ0[33]}}, mulQ0[33:15]}) |
+	({48{mulT0P}}  & {{14{mulP0[33]}}, mulP0}));
+wire [48 -1 : 0] mulT1 = ({48{mulT1En}} & {{14{mulP1[33]}}, mulP1});
+wire [48 -1 : 0] mulT2 = ({48{mulT2En}} & {{14{mulP2[33]}}, mulP2});
 wire [48 -1 : 0] mulT3 = (
-	mulClsW  ? (wf[1] ? (mulQ ? 48'h4000 : 48'h8000) : 48'h0) :
-	mulClsWH ? 48'h0 :
-	mulQ2    ? {{29{mulQ3[33]}}, mulQ3[33:15]} :
-	           ({{14{mulP3[33]}}, mulP3} ^ {48{mulSub}}));
+	{32'h0, mulT3C15, mulT3C14, 14'h0} |
+	({48{mulT0Q2}} & {{29{mulQ3[33]}}, mulQ3[33:15]}) |
+	({48{mulT0P}}  & ({{14{mulP3[33]}}, mulP3} ^ {48{mulSub}})));
 wire [48 -1 : 0] mulS = (mulT0 + mulT1 + mulT2 + mulT3 + {47'h0, mulSub});
 
 // Q31 holds all but the product of the two most negative values; the sum of two
 // products of halfwords all but twice that same product (pm2sadd).
 wire mulWSat = (mulQ && mulS[47] != mulS[46]);
-wire mulDSat = (mulSubs && wf[1] && mulS[32] != mulS[31]);
+wire mulDSat = (mulDSatEn && mulS[32] != mulS[31]);
 
-reg [WORDBITSZ -1 : 0] mulRes; // ### comb-block-reg.
-reg                    mulSat; // ### comb-block-reg.
-always_comb begin
-	mulSat = 1'b0;
-	if (mulClsW) begin
-		mulRes = (mulQ ? (mulWSat ? 32'h7fffffff : mulS[46:15]) : mulS[47:16]);
-		mulSat = mulWSat;
-	end else if (mulClsLn) begin
-		mulRes = {mulLn3, mulLn0};
-		mulSat = (mulQ && (mulQ0Sat || mulQ3Sat));
-	end else if (mulClsHB)
-		mulRes = {mulP3[23:8], mulP0[23:8]};
-	else if (mulClsH1)
-		mulRes = mulP0[31:0];
-	else if (mulClsB2)
-		mulRes = {mulP3[15:0], mulP0[15:0]};
-	else begin
-		mulRes = (mulDSat ? 32'h7fffffff : mulS[31:0]);
-		mulSat = mulDSat;
-	end
-end
+wire [WORDBITSZ -1 : 0] mulRes = (
+	({WORDBITSZ{mulClsW}}  & (mulQ ? (mulWSat ? 32'h7fffffff : mulS[46:15]) : mulS[47:16])) |
+	({WORDBITSZ{mulRLn}}   & {mulLn3, mulLn0}) |
+	({WORDBITSZ{mulRHB}}   & {mulP3[23:8], mulP0[23:8]}) |
+	({WORDBITSZ{mulRH1}}   & mulP0[31:0]) |
+	({WORDBITSZ{mulRB2}}   & {mulP3[15:0], mulP0[15:0]}) |
+	({WORDBITSZ{mulRElse}} & (mulDSat ? 32'h7fffffff : mulS[31:0])));
+wire mulSat = (
+	(mulClsW && mulWSat) || (mulRLn && mulQ && (mulQ0Sat || mulQ3Sat)) || (mulRElse && mulDSat));
 
 // ---- Result ----
 
-reg [WORDBITSZ -1 : 0] psimdRes; // ### comb-block-reg.
-reg                    psimdSat; // ### comb-block-reg.
-always_comb begin
-	psimdRes = {WORDBITSZ{1'b0}};
-	psimdSat = 1'b0;
-	if      (isMul)    begin psimdRes = mulRes; psimdSat = mulSat; end
-	else if (isAbdSum) psimdRes = abdSumRes;
-	else if (isElem)   begin psimdRes = elRes; psimdSat = elSat; end
-	else if (isShift)  begin psimdRes = shRes; psimdSat = shSatRes; end
-	else if (isClip)   begin psimdRes = clRes; psimdSat = clSat; end
-	else if (isSAbs)   begin psimdRes = sabsRes; psimdSat = sabsSat; end
-	else if (isSextB)  psimdRes = sextRes;
-	else if (isRedSum) psimdRes = redRes;
-	else if (isPairF)  psimdRes = prRes;
-	else if (isPli || isPlui) psimdRes = pliRes;
-	else if (isPack)   psimdRes = {rs2[15:0], rs1[15:0]};
-	else if (isRev)    psimdRes = reverseBits(rs1);
-	else if (isAbs)    psimdRes = (rs1[WORDBITSZ-1] ? ({WORDBITSZ{1'b0}} - rs1) : rs1);
-	else if (isCls)    psimdRes = countLeadingSigns(rs1);
-end
+wire [WORDBITSZ -1 : 0] psimdRes = (
+	({WORDBITSZ{selMul}}    & mulRes) |
+	({WORDBITSZ{selAbdSum}} & abdSumRes) |
+	({WORDBITSZ{selElem}}   & elRes) |
+	({WORDBITSZ{selShift}}  & shRes) |
+	({WORDBITSZ{selClip}}   & clRes) |
+	({WORDBITSZ{selSAbs}}   & sabsRes) |
+	({WORDBITSZ{selSextB}}  & sextRes) |
+	({WORDBITSZ{selRedSum}} & redRes) |
+	({WORDBITSZ{selPair}}   & prRes) |
+	({WORDBITSZ{selPli}}    & pliRes) |
+	({WORDBITSZ{selPack}}   & {rs2[15:0], rs1[15:0]}) |
+	({WORDBITSZ{selRev}}    & reverseBits(rs1)) |
+	({WORDBITSZ{selAbs}}    & (rs1[WORDBITSZ-1] ? ({WORDBITSZ{1'b0}} - rs1) : rs1)) |
+	({WORDBITSZ{selCls}}    & countLeadingSigns(rs1)));
+wire psimdSat = (
+	(selMul && mulSat) || (selElem && elSat) || (selShift && shSatRes) ||
+	(selClip && clSat) || (selSAbs && sabsSat));
 
 always_ff @(posedge clk_i) begin
 
@@ -935,7 +1080,7 @@ always_ff @(posedge clk_i) begin
 			rdy_o <= 0;
 		end
 
-	end else if (isMul && !mulStage) begin
+	end else if (selMul && !mulStage) begin
 		// A multiply: the products first, what is made of them on the next clockedge.
 		mulP0 <= mulM0;
 		mulP1 <= mulM1;
@@ -981,7 +1126,7 @@ parameter INSTCNT   = 1;
 
 localparam CLOG2GPRCNT = clog2(GPRCNT);
 
-localparam PSIMDCTLBITSZ = 22;
+localparam PSIMDCTLBITSZ = 88; // As in psimd.
 
 localparam CLOG2INSTCNT = clog2(INSTCNT);
 

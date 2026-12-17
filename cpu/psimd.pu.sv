@@ -3,13 +3,17 @@
 
 wire opPsimd_stb = (iD_opPsimd_stb && iD_insn_valid);
 
-// The instruction fields that the psimd unit decodes the operation from, cf.
-// PSIMDCTLBITSZ in psimd.sv: the major opcode, 0: OP-32, 1: OP-IMM-32, 2: OP,
-// 3: OP-IMM, then insn[31:12], ie: funct7, funct3 and the rs2 and rs1 fields, as
-// pli and plui hold immediate bits in both.
-localparam OPPSIMDCTLBITSZ = 22;
-wire [OPPSIMDCTLBITSZ -1 : 0] opPsimd_ctl =
-	{!iD_insn[3], !iD_insn[5], iD_insn[31:25], iD_func3, iD_insn[24:20], iD_insn[19:15]};
+// The operation, decoded here at iD, as zbb's, by psimd_dec, into the control
+// word which the unit computes from, cf. PSIMDCTLBITSZ in psimd.sv; it feeds
+// only the capture registers of the unit. It is decoded from the major opcode,
+// 0: OP-32, 1: OP-IMM-32, 2: OP, 3: OP-IMM, then insn[31:12], ie: funct7,
+// funct3 and the rs2 and rs1 fields, as pli and plui hold immediate bits in both.
+localparam OPPSIMDCTLBITSZ = 88;
+wire [OPPSIMDCTLBITSZ -1 : 0] opPsimd_ctl;
+psimd_dec opPsimdDec (
+	 .fld_i ({!iD_insn[3], !iD_insn[5], iD_insn[31:25], iD_func3, iD_insn[24:20], iD_insn[19:15]})
+	,.ctl_o (opPsimd_ctl)
+);
 
 // args = {ctl, rdId, rs1, rs2}.
 wire [(((WORDBITSZ*2)+CLOG2GPRCNT)+OPPSIMDCTLBITSZ) -1 : 0] opPsimd_args =
