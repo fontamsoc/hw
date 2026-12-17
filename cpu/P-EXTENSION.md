@@ -94,15 +94,16 @@ declined (4.2).
 
 ### 4.1 The `psimd` unit
 
-`psimd.sv` is `zbb.sv` with two changes. It returns a saturation bit with the result,
+`psimd.sv` is `zbb.sv` with one change. It returns a saturation bit with the result,
 which `sys.pu.sv` ORs into a new `vxsat` csr (0x009) as the result retires, an access
 to `vxsat` waiting at ID until the unit is empty, exactly as `fflags` does. Like
-`fflags`, `vxsat` belongs to the hart: underLineOS saves neither for each thread. And it
-decodes the operation itself from the captured instruction fields, since nothing else
-consumes that decode. Its operands are rs1 and rs2, as for zbb. It covers 160
-instructions. 110 do not multiply: 35 on bytes, 51 on halfwords, 20 on the word
-(`sadd`, `aadd`, `mseq`, `ssha`, `sslai`, `srari`, `sati`, ...), and `rev`, `abs`,
-`cls`, `pack`. 50 multiply.
+`fflags`, `vxsat` belongs to the hart: underLineOS saves neither for each thread. As
+zbb's, the operation is decoded at ID, here by `psimd_dec`, a module of `psimd.sv`,
+into a control word of 88 bits which the unit captures with its operands, rs1 and rs2:
+its controls are registers, and none of the decode is on its register-to-register
+paths (4.3). It covers 160 instructions. 110 do not multiply: 35 on bytes, 51 on
+halfwords, 20 on the word (`sadd`, `aadd`, `mseq`, `ssha`, `sslai`, `srari`, `sati`,
+...), and `rev`, `abs`, `cls`, `pack`. 50 multiply.
 
 The add/subtract and the shift families are each computed once for every width of
 element. One adder serves the first: it holds a byte of each operand every 9 bits, the
@@ -261,36 +262,43 @@ rewritten every time):
 
 *Size and timing* (Yosys 0.71 `synth_ecp5`, then nextpnr-ecp5 0.11.1 out of context on
 an LFE5U-85F speed 8; the median Fmax over 16 seeds, 4 for the pu without P, 1 for the
-`zbb` unit; estimates, not sign-off):
+`zbb` unit; the `psimd` unit with its decode, the fields of the instruction registered
+as ID holds them, 22 of its flip-flops; estimates, not sign-off):
 
 | | LUT4 | FF | Fmax |
 |---|---:|---:|---:|
 | `zbb` unit | 563 | 75 | 83.1 MHz |
-| `psimd` unit | 3474 | 229 | 58.3 MHz |
+| `psimd` unit | 3074 | 313 | 66.1 MHz |
 | `pu`, OrangeCrab defines (M, predictors), 256-set caches | 6429 | 2230 | 62.8 MHz |
-| the same with `PURV32P` | 8732 | 2465 | 55.5 MHz |
+| the same with `PURV32P` | 9022 | 2528 | 60.0 MHz |
 
-Before the add/subtract and the shift families were shared by the widths (4.1), over
-the same 16 seeds, the unit was 5823 LUT4 at 60.3 MHz, and the pu with P 10955 LUT4
-at 56.4 MHz.
+Before the decode moved to ID, over the same 16 seeds, the unit, which decoded the
+captured fields itself, was 3474 LUT4 and 229 flip-flops at 58.3 MHz, and the pu with
+P 8732 LUT4 and 2465 flip-flops at 55.5 MHz; before the add/subtract and the shift
+families were shared by the widths (4.1), 5823 LUT4 at 60.3 MHz and 10955 at 56.4.
 
-`PURV32P` adds 2303 LUT4, 235 flip-flops and four MULT18X18D to that pu, which had four:
-36% of its LUT4 again. Of that, in the earlier runs (4.2), the multiplies were 1396 LUT4
+`PURV32P` adds 2593 LUT4, 298 flip-flops and four MULT18X18D to that pu, which had four:
+40% of its LUT4 again. Of that, in the earlier runs (4.2), the multiplies were 1396 LUT4
 and 137 flip-flops, the four products of 34 bits being most of them, and the four
-multipliers. By module before flattening, the unit is 4088 LUT4: 672 for the shift
-family and 596 for the add/subtract family, which were 2960 and 2488 when every width
-had a copy of its own, 552 for the clips, and 2268 for the rest (the decode, the
-multiplies, the reductions, the pair operations, the result selection); that count is
-the stable one, the flattened ones moving by hundreds of LUT4 between equivalent
-netlists. With `PURV32P` the critical path is in the pipeline for 15 seeds of 16, from
-the registers of ID which select the bypass to the scoreboard, about 13 ns of it routing
-for 5 ns of logic, and for one in the unit; before the sharing, it was in the unit for
-10 seeds of 16. Without P, it is in the data cache. Two other forms of the absolute
-difference, equivalent and of the same size by module, were measured: computing b - a
-beside the first adder rather than negating after it gives the unit 3939 LUT4 at 60.9
-MHz, and the pu 9641 LUT4 at 52.1 MHz; splitting the negation in two halfwords, which no
-instruction on the word needs, gives the unit 3474 LUT4 at 53.8 MHz, and the pu 9394
-LUT4. These are single netlists each, whose differences are within the caution below.
+multipliers. By module before flattening, the unit is 4091 LUT4 and its decode 169: 672
+for the shift family and 596 for the add/subtract family, which were 2960 and 2488 when
+every width had a copy of its own, 552 for the clips, and 2271 for the rest (the
+multiplies, the reductions, the pair operations, the result selection), which was 2268
+with the decode in it; its flip-flops are 296, which were 229, the control word which it
+captures being 88 bits where the fields were 22. That count is the stable one, the
+flattened ones moving by hundreds of LUT4 between equivalent netlists. With `PURV32P`
+the critical path is in the pipeline for every seed, from the registers of ID which
+select the bypass to the scoreboard or to the pc of fetch, about 12 ns of it routing for
+5 ns of logic; with the decode in the unit, it was in the unit for one seed of 16, and
+before the sharing for 10. That of the unit alone started at the captured fields for
+every seed when it decoded them; it starts now at its control word or its operands.
+Without P, it is in the data cache. Two other forms of the absolute difference,
+equivalent and of the same size by module, were measured with the decode in the unit:
+computing b - a beside the first adder rather than negating after it gives the unit 3939
+LUT4 at 60.9 MHz, and the pu 9641 LUT4 at 52.1 MHz; splitting the negation in two
+halfwords, which no instruction on the word needs, gives the unit 3474 LUT4 at 53.8 MHz,
+and the pu 9394 LUT4. These are single netlists each, whose differences are within the
+caution below.
 
 On the OrangeCrab top itself, which leaves P out, built with `PURV32P` defined in a
 copy of it and placed with its constraints, the sharing took the top from 15428 to 13116
@@ -299,7 +307,10 @@ seeds of 16 met the 48 MHz at which the board runs it, rather than 4. In neither
 critical path in the unit: before the sharing, it went from the registers of ID to the
 addresses of the branch predictor and of the instruction cache; after it, to the
 scoreboard, the register file, ID and the requests of the data cache. These are single
-netlists again, and out of context the pu went the other way.
+netlists again, and out of context the pu went the other way. The decode at ID then took
+the top to 13349 LUT4 and 57.8 MHz, every seed meeting 48 MHz and every seed above the
+best before it, the critical path being in the caches, the fetch, the clock enables of
+the SRAM of the SoC or the scoreboard, never in the unit.
 
 A caution on Fmax. In the earlier runs of 4.2, with the decoder which matched each of
 the 110 instructions, and so made the rest trap, the same flow gave 55 to 59 MHz over
@@ -401,8 +412,8 @@ untouched, P being enabled in `rv32-sim` only.
 
 | File | |
 |---|---|
-| `cpu/psimd.sv` | The unit and its `oppsimd` wrapper. |
-| `cpu/psimd.pu.sv` | Its instantiation. |
+| `cpu/psimd.sv` | The unit, its decode `psimd_dec` and its `oppsimd` wrapper. |
+| `cpu/psimd.pu.sv` | Its instantiation, and its decode at ID. |
 | `cpu/pu.sv`, `cpu/sys.pu.sv` | Decode, the strobe and its stall terms, the leg of the arbiter, `vxsat`; all under `PURV32P`. |
 | `tools/pext/pmacros.h` | Generated: a macro for each of the 446 instructions (4.4). |
 | `tools/pext/` | Spec table and pseudocode, reference model, the interpreter of the pseudocode, generators. |
