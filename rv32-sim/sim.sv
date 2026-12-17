@@ -36,6 +36,7 @@
 `define PURV32ZFINX
 `define  PUFDIVDSP2
 `define  PUFSQRTDSP2
+`define PURV32P
 `define PUPREDICTJAL
 `define PUPREDICTBRANCH
 `define PUPREDICTRET
