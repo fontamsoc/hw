@@ -67,6 +67,7 @@ parameter IMULCNT       = 1;
 parameter IDIVCNT       = 2;
 parameter CLMULCNT      = 1;
 parameter ZBBCNT        = 1;
+parameter PSIMDCNT      = 1;
 parameter FPUCNT        = 1;
 parameter MAXPENDINGACK = 16;
 parameter PUCNT         = 1;
@@ -159,6 +160,7 @@ pu #(
 	,.IDIVCNT       (IDIVCNT)
 	,.CLMULCNT      (CLMULCNT)
 	,.ZBBCNT        (ZBBCNT)
+	,.PSIMDCNT      (PSIMDCNT)
 	,.FPUCNT        (FPUCNT)
 	,.MAXPENDINGACK (MAXPENDINGACK)
 	,.PUIDBITSZ     (PUIDBITSZ)

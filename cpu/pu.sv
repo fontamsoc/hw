@@ -80,6 +80,19 @@
 // 		fsqrt using Newton-Raphson (DSP) plus a residual correction,
 // 		correctly-rounded IEEE. Takes precedence over PUFSQRTDSP.
 //
+// PURV32P
+// 	"P" packed-SIMD extension, partial, against riscv-p-spec v0.6: the 160
+// 	RV32 instructions which, like every instruction of this pu, read at most
+// 	two registers and write one. They are computed by the multi-cycle psimd
+// 	unit (register-isolated; 2 cycles, 3 for the 50 which multiply, on four
+// 	multipliers of its own). Adds the vxsat csr. Left out: the instructions
+// 	which accumulate or merge into their destination, as they read it as a
+// 	third source, and the double-wide instructions, whose operands are
+// 	register pairs. OP-32 and OP-IMM-32 are decoded by their major opcode
+// 	alone, hence what is left out does not trap: its behavior is undefined,
+// 	ie: it gives the register that insn[11:7] names an unspecified value, may
+// 	set vxsat, and does nothing else.
+//
 // PUPREDICTJAL
 // 	Predict direct-jump (JAL) targets at fetch, so a taken JAL adds no
 // 	bubble.
@@ -325,6 +338,9 @@
 `ifdef PURV32ZBB
 `include "./zbb.sv"
 `endif
+`ifdef PURV32P
+`include "./psimd.sv"
+`endif
 `ifdef PURV32ZFINX
 `include "./fpu.sv"
 `endif
@@ -394,6 +410,7 @@ parameter IMULCNT       = 1;
 parameter IDIVCNT       = 1;
 parameter CLMULCNT      = 1;
 parameter ZBBCNT        = 1;
+parameter PSIMDCNT      = 1;
 parameter FPUCNT        = 1;
 parameter MAXPENDINGACK = 16;
 parameter PUIDBITSZ     = 1;
@@ -720,6 +737,34 @@ wire iF_isWfi    = (iF_isSystemAndFunc3Null && iF_Iimm[11:0] == 12'b000100000101
 
 wire iF_isCSR = (iF_isSystem && iF_func3[1:0]);
 
+`ifdef PURV32P
+// P: OP-32 and OP-IMM-32, which RV32 leaves unused otherwise, are decoded by their
+// major opcode alone. An encoding of theirs which is not an instruction that
+// cpu/psimd.sv computes does not trap; its behavior is undefined, ie: it gives the
+// register that insn[11:7] names an unspecified value, may set vxsat, and does
+// nothing else (cf. cpu/P-EXTENSION.md).
+// The four P instructions of OP and OP-IMM are matched in full, as rev8 and orc.b
+// are, their neighbours being instructions of the base ISA and of Zbb.
+// Every P instruction retires via the WriteBack arbiter (lateResultInsn), and is
+// issued to the psimd unit even when rd is x0, as a load is to the load unit, so
+// that it still sets vxsat.
+wire iF_isOp32    = (iF_insn[6:2] == 5'b01110);
+wire iF_isOpImm32 = (iF_insn[6:2] == 5'b00110);
+wire iF_isPscalar = (
+	(iF_isALUreg && iF_func7 == 7'b0000100 && iF_func3 == 3'b100)   || // pack
+	(iF_isALUimm && iF_func3 == 3'b101 && iF_Iimm[11:0] == 12'h69f) || // rev
+	(iF_isALUimm && iF_func3 == 3'b001 && iF_Iimm[11:0] == 12'h607) || // abs
+	(iF_isALUimm && iF_func3 == 3'b001 && iF_Iimm[11:0] == 12'h603));  // cls
+wire iF_isP = (iF_isOp32 || iF_isOpImm32 || iF_isPscalar);
+// Sources, folded into the operand-need classes below as Zfinx's are: the second
+// one is a register in OP-32, in OP (pack), and in OP-IMM-32 when insn[27] is high;
+// pli and plui, OP-IMM-32 funct3 010 with insn[29:27] 110, have none.
+wire iF_isP2src = (iF_isP && (iF_insn[5] /* OP-32, OP */ || (iF_isOpImm32 && iF_insn[27])));
+wire iF_isP0src = (iF_isP && iF_isOpImm32 && iF_func3 == 3'b010 && iF_insn[29:27] == 3'b110);
+wire iF_isP1src = (iF_isP && !iF_isP2src && !iF_isP0src);
+wire iF_opPsimd_stb = iF_isP;
+`endif
+
 `ifdef PURV32M
 // Match the full M funct7 (not just func7[0]) so other func7[0]==1 OP encodings
 // (e.g. Zbb min/max with funct7 0000101) are not misdecoded as mul/div.
@@ -747,7 +792,13 @@ wire iF_isZbb =
 // the WriteBack arbiter (lateResultInsn), so the deep Zbb logic stays off the EX Fmax cone.
 // The optype is decoded at iD in zbb.pu.sv from the already-registered iD_func3/iD_func7/
 // iD_Iimm fields (mirrors clmul's iD_func3-sliced type field), so no pipeline reg for it.
+`ifdef PURV32P
+// abs and cls are among the unary encodings of OP-IMM which Zbb leaves unused, and
+// pack is zext.h with a second source: the P decode above takes them.
+wire iF_opZbb_stb = (iF_isZbb && iF_rdId && !iF_isP);
+`else
 wire iF_opZbb_stb = (iF_isZbb && iF_rdId); // rd!=x0 (mirrors iF_opClmul_stb).
+`endif
 `endif
 
 `ifdef PURV32ZBC
@@ -843,14 +894,20 @@ wire iF_isIllInsn = !(iF_isALUreg || iF_isALUimm || iF_isBranch || iF_isJALR || 
 	`ifdef PURV32ZFINX
 	|| iF_isZfinx // legal Zfinx OP-FP encodings; illegal OP-FP sub-encodings still trap.
 	`endif
+	`ifdef PURV32P
+	|| iF_isP // OP-32 and OP-IMM-32 as a whole; none of their encodings traps.
+	`endif
 	);
 
 wire iF_is3OprndD12 = (iF_isALUreg || iF_isAMOwithSc
-	`ifdef PURV32ZFINX || iF_isOpFp2src `endif );
+	`ifdef PURV32ZFINX || iF_isOpFp2src `endif
+	`ifdef PURV32P || iF_isP2src `endif );
 wire iF_is2OprndD1  = (iF_isALUimm || iF_isJALR || iF_ldUnit_stb || (iF_isCSR && !iF_func3[2])
-	`ifdef PURV32ZFINX || iF_isOpFp1src `endif );
+	`ifdef PURV32ZFINX || iF_isOpFp1src `endif
+	`ifdef PURV32P || iF_isP1src `endif );
 wire iF_is2Oprnd12  = (iF_isBranch || iF_isStore);
-wire iF_is1OprndD   = (iF_isJAL || iF_isAUIPC || iF_isLUI || (iF_isCSR && iF_func3[2]));
+wire iF_is1OprndD   = (iF_isJAL || iF_isAUIPC || iF_isLUI || (iF_isCSR && iF_func3[2])
+	`ifdef PURV32P || iF_isP0src `endif );
 
 wire iF_lateResultInsn = (
 	`ifdef PURV32M
@@ -864,6 +921,9 @@ wire iF_lateResultInsn = (
 	`endif
 	`ifdef PURV32ZFINX
 	iF_opFpu_stb ||
+	`endif
+	`ifdef PURV32P
+	iF_opPsimd_stb ||
 	`endif
 	iF_ldUnit_stb);
 
@@ -983,6 +1043,9 @@ reg [WORDBITSZ -1 : 0] csrClkFreq;
 reg [5 -1 : 0] csrFflags; // {NV,DZ,OF,UF,NX}.
 reg [3 -1 : 0] csrFrm;    // dynamic rounding mode.
 `endif
+`ifdef PURV32P
+reg csrVxsat; // fixed-point saturation flag.
+`endif
 `ifdef _SIMULATION_PERF
 `ifdef PUPREDICTBRANCH
 reg [WORDBITSZ -1 : 0] csrBranchPredictHit;
@@ -1073,6 +1136,9 @@ reg iD_opClmul_stb;
 `ifdef PURV32ZBB
 reg iD_opZbb_stb;
 `endif
+`ifdef PURV32P
+reg iD_opPsimd_stb;
+`endif
 `ifdef PURV32ZFINX
 reg iD_opFpu_stb;
 reg [5 -1 : 0] iD_opFpu_optype;
@@ -1122,6 +1188,10 @@ wire iD_opClmul_bsy;
 `ifdef PURV32ZBB
 wire iD_opZbb_bsy;
 `endif
+`ifdef PURV32P
+wire iD_opPsimd_bsy;
+wire opPsimd_busy; // driven by psimd.pu.sv (oppsimd.busy_o); high while a P instruction is in flight.
+`endif
 `ifdef PURV32ZFINX
 wire iD_opFpu_bsy;
 wire opFpu_busy; // driven by fpu.pu.sv (opfpu.busy_o); high while an FP op is in flight.
@@ -1148,6 +1218,10 @@ wire iD_needsRs2 = (iD_is3OprndD12 || iD_is2Oprnd12);
 wire iD_isFcsrAccess = (iD_isCSR &&
 	(iD_Iimm[11:0] == 12'h001 || iD_Iimm[11:0] == 12'h002 || iD_Iimm[11:0] == 12'h003));
 `endif
+`ifdef PURV32P
+// vxsat (0x009). Drain-gated against in-flight P instructions below.
+wire iD_isVxsatAccess = (iD_isCSR && iD_Iimm[11:0] == 12'h009);
+`endif
 
 wire iD_stalled = (!iD_eX_carryon ||
 	(iD_isFenceOrFencei && dCache_m_pending) ||
@@ -1160,6 +1234,12 @@ wire iD_stalled = (!iD_eX_carryon ||
 	`endif
 	`ifdef PURV32ZBB
 	(iD_opZbb_stb && iD_opZbb_bsy) ||
+	`endif
+	`ifdef PURV32P
+	(iD_opPsimd_stb && iD_opPsimd_bsy) ||
+	// Drain the psimd unit before any vxsat access so that it observes the
+	// saturation of every prior P instruction.
+	(iD_isVxsatAccess && opPsimd_busy) ||
 	`endif
 	`ifdef PURV32ZFINX
 	(iD_opFpu_stb && iD_opFpu_bsy) ||
@@ -1381,6 +1461,9 @@ always_ff @(posedge clk_i) begin
 		`endif
 		`ifdef PURV32ZBB
 		iD_opZbb_stb <= iF_opZbb_stb;
+		`endif
+		`ifdef PURV32P
+		iD_opPsimd_stb <= iF_opPsimd_stb;
 		`endif
 		`ifdef PURV32ZFINX
 		iD_opFpu_stb    <= iF_opFpu_stb;
@@ -1776,6 +1859,9 @@ reg rW_opClmul_done; // ### comb-block-reg.
 `ifdef PURV32ZBB
 reg rW_opZbb_done; // ### comb-block-reg.
 `endif
+`ifdef PURV32P
+reg rW_opPsimd_done; // ### comb-block-reg.
+`endif
 `ifdef PURV32ZFINX
 reg rW_opFpu_done; // ### comb-block-reg.
 `endif
@@ -1795,6 +1881,9 @@ wire rW_isMulticycle = (rW_we_i && !rW_pipeWrites);   // a multicycle result ret
 `endif
 `ifdef PURV32ZBB
 `include "./zbb.pu.sv"
+`endif
+`ifdef PURV32P
+`include "./psimd.pu.sv"
 `endif
 `ifdef PURV32ZFINX
 `include "./fpu.pu.sv"
@@ -1816,6 +1905,9 @@ wire rW_multicyclePending = (
 	`endif
 	`ifdef PURV32ZBB
 	|| opZbb_done
+	`endif
+	`ifdef PURV32P
+	|| opPsimd_done
 	`endif
 	`ifdef PURV32ZFINX
 	|| opFpu_done
@@ -1844,6 +1936,9 @@ always_comb begin
 	`endif
 	`ifdef PURV32ZBB
 	rW_opZbb_done = 0;
+	`endif
+	`ifdef PURV32P
+	rW_opPsimd_done = 0;
 	`endif
 	`ifdef PURV32ZFINX
 	rW_opFpu_done = 0;
@@ -1885,6 +1980,13 @@ always_comb begin
 		rW_idx_i = opZbb_rIdx;
 		rW_dat_i = opZbb_rslt;
 		rW_opZbb_done = 1;
+	`endif
+	`ifdef PURV32P
+	end else if (opPsimd_done) begin
+		rW_we_i  = 1;
+		rW_idx_i = opPsimd_rIdx;
+		rW_dat_i = opPsimd_rslt;
+		rW_opPsimd_done = 1;
 	`endif
 	`ifdef PURV32ZFINX
 	end else if (opFpu_done) begin

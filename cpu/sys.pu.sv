@@ -557,6 +557,22 @@ always_ff @(posedge clk_i) begin
 end
 `endif
 
+`ifdef PURV32P
+// vxsat (0x009), the fixed-point saturation flag that the V extension introduced and
+// that P shares. A retiring P result (rW_opPsimd_done) OR-accumulates its saturation
+// and is the PRIORITY case: a vxsat access is drain-gated at iDecode
+// (iD_isVxsatAccess && opPsimd_busy), so it never coincides with a retiring P result.
+always_ff @(posedge clk_i) begin
+	if (rst_i) begin
+		csrVxsat <= 1'b0;
+	end else if (rW_opPsimd_done) begin
+		csrVxsat <= (csrVxsat | opPsimd_sat);
+	end else if (iD_isCSRvalid && iD_Iimm[11:0] == 12'h009) begin
+		csrVxsat <= csrWdat[0];
+	end
+end
+`endif
+
 localparam MXL = (WORDBITSZ/32); // Valid only when WORDBITSZ == 32 or WORDBITSZ == 64.
 always_comb
 	csrMisa = {MXL[1:0],
@@ -601,6 +617,9 @@ always_comb begin
 	12'h001: eX_csrOut_i = {{(WORDBITSZ-5){1'b0}}, csrFflags};
 	12'h002: eX_csrOut_i = {{(WORDBITSZ-3){1'b0}}, csrFrm};
 	12'h003: eX_csrOut_i = {{(WORDBITSZ-8){1'b0}}, csrFrm, csrFflags};
+	`endif
+	`ifdef PURV32P
+	12'h009: eX_csrOut_i = {{(WORDBITSZ-1){1'b0}}, csrVxsat};
 	`endif
 	12'hc00: eX_csrOut_i = csrCycle[WORDBITSZ-1:0];
 	12'hc01: eX_csrOut_i = csrCycle[WORDBITSZ-1:0];
