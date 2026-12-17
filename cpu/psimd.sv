@@ -23,24 +23,28 @@
 //   mvmn, merge, slx, srx, pabdsumau.b and every multiply-accumulate);
 // - the double-wide instructions, whose operands are even-odd register pairs.
 
-// One element of the add/subtract family. Everything is derived from a single
-// (W+1) bits add or subtract of the operands extended by one bit, which holds
-// the exact result whether the operands are signed or unsigned.
-module psimd_elem (
+// The add/subtract family, on the elements of a word: its bytes when wb_i is
+// high, else its halfwords when wh_i is high, else the word. Everything is
+// derived from the exact sum of each element, (W+1) bits wide, which one adder
+// computes for every width: it holds a byte of each operand every 9 bits, the
+// 9th being a separator which, at the boundary of two elements, is the subtract
+// of the element above in both operands, ie: the carry out of the byte below
+// stops there, as the bit of the sum which it gives, and the carry into the
+// element above is its subtract; inside an element the separator is 1 and 0,
+// and the carry goes through. The top bit of the sum of an element is computed
+// from its carry out and the extended top bits of its operands.
+module psimd_add (
 	 a_i
 	,b_i
 	,sub_i
 	,uns_i
 	,mode_i
 	,sh1_i
+	,wb_i
+	,wh_i
 	,r_o
 	,sat_o
 );
-
-parameter W = 8;
-// Null leaves out the absolute difference, the minimum and the maximum, which no
-// instruction asks of the word: on RV32 those are the base sub and the Zbb min/max.
-parameter MINMAXABD = 1;
 
 localparam MODEWRAP = 3'd0; // modular result.
 localparam MODESAT  = 3'd1; // saturated result.
@@ -51,66 +55,170 @@ localparam MODEMAX  = 3'd5; // maximum; sub_i must be high.
 localparam MODEMEQ  = 3'd6; // all ones when equal.
 localparam MODEMLT  = 3'd7; // all ones when less than; sub_i must be high.
 
-input wire [W -1 : 0] a_i;
-input wire [W -1 : 0] b_i;
-input wire            sub_i;  // 0/1 means add/subtract.
-input wire            uns_i;  // 0/1 means signed/unsigned operands.
-input wire [3 -1 : 0] mode_i;
-input wire [2 -1 : 0] sh1_i;  // 1: a_i shifted left by one; 2: same, saturated.
+input wire [32 -1 : 0] a_i;
+input wire [32 -1 : 0] b_i;
+input wire [2  -1 : 0] sub_i;  // 0/1 means add/subtract, in the low and in the high halfword.
+input wire             uns_i;  // 0/1 means signed/unsigned operands.
+input wire [3  -1 : 0] mode_i;
+input wire [2  -1 : 0] sh1_i;  // 1: a_i shifted left by one; 2: same, saturated.
+input wire             wb_i;
+input wire             wh_i;
 
-output reg [W -1 : 0] r_o;   // ### comb-block-reg.
-output reg            sat_o; // ### comb-block-reg.
+output reg [32 -1 : 0] r_o;   // ### comb-block-reg.
+output reg             sat_o; // ### comb-block-reg.
 
-wire [W -1 : 0] smin = {1'b1, {(W-1){1'b0}}};
-wire [W -1 : 0] smax = {1'b0, {(W-1){1'b1}}};
+// The value of each element, which v gives at the top byte of the element, at
+// each of its bytes.
+function automatic bit [4 -1 : 0] bcast;
+	input bit [4 -1 : 0] v;
+	input bit            wb;
+	input bit            wh;
+	bcast = (wb ? v : wh ? {v[3], v[3], v[1], v[1]} : {4{v[3]}});
+endfunction
+// At each byte, the AND over the bytes of its element.
+function automatic bit [4 -1 : 0] andel;
+	input bit [4 -1 : 0] v;
+	input bit            wb;
+	input bit            wh;
+	andel = (wb ? v : wh ? {{2{v[3] && v[2]}}, {2{v[1] && v[0]}}} : {4{&v}});
+endfunction
+// The minimum of each element whose sign s is high, else its maximum; top says
+// which bytes are the top byte of their element.
+function automatic bit [32 -1 : 0] extremum;
+	input bit [4 -1 : 0] s;
+	input bit [4 -1 : 0] top;
+	for (int k = 0; k < 4; ++k)
+		extremum[k*8 +: 8] = {(top[k] == s[k]), {7{!s[k]}}};
+endfunction
 
-wire            sh1Ovf = (a_i[W-1] != a_i[W-2]);
-wire [W -1 : 0] aSh1   = {a_i[W-2:0], 1'b0};
-wire [W -1 : 0] a = (
-	(sh1_i == 2'd2) ? (sh1Ovf ? (a_i[W-1] ? smin : smax) : aSh1) :
-	(sh1_i == 2'd1) ? aSh1 : a_i);
+// Of each byte: whether an element starts at it, whether it is the top byte of
+// its element, and its subtract, that of its halfword.
+wire [4 -1 : 0] start = {wb_i, (wb_i || wh_i), wb_i, 1'b1};
+wire [4 -1 : 0] top   = {1'b1, wb_i, (wb_i || wh_i), wb_i};
+wire [4 -1 : 0] sub   = {sub_i[1], sub_i[1], sub_i[0], sub_i[0]};
 
-wire [(W+1) -1 : 0] ax  = {(!uns_i && a[W-1]),   a};
-wire [(W+1) -1 : 0] bx  = {(!uns_i && b_i[W-1]), b_i};
-wire [(W+1) -1 : 0] sum = (sub_i ? (ax - bx) : (ax + bx));
+// The bottom bit of each element, and its top bit.
+wire [32 -1 : 0] bottomBit = {7'b0, start[3], 7'b0, start[2], 7'b0, start[1], 7'b0, start[0]};
+wire [32 -1 : 0] topBit    = {top[3], 7'b0, top[2], 7'b0, top[1], 7'b0, top[0], 7'b0};
 
-wire ovfS = (sum[W] != sum[W-1]); // Out of the signed range.
-wire ovfU = sum[W];               // Carry of the add, or borrow of the subtract.
-wire lt   = sum[W];               // a < b, when subtracting.
+// a_i shifted left by one inside each element, whether that overflowed, ie:
+// whether the two top bits of the element differ, and what it then saturates
+// to.
+wire [32 -1 : 0] aSh1   = ({a_i[30:0], 1'b0} & ~bottomBit);
+wire [4  -1 : 0] aSgn   = bcast({a_i[31], a_i[23], a_i[15], a_i[7]}, wb_i, wh_i);
+wire [4  -1 : 0] sh1Ovf = bcast(
+	{(a_i[31] ^ a_i[30]), (a_i[23] ^ a_i[22]), (a_i[15] ^ a_i[14]), (a_i[7] ^ a_i[6])}, wb_i, wh_i);
+wire [32 -1 : 0] aSat   = extremum(aSgn, top);
+
+reg [32 -1 : 0] a; // ### comb-block-reg.
+always_comb begin
+	for (int k = 0; k < 4; ++k)
+		a[k*8 +: 8] = (
+			(sh1_i == 2'd2) ? (sh1Ovf[k] ? aSat[k*8 +: 8] : aSh1[k*8 +: 8]) :
+			(sh1_i == 2'd1) ? aSh1[k*8 +: 8] : a_i[k*8 +: 8]);
+end
+
+// The top bit of each element of the operands extended by one bit, which is
+// its sign when they are signed.
+wire [4 -1 : 0] aExt = ({4{!uns_i}} & bcast({a[31], a[23], a[15], a[7]}, wb_i, wh_i));
+wire [4 -1 : 0] bExt = ({4{!uns_i}} & bcast({b_i[31], b_i[23], b_i[15], b_i[7]}, wb_i, wh_i));
+
+// The adder; the carry into the lowest element is the low bit of a sum one bit
+// wider, as is that of the adder of the absolute difference below.
+reg [36 -1 : 0] addA, addB; // ### comb-block-reg.
+always_comb begin
+	for (int k = 0; k < 4; ++k) begin
+		addA[k*9 +: 8] = a[k*8 +: 8];
+		addB[k*9 +: 8] = (b_i[k*8 +: 8] ^ {8{sub[k]}});
+	end
+	{addA[8],  addB[8]}  = (start[1] ? {2{sub[1]}} : 2'b10);
+	{addA[17], addB[17]} = (start[2] ? {2{sub[2]}} : 2'b10);
+	{addA[26], addB[26]} = (start[3] ? {2{sub[3]}} : 2'b10);
+	{addA[35], addB[35]} = 2'b00;
+end
+wire [37 -1 : 0] addSum = ({addA, 1'b1} + {addB, sub[0]});
+
+// The low W bits of the sum of each element, and the carry out of each byte,
+// that of its element at the top byte of the element.
+wire [32 -1 : 0] sum  = {addSum[35:28], addSum[26:19], addSum[17:10], addSum[8:1]};
+wire [4  -1 : 0] cOut = {addSum[36], addSum[27], addSum[18], addSum[9]};
+
+// The top bit of the sum of each element: a < b when subtracting, the carry of
+// the add or the borrow of the subtract when the operands are unsigned.
+wire [4 -1 : 0] sumTop = (aExt ^ bExt ^ sub ^ bcast(cOut, wb_i, wh_i));
+wire [4 -1 : 0] lt     = sumTop;
+wire [4 -1 : 0] ovf    = (uns_i ? sumTop :
+	(sumTop ^ bcast({sum[31], sum[23], sum[15], sum[7]}, wb_i, wh_i))); // out of range.
+wire [32 -1 : 0] sumSat = extremum(sumTop, top);
+
+// The sum halved: the sum shifted right by one inside each element, its top
+// bit being the top bit of the sum of the element.
+wire [32 -1 : 0] sumAvg = (({1'b0, sum[31:1]} & ~topBit) |
+	(topBit & {{sumTop[3], 7'b0}, {sumTop[2], 7'b0}, {sumTop[1], 7'b0}, {sumTop[0], 7'b0}}));
+
+// The absolute difference, the difference negated where negative, ie:
+// (sum ^ lt) + lt, the second adder taking lt as the carry into each element.
+reg [36 -1 : 0] absA, absB; // ### comb-block-reg.
+always_comb begin
+	for (int k = 0; k < 4; ++k) begin
+		absA[k*9 +: 8] = (sum[k*8 +: 8] ^ {8{lt[k]}});
+		absB[k*9 +: 8] = 8'd0;
+	end
+	{absA[8],  absB[8]}  = (start[1] ? {2{lt[1]}} : 2'b10);
+	{absA[17], absB[17]} = (start[2] ? {2{lt[2]}} : 2'b10);
+	{absA[26], absB[26]} = (start[3] ? {2{lt[3]}} : 2'b10);
+	{absA[35], absB[35]} = 2'b00;
+end
+wire [37 -1 : 0] absSum = ({absA, 1'b1} + {absB, lt[0]});
+wire [32 -1 : 0] sumAbs = {absSum[35:28], absSum[26:19], absSum[17:10], absSum[8:1]};
+
+wire [4 -1 : 0] eq = andel(
+	{(a_i[31:24] == b_i[31:24]), (a_i[23:16] == b_i[23:16]),
+	 (a_i[15:8]  == b_i[15:8]),  (a_i[7:0]   == b_i[7:0])}, wb_i, wh_i);
 
 always_comb begin
-	r_o   = sum[W-1:0];
+	r_o   = sum;
 	sat_o = 1'b0;
 	case (mode_i)
 	MODESAT: begin
-		if (uns_i) begin
-			if (ovfU) begin
-				r_o   = {W{!sub_i}};
-				sat_o = 1'b1;
-			end
-		end else if (ovfS) begin
-			r_o   = (sum[W] ? smin : smax);
-			sat_o = 1'b1;
-		end
+		for (int k = 0; k < 4; ++k)
+			if (ovf[k])
+				r_o[k*8 +: 8] = (uns_i ? {8{!sub[k]}} : sumSat[k*8 +: 8]);
+		sat_o = |ovf;
 	end
-	MODEAVG: r_o = sum[W:1];
-	MODEABD: if (MINMAXABD) r_o = (lt ? (~sum[W-1:0] + 1'b1) : sum[W-1:0]);
-	MODEMIN: if (MINMAXABD) r_o = (lt ? a_i : b_i);
-	MODEMAX: if (MINMAXABD) r_o = (lt ? b_i : a_i);
-	MODEMEQ: r_o = {W{(a_i == b_i)}};
-	MODEMLT: r_o = {W{lt}};
+	MODEAVG: r_o = sumAvg;
+	MODEABD: r_o = sumAbs;
+	MODEMIN:
+		for (int k = 0; k < 4; ++k)
+			r_o[k*8 +: 8] = (lt[k] ? a_i[k*8 +: 8] : b_i[k*8 +: 8]);
+	MODEMAX:
+		for (int k = 0; k < 4; ++k)
+			r_o[k*8 +: 8] = (lt[k] ? b_i[k*8 +: 8] : a_i[k*8 +: 8]);
+	MODEMEQ:
+		for (int k = 0; k < 4; ++k)
+			r_o[k*8 +: 8] = {8{eq[k]}};
+	MODEMLT:
+		for (int k = 0; k < 4; ++k)
+			r_o[k*8 +: 8] = {8{lt[k]}};
 	default: ;
 	endcase
-	if (sh1_i == 2'd2 && sh1Ovf)
+	if (sh1_i == 2'd2 && |sh1Ovf)
 		sat_o = 1'b1;
 end
 
 endmodule
 
-// One element of the shift family: logical and arithmetic shift right,
-// optionally rounded, and shift left, optionally saturated to the signed or
-// unsigned range. n_i is a magnitude: the instructions shifting by a signed
-// amount resolve its sign to right_i ahead of this module.
+// The shift family, on the elements of a word as for psimd_add: logical and
+// arithmetic shift right, optionally rounded, and shift left, optionally
+// saturated to the signed or unsigned range. n_i is a magnitude: the
+// instructions shifting by a signed amount resolve its sign to right_i ahead of
+// this module. One shifter of the word serves every width: in each element,
+// the bits which come from another element are those among its n lowest for a
+// shift left, and among its n highest for a shift right, where the fill
+// replaces them; the bits of an element which a shift left takes out of it are
+// its n highest. The rounding bit of each element, ie: the last bit shifted
+// out, is added by an adder as the one of psimd_add, as the carry into the
+// element.
 module psimd_shift (
 	 a_i
 	,n_i
@@ -118,46 +226,116 @@ module psimd_shift (
 	,arith_i
 	,rnd_i
 	,sat_i
+	,wb_i
+	,wh_i
 	,r_o
 	,sat_o
 );
 
-parameter W = 8;
+input wire [32 -1 : 0] a_i;
+input wire [8  -1 : 0] n_i;     // 0 to 128.
+input wire             right_i; // 0/1 means shift left/right.
+input wire             arith_i; // a_i is signed.
+input wire             rnd_i;   // Round the shift right to nearest, ties toward plus infinity.
+input wire             sat_i;   // Saturate the shift left.
+input wire             wb_i;
+input wire             wh_i;
 
-input wire [W -1 : 0] a_i;
-input wire [8 -1 : 0] n_i;     // 0 to 128.
-input wire            right_i; // 0/1 means shift left/right.
-input wire            arith_i; // a_i is signed.
-input wire            rnd_i;   // Round the shift right to nearest, ties toward plus infinity.
-input wire            sat_i;   // Saturate the shift left.
+output wire [32 -1 : 0] r_o;
+output wire             sat_o;
 
-output wire [W -1 : 0] r_o;
-output wire            sat_o;
+// As in psimd_add; orel is, at each byte, the OR over the bytes of its element.
+function automatic bit [4 -1 : 0] bcast;
+	input bit [4 -1 : 0] v;
+	input bit            wb;
+	input bit            wh;
+	bcast = (wb ? v : wh ? {v[3], v[3], v[1], v[1]} : {4{v[3]}});
+endfunction
+function automatic bit [4 -1 : 0] orel;
+	input bit [4 -1 : 0] v;
+	input bit            wb;
+	input bit            wh;
+	orel = (wb ? v : wh ? {{2{v[3] || v[2]}}, {2{v[1] || v[0]}}} : {4{|v}});
+endfunction
 
-// A shift right by more than W gives what a shift by (W+1) gives, and a shift left
-// by more than W what a shift by W gives.
-wire [8 -1 : 0] nR = ((n_i > W) ? (W+1) : n_i);
-wire [8 -1 : 0] nL = ((n_i > W) ? W     : n_i);
+wire [4 -1 : 0] start = {wb_i, (wb_i || wh_i), wb_i, 1'b1};
+wire [4 -1 : 0] top   = {1'b1, wb_i, (wb_i || wh_i), wb_i};
 
-// The shift right is done on the value extended by a bit on the right, which is
-// the rounding bit, and by a sign bit on the left.
-wire signed [(W+2) -1 : 0] xR = {(arith_i && a_i[W-1]), a_i, 1'b0};
-wire signed [(W+2) -1 : 0] yR = (xR >>> nR);
-wire        [(W+1) -1 : 0] yRnd = (yR[W:0] + 1'b1);
-wire        [W     -1 : 0] rR = (rnd_i ? yRnd[W:1] : yR[W:1]);
+wire [32 -1 : 0] bottomBit = {7'b0, start[3], 7'b0, start[2], 7'b0, start[1], 7'b0, start[0]};
+wire [32 -1 : 0] topBit    = {top[3], 7'b0, top[2], 7'b0, top[1], 7'b0, top[0], 7'b0};
 
-// The shift left is done on the value extended to twice its width; the bits which
-// it pushes out of the element say whether the result is out of range.
-wire [(W*2) -1 : 0] xL = {{W{(arith_i && a_i[W-1])}}, a_i};
-wire [(W*2) -1 : 0] yL = (xL << nL);
-wire ovfL = (arith_i ?
-	(yL[(W*2)-1 : W-1] != {(W+1){1'b0}} && yL[(W*2)-1 : W-1] != {(W+1){1'b1}}) :
-	(yL[(W*2)-1 : W] != {W{1'b0}}));
-wire [W -1 : 0] satL = (arith_i ? {a_i[W-1], {(W-1){!a_i[W-1]}}} : {W{1'b1}});
-wire [W -1 : 0] rL = ((sat_i && ovfL) ? satL : yL[W-1:0]);
+// Of each bit, whether it is among the n lowest of its element, and among its
+// n highest, ie: of each width, the bits whose index is below n, and their
+// mirror.
+wire nGe8  = |n_i[7:3];
+wire nGe16 = |n_i[7:4];
+wire nGe32 = |n_i[7:5];
+reg [8  -1 : 0] low8, high8;   // ### comb-block-reg.
+reg [16 -1 : 0] low16, high16; // ### comb-block-reg.
+reg [32 -1 : 0] low32, high32; // ### comb-block-reg.
+always_comb begin
+	for (int j = 0; j < 8; ++j) begin
+		low8[j]      = (nGe8 || (n_i[2:0] > j));
+		high8[7 - j] = low8[j];
+	end
+	for (int j = 0; j < 16; ++j) begin
+		low16[j]       = (nGe16 || (n_i[3:0] > j));
+		high16[15 - j] = low16[j];
+	end
+	for (int j = 0; j < 32; ++j) begin
+		low32[j]       = (nGe32 || (n_i[4:0] > j));
+		high32[31 - j] = low32[j];
+	end
+end
+wire [32 -1 : 0] lowMask  = (wb_i ? {4{low8}}  : wh_i ? {2{low16}}  : low32);
+wire [32 -1 : 0] highMask = (wb_i ? {4{high8}} : wh_i ? {2{high16}} : high32);
 
-assign r_o   = (right_i ? rR : rL);
-assign sat_o = (!right_i && sat_i && ovfL);
+wire nGtW = (wb_i ? (n_i > 8) : wh_i ? (n_i > 16) : (n_i > 32));
+
+wire [4 -1 : 0] sgn  = bcast({a_i[31], a_i[23], a_i[15], a_i[7]}, wb_i, wh_i);
+wire [4 -1 : 0] fill = ({4{arith_i}} & sgn);
+
+// The shift left; it overflows an element when the bits which it takes out of
+// the element differ from its sign, or are not null when unsigned: its n
+// highest bits, of its value, else of its value xored with itself shifted left
+// by one.
+wire [32 -1 : 0] shl     = (nGe32 ? 32'd0 : (a_i << n_i[4:0]));
+wire [32 -1 : 0] aSh1    = ({a_i[30:0], 1'b0} & ~bottomBit);
+wire [32 -1 : 0] lOut    = ((arith_i ? (a_i ^ aSh1) : a_i) & highMask);
+wire [4  -1 : 0] lOvf    = orel({|lOut[31:24], |lOut[23:16], |lOut[15:8], |lOut[7:0]}, wb_i, wh_i);
+reg  [32 -1 : 0] lRes; // ### comb-block-reg.
+always_comb begin
+	for (int k = 0; k < 4; ++k)
+		lRes[k*8 +: 8] = ((sat_i && lOvf[k]) ?
+			(arith_i ? {(top[k] == sgn[k]), {7{!sgn[k]}}} : 8'hff) :
+			(shl[k*8 +: 8] & ~lowMask[k*8 +: 8]));
+end
+
+// The shift right, and its rounding bit: bit (n-1) of each element, the fill
+// when n exceeds the width, added as the carry into the element.
+wire [32 -1 : 0] shr      = (nGe32 ? 32'd0 : (a_i >> n_i[4:0]));
+wire [32 -1 : 0] fillBits = {{8{fill[3]}}, {8{fill[2]}}, {8{fill[1]}}, {8{fill[0]}}};
+wire [32 -1 : 0] rShift   = ((shr & ~highMask) | (fillBits & highMask));
+wire [32 -1 : 0] rndBit   = (lowMask & ~({1'b0, lowMask[31:1]} & ~topBit));
+wire [32 -1 : 0] rndAnd   = (a_i & rndBit);
+wire [4  -1 : 0] rndCin   = ({4{rnd_i}} & (nGtW ? fill :
+	orel({|rndAnd[31:24], |rndAnd[23:16], |rndAnd[15:8], |rndAnd[7:0]}, wb_i, wh_i)));
+reg [36 -1 : 0] rndA, rndB; // ### comb-block-reg.
+always_comb begin
+	for (int k = 0; k < 4; ++k) begin
+		rndA[k*9 +: 8] = rShift[k*8 +: 8];
+		rndB[k*9 +: 8] = 8'd0;
+	end
+	{rndA[8],  rndB[8]}  = (start[1] ? {2{rndCin[1]}} : 2'b10);
+	{rndA[17], rndB[17]} = (start[2] ? {2{rndCin[2]}} : 2'b10);
+	{rndA[26], rndB[26]} = (start[3] ? {2{rndCin[3]}} : 2'b10);
+	{rndA[35], rndB[35]} = 2'b00;
+end
+wire [37 -1 : 0] rndSum = ({rndA, 1'b1} + {rndB, rndCin[0]});
+wire [32 -1 : 0] rRes   = {rndSum[35:28], rndSum[26:19], rndSum[17:10], rndSum[8:1]};
+
+assign r_o   = (right_i ? rRes : lRes);
+assign sat_o = (!right_i && sat_i && |lOvf);
 
 endmodule
 
@@ -375,63 +553,26 @@ wire [WORDBITSZ -1 : 0] elB = (
 wire elSub0 = (isCross ? !wf[1] : elSub);
 wire elSub1 = (isCross ?  wf[1] : elSub);
 
-wire [WORDBITSZ -1 : 0] elB8,  elH16, elW32;
-wire [4 -1 : 0] elB8Sat;
-wire [2 -1 : 0] elH16Sat;
-wire            elW32Sat;
+wire [WORDBITSZ -1 : 0] elRes;
+wire                    elSat;
 
-genvar gen_idx;
-generate for (gen_idx = 0; gen_idx < 4; gen_idx = gen_idx + 1) begin :gen_elem8
-psimd_elem #(
-	 .W (8)
-) elem8 (
-	 .a_i    (rs1[gen_idx*8 +: 8])
-	,.b_i    (elB[gen_idx*8 +: 8])
-	,.sub_i  (elSub)
-	,.uns_i  (elUns)
-	,.mode_i (elMode)
-	,.sh1_i  (elSh1)
-
-	,.r_o   (elB8[gen_idx*8 +: 8])
-	,.sat_o (elB8Sat[gen_idx])
-);
-end endgenerate
-generate for (gen_idx = 0; gen_idx < 2; gen_idx = gen_idx + 1) begin :gen_elem16
-psimd_elem #(
-	 .W (16)
-) elem16 (
-	 .a_i    (rs1[gen_idx*16 +: 16])
-	,.b_i    (elB[gen_idx*16 +: 16])
-	,.sub_i  (gen_idx ? elSub1 : elSub0)
-	,.uns_i  (elUns)
-	,.mode_i (elMode)
-	,.sh1_i  (elSh1)
-
-	,.r_o   (elH16[gen_idx*16 +: 16])
-	,.sat_o (elH16Sat[gen_idx])
-);
-end endgenerate
-psimd_elem #(
-	 .W         (32)
-	,.MINMAXABD (0)
-) elem32 (
+psimd_add elem (
 	 .a_i    (rs1)
 	,.b_i    (elB)
-	,.sub_i  (elSub)
+	,.sub_i  ({elSub1, elSub0})
 	,.uns_i  (elUns)
 	,.mode_i (elMode)
 	,.sh1_i  (elSh1)
+	,.wb_i   (wB)
+	,.wh_i   (wH)
 
-	,.r_o   (elW32)
-	,.sat_o (elW32Sat)
+	,.r_o   (elRes)
+	,.sat_o (elSat)
 );
 
-wire [WORDBITSZ -1 : 0] elRes = (wB ? elB8 : wH ? elH16 : elW32);
-wire                    elSat = (wB ? (|elB8Sat) : wH ? (|elH16Sat) : elW32Sat);
-
-// pabdsumu.b.
+// pabdsumu.b, from the absolute differences of the bytes.
 wire [WORDBITSZ -1 : 0] abdSumRes = {{(WORDBITSZ-10){1'b0}},
-	(({2'b00, elB8[7:0]} + {2'b00, elB8[15:8]}) + ({2'b00, elB8[23:16]} + {2'b00, elB8[31:24]}))};
+	(({2'b00, elRes[7:0]} + {2'b00, elRes[15:8]}) + ({2'b00, elRes[23:16]} + {2'b00, elRes[31:24]}))};
 
 // ---- Shift family ----
 
@@ -457,57 +598,22 @@ wire shArith = (isShSgn ? f3b[2] : (isShLSat || isShRRnd || (isShR && f3b[2])));
 wire shRnd   = (isShSgn ? f3b[0] : isShRRnd);
 wire shSat   = (isShSgn || isShLSat);
 
-wire [WORDBITSZ -1 : 0] shB8,  shH16, shW32;
-wire [4 -1 : 0] shB8Sat;
-wire [2 -1 : 0] shH16Sat;
-wire            shW32Sat;
+wire [WORDBITSZ -1 : 0] shRes;
+wire                    shSatRes;
 
-generate for (gen_idx = 0; gen_idx < 4; gen_idx = gen_idx + 1) begin :gen_shift8
-psimd_shift #(
-	 .W (8)
-) shift8 (
-	 .a_i     (rs1[gen_idx*8 +: 8])
-	,.n_i     (shN)
-	,.right_i (shRight)
-	,.arith_i (shArith)
-	,.rnd_i   (shRnd)
-	,.sat_i   (shSat)
-
-	,.r_o   (shB8[gen_idx*8 +: 8])
-	,.sat_o (shB8Sat[gen_idx])
-);
-end endgenerate
-generate for (gen_idx = 0; gen_idx < 2; gen_idx = gen_idx + 1) begin :gen_shift16
-psimd_shift #(
-	 .W (16)
-) shift16 (
-	 .a_i     (rs1[gen_idx*16 +: 16])
-	,.n_i     (shN)
-	,.right_i (shRight)
-	,.arith_i (shArith)
-	,.rnd_i   (shRnd)
-	,.sat_i   (shSat)
-
-	,.r_o   (shH16[gen_idx*16 +: 16])
-	,.sat_o (shH16Sat[gen_idx])
-);
-end endgenerate
-psimd_shift #(
-	 .W (32)
-) shift32 (
+psimd_shift shift (
 	 .a_i     (rs1)
 	,.n_i     (shN)
 	,.right_i (shRight)
 	,.arith_i (shArith)
 	,.rnd_i   (shRnd)
 	,.sat_i   (shSat)
+	,.wb_i    (wB)
+	,.wh_i    (wH)
 
-	,.r_o   (shW32)
-	,.sat_o (shW32Sat)
+	,.r_o   (shRes)
+	,.sat_o (shSatRes)
 );
-
-wire [WORDBITSZ -1 : 0] shRes = (wB ? shB8 : wH ? shH16 : shW32);
-wire                    shSatRes = (wB ? (|shB8Sat) : wH ? (|shH16Sat) : shW32Sat);
 
 // ---- Clip family ----
 
@@ -519,6 +625,7 @@ wire [WORDBITSZ -1 : 0] clH16, clW32;
 wire [2 -1 : 0] clH16Sat;
 wire            clW32Sat;
 
+genvar gen_idx;
 generate for (gen_idx = 0; gen_idx < 2; gen_idx = gen_idx + 1) begin :gen_clip16
 psimd_clip #(
 	 .W (16)
