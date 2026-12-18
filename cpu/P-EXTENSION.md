@@ -94,16 +94,17 @@ declined (4.2).
 
 ### 4.1 The `psimd` unit
 
-`psimd.sv` is `zbb.sv` with one change. It returns a saturation bit with the result,
-which `sys.pu.sv` ORs into a new `vxsat` csr (0x009) as the result retires, an access
-to `vxsat` waiting at ID until the unit is empty, exactly as `fflags` does. Like
-`fflags`, `vxsat` belongs to the hart: underLineOS saves neither for each thread. As
-zbb's, the operation is decoded at ID, here by `psimd_dec`, a module of `psimd.sv`,
-into a control word of 88 bits which the unit captures with its operands, rs1 and rs2:
-its controls are registers, and none of the decode is on its register-to-register
-paths (4.3). It covers 160 instructions. 110 do not multiply: 35 on bytes, 51 on
-halfwords, 20 on the word (`sadd`, `aadd`, `mseq`, `ssha`, `sslai`, `srari`, `sati`,
-...), and `rev`, `abs`, `cls`, `pack`. 50 multiply.
+`psimd.sv` is built as `clmul.sv` is: it accepts an instruction every cycle while those
+before it are in flight, and its results queue for WriteBack in a fifo, of 4 here. What
+it adds is a saturation bit with the result, which `sys.pu.sv` ORs into a new `vxsat`
+csr (0x009) as the result retires, an access to `vxsat` waiting at ID until the unit is
+empty, exactly as `fflags` does. Like `fflags`, `vxsat` belongs to the hart: underLineOS
+saves neither for each thread. As zbb's, the operation is decoded at ID, here by
+`psimd_dec`, a module of `psimd.sv`, into a control word of 88 bits which the unit
+captures with its operands, rs1 and rs2: its controls are registers, and none of the
+decode is on its register-to-register paths (4.3). It covers 160 instructions. 110 do
+not multiply: 35 on bytes, 51 on halfwords, 20 on the word (`sadd`, `aadd`, `mseq`,
+`ssha`, `sslai`, `srari`, `sati`, ...), and `rev`, `abs`, `cls`, `pack`. 50 multiply.
 
 The add/subtract and the shift families are each computed once for every width of
 element. One adder serves the first: it holds a byte of each operand every 9 bits, the
@@ -126,7 +127,10 @@ They are the four partial products of a word by a word (`mulhr`, `mulq`), two fo
 word by a halfword (`mulh.h0`), one for each halfword of a packed multiply (`pmulh.h`,
 `pmul.h.b00`, `pm2add.h`), and the four products of bytes of `pm4add.b`. The products
 are registered, and the rounding, the sums and the saturation are computed from those
-on the next clockedge: a multiply takes one cycle more than the rest of the unit.
+on the next clockedge: a multiply takes one cycle more than the rest of the unit, in a
+second stage. The instruction accepted right after a multiply would push its result on
+the same clockedge as it, hence none is: the unit accepts nothing in the cycle which
+follows a multiply.
 
 OP-32 and OP-IMM-32, which the pu left unused, are decoded by their major opcode
 alone: every encoding of theirs is issued to the unit, and one which is not among the
@@ -250,58 +254,66 @@ pu was right, but no program reached the operands which saturate a multiply, and
 tests were changed to look for them.
 
 *Speed* (`gen_pcheck.py`, cycles per instruction in a warm loop, the destination being
-rewritten every time):
+rewritten every time, which makes each instruction wait for the one before; one unit,
+two giving the same):
 
-| | one unit | two units |
+| | `PUFWDALL` | without |
 |---|---:|---:|
 | `add` | 1 | 1 |
 | `min` (zbb unit) | 3 | 3 |
-| `padd.h`, `pabdsumu.b` | 3 | 2 with `PUFWDALL`, else 3 |
-| `pmulh.h`, `pm2add.h`, `pm4add.b`, `mulhr`, `mulq`, `mul.h00` | 4 | 3 with `PUFWDALL` |
-| `mul` (imul unit) | 2 | 2 |
+| `padd.h`, `pabdsumu.b` | 2 | 3 |
+| `pmulh.h`, `pm2add.h`, `pm4add.b`, `mulhr`, `mulq`, `mul.h00` | 3 | 4 |
+| `mul` (imul unit) | 2 | 3 |
+
+Before the unit accepted an instruction every cycle, one took 3, and 4 when it
+multiplies, with `PUFWDALL` as without, and two units took what one takes now.
 
 *Size and timing* (Yosys 0.71 `synth_ecp5`, then nextpnr-ecp5 0.11.1 out of context on
 an LFE5U-85F speed 8; the median Fmax over 16 seeds, 4 for the pu without P, 1 for the
-`zbb` unit; the `psimd` unit with its decode, the fields of the instruction registered
-as ID holds them, 22 of its flip-flops; estimates, not sign-off):
+`zbb` unit, 15 for the pu with P (below); the `psimd` unit with its decode, the fields
+of the instruction registered as ID holds them, 22 of its flip-flops; estimates, not
+sign-off):
 
 | | LUT4 | FF | Fmax |
 |---|---:|---:|---:|
 | `zbb` unit | 563 | 75 | 83.1 MHz |
-| `psimd` unit | 3074 | 313 | 66.1 MHz |
+| `psimd` unit | 3103 | 348 | 65.0 MHz |
 | `pu`, OrangeCrab defines (M, predictors), 256-set caches | 6429 | 2230 | 62.8 MHz |
-| the same with `PURV32P` | 9022 | 2528 | 60.0 MHz |
+| the same with `PURV32P` | 9356 | 2554 | 60.3 MHz |
 
-Before the decode moved to ID, over the same 16 seeds, the unit, which decoded the
-captured fields itself, was 3474 LUT4 and 229 flip-flops at 58.3 MHz, and the pu with
-P 8732 LUT4 and 2465 flip-flops at 55.5 MHz; before the add/subtract and the shift
-families were shared by the widths (4.1), 5823 LUT4 at 60.3 MHz and 10955 at 56.4.
+Before the unit accepted an instruction every cycle, over the same 16 seeds, it was 3074
+LUT4 and 313 flip-flops at 66.1 MHz, and the pu with P 9022 LUT4 and 2528 flip-flops at
+60.0 MHz; before the decode moved to ID, the unit, which decoded the captured fields
+itself, 3474 LUT4 and 229 flip-flops at 58.3 MHz, and the pu with P 8732 and 2465 at
+55.5; before the add/subtract and the shift families were shared by the widths (4.1),
+5823 LUT4 at 60.3 MHz and 10955 at 56.4.
 
-`PURV32P` adds 2593 LUT4, 298 flip-flops and four MULT18X18D to that pu, which had four:
-40% of its LUT4 again. Of that, in the earlier runs (4.2), the multiplies were 1396 LUT4
-and 137 flip-flops, the four products of 34 bits being most of them, and the four
-multipliers. By module before flattening, the unit is 4091 LUT4 and its decode 169: 672
-for the shift family and 596 for the add/subtract family, which were 2960 and 2488 when
-every width had a copy of its own, 552 for the clips, and 2271 for the rest (the
-multiplies, the reductions, the pair operations, the result selection), which was 2268
-with the decode in it; its flip-flops are 296, which were 229, the control word which it
-captures being 88 bits where the fields were 22. That count is the stable one, the
-flattened ones moving by hundreds of LUT4 between equivalent netlists. With `PURV32P`
-the critical path is in the pipeline for every seed, from the registers of ID which
-select the bypass to the scoreboard or to the pc of fetch, about 12 ns of it routing for
-5 ns of logic; with the decode in the unit, it was in the unit for one seed of 16, and
-before the sharing for 10. That of the unit alone started at the captured fields for
-every seed when it decoded them; it starts now at its control word or its operands.
-Without P, it is in the data cache. Two other forms of the absolute difference,
-equivalent and of the same size by module, were measured with the decode in the unit:
-computing b - a beside the first adder rather than negating after it gives the unit 3939
-LUT4 at 60.9 MHz, and the pu 9641 LUT4 at 52.1 MHz; splitting the negation in two
-halfwords, which no instruction on the word needs, gives the unit 3474 LUT4 at 53.8 MHz,
-and the pu 9394 LUT4. These are single netlists each, whose differences are within the
-caution below.
+`PURV32P` adds 2927 LUT4, 324 flip-flops, four MULT18X18D, which that pu had four of,
+and ten TRELLIS_DPR16X4, its result fifo: 46% of its LUT4 again. Of that, in the earlier
+runs (4.2), the multiplies were 1396 LUT4 and 137 flip-flops, the four products of 34
+bits being most of them, and the four multipliers. By module before flattening, the unit
+is 4136 LUT4 and its decode 169: 672 for the shift family and 596 for the add/subtract
+family, which were 2960 and 2488 when every width had a copy of its own, 552 for the
+clips, 37 for the fifo, and 2279 for the rest (the multiplies, the reductions, the pair
+operations, the result selection), which was 2268 with the decode in it; its flip-flops
+are 329, which were 296 before it accepted an instruction every cycle and 229 before the
+decode moved, the control word which it captures being 88 bits where the fields were 22.
+That count is the stable one, the flattened ones moving by hundreds of LUT4 between
+equivalent netlists. With `PURV32P` the critical path is in the pipeline for every seed,
+from the registers of ID which select the bypass to the scoreboard or to the pc of
+fetch, about 12 ns of it routing for 5 ns of logic; with the decode in the unit, it was
+in the unit for one seed of 16, and before the sharing for 10. That of the unit alone
+started at the captured fields for every seed when it decoded them; it starts now at its
+control word or its operands, and ends at the write of its result fifo. Without P, it is
+in the data cache. Two other forms of the absolute difference, equivalent and of the
+same size by module, were measured with the decode in the unit: computing b - a beside
+the first adder rather than negating after it gives the unit 3939 LUT4 at 60.9 MHz, and
+the pu 9641 LUT4 at 52.1 MHz; splitting the negation in two halfwords, which no
+instruction on the word needs, gives the unit 3474 LUT4 at 53.8 MHz, and the pu 9394
+LUT4. These are single netlists each, whose differences are within the caution below.
 
-On the OrangeCrab top itself, which leaves P out, built with `PURV32P` defined in a
-copy of it and placed with its constraints, the sharing took the top from 15428 to 13116
+On the OrangeCrab top itself, which leaves P out, built with `PURV32P` defined in a copy
+of it and placed with its constraints, the sharing took the top from 15428 to 13116
 LUT4, and the median Fmax of its core clock over 16 seeds from 46.6 to 50.3 MHz: 15
 seeds of 16 met the 48 MHz at which the board runs it, rather than 4. In neither is the
 critical path in the unit: before the sharing, it went from the registers of ID to the
@@ -310,7 +322,12 @@ scoreboard, the register file, ID and the requests of the data cache. These are 
 netlists again, and out of context the pu went the other way. The decode at ID then took
 the top to 13349 LUT4 and 57.8 MHz, every seed meeting 48 MHz and every seed above the
 best before it, the critical path being in the caches, the fetch, the clock enables of
-the SRAM of the SoC or the scoreboard, never in the unit.
+the SRAM of the SoC or the scoreboard, never in the unit. Accepting an instruction every
+cycle then took it to 13258 LUT4 and 60.3 MHz over the 15 seeds which nextpnr's router1
+routed; it did not route the 16th, which router2 routes in seconds, nor one seed of the
+pu out of context, which router2 routes too: the only placements in these notes which
+were not routed. The critical path is then in the caches, but for 3 seeds of 15, from
+the first stage of the unit to the write of its result fifo.
 
 A caution on Fmax. In the earlier runs of 4.2, with the decoder which matched each of
 the 110 instructions, and so made the rest trap, the same flow gave 55 to 59 MHz over
@@ -357,30 +374,32 @@ is a source.
 
 *Cost* (`pmacros_size.py` for the instructions of each sequence, both sides of a branch
 counted, the median being that of the largest size of each macro; `gen_pcheck.py` for
-the cycles, in a warm loop with one unit, where an instruction of the unit takes 3, or
-4 when it multiplies):
+the cycles, in a warm loop with one unit, as `rv32-sim` builds it, with `PUFWDALL`):
 
 | Left out | Count | Instructions | Cycles, for example |
 |---|---:|---|---|
-| Double-wide, the same operation on each register | 118 | 2; 3 when the second source is a single register | `padd.dh` 6, `psll.dhs` 7 |
+| Double-wide, the same operation on each register | 118 | 2; 3 when the second source is a single register | `padd.dh` 2, `psll.dhs` 3 |
 | Sums over a pair; `addd`, `subd` | 6 | 2 to 5 | |
 | `mvm`, `mvmn`, `merge`, `slx`, `srx`, `pabdsumau.b` | 6 | 2 to 5 | |
 | Widening add, subtract, shift, zip, of a word | 14 | 2 to 10, median 4 | `wadd` 5 |
-| The same, of elements | 24 | 4 to 10, median 8 | `pwadd.b` 24 |
-| Narrowing shifts, of elements | 12 | 3 to 7, median 5 | `pnsrli.b` 15 |
+| The same, of elements | 24 | 4 to 10, median 8 | `pwadd.b` 11 |
+| Narrowing shifts, of elements | 12 | 3 to 7, median 5 | `pnsrli.b` 7 |
 | Narrowing shifts, of a pair to a word | 6 | 1 to 21, median 11 | |
-| Narrowing clips, of elements | 16 | 5 to 12, median 8 | `pnclipi.h` 11 |
+| Narrowing clips, of elements | 16 | 5 to 12, median 8 | `pnclipi.h` 6 |
 | Narrowing clips, of a pair to a word | 8 | 1 to 28, median 16 | `nclipi` by 8: 11 |
 | Multiplies of a word, or of halfwords of it | 32 | 2 to 14, median 2 | `wmul` 4, `mqacc.h00` 5 |
-| Multiplies of elements | 44 | 2 to 9, median 3 | `pm2adda.h` 4, `pmhacc.h` 7, `pm2wadd.h` 12, `pwmul.b` 14 |
+| Multiplies of elements | 44 | 2 to 9, median 3 | `pm2adda.h` 4, `pmhacc.h` 4, `pm2wadd.h` 9, `pwmul.b` 7 |
 
-With two units the sequences made of instructions of the unit take about half
-(`padd.dh` 3, `pwadd.b` 13, `pwmul.b` 7). The 76 multiplies left out are now short: an
-accumulation is the multiply and an add, a widened product is two multiplies. Before
-the pu had the 50 multiplies they were plain RV32IM code, an element at a time: the
-77 of elements took 6 to 20 instructions, `pm2add.h` 11 cycles and `pm4add.b` 25,
-which are 4 now. The long ones which remain are the shifts and clips of a pair by an
-amount in a register, which are a 64 bits shift on a 32 bits pu.
+Before the unit accepted an instruction every cycle, the sequences made of its
+instructions took up to twice as long with one unit (`padd.dh` 6, `pwadd.b` 24,
+`pwmul.b` 14), and about what one takes now with two (`padd.dh` 3, `pwadd.b` 13); where
+an instruction follows a multiply, one unit now loses the cycle which follows it
+(`pm2wadd.h` 9, which two units took in 8, as two do now). The 76 multiplies left out
+are now short: an accumulation is the multiply and an add, a widened product is two
+multiplies. Before the pu had the 50 multiplies they were plain RV32IM code, an element
+at a time: the 77 of elements took 6 to 20 instructions, `pm2add.h` 11 cycles and
+`pm4add.b` 25, which are 3 now. The long ones which remain are the shifts and clips of a
+pair by an amount in a register, which are a 64 bits shift on a 32 bits pu.
 
 ## 5. What could still be added
 
@@ -392,7 +411,14 @@ the register pairs (235).
 In what is there, three things:
 
 - **The unit.** The clips, the reductions and the unary operations could be computed
-  once for every width, as the add/subtract and the shift families are (4.1). The
+  once for every width, as the add/subtract and the shift families are (4.1). The cycle
+  which follows a multiply is taken back by a second instance, `PSIMDCNT` 2, for no
+  multiplier and no measurable area: both capture what is accepted on every clockedge,
+  hence synthesis merges their datapaths, and only the second fifo and the control of
+  each remain apart. It takes a cycle off `pwmul.b` and `pm2wadd.h` (4.4), and nothing
+  off the rest, nor do more instances, hence `PSIMDCNT` is 1 or 2; over 16 seeds it read
+  57.2 MHz on the OrangeCrab, 3.1 below one instance, and 61.8 out of context, 1.5
+  above, both within the caution of 4.3. The
   multipliers could be those of `imul`, at the price of the two units waiting on each
   other.
 - **The oracle.** The model and the RTL were written by the same reader of the spec.
