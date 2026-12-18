@@ -27,8 +27,8 @@ wire [CLOG2GPRCNT -1 : 0] opPsimd_rIdx;
 wire                      opPsimd_sat;
 wire                      opPsimd_done;
 
-// Restrict PSIMDCNT to 1, 2, 4 or 8.
-localparam OPPSIMDCNT = ((PSIMDCNT != 2 && PSIMDCNT != 4 && PSIMDCNT != 8) ? 1 : PSIMDCNT);
+// Restrict PSIMDCNT to 1 or 2: a second instance only takes back the cycle after a multiply.
+localparam OPPSIMDCNT = ((PSIMDCNT != 2) ? 1 : PSIMDCNT);
 
 oppsimd #(
 	 .WORDBITSZ (WORDBITSZ)

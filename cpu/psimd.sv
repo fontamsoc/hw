@@ -2,11 +2,11 @@
 // 20261216 (c) William Fonkou Tambe
 
 // RISC-V "P" packed-SIMD extension, partial (cf. cpu/P-EXTENSION.md), as a
-// multi-cycle unit modeled on the zbb/clmul units: stb latches the operands,
-// the next clockedge registers the result computed from them, and rdy_o rises
-// with it, so that the only pipeline coupling is the stb/rdy + ostb/ordy
-// handshake and the whole P datapath is a register-to-register path of its
-// own, off the scoreboard/forwarding cone.
+// multi-cycle unit modeled on the clmul unit: stb latches the operands, the
+// next clockedge pushes the result computed from them into a result fifo while
+// a new instruction is accepted, so that the only pipeline coupling is the
+// stb/rdy + ostb/ordy handshake and the whole P datapath is a
+// register-to-register path of its own, off the scoreboard/forwarding cone.
 //
 // What differs from zbb: a saturation flag which accumulates in the vxsat csr
 // when the result retires. As zbb's, the operation is decoded at iD, by
@@ -22,6 +22,8 @@
 // - the instructions which read their destination as a third source (mvm,
 //   mvmn, merge, slx, srx, pabdsumau.b and every multiply-accumulate);
 // - the double-wide instructions, whose operands are even-odd register pairs.
+
+`include "lib/fifo_fwft.sv"
 
 // The add/subtract family, on the elements of a word: its bytes when wb_i is
 // high, else its halfwords when wh_i is high, else the word. Everything is
@@ -693,6 +695,11 @@ module psimd (
 	,sat_o
 
 	,rdy_o
+
+	,ostb_i
+	,ordy_o
+
+	,busy_o
 );
 
 `include "lib/clog2.sv"
@@ -716,25 +723,59 @@ input wire stb_i;
 // bits[(WORDBITSZ*2)-1 : WORDBITSZ] = rs1, bits[WORDBITSZ-1 : 0] = rs2.
 input wire [(((WORDBITSZ*2)+CLOG2GPRCNT)+PSIMDCTLBITSZ) -1 : 0] args_i;
 
-// Registered result, as in zbb.sv; rs1Slot doubles as the result register.
+// The result at the head of the result fifo, the id of the gpr to which it is
+// to be stored, and whether it saturated, which accumulates into the vxsat csr.
 output wire [WORDBITSZ -1 : 0] rslt_o;
 
 output wire [CLOG2GPRCNT -1 : 0] gprid_o;
 
-// High with the result when it saturated; accumulates into the vxsat csr.
-output reg sat_o;
+output wire sat_o;
 
+// High when another P instruction can be accepted.
 output reg rdy_o;
 
+// Result handshake. ordy_o is high while a completed result sits at the head of
+// the result fifo, and ostb_i retires it. It is kept separate from rdy_o, which
+// means "another P instruction can be accepted", not "the unit is idle".
+input wire ostb_i;
+
+output wire ordy_o;
+
+// High while a P instruction accepted is not yet retired.
+output reg busy_o;
+
+// P instructions with pipelined acceptance, as the multiplies of imul and clmul
+// are: a new one is captured while those before it are still in flight. The
+// capture registers are the first stage, from which every instruction but the
+// multiplies computes its result, pushed into the result fifo on the clockedge
+// which follows the accept; a multiply registers its products there instead,
+// with its gpr id and what is made of them, the second stage, and its result is
+// pushed on the clockedge after. The instruction accepted right after a
+// multiply would push on the same clockedge as it, which is why none is: rdy_o
+// falls for the cycle which follows the accept of a multiply. Results queue in
+// the result fifo in the order in which the instructions were accepted, which
+// insures that a completed result is not overwritten while the WriteBack
+// arbiter has not yet granted it; what tracks whether a stage holds an
+// instruction is a valid bit each.
+
+// rdy_o is a register, hence the accept is the same (rdy_o && stb_i) product it
+// already was.
+wire accept_w = (rdy_o && stb_i);
+
+// The capture registers. They load on every clockedge, as only the clockedge
+// which follows the accept reads them, hence the accept, a product of the
+// issue-stall cone through stb_i, does not clock their flip-flops.
 reg [PSIMDCTLBITSZ -1 : 0] ctlSlot;
 reg [CLOG2GPRCNT   -1 : 0] gpridSlot;
-reg [WORDBITSZ     -1 : 0] rs1Slot; // ### pipeline reg: rs1, then the result (clocked below).
+reg [WORDBITSZ     -1 : 0] rs1Slot;
 reg [WORDBITSZ     -1 : 0] rs2Slot;
 
-reg mulStage; // High once the products of a multiply are registered.
+always_ff @(posedge clk_i)
+	{ctlSlot, gpridSlot, rs1Slot, rs2Slot} <= args_i;
 
-assign rslt_o  = rs1Slot;
-assign gprid_o = gpridSlot;
+// High when the capture registers hold an instruction, accepted on the last
+// clockedge.
+reg vld_r;
 
 wire [WORDBITSZ -1 : 0] rs1 = rs1Slot;
 wire [WORDBITSZ -1 : 0] rs2 = rs2Slot;
@@ -746,7 +787,9 @@ wire [WORDBITSZ -1 : 0] rs2 = rs2Slot;
 //   immediate of the immediate forms;
 // - the controls of the add/subtract family, of the shift family, of the clips,
 //   the reductions and the pair operations, and the fields of pli and plui;
-// - the operands of the multiplies, and what is made of their products.
+// - the operands of the multiplies, and what is made of their products, which
+//   feeds the registers of the second stage, named as it is without the
+//   trailing underscore.
 wire selMul, selAbdSum, selElem, selShift, selClip, selSAbs, selSextB;
 wire selRedSum, selPair, selPli, selPack, selRev, selAbs, selCls;
 wire            wB, wH;
@@ -763,8 +806,8 @@ wire [5 -1 : 0] i5, r1;
 wire mulByA, mulByB, mulCls4, mulSa, mulSb;
 wire mulA0Lane, mulA0Byte, mulA0Sgn, mulB0Lane, mulB0Byte, mulB0Sgn;
 wire mulB1Lane, mulA2Sgn, mulA3Byte, mulB3Lane, mulB3Byte;
-wire mulQ, mulClsW, mulRnd14, mulRnd15, mulT0WH, mulT0Q2, mulT0P, mulT1En, mulT2En;
-wire mulSub, mulT3C14, mulT3C15, mulDSatEn, mulRLn, mulRHB, mulRH1, mulRB2, mulRElse;
+wire mulQ_, mulClsW_, mulRnd14_, mulRnd15_, mulT0WH_, mulT0Q2_, mulT0P_, mulT1En_, mulT2En_;
+wire mulSub_, mulT3C14_, mulT3C15_, mulDSatEn_, mulRLn_, mulRHB_, mulRH1_, mulRB2_, mulRElse_;
 assign {
 	selMul, selAbdSum, selElem, selShift, selClip, selSAbs, selSextB,
 	selRedSum, selPair, selPli, selPack, selRev, selAbs, selCls,
@@ -776,8 +819,8 @@ assign {
 	mulByA, mulByB, mulCls4, mulSa, mulSb,
 	mulA0Lane, mulA0Byte, mulA0Sgn, mulB0Lane, mulB0Byte, mulB0Sgn,
 	mulB1Lane, mulA2Sgn, mulA3Byte, mulB3Lane, mulB3Byte,
-	mulQ, mulClsW, mulRnd14, mulRnd15, mulT0WH, mulT0Q2, mulT0P, mulT1En, mulT2En,
-	mulSub, mulT3C14, mulT3C15, mulDSatEn, mulRLn, mulRHB, mulRH1, mulRB2, mulRElse} = ctlSlot;
+	mulQ_, mulClsW_, mulRnd14_, mulRnd15_, mulT0WH_, mulT0Q2_, mulT0P_, mulT1En_, mulT2En_, mulSub_,
+	mulT3C14_, mulT3C15_, mulDSatEn_, mulRLn_, mulRHB_, mulRH1_, mulRB2_, mulRElse_} = ctlSlot;
 
 // ---- Add/subtract family ----
 
@@ -994,10 +1037,29 @@ wire signed [34 -1 : 0] mulM1 = (mulA1 * mulB1);
 wire signed [34 -1 : 0] mulM2 = (mulA2 * mulB2);
 wire signed [34 -1 : 0] mulM3 = (mulA3 * mulB3);
 
-reg signed [34 -1 : 0] mulP0; // ### pipeline regs: the products (clocked below).
+// The second stage, which holds a multiply: its products, its gpr id and what
+// is made of the products. It loads on every clockedge, as the capture
+// registers do, and mulVld_r says whether it holds a multiply.
+reg signed [34 -1 : 0] mulP0;
 reg signed [34 -1 : 0] mulP1;
 reg signed [34 -1 : 0] mulP2;
 reg signed [34 -1 : 0] mulP3;
+reg [CLOG2GPRCNT -1 : 0] mulGprid;
+reg mulQ, mulClsW, mulRnd14, mulRnd15, mulT0WH, mulT0Q2, mulT0P, mulT1En, mulT2En;
+reg mulSub, mulT3C14, mulT3C15, mulDSatEn, mulRLn, mulRHB, mulRH1, mulRB2, mulRElse;
+reg mulVld_r;
+
+always_ff @(posedge clk_i) begin
+	mulP0    <= mulM0;
+	mulP1    <= mulM1;
+	mulP2    <= mulM2;
+	mulP3    <= mulM3;
+	mulGprid <= gpridSlot;
+	{mulQ, mulClsW, mulRnd14, mulRnd15, mulT0WH, mulT0Q2, mulT0P, mulT1En, mulT2En,
+	 mulSub, mulT3C14, mulT3C15, mulDSatEn, mulRLn, mulRHB, mulRH1, mulRB2, mulRElse} <=
+	{mulQ_, mulClsW_, mulRnd14_, mulRnd15_, mulT0WH_, mulT0Q2_, mulT0P_, mulT1En_, mulT2En_,
+	 mulSub_, mulT3C14_, mulT3C15_, mulDSatEn_, mulRLn_, mulRHB_, mulRH1_, mulRB2_, mulRElse_};
+end
 
 // A result per halfword: bits 31 to 16 of each product, rounded when insn[26]; for
 // Q15, bits 30 to 15, and 0x7fff when that does not hold the product, which is only
@@ -1047,8 +1109,9 @@ wire mulSat = (
 
 // ---- Result ----
 
+// The result of the instruction in the first stage, but for a multiply, whose
+// result is that of the second stage.
 wire [WORDBITSZ -1 : 0] psimdRes = (
-	({WORDBITSZ{selMul}}    & mulRes) |
 	({WORDBITSZ{selAbdSum}} & abdSumRes) |
 	({WORDBITSZ{selElem}}   & elRes) |
 	({WORDBITSZ{selShift}}  & shRes) |
@@ -1063,40 +1126,123 @@ wire [WORDBITSZ -1 : 0] psimdRes = (
 	({WORDBITSZ{selAbs}}    & (rs1[WORDBITSZ-1] ? ({WORDBITSZ{1'b0}} - rs1) : rs1)) |
 	({WORDBITSZ{selCls}}    & countLeadingSigns(rs1)));
 wire psimdSat = (
-	(selMul && mulSat) || (selElem && elSat) || (selShift && shSatRes) ||
-	(selClip && clSat) || (selSAbs && sabsSat));
+	(selElem && elSat) || (selShift && shSatRes) || (selClip && clSat) || (selSAbs && sabsSat));
+
+// Result fifo. One deeper than the pipe, as for imul, is what the acceptance
+// rule needs, rounded up to the power of 2 which fifo_fwft wants: at most
+// PSIMDFIFODEPTH instructions are accepted-and-unretired at once, and every one
+// of them can be a fifo entry once the pipe drains, ie: the fifo can fill but
+// never overflow.
+localparam PSIMDPPLNSTAGES     = 2;
+localparam PSIMDFIFODEPTH      = (1 << clog2(PSIMDPPLNSTAGES + 1));
+localparam CLOG2PSIMDFIFODEPTH = clog2(PSIMDFIFODEPTH);
+
+// A multiply pushes from the second stage, any other instruction from the first;
+// never both on the same clockedge, as nothing is accepted on the clockedge
+// which follows the accept of a multiply.
+wire fifoPush_w = (mulVld_r || (vld_r && !selMul));
+wire fifoPop_w  = (ordy_o && ostb_i);
+
+wire [((WORDBITSZ +1) +CLOG2GPRCNT) -1 : 0] fifoData_w = (mulVld_r ?
+	{mulRes, mulSat, mulGprid} : {psimdRes, psimdSat, gpridSlot});
+
+// Instructions accepted and not yet retired, ie: in the stages plus queued in the
+// fifo; keeping it at or below PSIMDFIFODEPTH is what insures the fifo cannot
+// overflow, hence it is what rdy_o is derived from.
+reg [(CLOG2PSIMDFIFODEPTH +1) -1 : 0] usage_r;
+
+// Feeds usage_r, and with it rdy_o and busy_o, on the next clockedge.
+wire [(CLOG2PSIMDFIFODEPTH +1) -1 : 0] usage_i =
+	((accept_w == fifoPop_w) ? usage_r :
+		(accept_w ? (usage_r + 1'b1) : (usage_r - 1'b1)));
+
+// High when what is accepted is a multiply: selMul is the first field of the
+// control word, ie: the highest bit of args_i.
+wire acceptMul_w = (accept_w && args_i[(((WORDBITSZ*2)+CLOG2GPRCNT)+PSIMDCTLBITSZ)-1]);
+
+wire fifoEmpty_w;
+wire fifoFull_w;
+
+// The result fifo is a fwft fifo: its data_o presents the head combinationally
+// off its registered indices, which is what the WriteBack arbiter's same-cycle
+// grant needs, as for imul and clmul.
+fifo_fwft #(
+	 .WIDTH ((WORDBITSZ +1) +CLOG2GPRCNT)
+	,.DEPTH (PSIMDFIFODEPTH)
+) rsltfifo (
+	 .rst_i      (rst_i)
+	,.clk_push_i (clk_i)
+	,.push_i     (fifoPush_w)
+	,.data_i     (fifoData_w)
+	,.full_o     (fifoFull_w)
+	,.clk_pop_i  (clk_i)
+	,.pop_i      (fifoPop_w)
+	,.data_o     ({rslt_o, sat_o, gprid_o})
+	,.empty_o    (fifoEmpty_w)
+);
+
+// A function of the fifo's registered indices alone; like rdy_o and busy_o, it
+// reads neither stb_i nor ostb_i combinationally, which is what insures no
+// combinational loop back through iD_stalled, nor through excTriggered.
+assign ordy_o = !fifoEmpty_w;
 
 always_ff @(posedge clk_i) begin
-
 	if (rst_i) begin
-
-		rdy_o <= 1;
-		mulStage <= 0;
-
-	end else if (rdy_o) begin
-
-		if (stb_i) begin
-			{ctlSlot, gpridSlot, rs1Slot, rs2Slot} <= args_i;
-			rdy_o <= 0;
-		end
-
-	end else if (selMul && !mulStage) begin
-		// A multiply: the products first, what is made of them on the next clockedge.
-		mulP0 <= mulM0;
-		mulP1 <= mulM1;
-		mulP2 <= mulM2;
-		mulP3 <= mulM3;
-		mulStage <= 1;
-
+		rdy_o    <= 1;
+		busy_o   <= 0;
+		vld_r    <= 0;
+		mulVld_r <= 0;
+		usage_r  <= 0;
 	end else begin
-		mulStage <= 0;
-		// Register the result (into rs1Slot, whose captured value is now dead) so that
-		// the compute stays a register-to-register path; ready after this edge.
-		rs1Slot <= psimdRes;
-		sat_o <= psimdSat;
-		rdy_o <= 1;
+		vld_r    <= accept_w;
+		mulVld_r <= (vld_r && selMul);
+		usage_r  <= usage_i;
+		// Set from the credit count the next cycle will see, hence exact and yet
+		// a single register on the issue-stall cone. rdy_o falls when accepting
+		// one more instruction could overflow the result fifo, and for the cycle
+		// which follows the accept of a multiply; busy_o is high while one is
+		// accepted and not yet retired.
+		rdy_o  <= ((usage_i != PSIMDFIFODEPTH) && !acceptMul_w);
+		busy_o <= (usage_i != 0);
 	end
 end
+
+`ifdef SIMULATION_MONITOR
+// As in clmul: a push while full is silently refused by the fifo (its write-enable
+// gates on full_o), dropping a completed result, whose gpr is then never unlocked
+// by the WriteBack; a retirement strobed with no result held would mean oppsimd
+// granted a retirement to an instance it was not presenting, ie: results retiring
+// out of the order they were dispatched in. An instruction accepted on the
+// clockedge which follows the accept of a multiply would push on the same
+// clockedge as it, dropping one of the two. Each is reported once, as the
+// condition that caused it repeats for as long as it lasts.
+reg fifoOvfl_r;
+reg fifoUndf_r;
+reg pushTwice_r;
+always_ff @(posedge clk_i) begin
+	if (rst_i) begin
+		fifoOvfl_r  <= 1'b0;
+		fifoUndf_r  <= 1'b0;
+		pushTwice_r <= 1'b0;
+	end else begin
+		if (fifoPush_w && fifoFull_w && !fifoOvfl_r) begin
+			fifoOvfl_r <= 1'b1;
+			$display("%m: error: result fifo overflow: a P result was dropped");
+			$fflush();
+		end
+		if (ostb_i && !ordy_o && !fifoUndf_r) begin
+			fifoUndf_r <= 1'b1;
+			$display("%m: error: retirement strobed with no result held");
+			$fflush();
+		end
+		if (mulVld_r && vld_r && !pushTwice_r) begin
+			pushTwice_r <= 1'b1;
+			$display("%m: error: an instruction was accepted right after a multiply");
+			$fflush();
+		end
+	end
+end
+`endif
 
 endmodule
 
@@ -1160,9 +1306,6 @@ reg [(CLOG2INSTCNT +1) -1 : 0] rdidx;
 wire [(CLOG2INSTCNT +1) -1 : 0] _wridx = ((INSTCNT-1) ? wridx : 0);
 wire [(CLOG2INSTCNT +1) -1 : 0] _rdidx = ((INSTCNT-1) ? rdidx : 0);
 
-wire [(CLOG2INSTCNT +1) -1 : 0] usage;
-assign usage = (wridx - rdidx);
-
 wire [WORDBITSZ -1 : 0] data_w [INSTCNT -1 : 0];
 assign rslt_o = data_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
@@ -1174,11 +1317,27 @@ assign sat_o = sat_w[_rdidx[CLOG2INSTCNT -1 : 0]];
 
 wire [INSTCNT -1 : 0] rdy_w;
 
-assign rdy_o = ((usage < INSTCNT) && rdy_w[_wridx[CLOG2INSTCNT -1 : 0]]);
+// Each psimd instance pipelines acceptance and queues its completed results, as
+// clmul's do, hence backpressure is per-instance and there is nothing left for
+// the wrapper to cap: rdy_w[] means "this instance can accept another P
+// instruction", ordy_w[] "this instance has a completed result to retire", and
+// busy_w[] "this instance holds an instruction accepted and not yet retired".
+// wridx/rdidx keep their width and their strict rotation, which is what insures
+// results retire in the order they were dispatched: instance i takes every P
+// instruction whose wridx is i modulo INSTCNT, each instance's fifo is in
+// order, and rdidx walks the same rotation. rdy_o must therefore not skip a busy
+// instance for a free one. The counters are rotation-only: at full occupancy
+// their difference wraps to exactly 0, ie: it aliases empty and must never be
+// re-read as an occupancy.
+wire [INSTCNT -1 : 0] ordy_w;
 
-assign ordy_o = ((usage != 0) && rdy_w[_rdidx[CLOG2INSTCNT -1 : 0]]);
+wire [INSTCNT -1 : 0] busy_w;
 
-assign busy_o = (usage != 0);
+assign rdy_o = rdy_w[_wridx[CLOG2INSTCNT -1 : 0]];
+
+assign ordy_o = ordy_w[_rdidx[CLOG2INSTCNT -1 : 0]];
+
+assign busy_o = (|busy_w);
 
 always_ff @(posedge clk_i) begin
 	if (rst_i)
@@ -1213,6 +1372,13 @@ psimd #(
 	,.sat_o   (sat_w[gen_psimd_idx])
 
 	,.rdy_o (rdy_w[gen_psimd_idx])
+
+	// Retirement is routed to the instance rdidx points at, mirroring the
+	// dispatch fanout above.
+	,.ostb_i (ostb_i && (_rdidx[CLOG2INSTCNT -1 : 0] == gen_psimd_idx))
+	,.ordy_o (ordy_w[gen_psimd_idx])
+
+	,.busy_o (busy_w[gen_psimd_idx])
 );
 end endgenerate
 
