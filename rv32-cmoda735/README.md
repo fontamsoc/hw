@@ -218,8 +218,10 @@ A `CMDINTDST` targeting the destination `-1` (`arg[31:3]` all ones) is a **syste
 reset request**: the controller pulses its `rst_rqst_o` output to the reset
 controller, which restarts its reset pulse, so every CPU, device and cache resets
 and the SoC boots again from `0x1000` with its memory contents intact (see
-[Reset behaviour](#reset-behaviour)). The command's result is `-1`, as for any
-invalid destination; underLineOS exposes it as `_sysreset()`.
+[Reset behaviour](#reset-behaviour)). The request is honored even while another
+transaction is open: the command is then dropped and leaves the result as it was;
+otherwise its result is `-1`, as for any invalid destination. underLineOS exposes it
+as `_sysreset()`.
 
 ### UART console — `0x00000F80`
 
