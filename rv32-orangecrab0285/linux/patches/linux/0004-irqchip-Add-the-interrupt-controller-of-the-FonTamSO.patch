@@ -81,7 +81,7 @@ index 3de083f54..ec4078d96 100644
  obj-$(CONFIG_IMX_IRQSTEER)		+= irq-imx-irqsteer.o
 diff --git a/drivers/irqchip/irq-fontamsoc-irqctrl.c b/drivers/irqchip/irq-fontamsoc-irqctrl.c
 new file mode 100644
-index 000000000..16688ffe4
+index 000000000..d821862f9
 --- /dev/null
 +++ b/drivers/irqchip/irq-fontamsoc-irqctrl.c
 @@ -0,0 +1,316 @@
@@ -255,10 +255,10 @@ index 000000000..16688ffe4
 +
 +/*
 + * Restart: a reset requested through the controller, as hwdrvirqctrl_reset()
-+ * requests it; no lock is taken, CMDDEVRDY closing a transaction which another
-+ * hart, stopped, left open. Registers ra, a0 and a1 are nulled first, the
-+ * reset keeping them: the crt0.S of the bootldr at 0x1000 takes a1 for the end
-+ * of its memory when ra is -1 and a0 null.
++ * requests it, which the controller honors even while another hart, stopped,
++ * left a transaction open; no lock is taken. Registers ra, a0 and a1 are
++ * nulled first, the reset keeping them: the crt0.S of the bootldr at 0x1000
++ * takes a1 for the end of its memory when ra is -1 and a0 null.
 + */
 +static int ftpu_irqctrl_restart(struct notifier_block *nb, unsigned long mode,
 +				void *cmd)
@@ -463,7 +463,7 @@ index 000000000..305db64d0
 +#endif /* __SOC_FONTAMSOC_HWDRV_H */
 diff --git a/include/soc/fontamsoc/hwdrvirqctrl.h b/include/soc/fontamsoc/hwdrvirqctrl.h
 new file mode 100644
-index 000000000..ce7dd0282
+index 000000000..0fde3ac59
 --- /dev/null
 +++ b/include/soc/fontamsoc/hwdrvirqctrl.h
 @@ -0,0 +1,112 @@
@@ -509,8 +509,8 @@ index 000000000..ce7dd0282
 +// 	if valid, or -1 if invalid. The command is never refused: one targeting
 +// 	a destination which already has one pending merges with it, a single
 +// 	acknowledgement servicing both.
-+// 	The destination -1 (all ones) requests a system reset; "resp" in the
-+// 	result gets set to -1 as for an invalid destination.
++// 	The destination -1 (all ones) requests a system reset, even while a
++// 	transaction is open; "resp" gets set to -1 when the command is accepted.
 +// 	CMDENAIRQ: Enable/Disable an interrupt source; field "arg" is expected
 +// 	to have following format | idx: (WORDBITSZ-3) bits | en: 1 bit |
 +// 	where "idx" is the interrupt source index, "en" enables/disables
@@ -563,11 +563,11 @@ index 000000000..ce7dd0282
 +}
 +
 +// Request a system reset, the CMDINTDST destination -1; it never returns.
-+// The controller accepts a command only when its previous transaction has
-+// been closed: CMDDEVRDY closes whatever transaction another context left
-+// open, and the request is accepted exactly when the word it returns has a
-+// null "cmd" field, otherwise another context slipped a command in between
-+// and the pair is retried; wfi parks the cpu until the reset asserts.
++// CMDDEVRDY closes whatever transaction another context left open, then the
++// request is sent, the pair being retried until the request is accepted, ie:
++// until the word it returns has a null "cmd" field; the controller honors
++// the request even when it does not accept it, the reset being then already
++// underway; wfi parks the cpu until the reset asserts.
 +static inline __attribute__((noreturn)) void hwdrvirqctrl_reset (void) {
 +	uintptr_t v;
 +	do {
