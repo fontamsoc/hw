@@ -237,8 +237,10 @@ reset request**: the controller pulses its `rst_rqst_o` output to the reset
 controller, which restarts its reset pulse, so every CPU, cache and device but the
 USB console and the DDR3 controller resets, and the SoC boots again from `0x1000` with
 its memory contents intact (see
-[Reset behaviour](#reset-behaviour)). The command's result is `-1`, as for any
-invalid destination; underLineOS exposes it as `_sysreset()`.
+[Reset behaviour](#reset-behaviour)). The request is honored even while another
+transaction is open: the command is then dropped and leaves the result as it was;
+otherwise its result is `-1`, as for any invalid destination. underLineOS exposes it
+as `_sysreset()`.
 
 ### USB console — `0x00000F80`
 
