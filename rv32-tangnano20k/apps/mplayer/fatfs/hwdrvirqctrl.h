@@ -40,8 +40,8 @@
 // 	if valid, or -1 if invalid. The command is never refused: one targeting
 // 	a destination which already has one pending merges with it, a single
 // 	acknowledgement servicing both.
-// 	The destination -1 (all ones) requests a system reset; "resp" in the
-// 	result gets set to -1 as for an invalid destination.
+// 	The destination -1 (all ones) requests a system reset, even while a
+// 	transaction is open; "resp" gets set to -1 when the command is accepted.
 // 	CMDENAIRQ: Enable/Disable an interrupt source; field "arg" is expected
 // 	to have following format | idx: (WORDBITSZ-3) bits | en: 1 bit |
 // 	where "idx" is the interrupt source index, "en" enables/disables
@@ -94,11 +94,11 @@ static inline uintptr_t hwdrvirqctrl_ena (uintptr_t idx, uintptr_t en) {
 }
 
 // Request a system reset, the CMDINTDST destination -1; it never returns.
-// The controller accepts a command only when its previous transaction has
-// been closed: CMDDEVRDY closes whatever transaction another context left
-// open, and the request is accepted exactly when the word it returns has a
-// null "cmd" field, otherwise another context slipped a command in between
-// and the pair is retried; wfi parks the cpu until the reset asserts.
+// CMDDEVRDY closes whatever transaction another context left open, then the
+// request is sent, the pair being retried until the request is accepted, ie:
+// until the word it returns has a null "cmd" field; the controller honors
+// the request even when it does not accept it, the reset being then already
+// underway; wfi parks the cpu until the reset asserts.
 static inline __attribute__((noreturn)) void hwdrvirqctrl_reset (void) {
 	uintptr_t v;
 	do {
