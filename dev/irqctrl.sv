@@ -46,8 +46,9 @@
 // 	a destination which already has one pending merges with it, a single
 // 	acknowledgement servicing both.
 // 	The destination -1 (all ones) requests a system reset, which the
-// 	controller signals through rst_rqst_o; "resp" gets set to -1 as for
-// 	an invalid destination, the four command codes being all taken.
+// 	controller signals through rst_rqst_o, even while a transaction is
+// 	open (see below); "resp" gets set to -1 as for an invalid
+// 	destination, the four command codes being all taken.
 // 	CMDENAIRQ: Enable/Disable an interrupt source; field "arg" is expected
 // 	to have following format | idx: (WORDBITSZ-3) bits | en: 1 bit |
 // 	where "idx" is the interrupt source index, "en" enables/disables
@@ -58,7 +59,11 @@
 // The controller silently drops any command, other than CMDDEVRDY,
 // written while the previous command isn't CMDDEVRDY (in other words
 // while processing a transaction); CMDDEVRDY is always accepted and
-// discards any result not yet retrieved.
+// discards any result not yet retrieved. A system reset request is
+// honored even when dropped, its result then staying as it was:
+// otherwise contexts sending commands back to back could keep opening
+// a transaction between the CMDDEVRDY and the request of the context
+// requesting the reset.
 // Hence a non-CMDDEVRDY command is the start of a transaction,
 // and to insure threadsafety, an atomic read-write must be used to send
 // a command to the controller until CMDDEVRDY is returned, then another
@@ -128,9 +133,10 @@
 // 	when irq_src_rdy_o has become high and irq_src_stb_i is still high.
 //
 // rst_rqst_o
-// 	Raised for a clock cycle when an accepted CMDINTDST targets the
-// 	destination -1 (all ones), requesting a system reset; it is meant
-// 	for the reset controller, which stretches it into a reset pulse.
+// 	Raised for a clock cycle when a CMDINTDST targeting the destination
+// 	-1 (all ones) is written, accepted or not, requesting a system reset;
+// 	it is meant for the reset controller, which stretches it into a reset
+// 	pulse.
 
 module irqctrl (
 
@@ -231,16 +237,19 @@ wire cmdackirq = (prevcmddone && wb_dat_r[1:0] == CMDACKIRQ);
 wire cmdintdst = (prevcmddone && wb_dat_r[1:0] == CMDINTDST);
 wire cmdenairq = (prevcmddone && wb_dat_r[1:0] == CMDENAIRQ);
 
-// Registered one-cycle pulse requesting a system reset: an accepted
-// CMDINTDST targeting the destination -1 (all ones); cmdintdst carries
-// the prevcmddone gate, hence only an accepted command pulses and a
-// retried request cannot pulse twice; the pulse getting cleared by the
-// reset it requests is harmless, the reset controller having latched it.
+// Registered one-cycle pulse requesting a system reset: a CMDINTDST
+// targeting the destination -1 (all ones), accepted or not, ie: without
+// the prevcmddone gate which cmdintdst carries, so that no context can
+// starve the request by opening a transaction between the CMDDEVRDY and
+// the request of the context requesting the reset; a retried request
+// pulsing again is harmless, the reset controller reloading its pulse,
+// as is the pulse getting cleared by the reset it requests, the reset
+// controller having latched it.
 always_ff @(posedge clk_i) begin
 	if (rst_i)
 		rst_rqst_o <= 1'b0;
 	else
-		rst_rqst_o <= (cmdintdst && (&wb_dat_r[WORDBITSZ -1 : 3]));
+		rst_rqst_o <= (wb_stb_r && wb_we_r && wb_dat_r[1:0] == CMDINTDST && (&wb_dat_r[WORDBITSZ -1 : 3]));
 end
 
 // Destination index that a command carries, and whether it is valid.
