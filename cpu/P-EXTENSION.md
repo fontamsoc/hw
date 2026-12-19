@@ -98,8 +98,8 @@ declined (4.2).
 before it are in flight, and its results queue for WriteBack in a fifo, of 4 here. What
 it adds is a saturation bit with the result, which `sys.pu.sv` ORs into a new `vxsat`
 csr (0x009) as the result retires, an access to `vxsat` waiting at ID until the unit is
-empty, exactly as `fflags` does. Like `fflags`, `vxsat` belongs to the hart: underLineOS
-saves neither for each thread. As zbb's, the operation is decoded at ID, here by
+empty, exactly as `fflags` does. Like `fflags`, `vxsat` is a csr of the hart, which
+underLineOS switches with each thread. As zbb's, the operation is decoded at ID, here by
 `psimd_dec`, a module of `psimd.sv`, into a control word of 88 bits which the unit
 captures with its operands, rs1 and rs2: its controls are registers, and none of the
 decode is on its register-to-register paths (4.3). It covers 160 instructions. 110 do
