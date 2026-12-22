@@ -1097,7 +1097,7 @@ reg iD_isLUI;
 //reg iD_isLoad;
 reg iD_isStore;
 reg iD_isSystem;
-reg iD_isAMO;
+//reg iD_isAMO;
 `ifdef PURV32ZBA
 reg iD_isZba;
 `endif
@@ -1423,7 +1423,7 @@ always_ff @(posedge clk_i) begin
 		//iD_isLoad   <= iF_isLoad;
 		iD_isStore  <= iF_isStore;
 		iD_isSystem <= iF_isSystem;
-		iD_isAMO    <= iF_isAMO;
+		//iD_isAMO    <= iF_isAMO;
 		`ifdef PURV32ZBA
 		iD_isZba    <= iF_isZba;
 		`endif

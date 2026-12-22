@@ -78,7 +78,7 @@ fifo_fwft #(
 	 .rst_i      (rst_i)
 	,.clk_push_i (clk_i)
 	,.push_i     (ldUnit_stb)
-	,.data_i     ({iD_isAMO, iD_func3[2], iD_rdId, dCache_m_sel_i_, dCache_m_rqst_cnt})
+	,.data_i     ({iD_isAMOonly, iD_func3[2], iD_rdId, dCache_m_sel_i_, dCache_m_rqst_cnt})
 `ifdef PUDCACHEREGRQST
 	,.near_full_o (ldUnit_rqsts_nearFull)
 `endif
