@@ -25,6 +25,11 @@ iCache #(
 	,.SETCNT   (ICACHESETCNT)
 	,.TAGBITSZ (ICACHETAGBITSZ)
 	,.DATBITSZ (XWORDBITSZ)
+	`ifdef PUICACHERWCHECK
+	,.NO_RW_CHECK (0)
+	`else
+	,.NO_RW_CHECK (1)
+	`endif
 ) iCache (
 	 .rst_i    (rst_i)
 	,.clk_i    (clk_i)

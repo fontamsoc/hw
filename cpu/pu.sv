@@ -146,6 +146,13 @@
 // 	no other feature and composes with PUEARLYREDIRECTFETCH, which retimes
 // 	a different clockcycle.
 //
+// PUICACHERWCHECK
+// 	Build the block rams of the i-cache without NO_RW_CHECK, so that a read
+// 	made on the edge of a write of its set returns the old tag and the old
+// 	word, as the rtl reads, and is not made again (iF_fillClash). Vivado,
+// 	which does not read the no_rw_check attribute, builds the same block
+// 	rams either way; yosys and Quartus may add logic to keep that behaviour.
+//
 // PUFWDALL
 // 	Also forward operands at the WriteBack stage (combinationally from the
 // 	WriteBack arbiter), in addition to the default forwarding done at the
@@ -541,13 +548,27 @@ assign iCache_nxtway_w = iF_eX_JumpOrBranch_i;
 // re-read is withheld: while a stale refill is in flight the fetch stage can
 // be consuming hits, or be one clockcycle past a redirect, ie: iF_flushed_,
 // and those reads are fresh addresses whose held verdicts would be believed
-// for the wrong pc, so they proceed as always; their one-in-SETCNT chance of
-// landing on the fill write's set in its one clockcycle is unchanged from
-// before this term existed. An early redirect fetch against a missing pc
+// for the wrong pc, so they proceed as always, but for the one made on the
+// edge of the fill write, which may be of its set and is then made again,
+// cf. iF_fillClash below. An early redirect fetch against a missing pc
 // while a refill is in flight is withheld with the re-read and falls back to
 // an ordinary redirect, which is harmless, as the held verdict is the miss
 // that armed the refill.
 assign iCache_re_w = (iF_en && !(iF_mem_seq_valid && iF_flushed && !iF_flushed_));
+
+`ifdef PUICACHERWCHECK
+// The block rams of the i-cache keep their read-during-write behaviour: a read
+// made on the edge of a refill write returns the old tag and the old word.
+wire iF_fillClash = 1'b0;
+`else
+// A refill for a pc which fetching has since left is written while other pcs
+// are being read: a read made on the edge of that write may be of the same
+// set, and what it returns is then undefined, the brams being marked
+// no_rw_check. Such a read, whichever set it is of, is discarded and made
+// again, which costs a clockcycle per refill that was left; the set is not
+// compared, the read index being the last of the fetch loop to settle.
+wire iF_fillClash = (iCache_re_w && iCache_we_w);
+`endif
 
 `ifdef PUPREDICTRET
 reg [(WORDBITSZ-2) -1 : 0] ras0;
@@ -615,9 +636,9 @@ always_ff @(posedge clk_i) begin
 		// sends iF_pc to the trap vector while the read went to the branch
 		// target, and believing that read would execute the branch target's
 		// instruction as the trap handler's first instruction.
-		iF_flushed_ <= (iF_eX_JumpOrBranch_i && !(iF_eX_earlyFetch_i && !excTriggered));
+		iF_flushed_ <= ((iF_eX_JumpOrBranch_i && !(iF_eX_earlyFetch_i && !excTriggered)) || iF_fillClash);
 		`else
-		iF_flushed_ <= iF_eX_JumpOrBranch_i;
+		iF_flushed_ <= (iF_eX_JumpOrBranch_i || iF_fillClash);
 		`endif
 		iF_pc <= iF_eX_JumpOrBranch_i ? iF_eX_JumpOrBranchAddr_i : iF_pc_i;
 	end
