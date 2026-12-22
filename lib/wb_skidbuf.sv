@@ -33,6 +33,8 @@ module wb_skidbuf (
 	,s_wb_bsy_i
 	,s_wb_ack_i
 	,s_wb_dat_i
+
+	,rqst_thru_o // The request presented to the slave is the one that the master presents.
 );
 
 `include "lib/clog2.sv"
@@ -73,6 +75,8 @@ output wire [WORDBITSZ -1 : 0]            s_wb_dat_o;
 input  wire                               s_wb_bsy_i;
 input  wire                               s_wb_ack_i;
 input  wire [WORDBITSZ -1 : 0]            s_wb_dat_i;
+
+output wire                               rqst_thru_o;
 
 localparam CLOG2DEPTH = clog2(DEPTH);
 
@@ -118,6 +122,8 @@ skidbuf #(
 	,.stb_o (s_wb_stb_o)
 	,.dat_o ({s_wb_lock_o, s_wb_we_o, s_wb_addr_o, s_wb_sel_o, s_wb_dat_o})
 	,.bsy_i (s_wb_bsy_i)
+
+	,.thru_o (rqst_thru_o)
 );
 
 wire resp_stb_o_w;

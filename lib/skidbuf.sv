@@ -21,6 +21,8 @@ module skidbuf (
 	,stb_o
 	,dat_o
 	,bsy_i
+
+	,thru_o
 );
 
 parameter WIDTH       = 1;
@@ -39,6 +41,7 @@ output wire                near_bsy_o;
 output reg                 stb_o;  // ### comb-block-reg.
 output reg  [WIDTH -1 : 0] dat_o;  // ### comb-block-reg.
 input  wire                bsy_i;
+output wire                thru_o; // Nothing is buffered, ie: what is output is what is input.
 
 wire [WIDTH -1 : 0] _dat_o;
 
@@ -64,6 +67,8 @@ fifo_fwft #(
 	,.data_o    (_dat_o)
 	,.empty_o   (buf_empty_w)
 );
+
+assign thru_o = buf_empty_w;
 
 always_comb begin
 	if (buf_empty_w) begin
@@ -103,6 +108,8 @@ fifo #(
 	,.data_o     (_dat_o)
 	,.empty_o    (buf_empty_w)
 );
+
+assign thru_o = (buf_empty_w && buf_empty_r);
 
 always_comb begin
 	if (buf_empty_w && buf_empty_r) begin
