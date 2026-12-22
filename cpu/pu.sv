@@ -159,6 +159,15 @@
 // 	Execute stage, so a late result (load/MUL/DIV) becomes forwardable the
 // 	same cycle it retires instead of a cycle later.
 //
+// PUISSUELOCK
+// 	Lock a gpr when the late-result instruction (load/MUL/DIV/...) which
+// 	writes it leaves the iDecoded stage, ie: once it is certain to execute,
+// 	instead of when any instruction writing a gpr enters that stage; and
+// 	register, a clockcycle ahead, which forwarding source each operand comes
+// 	from and whether it is ready. Neither the i-cache hit nor the branch
+// 	comparison then reaches gprRdy, and a register alone selects each
+// 	operand. Same clockcycles, but with PUFWDALL, which it disables.
+//
 // PUDCACHEREGRQST
 // 	Register the dcache request path: a one-entry stage between the
 // 	dCache_m_* request logic and the dcache request skidbuf, plus a
@@ -1314,6 +1323,29 @@ wire [CLOG2GPRCNT -1 : 0] _iF_rdId  = (iD_en ? iF_rdId  : iD_rdId);
 wire [CLOG2GPRCNT -1 : 0] _iF_rs1Id = (iD_en ? iF_rs1Id : iD_rs1Id);
 wire [CLOG2GPRCNT -1 : 0] _iF_rs2Id = (iD_en ? iF_rs2Id : iD_rs2Id);
 
+`ifdef PUISSUELOCK
+// gprRdy tracks the late results alone: a gpr is locked when a late-result
+// instruction leaves the iDecoded stage, ie: once it is certain to execute,
+// and unlocked when its result retires, hence nothing on a wrong path ever
+// locks a gpr, and neither the branch comparison nor the i-cache hit reaches
+// the scoreboard. The result of any other instruction is forwarded from the
+// eXecuted stage, then from the WriteBack stage, hence is always ready. Which
+// forwarding source an operand comes from, and whether it is ready, is
+// registered a clockcycle ahead, from the ids that the iDecoded stage is about
+// to hold, so that a register alone selects the operand.
+wire [WORDBITSZ -1 : 0] iD_eX_rslt;
+reg  [WORDBITSZ -1 : 0] iD_rW_rslt;
+reg  [WORDBITSZ -1 : 0] iD_rs1_;
+reg  [WORDBITSZ -1 : 0] iD_rs2_;
+reg iD_rs1_fwdEX, iD_rs1_fwdRW, iD_rs1Rdy_;
+reg iD_rs2_fwdEX, iD_rs2_fwdRW, iD_rs2Rdy_;
+reg iD_rdRdy_;
+assign iD_rs1 = (iD_rs1_fwdEX ? iD_eX_rslt : iD_rs1_fwdRW ? iD_rW_rslt : iD_rs1_);
+assign iD_rs2 = (iD_rs2_fwdEX ? iD_eX_rslt : iD_rs2_fwdRW ? iD_rW_rslt : iD_rs2_);
+assign iD_rdRdy  = iD_rdRdy_;
+assign iD_rs1Rdy = iD_rs1Rdy_;
+assign iD_rs2Rdy = iD_rs2Rdy_;
+`else
 wire _iF_use_rdId = (iD_en ? iF_use_rdId : iD_use_rdId);
 
 wire iD_eX_rdId_isTrue;
@@ -1353,6 +1385,7 @@ reg iD_rs2Rdy_, iD_rs2Rdy__;
 assign iD_rdRdy  = (iD_rdId_eq_iD_eX_rdId  || iD_rdId_eq_iD_rW_rdId  || iD_rdRdy_  || iD_rdRdy__);
 assign iD_rs1Rdy = (iD_rs1Id_eq_iD_eX_rdId || iD_rs1Id_eq_iD_rW_rdId || iD_rs1Rdy_ || iD_rs1Rdy__);
 assign iD_rs2Rdy = (iD_rs2Id_eq_iD_eX_rdId || iD_rs2Id_eq_iD_rW_rdId || iD_rs2Rdy_ || iD_rs2Rdy__);
+`endif
 
 wire iD_insn_valid;
 
@@ -1360,6 +1393,12 @@ wire iD_insn_valid;
 
 `include "./memctrl.pu.sv"
 
+`ifdef PUISSUELOCK
+always_ff @(posedge clk_i) begin
+	iD_rs1_ <= ((|_iF_rs1Id) ? gprDat[_iF_rs1Id] : {WORDBITSZ{1'b0}});
+	iD_rs2_ <= ((|_iF_rs2Id) ? gprDat[_iF_rs2Id] : {WORDBITSZ{1'b0}});
+end
+`else
 wire _iF_flushed = ((iD_en ? iF_flushed : iD_flushed) || iF_eX_JumpOrBranch_i);
 
 always_ff @(posedge clk_i) begin
@@ -1390,6 +1429,7 @@ always_ff @(posedge clk_i) begin
 	else if (iD_rs2Rdy)
 		iD_rs2Rdy__ <= 1'b1;
 end
+`endif
 
 always_ff @(posedge clk_i) begin
 	if (rst_i) begin
@@ -1817,7 +1857,9 @@ always_ff @(posedge clk_i) begin
 	end
 end
 
+`ifndef PUISSUELOCK
 reg rdWasLocked;
+`endif
 
 reg eX_isExc;
 reg eX_lateResultInsn;
@@ -1832,8 +1874,13 @@ always_ff @(posedge clk_i) begin
 		// Also, when there is an exception and the gpr was already locked when
 		// it got locked, eX_rdId_isTrue must be set null so that the gpr gets
 		// unlocked by the lateResult instruction that locked it.
+`ifdef PUISSUELOCK
+		// An interrupted instruction locked nothing, hence has nothing to unlock.
+		if (iD_flushed || iD_lateResultInsn || iD_stalled || excTriggered) begin
+`else
 		if (iD_flushed || ((iD_lateResultInsn || iD_stalled) && !excTriggered) ||
 			(excTriggered && rdWasLocked)) begin
+`endif
 			eX_rdId_isTrue <= 1'b0;
 			eX_rdId <= 5'd0;
 		end else begin
@@ -1859,7 +1906,9 @@ reg                      rW_we_i;  // ### comb-block-reg.
 reg [CLOG2GPRCNT -1 : 0] rW_idx_i; // ### comb-block-reg.
 reg [WORDBITSZ -1 : 0]   rW_dat_i; // ### comb-block-reg.
 
-`ifdef PUFWDALL
+`ifdef PUISSUELOCK
+assign iD_eX_rslt         = eX_rslt;
+`elsif PUFWDALL
 // (|rW_idx_i): x0 guard -- a multicycle result retiring into rd == x0 must not be forwarded.
 assign iD_eX_rdId_isTrue  = (rW_we_i && (|rW_idx_i));
 assign iD_eX_rdId         = rW_idx_i;
@@ -2030,6 +2079,11 @@ wire eX_isExc0_i = (excTriggered && excCause == {1'b0, 16'd0} && eX_JumpOrBranch
 // eX_isExc0_i is raised when iD_pc was at the instruction following
 // the exception causing instruction when excTriggered was high.
 
+`ifdef PUISSUELOCK
+// Mirror the WriteBack arbiter; iD_rs1_fwdRW and iD_rs2_fwdRW tell whether it is used.
+always_ff @(posedge clk_i)
+	iD_rW_rslt <= rW_dat_i;
+`else
 always_ff @(posedge clk_i) begin
 	// Mirror the WriteBack arbiter (pipeline priority): capture the pipeline result
 	// when it retires, else the load/MUL/DIV result on the cycle it actually retires
@@ -2084,12 +2138,47 @@ always_ff @(posedge clk_i) begin
 		iD_rW_rdId <= {CLOG2GPRCNT{1'b0}};
 	end
 end
+`endif
 
 always_ff @(posedge clk_i) begin
 	if (rst_i || (rW_we_i && (rW_isMulticycle || (!eX_isExc && !eX_isExc0_i))))
 		gprDat[rst_i ? 2 : rW_idx_i] <= (rst_i ? spval_i : rW_dat_i);
 end
 
+`ifdef PUISSUELOCK
+wire gprLock   = (iD_lateResultInsn && iD_insn_valid && (|iD_rdId));
+wire gprUnlock = rW_isMulticycle;
+always_ff @(posedge clk_i) begin
+	if (rst_i)
+		gprRdy <= {GPRCNT{1'b1}};
+	else begin
+		if (gprUnlock)
+			gprRdy[rW_idx_i] <= 1'b1;
+		if (gprLock) // Applied last: a gpr locked this clockcycle wins a same-index unlock.
+			gprRdy[iD_rdId] <= 1'b0;
+	end
+end
+// The instruction leaving the iDecoded stage, which can only leave as another
+// enters, writes the gpr which that entering reads, hence the comparison is
+// against the ids of the instruction fetched; it leaves while iD_insn_valid_.
+wire iF_rdId_eq_iD_rdId  = (iF_rdId  == iD_rdId);
+wire iF_rs1Id_eq_iD_rdId = (iF_rs1Id == iD_rdId);
+wire iF_rs2Id_eq_iD_rdId = (iF_rs2Id == iD_rdId);
+wire iD_fwdable = (iD_insn_valid_ && !iD_lateResultInsn && (|iD_rdId));
+wire _iF_rdId_eq_rW_idx  = (_iF_rdId  == rW_idx_i);
+wire _iF_rs1Id_eq_rW_idx = (_iF_rs1Id == rW_idx_i);
+wire _iF_rs2Id_eq_rW_idx = (_iF_rs2Id == rW_idx_i);
+wire rW_fwdable = (rW_we_i && (|rW_idx_i));
+always_ff @(posedge clk_i) begin
+	iD_rs1_fwdEX <= (iD_fwdable && iF_rs1Id_eq_iD_rdId);
+	iD_rs2_fwdEX <= (iD_fwdable && iF_rs2Id_eq_iD_rdId);
+	iD_rs1_fwdRW <= (rW_fwdable && _iF_rs1Id_eq_rW_idx);
+	iD_rs2_fwdRW <= (rW_fwdable && _iF_rs2Id_eq_rW_idx);
+	iD_rdRdy_  <= (!(gprLock && iF_rdId_eq_iD_rdId)  && (gprRdy[_iF_rdId]  || (gprUnlock && _iF_rdId_eq_rW_idx)));
+	iD_rs1Rdy_ <= (!(gprLock && iF_rs1Id_eq_iD_rdId) && (gprRdy[_iF_rs1Id] || (gprUnlock && _iF_rs1Id_eq_rW_idx)));
+	iD_rs2Rdy_ <= (!(gprLock && iF_rs2Id_eq_iD_rdId) && (gprRdy[_iF_rs2Id] || (gprUnlock && _iF_rs2Id_eq_rW_idx)));
+end
+`else
 wire gprLock = (_iF_use_rdId && !_iF_flushed);
 
 wire gprUnlock = (
@@ -2134,6 +2223,7 @@ always_ff @(posedge clk_i) begin
 	else if (rdWasLocked && rW_we_i && iD_rdId == rW_idx_i)
 		rdWasLocked <= 1'b0;
 end
+`endif
 
 `ifdef SIMULATION
 always_ff @(posedge clk_i) begin
@@ -2205,8 +2295,13 @@ always_ff @(posedge clk_i) begin
 		for (gprLateOwnersSeqIdx = 1; gprLateOwnersSeqIdx < GPRCNT; gprLateOwnersSeqIdx = gprLateOwnersSeqIdx + 1)
 			if (gprLateOwnersBad[gprLateOwnersSeqIdx] && !gprLateOwnersBad_r[gprLateOwnersSeqIdx]) begin
 				gprLateOwnersFires <= gprLateOwnersFires + 1;
+`ifdef PUISSUELOCK
+				$display("pu%0d: error: gpr x%0d ready while %0d late result(s) still target it, iD_pc %h",
+					PUID, gprLateOwnersSeqIdx, gprLateOwners[gprLateOwnersSeqIdx], iD_pc);
+`else
 				$display("pu%0d: error: gpr x%0d ready while %0d late result(s) still target it, iD_pc %h rdWasLocked %0d",
 					PUID, gprLateOwnersSeqIdx, gprLateOwners[gprLateOwnersSeqIdx], iD_pc, rdWasLocked);
+`endif
 				$fflush();
 			end
 	end
