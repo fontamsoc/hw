@@ -71,6 +71,49 @@ wire ldUnit_memAck_ = (!ldUnit_rqsts_empty && (ldUnit_rqsts_seq == dCache_m_resp
 
 wire ldUnit_memAck = (dCache_m_ack_o && ldUnit_memAck_);
 
+`ifdef PULOADOWNSLOT
+// A load which the data-cache accepts in the clockcycle that it leaves iD, and which is the
+// only one in flight in the clockcycle after, retires there and then when it hits: the
+// pipeline leaves it that WriteBack slot, as it is the one of the load itself. Its word is
+// written in the gpr whether it hits or not, the gpr staying locked when it does not, hence
+// only the unlock of the gpr depends on the cache-tag test. It then leaves ldUnit_rqsts, and
+// the acknowledgement that the data-cache gives later is taken as that of a store. A
+// load-reserved and the read of an atomic memory operation are forced to miss, hence never
+// retire so, and are left out.
+reg                          ldOwn_r;
+reg [CLOG2GPRCNT -1 : 0]     ldOwn_rIdx;
+reg                          ldOwn_zxt;
+reg [(WORDBITSZ/8) -1 : 0]   ldOwn_sel;
+reg [CLOG2XWORDBITSZBY8 : 0] ldOwn_addr;
+always_ff @(posedge clk_i) begin
+	ldOwn_r <= (!rst_i && ldUnit_stb && !(iD_isLr || iD_isAMOonly) && dCache_m_thru);
+	ldOwn_rIdx <= iD_rdId;
+	ldOwn_zxt <= iD_func3[2];
+	ldOwn_sel <= dCache_m_sel_i_;
+	ldOwn_addr <= dCache_m_addr_i_[CLOG2XWORDBITSZBY8:0];
+end
+wire ldUnit_rqsts_last; // At most one load is in flight.
+assign ldOwn_slot = (ldOwn_r && ldUnit_rqsts_last);
+assign ldOwn_done = (ldOwn_slot && dCache_m_rdhit);
+wire [WORDBITSZ -1 : 0] ldOwn_word;
+generate if (XWORDBITSZ > WORDBITSZ) begin
+assign ldOwn_word = (dCache_m_rddat >> (WORDBITSZ*ldOwn_addr[CLOG2XWORDBITSZBY8-1:CLOG2WORDBITSZBY8]));
+end else begin
+assign ldOwn_word = dCache_m_rddat;
+end endgenerate
+// Written with bit tests, unlike ldUnit_rqsts_dato: compared against constants alone, ldOwn_sel
+// would be taken for an FSM state register by the fsm pass of yosys, whose extraction then crashes.
+reg [WORDBITSZ -1 : 0] ldOwn_dato; // ### comb-block-reg.
+generate if (WORDBITSZ == 32) begin always_comb begin
+	ldOwn_dato[7:0] = (ldOwn_sel[0] ? ldOwn_word[7:0] : ldOwn_sel[1] ? ldOwn_word[15:8] : ldOwn_sel[2] ? ldOwn_word[23:16] : ldOwn_word[31:24]);
+	ldOwn_dato[15:8] = ((ldOwn_sel == 4'b1111 || ldOwn_sel == 4'b0011) ? ldOwn_word[15:8] : (ldOwn_sel == 4'b1100) ? ldOwn_word[31:24] :
+		{8{!ldOwn_zxt && ldOwn_dato[7]}});
+	ldOwn_dato[31:16] = ((ldOwn_sel == 4'b1111) ? ldOwn_word[31:16] : {16{!ldOwn_zxt && ldOwn_dato[15]}});
+	if (ldOwn_sel == 4'b1100) ldOwn_dato[7:0] = ldOwn_word[23:16];
+	if (ldOwn_sel == 4'b0000) ldOwn_dato = ldOwn_word;
+end end endgenerate
+`endif
+
 fifo_fwft #(
 	 .WIDTH (1 + 1 + CLOG2GPRCNT + (WORDBITSZ/8) + (CLOG2MAXPENDINGACK +1))
 	,.DEPTH (MAXPENDINGACK)
@@ -84,7 +127,12 @@ fifo_fwft #(
 `endif
 	,.full_o     (ldUnit_rqsts_full)
 	,.clk_pop_i  (clk_i)
+`ifdef PULOADOWNSLOT
+	,.pop_i      (ldUnit_memAck || ldOwn_done)
+	,.near_empty_o (ldUnit_rqsts_last)
+`else
 	,.pop_i      (ldUnit_memAck)
+`endif
 	,.data_o     ({ldUnit_rqsts_isAMO, ldUnit_rqsts_zxt, ldUnit_rqsts_rIdx, ldUnit_rqsts_sel, ldUnit_rqsts_seq})
 	,.empty_o    (ldUnit_rqsts_empty)
 );
@@ -243,6 +291,33 @@ end
 // acknowledgement, which a device acknowledging in the clockcycle it accepts would
 // break, as the skid buffer falls through when empty. Edge-reported and flushed, as the
 // machine wedges right after.
+`ifdef PULOADOWNSLOT
+// A load retiring in its own WriteBack slot rests on two properties, each checked rather than
+// trusted, as follow. The pipeline leaves the slot empty: the load is in the eXecuted stage
+// then, and a late-result instruction takes no pipeline slot; were the pipeline to write back
+// there, the arbiter would drop that result. And the load retiring is the one at the head of
+// ldUnit_rqsts, which ldUnit_rqsts_last insures: another one ahead of it would be popped in its
+// place, its gpr left locked forever and its seq slot lost. Each is reported once and flushed.
+reg ldOwn_slotTaken_r;
+reg ldOwn_notHead_r;
+always_ff @(posedge clk_i) begin
+	if (rst_i) begin
+		ldOwn_slotTaken_r <= 1'b0;
+		ldOwn_notHead_r <= 1'b0;
+	end else begin
+		ldOwn_slotTaken_r <= (ldOwn_r && rW_pipeWrites);
+		ldOwn_notHead_r <= (ldOwn_done && ldUnit_rqsts_rIdx != ldOwn_rIdx);
+		if ((ldOwn_r && rW_pipeWrites) && !ldOwn_slotTaken_r) begin
+			$display("pu%0d: error: the pipeline writes back in the slot of a load, iD_pc %h", PUID, iD_pc);
+			$fflush();
+		end
+		if ((ldOwn_done && ldUnit_rqsts_rIdx != ldOwn_rIdx) && !ldOwn_notHead_r) begin
+			$display("pu%0d: error: a load retires in its slot while another one is ahead of it, iD_pc %h", PUID, iD_pc);
+			$fflush();
+		end
+	end
+end
+`endif
 reg dCacheAckNonePending_r;
 always_ff @(posedge clk_i) begin
 	if (rst_i)

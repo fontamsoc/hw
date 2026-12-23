@@ -542,6 +542,9 @@ module dCacheSub (
 	,coherency_near_bsy_i
 
 	,coherency_pending_o
+
+	,m_wb_rdhit_o
+	,m_wb_rddat_o
 );
 
 `include "lib/clog2.sv"
@@ -622,6 +625,11 @@ input  wire                               coherency_bsy_i;
 input  wire                               coherency_near_bsy_i;
 
 output wire                               coherency_pending_o;
+
+// The read accepted in the clockcycle before is a cache-hit, and the word of its cache-entry,
+// whichever way it goes; neither goes through REGMSTOUTPUT. Read by PULOADOWNSLOT alone.
+output wire                               m_wb_rdhit_o;
+output wire [WORDBITSZ -1 : 0]            m_wb_rddat_o;
 
 wire _m_wb_stb_i = (m_wb_stb_i && !m_wb_bsy_o);
 
@@ -927,6 +935,9 @@ assign cache_tag_hit_[gen_cache_idx] = ((|cache_sel_o[gen_cache_idx]) &&
 end endgenerate
 
 wire cache_miss = (state == TSTHIT && !cache_hit);
+
+assign m_wb_rdhit_o = (state == TSTHIT && cache_hit && !m_wb_we_r && !cmiss_r && !coherency_r && !syn_r);
+assign m_wb_rddat_o = cache_dat_o_tag_hit;
 
 wire cache_drt_o_we_wayidx = cache_drt_o[cache_we_wayidx];
 
@@ -1888,6 +1899,9 @@ module dCache (
 	,coherency_bsy_i
 
 	,coherency_pending_o
+
+	,m_wb_rdhit_o
+	,m_wb_rddat_o
 );
 
 `include "lib/clog2.sv"
@@ -1962,6 +1976,10 @@ output reg                                coherency_shr_o;
 input  wire                               coherency_bsy_i;
 
 output wire                               coherency_pending_o;
+
+// cf. dCacheSub.
+output wire                               m_wb_rdhit_o;
+output wire [WORDBITSZ -1 : 0]            m_wb_rddat_o;
 
 wire                               coherency_stb_o_;
 wire [PUIDBITSZ -1 : 0]            coherency_rqid_o_;
@@ -2080,6 +2098,9 @@ dCacheSub #(
 	,.coherency_near_bsy_i (coherency_near_bsy_i)
 
 	,.coherency_pending_o (coherency_pending_o)
+
+	,.m_wb_rdhit_o (m_wb_rdhit_o)
+	,.m_wb_rddat_o (m_wb_rddat_o)
 );
 
 endmodule

@@ -168,6 +168,16 @@
 // 	comparison then reaches gprRdy, and a register alone selects each
 // 	operand. Same clockcycles, but with PUFWDALL, which it disables.
 //
+// PULOADOWNSLOT
+// 	Let a load which hits retire in the WriteBack slot that it leaves empty
+// 	itself, ahead of the register that PUDCACHEREGRESP adds, when it is the
+// 	only one in flight: a load-use then costs a clockcycle, PUDCACHEREGRESP
+// 	kept. Its word is written in the gpr whether it hits or not, only the
+// 	unlock of the gpr depending on the cache-tag test; and csrInstret counts
+// 	a late result the clockcycle after it retires, so that the test does not
+// 	reach that counter. Requires PUISSUELOCK; does nothing with
+// 	PUDCACHEREGRQST. WORDBITSZ 32 only.
+//
 // PUDCACHEREGRQST
 // 	Register the dcache request path: a one-entry stage between the
 // 	dCache_m_* request logic and the dcache request skidbuf, plus a
@@ -1940,7 +1950,16 @@ reg rW_opFpu_done; // ### comb-block-reg.
 // in cycles the pipeline yields the WriteBack slot, so the pipeline never stalls
 // for WriteBack (back-pressure now lives at issue: iD_op*_bsy and load max_pending).
 wire rW_pipeWrites   = (eX_rdId_isTrue && !halted_o); // pipeline takes the slot this cycle.
+`ifdef PULOADOWNSLOT
+`ifndef PUISSUELOCK
+`PULOADOWNSLOT_requires_PUISSUELOCK
+`endif
+wire ldOwn_slot; // set in lsu.pu.sv
+wire ldOwn_done; // set in lsu.pu.sv
+wire rW_isMulticycle = (ldOwn_slot ? ldOwn_done : (rW_we_i && !rW_pipeWrites));
+`else
 wire rW_isMulticycle = (rW_we_i && !rW_pipeWrites);   // a multicycle result retires this cycle.
+`endif
 
 `ifdef PURV32M
 `include "./imul.pu.sv"
@@ -1986,7 +2005,17 @@ wire rW_multicyclePending = (
 
 `include "./sys.pu.sv"
 
+`ifdef PULOADOWNSLOT
+// csrInstret counts a retiring multicycle result a clockcycle after it retires, so that the
+// cache-tag test, which tells whether a load retires, does not reach that counter; the
+// result was counted later than its instruction already.
+reg eX_rW_stalled_r;
+always_ff @(posedge clk_i)
+	eX_rW_stalled_r <= (!rst_i && rW_isMulticycle);
+assign eX_rW_stalled = eX_rW_stalled_r;
+`else
 assign eX_rW_stalled = rW_isMulticycle; // csrInstret counts a retiring multicycle result.
+`endif
 assign eX_rW_carryon = 1'b1;            // eX never stalls for WriteBack.
 
 wire rW_carryon = (!rW_isMulticycle);
@@ -2017,6 +2046,13 @@ always_comb begin
 	// Pipeline has priority; load/MUL/DIV retire only when the pipeline yields the
 	// slot (rW_pipeWrites false). MUL/DIV hold via their ostb/ordy handshake; a
 	// completed load is held in the dCache response skidbuf via dCache_m_bsy_i.
+`ifdef PULOADOWNSLOT
+	if (ldOwn_slot) begin // rW_pipeWrites is then null.
+		rW_we_i  = 1;
+		rW_idx_i = ldOwn_rIdx;
+		rW_dat_i = ldOwn_dato;
+	end else
+`endif
 	if (rW_pipeWrites) begin
 		rW_we_i  = 1;
 		rW_idx_i = eX_rdId;
@@ -2141,7 +2177,13 @@ end
 `endif
 
 always_ff @(posedge clk_i) begin
+`ifdef PULOADOWNSLOT
+	// The word of a load retiring in its own slot is written whether it hits or not, hence the
+	// cache-tag test, which rW_isMulticycle reads, does not reach this enable.
+	if (rst_i || (rW_we_i && (!rW_pipeWrites || (!eX_isExc && !eX_isExc0_i))))
+`else
 	if (rst_i || (rW_we_i && (rW_isMulticycle || (!eX_isExc && !eX_isExc0_i))))
+`endif
 		gprDat[rst_i ? 2 : rW_idx_i] <= (rst_i ? spval_i : rW_dat_i);
 end
 

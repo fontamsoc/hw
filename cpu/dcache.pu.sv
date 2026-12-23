@@ -14,6 +14,12 @@ wire                               dCache_m_ack_o;
 wire [WORDBITSZ -1 : 0]            dCache_m_dat_o;
 wire                               dCache_m_bsy_i; // Response back-pressure: hold a completed load until it can retire.
 wire                               dCache_m_ack_avail_o; // Un-gated 'response available' (high even while held by dCache_m_bsy_i).
+`ifdef PULOADOWNSLOT
+wire                               dCache_m_thru;  // The request of iD goes straight to the data-cache, which accepts it.
+wire                               dCache_m_rdhit; // The load accepted in the clockcycle before hits.
+wire [XWORDBITSZ -1 : 0]           dCache_m_rddat;
+wire                               skidBuf_dCache_m_thru;
+`endif
 wire                               dCache_coherency_pending; // A write made through the data-cache may not be seen by every data-cache yet.
 
 wire                                 dCache_s_stb_o;
@@ -118,6 +124,9 @@ wb_skidbuf #(
 	,.s_wb_bsy_i  (skidBuf_dCache_m_bsy_i)
 	,.s_wb_ack_i  (skidBuf_dCache_m_ack_i)
 	,.s_wb_dat_i  (skidBuf_dCache_m_dat_i)
+`ifdef PULOADOWNSLOT
+	,.rqst_thru_o (skidBuf_dCache_m_thru)
+`endif
 );
 
 end else begin
@@ -158,6 +167,9 @@ wb_skidbuf #(
 	,.s_wb_bsy_i  (skidBuf_dCache_m_bsy_i)
 	,.s_wb_ack_i  (skidBuf_dCache_m_ack_i)
 	,.s_wb_dat_i  (skidBuf_dCache_m_dat_i)
+`ifdef PULOADOWNSLOT
+	,.rqst_thru_o (skidBuf_dCache_m_thru)
+`endif
 );
 
 end endgenerate
@@ -289,6 +301,10 @@ dCache #(
 	,.coherency_bsy_i  (dcache_coherency_bsy_i)
 
 	,.coherency_pending_o (dCache_coherency_pending)
+`ifdef PULOADOWNSLOT
+	,.m_wb_rdhit_o (dCache_m_rdhit)
+	,.m_wb_rddat_o (dCache_m_rddat)
+`endif
 );
 
 end else begin
@@ -318,8 +334,20 @@ assign dcache_coherency_dat_o = {XWORDBITSZ{1'b0}};
 assign dcache_coherency_shr_o = 1'b0;
 
 assign dCache_coherency_pending = 1'b0;
+`ifdef PULOADOWNSLOT
+assign dCache_m_rdhit = 1'b0;
+assign dCache_m_rddat = {XWORDBITSZ{1'b0}};
+`endif
 
 end endgenerate
+
+`ifdef PULOADOWNSLOT
+`ifdef PUDCACHEREGRQST
+assign dCache_m_thru = 1'b0;
+`else
+assign dCache_m_thru = (USE_DCACHE && skidBuf_dCache_m_thru && !skidBuf_dCache_m_bsy_i);
+`endif
+`endif
 
 assign dcache_addr_o = {upSizr_dCache_m_addr_o, {CLOG2XWORDBITSZBY8{1'b0}}};
 
