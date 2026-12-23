@@ -2215,7 +2215,7 @@ end
 // report any residue, and the episode count, once the run is winding down.
 // Nothing is printed by a clean run, which keeps every app's output unchanged.
 always_ff @(posedge clk_i) begin
-	if (endSimRq && !wb_pending_acks) begin
+	if (endSimRq && !wb_pending_acks && !dCache_m_pending_acks) begin
 		for (gprLateOwnersEndIdx = 1; gprLateOwnersEndIdx < GPRCNT; gprLateOwnersEndIdx = gprLateOwnersEndIdx + 1)
 			if (gprLateOwners[gprLateOwnersEndIdx] != 0) begin
 				$display("pu%0d: error: gpr x%0d left with %0d late result(s) in flight",

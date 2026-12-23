@@ -190,7 +190,7 @@ always_ff @(posedge clk_i) begin
 		endSimRq <= 1;
 end
 always_ff @(posedge clk_i) begin
-	if (endSimRq && !wb_pending_acks) begin
+	if (endSimRq && !wb_pending_acks && !dCache_m_pending_acks) begin
 		`ifdef _SIMULATION_PERF
 		`ifdef PUPREDICTBRANCH
 		$write ("BranchPredictHit: %1.2f%%\n",
