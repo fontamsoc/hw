@@ -159,24 +159,30 @@
 // 	Execute stage, so a late result (load/MUL/DIV) becomes forwardable the
 // 	same cycle it retires instead of a cycle later.
 //
-// PUISSUELOCK
-// 	Lock a gpr when the late-result instruction (load/MUL/DIV/...) which
-// 	writes it leaves the iDecoded stage, ie: once it is certain to execute,
-// 	instead of when any instruction writing a gpr enters that stage; and
-// 	register, a clockcycle ahead, which forwarding source each operand comes
-// 	from and whether it is ready. Neither the i-cache hit nor the branch
-// 	comparison then reaches gprRdy, and a register alone selects each
-// 	operand. Same clockcycles, but with PUFWDALL, which it disables.
+// PUFWDREG
+// 	Forward operands from registers alone, the counterpart of PUFWDALL,
+// 	which it excludes: the build stops if both are set. It turns on
+// 	PUDCACHEREGRESP and sets the two below, which nothing else is to set,
+// 	PULOADOWNSLOT but with PUDCACHEREGRQST, under which it cannot act.
 //
-// PULOADOWNSLOT
-// 	Let a load which hits retire in the WriteBack slot that it leaves empty
-// 	itself, ahead of the register that PUDCACHEREGRESP adds, when it is the
-// 	only one in flight: a load-use then costs a clockcycle, PUDCACHEREGRESP
-// 	kept. Its word is written in the gpr whether it hits or not, only the
-// 	unlock of the gpr depending on the cache-tag test; and csrInstret counts
-// 	a late result the clockcycle after it retires, so that the test does not
-// 	reach that counter. Requires PUISSUELOCK; does nothing with
-// 	PUDCACHEREGRQST. WORDBITSZ 32 only.
+// 	PUISSUELOCK
+// 		Lock a gpr when the late-result instruction (load/MUL/DIV/...)
+// 		which writes it leaves the iDecoded stage, ie: once it is
+// 		certain to execute, instead of when any instruction writing a
+// 		gpr enters that stage; and register, a clockcycle ahead, which
+// 		forwarding source each operand comes from and whether it is
+// 		ready. Neither the i-cache hit nor the branch comparison then
+// 		reaches gprRdy, and a register alone selects each operand.
+//
+// 	PULOADOWNSLOT
+// 		Let a load which hits retire in the WriteBack slot that it
+// 		leaves empty itself, ahead of the register that PUDCACHEREGRESP
+// 		adds, when it is the only one in flight: a load-use then costs a
+// 		clockcycle. Its word is written in the gpr whether it hits or
+// 		not, only the unlock of the gpr depending on the cache-tag test;
+// 		and csrInstret counts a late result the clockcycle after it
+// 		retires, so that the test does not reach that counter. WORDBITSZ
+// 		32 only.
 //
 // PUDCACHEREGRQST
 // 	Register the dcache request path: a one-entry stage between the
@@ -350,6 +356,19 @@
 `ifdef PURV32M
 `include "./imul.sv"
 `include "./idiv.sv"
+`endif
+// PUFWDREG: PUISSUELOCK, PUDCACHEREGRESP, and PULOADOWNSLOT but with PUDCACHEREGRQST.
+`ifdef PUFWDREG
+`ifdef PUFWDALL
+`PUFWDREG_excludes_PUFWDALL
+`endif
+`define PUISSUELOCK
+`ifndef PUDCACHEREGRESP
+`define PUDCACHEREGRESP
+`endif
+`ifndef PUDCACHEREGRQST
+`define PULOADOWNSLOT
+`endif
 `endif
 // Zbc clmul: PUCLMULMC, the 2-cycle unit (default), or PUCLMULSC, PUCLMUL1's single-cycle EX clmul.
 `ifndef PURV32ZBC
