@@ -571,7 +571,7 @@ wire iF_fillClash = (iCache_re_w && iCache_we_w);
 `endif
 
 `ifdef PUPREDICTRET
-reg [(WORDBITSZ-2) -1 : 0] ras0;
+reg [(WORDBITSZ-2) -1 : 0] ras0; // No reset: a return must follow its call, cf. cpu/README.md.
 reg [(WORDBITSZ-2) -1 : 0] ras1;
 reg [(WORDBITSZ-2) -1 : 0] ras2;
 reg [(WORDBITSZ-2) -1 : 0] ras3;
