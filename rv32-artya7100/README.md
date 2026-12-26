@@ -527,6 +527,7 @@ Selected in the header of `artya7100.sv`:
 | `PUPREDICTRET` | on | Return prediction, RAS 8 entries |
 | `PUEARLYREDIRECTFETCH` | off | Carried commented out — would fetch a mispredicted branch target one cycle earlier (one lost slot instead of two) |
 | `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four) |
+| `PUICACHERWCHECK` | on | I-cache block RAMs keep their read-during-write behaviour (READ_FIRST write port): a read colliding with a refill write returns the old tag and word, and is not made again |
 | `PUDCACHEREGRQST` | on | Registers the D-cache request path (+1 cycle, better timing) |
 | `PUDCACHEREGRESP` | on | Registers the D-cache response path (+1 cycle, better timing) |
 | `PUAMOREGWB` | off | AMO write-back computed from the live D-cache response |
