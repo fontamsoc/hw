@@ -43,8 +43,7 @@
 //`define PUEARLYREDIRECTFETCH
 //`define PUICACHEFILLBYPASS
 `define PUICACHERWCHECK
-`define PUDCACHEREGRQST
-`define PUDCACHEREGRESP
+`define PUFWDREG
 //`define PUAMOREGWB
 `include "cpu/ccx.sv"
 
