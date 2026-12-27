@@ -528,8 +528,7 @@ Selected in the header of `artya7100.sv`:
 | `PUEARLYREDIRECTFETCH` | off | Carried commented out — would fetch a mispredicted branch target one cycle earlier (one lost slot instead of two) |
 | `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four) |
 | `PUICACHERWCHECK` | on | I-cache block RAMs keep their read-during-write behaviour (READ_FIRST write port): a read colliding with a refill write returns the old tag and word, and is not made again |
-| `PUDCACHEREGRQST` | on | Registers the D-cache request path (+1 cycle, better timing) |
-| `PUDCACHEREGRESP` | on | Registers the D-cache response path (+1 cycle, better timing) |
+| `PUFWDREG` | on | Operands forwarded from registers alone: a slow result locks its gpr as it leaves decode, the D-cache response is registered (it sets `PUDCACHEREGRESP`), and a load that hits retires in its own write-back slot, so a load-use costs one cycle |
 | `PUAMOREGWB` | off | AMO write-back computed from the live D-cache response |
 | `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
 | `PUCLMUL1` | on | Pre-selects the single-cycle EX-stage `clmul` over the 2-cycle unit for a Zbc build; inert while `PURV32ZBC` is off |
