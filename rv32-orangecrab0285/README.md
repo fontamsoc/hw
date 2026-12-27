@@ -547,8 +547,7 @@ Selected in the header of `orangecrab0285.sv`:
 | `PUPREDICTRET` | on | Return prediction, RAS 8 entries |
 | `PUEARLYREDIRECTFETCH` | on | Fetches a mispredicted branch target one cycle earlier (one lost slot instead of two) |
 | `PUICACHEFILLBYPASS` | on | Hands the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four) |
-| `PUDCACHEREGRQST` | off | Carried commented out — would register the D-cache request path (+1 cycle), which measured slower on this device |
-| `PUDCACHEREGRESP` | on | Registers the D-cache response path (+1 cycle, better timing) |
+| `PUFWDREG` | on | Operands forwarded from registers alone: a slow result locks its gpr as it leaves decode, the D-cache response is registered (it sets `PUDCACHEREGRESP`), and a load that hits retires in its own write-back slot, so a load-use costs one cycle |
 | `PUAMOREGWB` | off | Not carried — AMO write-back computed from the live D-cache response |
 | `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
 | `PUCLMUL1` | on | Pre-selects the single-cycle EX-stage `clmul` over the 2-cycle unit for a Zbc build; inert while `PURV32ZBC` is off |
