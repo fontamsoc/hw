@@ -229,9 +229,9 @@ instructions, each of the 160 at least 130 times, each of the 38 which can set `
 doing so at least 12 times) pass, with and without machine timer interrupts at
 pseudo-random intervals (about 20000 to 36000 taken per run), on seven builds: the
 `rv32-sim` defaults; two unit instances; `SIMULATION_MONITOR`; without `PUFWDALL`, early
-redirect and fill bypass but with `PUDCACHEREGRQST`/`RESP`, with one and two instances;
-`XWORDBITSZ` 64; and M plus P alone. The scoreboard monitor reports nothing. The output
-of `isatests` is identical to that of the unpatched pu.
+redirect and fill bypass but with the dcache request and response registered, with one
+and two instances; `XWORDBITSZ` 64; and M plus P alone. The scoreboard monitor reports
+nothing. The output of `isatests` is identical to that of the unpatched pu.
 
 *Undefined encodings.* `gen_pcheck.py` runs 2064 encodings of OP-32 and OP-IMM-32, 16
 picked from what is left out and 2048 random words, with their rd forced to one
