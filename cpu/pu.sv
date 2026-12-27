@@ -161,8 +161,14 @@
 //
 // PUFWDREG
 // 	Forward operands from registers alone, the counterpart of PUFWDALL,
-// 	which it excludes: the build stops if both are set. It turns on
-// 	PUDCACHEREGRESP and sets the two below, which nothing else is to set.
+// 	which it excludes: the build stops if both are set. It registers the
+// 	dcache response (dCache.REGMSTOUTPUT): m_wb_ack_o and m_wb_dat_o leave
+// 	dCacheSub through a register, so that the cache tag compare and the
+// 	way-select mux feeding them no longer reach the response consumers
+// 	combinationally, at the cost of one added cycle of dcache response
+// 	latency; m_wb_bsy_o is not registered, so back-pressure is unaffected,
+// 	and without a dcache (DCACHESETCNT null) there is no such register. It
+// 	sets the two below, which nothing else is to set.
 //
 // 	PUISSUELOCK
 // 		Lock a gpr when the late-result instruction (load/MUL/DIV/...)
@@ -175,22 +181,13 @@
 //
 // 	PULOADOWNSLOT
 // 		Let a load which hits retire in the WriteBack slot that it
-// 		leaves empty itself, ahead of the register that PUDCACHEREGRESP
-// 		adds, when it is the only one in flight: a load-use then costs a
-// 		clockcycle. Its word is written in the gpr whether it hits or
-// 		not, only the unlock of the gpr depending on the cache-tag test;
-// 		and csrInstret counts a late result the clockcycle after it
-// 		retires, so that the test does not reach that counter. WORDBITSZ
-// 		32 only.
-//
-// PUDCACHEREGRESP
-// 	Register the dcache response path: dCache.REGMSTOUTPUT, a register on
-// 	the master-side response (m_wb_ack_o, m_wb_dat_o) leaving dCacheSub, so
-// 	that the cache tag compare and the way-select mux feeding them no longer
-// 	reach the response consumers combinationally. m_wb_bsy_o is left
-// 	un-registered, so back-pressure is unaffected and only the response is
-// 	delayed, at the cost of one added cycle of dcache response latency.
-// 	Takes effect only when DCACHESETCNT is non-zero.
+// 		leaves empty itself, ahead of the register on the dcache
+// 		response, when it is the only one in flight: a load-use then
+// 		costs a clockcycle. Its word is written in the gpr whether it
+// 		hits or not, only the unlock of the gpr depending on the
+// 		cache-tag test; and csrInstret counts a late result the
+// 		clockcycle after it retires, so that the test does not reach
+// 		that counter. WORDBITSZ 32 only.
 //
 // PUAMOREGWB
 // 	Register the AMO write-back: capture the AMO read response into a
@@ -347,15 +344,12 @@
 `include "./imul.sv"
 `include "./idiv.sv"
 `endif
-// PUFWDREG: PUISSUELOCK, PUDCACHEREGRESP and PULOADOWNSLOT.
+// PUFWDREG: PUISSUELOCK and PULOADOWNSLOT; dcache.pu.sv registers the dcache response under it.
 `ifdef PUFWDREG
 `ifdef PUFWDALL
 `PUFWDREG_excludes_PUFWDALL
 `endif
 `define PUISSUELOCK
-`ifndef PUDCACHEREGRESP
-`define PUDCACHEREGRESP
-`endif
 `define PULOADOWNSLOT
 `endif
 // Zbc clmul: PUCLMULMC, the 2-cycle unit (default), or PUCLMULSC, PUCLMUL1's single-cycle EX clmul.

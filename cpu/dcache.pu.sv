@@ -188,7 +188,7 @@ end endgenerate
 generate if (USE_DCACHE) begin: gen_dCache
 
 dCache #(
-	`ifdef PUDCACHEREGRESP
+	`ifdef PUFWDREG
 	 .REGMSTOUTPUT  (1)
 	 `else
 	 .REGMSTOUTPUT  (0)
