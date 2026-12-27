@@ -14,9 +14,9 @@
 // 		multiplies are accepted while results queue for WriteBack.
 //
 // 	PUIMULDSPREG
-// 		Fully pipeline the PUIMULDSP multiply itself (operand, product,
-// 		post-product registers absorbed into the DSP input/MREG/PREG);
-// 		two more cycles per multiply, a deeper valid/tag pipe and fifo.
+// 		Register the PUIMULDSP product, for synthesis to absorb into
+// 		the DSPs, cutting the path of the multiply to the result fifo;
+// 		one more cycle per multiply, a deeper valid/tag pipe and fifo.
 // 		Requires PUIMULDSP; neither DSP arm supports PUIMULCLK.
 //
 // 	PUIDIVDSP

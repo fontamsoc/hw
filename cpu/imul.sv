@@ -77,22 +77,22 @@ output wire ordy_o;
 // valid pipe (vld_r) and a tag pipe (tag_r) marching alongside in fabric, and
 // completed products land in a result fifo, which insures a completed result
 // is not overwritten by the ones behind it while the WriteBack arbiter has not
-// yet granted it. Under PUIMULDSPREG the product also traverses two
-// free-running registers (prod_r/prod_rr) that synthesis absorbs into the DSP
-// MREG/PREG, as it absorbs opa_r/opb_r into the DSP input registers, so
-// nothing combinational separates a register from the multiplier; two more
-// cycles per multiply, and a correspondingly deeper valid/tag pipe and fifo.
+// yet granted it. Under PUIMULDSPREG the product also traverses a
+// free-running register (prod_r), placed for synthesis to absorb into the
+// DSPs as it absorbs opa_r/opb_r into their input registers, which cuts the
+// path of the multiply to the result fifo; one more cycle per multiply, and
+// a correspondingly deeper valid/tag pipe and fifo.
 
 reg signed [WORDBITSZ:0] opa_r; // Feeds only the multiply.
 reg signed [WORDBITSZ:0] opb_r; // Feeds only the multiply.
 wire [(WORDBITSZ*2) -1 : 0] prod_w = (opa_r * opb_r);
 `ifdef PUIMULDSPREG
-// Free-running product registers (no clock-enable) so that they absorb
-// cleanly into the DSP; vld_r paces when prod_rr is valid.
+// A free-running product register (no clock-enable), so that it absorbs
+// cleanly into the DSPs; vld_r paces when prod_r is valid. One register
+// takes the result fifo off the path of the multiply, for one cycle more
+// per multiply.
 reg [(WORDBITSZ*2) -1 : 0] prod_r;
-reg [(WORDBITSZ*2) -1 : 0] prod_rr;
-
-localparam IMULPPLNSTAGES = 3;
+localparam IMULPPLNSTAGES = 2;
 `else
 localparam IMULPPLNSTAGES = 1;
 `endif
@@ -109,7 +109,7 @@ wire [IMULTAGBITSZ -1 : 0] tag_i = // Feeds the first tag pipe stage.
 	{args_i[IMULMSBRSLT], args_i[((WORDBITSZ*2)+CLOG2GPRCNT)-1:WORDBITSZ*2]};
 
 // Tag pipe, as deep as the multiply it shadows; it shifts every cycle with no
-// clock-enable, exactly as the product registers do, and vld_r says which
+// clock-enable, exactly as the product register does, and vld_r says which
 // stages hold a multiply. tag_w is the stage whose product is in prodend_w.
 reg [(IMULPPLNSTAGES*IMULTAGBITSZ) -1 : 0] tag_r;
 wire [IMULTAGBITSZ -1 : 0] tag_w = tag_r[(IMULPPLNSTAGES*IMULTAGBITSZ)-1 -: IMULTAGBITSZ];
@@ -120,19 +120,19 @@ reg [IMULPPLNSTAGES -1 : 0] vld_r;
 
 always_ff @(posedge clk_i) begin
 	`ifdef PUIMULDSPREG
-	prod_r  <= prod_w;
-	prod_rr <= prod_r;
-	tag_r   <= {tag_r[(2*IMULTAGBITSZ)-1:0], tag_i};
+	prod_r <= prod_w;
+	// Two stages: the one of opa_r/opb_r, then the one of prod_r.
+	tag_r  <= {tag_r[IMULTAGBITSZ-1:0], tag_i};
 	`else
 	tag_r   <= tag_i;
 	`endif
 end
 
-// Result fifo. One deeper than the pipe is exactly what the acceptance rule
-// admits: at most IMULFIFODEPTH multiplies are accepted-and-unretired at once,
-// and every one of them can be a fifo entry once the pipe drains, ie: the fifo
-// can fill but never overflow.
-localparam IMULFIFODEPTH      = (IMULPPLNSTAGES + 1);
+// Result fifo, one deeper than the pipe, rounded up to a power of 2 for
+// fifo_fwft: at most IMULFIFODEPTH multiplies are accepted-and-unretired at
+// once, and every one of them can be a fifo entry once the pipe drains, ie:
+// the fifo can fill but never overflow.
+localparam IMULFIFODEPTH      = (IMULPPLNSTAGES + 1 + ((IMULPPLNSTAGES == 2) ? 1 : 0));
 localparam CLOG2IMULFIFODEPTH = clog2(IMULFIFODEPTH);
 
 wire fifoPush_w = vld_r[IMULPPLNSTAGES-1];
@@ -149,11 +149,11 @@ wire [(CLOG2IMULFIFODEPTH +1) -1 : 0] usage_i =
 		(accept_w ? (usage_r + 1'b1) : (usage_r - 1'b1)));
 
 `ifdef PUIMULDSPREG
-// The product leaving the pipeline is the PREG output; the MSB/LSB mux below
-// therefore sits after the last product register, so prod_rr leaves the DSP
-// into fabric combinational logic followed by a fabric register (the fifo
-// entry), and absorption is unaffected.
-wire [(WORDBITSZ*2) -1 : 0] prodend_w = prod_rr;
+// The product leaving the pipeline is the product register's; the MSB/LSB
+// mux below therefore sits after that register, such that nothing but the
+// multiply lies between it and the DSP input registers, and absorption is
+// unaffected.
+wire [(WORDBITSZ*2) -1 : 0] prodend_w = prod_r;
 `else
 wire [(WORDBITSZ*2) -1 : 0] prodend_w = prod_w;
 `endif
@@ -205,7 +205,7 @@ always_ff @(posedge clk_i) begin
 				args_i[WORDBITSZ-1:0]};
 		end
 		`ifdef PUIMULDSPREG
-		vld_r <= {vld_r[1:0], accept_w};
+		vld_r <= {vld_r[0], accept_w};
 		`else
 		vld_r <= accept_w;
 		`endif
