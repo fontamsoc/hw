@@ -162,8 +162,7 @@
 // PUFWDREG
 // 	Forward operands from registers alone, the counterpart of PUFWDALL,
 // 	which it excludes: the build stops if both are set. It turns on
-// 	PUDCACHEREGRESP and sets the two below, which nothing else is to set,
-// 	PULOADOWNSLOT but with PUDCACHEREGRQST, under which it cannot act.
+// 	PUDCACHEREGRESP and sets the two below, which nothing else is to set.
 //
 // 	PUISSUELOCK
 // 		Lock a gpr when the late-result instruction (load/MUL/DIV/...)
@@ -183,15 +182,6 @@
 // 		and csrInstret counts a late result the clockcycle after it
 // 		retires, so that the test does not reach that counter. WORDBITSZ
 // 		32 only.
-//
-// PUDCACHEREGRQST
-// 	Register the dcache request path: a one-entry stage between the
-// 	dCache_m_* request logic and the dcache request skidbuf, plus a
-// 	registered near-full for the ldUnit request fifo. Cuts the
-// 	routing-bound iD_stalled -> iD_insn_valid -> dcache-coherency
-// 	timing cone that ends at the cache BRAM enables, at the cost of
-// 	one added cycle of dcache request latency. The one-entry stage
-// 	needs DCACHESETCNT non-zero; the registered near-full does not.
 //
 // PUDCACHEREGRESP
 // 	Register the dcache response path: dCache.REGMSTOUTPUT, a register on
@@ -357,7 +347,7 @@
 `include "./imul.sv"
 `include "./idiv.sv"
 `endif
-// PUFWDREG: PUISSUELOCK, PUDCACHEREGRESP, and PULOADOWNSLOT but with PUDCACHEREGRQST.
+// PUFWDREG: PUISSUELOCK, PUDCACHEREGRESP and PULOADOWNSLOT.
 `ifdef PUFWDREG
 `ifdef PUFWDALL
 `PUFWDREG_excludes_PUFWDALL
@@ -366,9 +356,7 @@
 `ifndef PUDCACHEREGRESP
 `define PUDCACHEREGRESP
 `endif
-`ifndef PUDCACHEREGRQST
 `define PULOADOWNSLOT
-`endif
 `endif
 // Zbc clmul: PUCLMULMC, the 2-cycle unit (default), or PUCLMULSC, PUCLMUL1's single-cycle EX clmul.
 `ifndef PURV32ZBC
