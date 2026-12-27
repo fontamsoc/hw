@@ -40,8 +40,7 @@
 `define PUPREDICTRET
 //`define PUEARLYREDIRECTFETCH
 //`define PUICACHEFILLBYPASS
-//`define PUDCACHEREGRQST
-`define PUDCACHEREGRESP
+`define PUFWDREG
 `include "cpu/ccx.sv"
 
 `include "lib/wb_arbiter.sv"
