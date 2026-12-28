@@ -40,11 +40,10 @@
 `define PUPREDICTJAL
 `define PUPREDICTBRANCH
 `define PUPREDICTRET
-//`define PUEARLYREDIRECTFETCH
-//`define PUICACHEFILLBYPASS
+`define PUEARLYREDIRECTFETCH
+`define PUICACHEFILLBYPASS
 `define PUICACHERWCHECK
 `define PUFWDREG
-//`define PUAMOREGWB
 `include "cpu/ccx.sv"
 
 `include "lib/wb_arbiter.sv"
