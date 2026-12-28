@@ -44,7 +44,10 @@ always_ff @(posedge clk_i) begin
 	end
 end
 
+// The decode below ignores Iimm[9:8], hence U-mode reaches mip through 0x044;
+// a write there must modify none of its bits.
 wire [16 -1 : 0] csrInMipMask = // Non-null bits get modified.
+	csrCurPrivIsU ? 16'b0000000000000000 : // None.
 	csrCurPrivIsS ? 16'b0000001000100000 : // SEIP STIP.
 	                16'b0000101010100000 ; // All above plus MEIP MTIP.
 reg [16 -1 : 0] csrMip__;
@@ -77,7 +80,10 @@ wire [16 -1 : 0] csrMip_ = {
 always_ff @(posedge clk_i)
 	csrMip <= csrMip_;
 
+// The decode below ignores Iimm[9:8], hence U-mode reaches mie through 0x004;
+// a write there must modify none of its bits.
 wire [16 -1 : 0] csrInMieMask = // Non-null bits get modified.
+	csrCurPrivIsU ? 16'b0000000000000000 : // None.
 	csrCurPrivIsS ? 16'b0000001000100000 : // SEIE STIE.
 	                16'b0000101010100000 ; // All above plus MEIE MTIE.
 always_ff @(posedge clk_i) begin
@@ -341,7 +347,10 @@ always_comb begin
 			excNxtPriv = 2'b11;
 		else
 			excNxtPriv = 2'b01;
-	end else if (iD_isIllInsn || (iD_isSystem && csrCurPrivIsU) || iD_isExcCsr) begin // Illegal instruction.
+	// In U-mode, a system instruction that is not a CSR instruction, ecall or ebreak
+	// is illegal, ie: mret sret wfi sfence.vma; a CSR instruction is left to
+	// iD_isExcCsr, as in the other privileges.
+	end else if (iD_isIllInsn || (iD_isSystem && !iD_isCSR && csrCurPrivIsU) || iD_isExcCsr) begin // Illegal instruction.
 		excCause = {1'b0, 16'd2};
 		excTval = iD_insn;
 		if (csrCurPrivIsM || !csrMedeleg[2])
@@ -367,7 +376,10 @@ always_ff @(posedge clk_i) begin
 		csrCurPriv <= (csrCurPrivIsS ? {1'b0, csrMstatus[8]} : csrMstatus[12:11]);
 end
 
+// The decode below ignores Iimm[9:8], hence U-mode reaches mstatus through
+// 0x000; a write there must modify none of its bits.
 wire [WORDBITSZ -1 : 0] csrInMstatusMask = // Non-null bits get modified.
+	csrCurPrivIsU ? 'b00000000000000000000000000000000 : // None.
 	csrCurPrivIsS ? 'b00000000000011000000000100100010 : // MXR SUM SPP SPIE SIE.
 	                'b00000000000011100001100110101010 ; // All above plus MPRV MPP MPIE MIE.
 always_ff @(posedge clk_i) begin
