@@ -115,6 +115,7 @@ _start:
 	TEST(machine_csr)
 	TEST(scsr)
 	TEST(csrwrsel)
+	TEST(ucsr)
 	TEST(msbreak)
 	TEST(ssbreak)
 	TEST(mscall)

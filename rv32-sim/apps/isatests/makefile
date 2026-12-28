@@ -102,6 +102,7 @@ TESTS += mcsr
 TESTS += machine_csr
 TESTS += scsr
 TESTS += csrwrsel
+TESTS += ucsr
 TESTS += msbreak
 TESTS += ssbreak
 TESTS += mscall
