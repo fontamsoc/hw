@@ -10,7 +10,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x1000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          241056 (bytes into file)
+  Start of section headers:          244024 (bytes into file)
   Flags:                             0x1, RVC, soft-float ABI
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -22,19 +22,19 @@ ELF Header:
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        00001000 001000 02002c 00  AX  0   0  8
-  [ 2] .data             PROGBITS        00022030 021030 000658 00  WA  0   0  8
-  [ 3] .bss              NOBITS          00022688 021688 000048 00  WA  0   0  8
-  [ 4] .riscv.attributes RISCV_ATTRIBUTE 00000000 021688 00007a 00      0   0  1
-  [ 5] .debug_aranges    PROGBITS        00000000 021708 000da0 00      0   0  8
-  [ 6] .debug_info       PROGBITS        00000000 0224a8 000fc1 00      0   0  1
-  [ 7] .debug_abbrev     PROGBITS        00000000 023469 000884 00      0   0  1
-  [ 8] .debug_line       PROGBITS        00000000 023ced 00643d 00      0   0  1
-  [ 9] .debug_str        PROGBITS        00000000 02a12a 0005fb 01  MS  0   0  1
-  [10] .debug_line_str   PROGBITS        00000000 02a725 000356 01  MS  0   0  1
-  [11] .symtab           SYMTAB          00000000 02aa7c 00f500 10     12 3694  4
-  [12] .strtab           STRTAB          00000000 039f7c 000d96 00      0   0  1
-  [13] .shstrtab         STRTAB          00000000 03ad12 00008e 00      0   0  1
+  [ 1] .text             PROGBITS        00001000 001000 02058c 00  AX  0   0  8
+  [ 2] .data             PROGBITS        00022590 021590 000658 00  WA  0   0  8
+  [ 3] .bss              NOBITS          00022be8 021be8 000048 00  WA  0   0  8
+  [ 4] .riscv.attributes RISCV_ATTRIBUTE 00000000 021be8 00007a 00      0   0  1
+  [ 5] .debug_aranges    PROGBITS        00000000 021c68 000dc0 00      0   0  8
+  [ 6] .debug_info       PROGBITS        00000000 022a28 000fe6 00      0   0  1
+  [ 7] .debug_abbrev     PROGBITS        00000000 023a0e 000898 00      0   0  1
+  [ 8] .debug_line       PROGBITS        00000000 0242a6 0066cd 00      0   0  1
+  [ 9] .debug_str        PROGBITS        00000000 02a973 000608 01  MS  0   0  1
+  [10] .debug_line_str   PROGBITS        00000000 02af7b 00035d 01  MS  0   0  1
+  [11] .symtab           SYMTAB          00000000 02b2d8 00f820 10     12 3742  4
+  [12] .strtab           STRTAB          00000000 03aaf8 000db1 00      0   0  1
+  [13] .shstrtab         STRTAB          00000000 03b8a9 00008e 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -45,9 +45,9 @@ There are no section groups in this file.
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  RISCV_ATTRIBUT 0x021688 0x00000000 0x00000000 0x0007a 0x00000 R   0x1
-  LOAD           0x001000 0x00001000 0x00001000 0x2002c 0x2002c R E 0x1000
-  LOAD           0x021030 0x00022030 0x00022030 0x00658 0x006a0 RW  0x1000
+  RISCV_ATTRIBUT 0x021be8 0x00000000 0x00000000 0x0007a 0x00000 R   0x1
+  LOAD           0x001000 0x00001000 0x00001000 0x2058c 0x2058c R E 0x1000
+  LOAD           0x021590 0x00022590 0x00022590 0x00658 0x006a0 RW  0x1000
 
  Section to Segment mapping:
   Segment Sections...
@@ -61,12 +61,12 @@ There are no relocations in this file.
 
 The decoding of unwind sections for machine type RISC-V is not currently supported.
 
-Symbol table '.symtab' contains 3920 entries:
+Symbol table '.symtab' contains 3970 entries:
    Num:    Value  Size Type    Bind   Vis      Ndx Name
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
      1: 00001000     0 SECTION LOCAL  DEFAULT    1 .text
-     2: 00022030     0 SECTION LOCAL  DEFAULT    2 .data
-     3: 00022688     0 SECTION LOCAL  DEFAULT    3 .bss
+     2: 00022590     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 00022be8     0 SECTION LOCAL  DEFAULT    3 .bss
      4: 00000000     0 SECTION LOCAL  DEFAULT    4 .riscv.attributes
      5: 00000000     0 SECTION LOCAL  DEFAULT    5 .debug_aranges
      6: 00000000     0 SECTION LOCAL  DEFAULT    6 .debug_info
@@ -74,166 +74,166 @@ Symbol table '.symtab' contains 3920 entries:
      8: 00000000     0 SECTION LOCAL  DEFAULT    8 .debug_line
      9: 00000000     0 SECTION LOCAL  DEFAULT    9 .debug_str
     10: 00000000     0 SECTION LOCAL  DEFAULT   10 .debug_line_str
-    11: 00000000     0 FILE    LOCAL  DEFAULT  ABS ccoI6kSt.o
+    11: 00000000     0 FILE    LOCAL  DEFAULT  ABS ccjYz8Hl.o
     12: 00001000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     13: 00000000     0 FILE    LOCAL  DEFAULT  ABS simple.o
-    14: 000011b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-    15: 000011f8     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-    16: 000011bc     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-    17: 000011f0     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-    18: 00001308     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-    19: 000012f4     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-    20: 00001310     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-    21: 00001308     0 NOTYPE  LOCAL  DEFAULT    1 $d
-    22: 00001310     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    14: 000011bc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    15: 000011fc     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+    16: 000011c0     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+    17: 000011f4     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+    18: 0000130c     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+    19: 000012f8     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+    20: 00001314     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+    21: 0000130c     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    22: 00001314     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
     23: 00000000     0 FILE    LOCAL  DEFAULT  ABS addi.o
-    24: 00001344     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-    25: 00001384     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-    26: 00001348     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-    27: 0000137c     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-    28: 00001494     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-    29: 00001480     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-    30: 0000149c     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-    31: 00001494     0 NOTYPE  LOCAL  DEFAULT    1 $d
-    32: 0000149c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-    33: 000014a8     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-    34: 00001730     0 NOTYPE  LOCAL  DEFAULT    1 fail
-    35: 000014bc     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-    36: 000014d0     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-    37: 000014e4     0 NOTYPE  LOCAL  DEFAULT    1 test_5
-    38: 000014f8     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-    39: 0000150c     0 NOTYPE  LOCAL  DEFAULT    1 test_7
-    40: 00001524     0 NOTYPE  LOCAL  DEFAULT    1 test_8
-    41: 00001538     0 NOTYPE  LOCAL  DEFAULT    1 test_9
-    42: 00001554     0 NOTYPE  LOCAL  DEFAULT    1 test_10
-    43: 00001570     0 NOTYPE  LOCAL  DEFAULT    1 test_11
-    44: 00001588     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-    45: 000015a4     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-    46: 000015b8     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-    47: 000015cc     0 NOTYPE  LOCAL  DEFAULT    1 test_15
-    48: 000015e0     0 NOTYPE  LOCAL  DEFAULT    1 test_16
-    49: 000015f8     0 NOTYPE  LOCAL  DEFAULT    1 test_17
-    50: 0000160c     0 NOTYPE  LOCAL  DEFAULT    1 test_18
-    51: 00001634     0 NOTYPE  LOCAL  DEFAULT    1 test_19
-    52: 00001660     0 NOTYPE  LOCAL  DEFAULT    1 test_20
-    53: 00001690     0 NOTYPE  LOCAL  DEFAULT    1 test_21
-    54: 000016b4     0 NOTYPE  LOCAL  DEFAULT    1 test_22
-    55: 000016dc     0 NOTYPE  LOCAL  DEFAULT    1 test_23
-    56: 00001708     0 NOTYPE  LOCAL  DEFAULT    1 test_24
-    57: 00001718     0 NOTYPE  LOCAL  DEFAULT    1 test_25
-    58: 00001768     0 NOTYPE  LOCAL  DEFAULT    1 pass
+    24: 00001348     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    25: 00001388     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+    26: 0000134c     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+    27: 00001380     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+    28: 00001498     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+    29: 00001484     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+    30: 000014a0     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+    31: 00001498     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    32: 000014a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    33: 000014ac     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+    34: 00001734     0 NOTYPE  LOCAL  DEFAULT    1 fail
+    35: 000014c0     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+    36: 000014d4     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+    37: 000014e8     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+    38: 000014fc     0 NOTYPE  LOCAL  DEFAULT    1 test_6
+    39: 00001510     0 NOTYPE  LOCAL  DEFAULT    1 test_7
+    40: 00001528     0 NOTYPE  LOCAL  DEFAULT    1 test_8
+    41: 0000153c     0 NOTYPE  LOCAL  DEFAULT    1 test_9
+    42: 00001558     0 NOTYPE  LOCAL  DEFAULT    1 test_10
+    43: 00001574     0 NOTYPE  LOCAL  DEFAULT    1 test_11
+    44: 0000158c     0 NOTYPE  LOCAL  DEFAULT    1 test_12
+    45: 000015a8     0 NOTYPE  LOCAL  DEFAULT    1 test_13
+    46: 000015bc     0 NOTYPE  LOCAL  DEFAULT    1 test_14
+    47: 000015d0     0 NOTYPE  LOCAL  DEFAULT    1 test_15
+    48: 000015e4     0 NOTYPE  LOCAL  DEFAULT    1 test_16
+    49: 000015fc     0 NOTYPE  LOCAL  DEFAULT    1 test_17
+    50: 00001610     0 NOTYPE  LOCAL  DEFAULT    1 test_18
+    51: 00001638     0 NOTYPE  LOCAL  DEFAULT    1 test_19
+    52: 00001664     0 NOTYPE  LOCAL  DEFAULT    1 test_20
+    53: 00001694     0 NOTYPE  LOCAL  DEFAULT    1 test_21
+    54: 000016b8     0 NOTYPE  LOCAL  DEFAULT    1 test_22
+    55: 000016e0     0 NOTYPE  LOCAL  DEFAULT    1 test_23
+    56: 0000170c     0 NOTYPE  LOCAL  DEFAULT    1 test_24
+    57: 0000171c     0 NOTYPE  LOCAL  DEFAULT    1 test_25
+    58: 0000176c     0 NOTYPE  LOCAL  DEFAULT    1 pass
     59: 00000000     0 FILE    LOCAL  DEFAULT  ABS add.o
-    60: 00001790     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-    61: 000017d0     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-    62: 00001794     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-    63: 000017c8     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-    64: 000018e0     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-    65: 000018cc     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-    66: 000018e4     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-    67: 000018e0     0 NOTYPE  LOCAL  DEFAULT    1 $d
-    68: 000018e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-    69: 000018f0     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-    70: 00001dd0     0 NOTYPE  LOCAL  DEFAULT    1 fail
-    71: 00001908     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-    72: 00001920     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-    73: 00001938     0 NOTYPE  LOCAL  DEFAULT    1 test_5
-    74: 00001950     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-    75: 00001968     0 NOTYPE  LOCAL  DEFAULT    1 test_7
-    76: 00001980     0 NOTYPE  LOCAL  DEFAULT    1 test_8
-    77: 000019a0     0 NOTYPE  LOCAL  DEFAULT    1 test_9
-    78: 000019c0     0 NOTYPE  LOCAL  DEFAULT    1 test_10
-    79: 000019e4     0 NOTYPE  LOCAL  DEFAULT    1 test_11
-    80: 00001a04     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-    81: 00001a24     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-    82: 00001a3c     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-    83: 00001a54     0 NOTYPE  LOCAL  DEFAULT    1 test_15
-    84: 00001a6c     0 NOTYPE  LOCAL  DEFAULT    1 test_16
-    85: 00001a88     0 NOTYPE  LOCAL  DEFAULT    1 test_17
-    86: 00001aa0     0 NOTYPE  LOCAL  DEFAULT    1 test_18
-    87: 00001ab8     0 NOTYPE  LOCAL  DEFAULT    1 test_19
-    88: 00001acc     0 NOTYPE  LOCAL  DEFAULT    1 test_20
-    89: 00001af8     0 NOTYPE  LOCAL  DEFAULT    1 test_21
-    90: 00001b28     0 NOTYPE  LOCAL  DEFAULT    1 test_22
-    91: 00001b5c     0 NOTYPE  LOCAL  DEFAULT    1 test_23
-    92: 00001b84     0 NOTYPE  LOCAL  DEFAULT    1 test_24
-    93: 00001bb0     0 NOTYPE  LOCAL  DEFAULT    1 test_25
-    94: 00001be0     0 NOTYPE  LOCAL  DEFAULT    1 test_26
-    95: 00001c0c     0 NOTYPE  LOCAL  DEFAULT    1 test_27
-    96: 00001c3c     0 NOTYPE  LOCAL  DEFAULT    1 test_28
-    97: 00001c6c     0 NOTYPE  LOCAL  DEFAULT    1 test_29
-    98: 00001c94     0 NOTYPE  LOCAL  DEFAULT    1 test_30
-    99: 00001cc0     0 NOTYPE  LOCAL  DEFAULT    1 test_31
-   100: 00001cf0     0 NOTYPE  LOCAL  DEFAULT    1 test_32
-   101: 00001d1c     0 NOTYPE  LOCAL  DEFAULT    1 test_33
-   102: 00001d4c     0 NOTYPE  LOCAL  DEFAULT    1 test_34
-   103: 00001d7c     0 NOTYPE  LOCAL  DEFAULT    1 test_35
-   104: 00001d90     0 NOTYPE  LOCAL  DEFAULT    1 test_36
-   105: 00001da4     0 NOTYPE  LOCAL  DEFAULT    1 test_37
-   106: 00001db4     0 NOTYPE  LOCAL  DEFAULT    1 test_38
-   107: 00001e08     0 NOTYPE  LOCAL  DEFAULT    1 pass
+    60: 00001794     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    61: 000017d4     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+    62: 00001798     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+    63: 000017cc     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+    64: 000018e4     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+    65: 000018d0     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+    66: 000018e8     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+    67: 000018e4     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    68: 000018e8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    69: 000018f4     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+    70: 00001dd4     0 NOTYPE  LOCAL  DEFAULT    1 fail
+    71: 0000190c     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+    72: 00001924     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+    73: 0000193c     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+    74: 00001954     0 NOTYPE  LOCAL  DEFAULT    1 test_6
+    75: 0000196c     0 NOTYPE  LOCAL  DEFAULT    1 test_7
+    76: 00001984     0 NOTYPE  LOCAL  DEFAULT    1 test_8
+    77: 000019a4     0 NOTYPE  LOCAL  DEFAULT    1 test_9
+    78: 000019c4     0 NOTYPE  LOCAL  DEFAULT    1 test_10
+    79: 000019e8     0 NOTYPE  LOCAL  DEFAULT    1 test_11
+    80: 00001a08     0 NOTYPE  LOCAL  DEFAULT    1 test_12
+    81: 00001a28     0 NOTYPE  LOCAL  DEFAULT    1 test_13
+    82: 00001a40     0 NOTYPE  LOCAL  DEFAULT    1 test_14
+    83: 00001a58     0 NOTYPE  LOCAL  DEFAULT    1 test_15
+    84: 00001a70     0 NOTYPE  LOCAL  DEFAULT    1 test_16
+    85: 00001a8c     0 NOTYPE  LOCAL  DEFAULT    1 test_17
+    86: 00001aa4     0 NOTYPE  LOCAL  DEFAULT    1 test_18
+    87: 00001abc     0 NOTYPE  LOCAL  DEFAULT    1 test_19
+    88: 00001ad0     0 NOTYPE  LOCAL  DEFAULT    1 test_20
+    89: 00001afc     0 NOTYPE  LOCAL  DEFAULT    1 test_21
+    90: 00001b2c     0 NOTYPE  LOCAL  DEFAULT    1 test_22
+    91: 00001b60     0 NOTYPE  LOCAL  DEFAULT    1 test_23
+    92: 00001b88     0 NOTYPE  LOCAL  DEFAULT    1 test_24
+    93: 00001bb4     0 NOTYPE  LOCAL  DEFAULT    1 test_25
+    94: 00001be4     0 NOTYPE  LOCAL  DEFAULT    1 test_26
+    95: 00001c10     0 NOTYPE  LOCAL  DEFAULT    1 test_27
+    96: 00001c40     0 NOTYPE  LOCAL  DEFAULT    1 test_28
+    97: 00001c70     0 NOTYPE  LOCAL  DEFAULT    1 test_29
+    98: 00001c98     0 NOTYPE  LOCAL  DEFAULT    1 test_30
+    99: 00001cc4     0 NOTYPE  LOCAL  DEFAULT    1 test_31
+   100: 00001cf4     0 NOTYPE  LOCAL  DEFAULT    1 test_32
+   101: 00001d20     0 NOTYPE  LOCAL  DEFAULT    1 test_33
+   102: 00001d50     0 NOTYPE  LOCAL  DEFAULT    1 test_34
+   103: 00001d80     0 NOTYPE  LOCAL  DEFAULT    1 test_35
+   104: 00001d94     0 NOTYPE  LOCAL  DEFAULT    1 test_36
+   105: 00001da8     0 NOTYPE  LOCAL  DEFAULT    1 test_37
+   106: 00001db8     0 NOTYPE  LOCAL  DEFAULT    1 test_38
+   107: 00001e0c     0 NOTYPE  LOCAL  DEFAULT    1 pass
    108: 00000000     0 FILE    LOCAL  DEFAULT  ABS andi.o
-   109: 00001e30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   110: 00001e70     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-   111: 00001e34     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-   112: 00001e68     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-   113: 00001f80     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-   114: 00001f6c     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-   115: 00001f88     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-   116: 00001f80     0 NOTYPE  LOCAL  DEFAULT    1 $d
-   117: 00001f88     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   118: 00001f94     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   119: 00002154     0 NOTYPE  LOCAL  DEFAULT    1 fail
-   120: 00001fb0     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-   121: 00001fc8     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-   122: 00001fe0     0 NOTYPE  LOCAL  DEFAULT    1 test_5
-   123: 00001ff8     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   124: 00002010     0 NOTYPE  LOCAL  DEFAULT    1 test_7
-   125: 0000203c     0 NOTYPE  LOCAL  DEFAULT    1 test_8
-   126: 0000206c     0 NOTYPE  LOCAL  DEFAULT    1 test_9
-   127: 000020a4     0 NOTYPE  LOCAL  DEFAULT    1 test_10
-   128: 000020cc     0 NOTYPE  LOCAL  DEFAULT    1 test_11
-   129: 000020f8     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-   130: 00002128     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-   131: 00002138     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-   132: 0000218c     0 NOTYPE  LOCAL  DEFAULT    1 pass
+   109: 00001e34     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   110: 00001e74     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+   111: 00001e38     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+   112: 00001e6c     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+   113: 00001f84     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+   114: 00001f70     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+   115: 00001f8c     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+   116: 00001f84     0 NOTYPE  LOCAL  DEFAULT    1 $d
+   117: 00001f8c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   118: 00001f98     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+   119: 00002158     0 NOTYPE  LOCAL  DEFAULT    1 fail
+   120: 00001fb4     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+   121: 00001fcc     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+   122: 00001fe4     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+   123: 00001ffc     0 NOTYPE  LOCAL  DEFAULT    1 test_6
+   124: 00002014     0 NOTYPE  LOCAL  DEFAULT    1 test_7
+   125: 00002040     0 NOTYPE  LOCAL  DEFAULT    1 test_8
+   126: 00002070     0 NOTYPE  LOCAL  DEFAULT    1 test_9
+   127: 000020a8     0 NOTYPE  LOCAL  DEFAULT    1 test_10
+   128: 000020d0     0 NOTYPE  LOCAL  DEFAULT    1 test_11
+   129: 000020fc     0 NOTYPE  LOCAL  DEFAULT    1 test_12
+   130: 0000212c     0 NOTYPE  LOCAL  DEFAULT    1 test_13
+   131: 0000213c     0 NOTYPE  LOCAL  DEFAULT    1 test_14
+   132: 00002190     0 NOTYPE  LOCAL  DEFAULT    1 pass
    133: 00000000     0 FILE    LOCAL  DEFAULT  ABS and.o
-   134: 000021b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   135: 000021f4     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-   136: 000021b8     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-   137: 000021ec     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-   138: 00002304     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-   139: 000022f0     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-   140: 00002308     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-   141: 00002304     0 NOTYPE  LOCAL  DEFAULT    1 $d
-   142: 00002308     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-   143: 00002314     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   144: 000027cc     0 NOTYPE  LOCAL  DEFAULT    1 fail
-   145: 00002338     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-   146: 0000235c     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-   147: 00002380     0 NOTYPE  LOCAL  DEFAULT    1 test_5
-   148: 000023a0     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   149: 000023c4     0 NOTYPE  LOCAL  DEFAULT    1 test_7
-   150: 000023e8     0 NOTYPE  LOCAL  DEFAULT    1 test_8
-   151: 00002404     0 NOTYPE  LOCAL  DEFAULT    1 test_9
-   152: 0000243c     0 NOTYPE  LOCAL  DEFAULT    1 test_10
-   153: 00002478     0 NOTYPE  LOCAL  DEFAULT    1 test_11
-   154: 000024b8     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-   155: 000024ec     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-   156: 00002524     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-   157: 00002560     0 NOTYPE  LOCAL  DEFAULT    1 test_15
-   158: 00002598     0 NOTYPE  LOCAL  DEFAULT    1 test_16
-   159: 000025d4     0 NOTYPE  LOCAL  DEFAULT    1 test_17
-   160: 00002610     0 NOTYPE  LOCAL  DEFAULT    1 test_18
-   161: 00002644     0 NOTYPE  LOCAL  DEFAULT    1 test_19
-   162: 0000267c     0 NOTYPE  LOCAL  DEFAULT    1 test_20
-   163: 000026b8     0 NOTYPE  LOCAL  DEFAULT    1 test_21
-   164: 000026f0     0 NOTYPE  LOCAL  DEFAULT    1 test_22
-   165: 0000272c     0 NOTYPE  LOCAL  DEFAULT    1 test_23
-   166: 00002768     0 NOTYPE  LOCAL  DEFAULT    1 test_24
-   167: 00002780     0 NOTYPE  LOCAL  DEFAULT    1 test_25
-   168: 00002798     0 NOTYPE  LOCAL  DEFAULT    1 test_26
-   169: 000027a8     0 NOTYPE  LOCAL  DEFAULT    1 test_27
-   170: 00002804     0 NOTYPE  LOCAL  DEFAULT    1 pass
+   134: 000021b8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   135: 000021f8     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+   136: 000021bc     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+   137: 000021f0     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+   138: 00002308     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+   139: 000022f4     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+   140: 0000230c     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+   141: 00002308     0 NOTYPE  LOCAL  DEFAULT    1 $d
+   142: 0000230c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   143: 00002318     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+   144: 000027d0     0 NOTYPE  LOCAL  DEFAULT    1 fail
+   145: 0000233c     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+   146: 00002360     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+   147: 00002384     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+   148: 000023a4     0 NOTYPE  LOCAL  DEFAULT    1 test_6
+   149: 000023c8     0 NOTYPE  LOCAL  DEFAULT    1 test_7
+   150: 000023ec     0 NOTYPE  LOCAL  DEFAULT    1 test_8
+   151: 00002408     0 NOTYPE  LOCAL  DEFAULT    1 test_9
+   152: 00002440     0 NOTYPE  LOCAL  DEFAULT    1 test_10
+   153: 0000247c     0 NOTYPE  LOCAL  DEFAULT    1 test_11
+   154: 000024bc     0 NOTYPE  LOCAL  DEFAULT    1 test_12
+   155: 000024f0     0 NOTYPE  LOCAL  DEFAULT    1 test_13
+   156: 00002528     0 NOTYPE  LOCAL  DEFAULT    1 test_14
+   157: 00002564     0 NOTYPE  LOCAL  DEFAULT    1 test_15
+   158: 0000259c     0 NOTYPE  LOCAL  DEFAULT    1 test_16
+   159: 000025d8     0 NOTYPE  LOCAL  DEFAULT    1 test_17
+   160: 00002614     0 NOTYPE  LOCAL  DEFAULT    1 test_18
+   161: 00002648     0 NOTYPE  LOCAL  DEFAULT    1 test_19
+   162: 00002680     0 NOTYPE  LOCAL  DEFAULT    1 test_20
+   163: 000026bc     0 NOTYPE  LOCAL  DEFAULT    1 test_21
+   164: 000026f4     0 NOTYPE  LOCAL  DEFAULT    1 test_22
+   165: 00002730     0 NOTYPE  LOCAL  DEFAULT    1 test_23
+   166: 0000276c     0 NOTYPE  LOCAL  DEFAULT    1 test_24
+   167: 00002784     0 NOTYPE  LOCAL  DEFAULT    1 test_25
+   168: 0000279c     0 NOTYPE  LOCAL  DEFAULT    1 test_26
+   169: 000027ac     0 NOTYPE  LOCAL  DEFAULT    1 test_27
+   170: 00002808     0 NOTYPE  LOCAL  DEFAULT    1 pass
    171: 00000000     0 FILE    LOCAL  DEFAULT  ABS auipc.o
    172: 00002830     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    173: 00002870     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
@@ -551,24 +551,24 @@ Symbol table '.symtab' contains 3920 entries:
    485: 000053d4     0 NOTYPE  LOCAL  DEFAULT    1 $d
    486: 000053d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    487: 000053e4     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   488: 00022030     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+   488: 00022590     0 NOTYPE  LOCAL  DEFAULT    2 tdat
    489: 00005650     0 NOTYPE  LOCAL  DEFAULT    1 fail
    490: 00005400     0 NOTYPE  LOCAL  DEFAULT    1 test_3
    491: 0000541c     0 NOTYPE  LOCAL  DEFAULT    1 test_4
    492: 00005438     0 NOTYPE  LOCAL  DEFAULT    1 test_5
    493: 00005454     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   494: 00022033     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+   494: 00022593     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
    495: 00005470     0 NOTYPE  LOCAL  DEFAULT    1 test_7
    496: 0000548c     0 NOTYPE  LOCAL  DEFAULT    1 test_8
    497: 000054a8     0 NOTYPE  LOCAL  DEFAULT    1 test_9
    498: 000054c4     0 NOTYPE  LOCAL  DEFAULT    1 test_10
    499: 000054e0     0 NOTYPE  LOCAL  DEFAULT    1 test_11
    500: 000054fc     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-   501: 00022031     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+   501: 00022591     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
    502: 00005528     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-   503: 00022032     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+   503: 00022592     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
    504: 00005558     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-   505: 00022030     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+   505: 00022590     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
    506: 0000558c     0 NOTYPE  LOCAL  DEFAULT    1 test_15
    507: 000055b4     0 NOTYPE  LOCAL  DEFAULT    1 test_16
    508: 000055e0     0 NOTYPE  LOCAL  DEFAULT    1 test_17
@@ -586,24 +586,24 @@ Symbol table '.symtab' contains 3920 entries:
    520: 00005800     0 NOTYPE  LOCAL  DEFAULT    1 $d
    521: 00005804     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    522: 00005810     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   523: 00022034     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+   523: 00022594     0 NOTYPE  LOCAL  DEFAULT    2 tdat
    524: 00005a7c     0 NOTYPE  LOCAL  DEFAULT    1 fail
    525: 0000582c     0 NOTYPE  LOCAL  DEFAULT    1 test_3
    526: 00005848     0 NOTYPE  LOCAL  DEFAULT    1 test_4
    527: 00005864     0 NOTYPE  LOCAL  DEFAULT    1 test_5
    528: 00005880     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   529: 00022037     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+   529: 00022597     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
    530: 0000589c     0 NOTYPE  LOCAL  DEFAULT    1 test_7
    531: 000058b8     0 NOTYPE  LOCAL  DEFAULT    1 test_8
    532: 000058d4     0 NOTYPE  LOCAL  DEFAULT    1 test_9
    533: 000058f0     0 NOTYPE  LOCAL  DEFAULT    1 test_10
    534: 0000590c     0 NOTYPE  LOCAL  DEFAULT    1 test_11
    535: 00005928     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-   536: 00022035     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+   536: 00022595     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
    537: 00005954     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-   538: 00022036     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+   538: 00022596     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
    539: 00005984     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-   540: 00022034     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+   540: 00022594     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
    541: 000059b8     0 NOTYPE  LOCAL  DEFAULT    1 test_15
    542: 000059e0     0 NOTYPE  LOCAL  DEFAULT    1 test_16
    543: 00005a0c     0 NOTYPE  LOCAL  DEFAULT    1 test_17
@@ -621,24 +621,24 @@ Symbol table '.symtab' contains 3920 entries:
    555: 00005c2c     0 NOTYPE  LOCAL  DEFAULT    1 $d
    556: 00005c30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    557: 00005c3c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   558: 00022038     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+   558: 00022598     0 NOTYPE  LOCAL  DEFAULT    2 tdat
    559: 00005ed8     0 NOTYPE  LOCAL  DEFAULT    1 fail
    560: 00005c58     0 NOTYPE  LOCAL  DEFAULT    1 test_3
    561: 00005c74     0 NOTYPE  LOCAL  DEFAULT    1 test_4
    562: 00005c98     0 NOTYPE  LOCAL  DEFAULT    1 test_5
    563: 00005cbc     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   564: 0002203e     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+   564: 0002259e     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
    565: 00005cd8     0 NOTYPE  LOCAL  DEFAULT    1 test_7
    566: 00005cf4     0 NOTYPE  LOCAL  DEFAULT    1 test_8
    567: 00005d18     0 NOTYPE  LOCAL  DEFAULT    1 test_9
    568: 00005d3c     0 NOTYPE  LOCAL  DEFAULT    1 test_10
    569: 00005d58     0 NOTYPE  LOCAL  DEFAULT    1 test_11
    570: 00005d74     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-   571: 0002203a     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+   571: 0002259a     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
    572: 00005da4     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-   573: 0002203c     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+   573: 0002259c     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
    574: 00005dd8     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-   575: 00022038     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+   575: 00022598     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
    576: 00005e0c     0 NOTYPE  LOCAL  DEFAULT    1 test_15
    577: 00005e38     0 NOTYPE  LOCAL  DEFAULT    1 test_16
    578: 00005e68     0 NOTYPE  LOCAL  DEFAULT    1 test_17
@@ -656,24 +656,24 @@ Symbol table '.symtab' contains 3920 entries:
    590: 00006088     0 NOTYPE  LOCAL  DEFAULT    1 $d
    591: 0000608c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    592: 00006098     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   593: 00022040     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+   593: 000225a0     0 NOTYPE  LOCAL  DEFAULT    2 tdat
    594: 00006350     0 NOTYPE  LOCAL  DEFAULT    1 fail
    595: 000060b4     0 NOTYPE  LOCAL  DEFAULT    1 test_3
    596: 000060d8     0 NOTYPE  LOCAL  DEFAULT    1 test_4
    597: 000060fc     0 NOTYPE  LOCAL  DEFAULT    1 test_5
    598: 00006120     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   599: 00022046     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+   599: 000225a6     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
    600: 0000613c     0 NOTYPE  LOCAL  DEFAULT    1 test_7
    601: 00006160     0 NOTYPE  LOCAL  DEFAULT    1 test_8
    602: 00006184     0 NOTYPE  LOCAL  DEFAULT    1 test_9
    603: 000061a8     0 NOTYPE  LOCAL  DEFAULT    1 test_10
    604: 000061c4     0 NOTYPE  LOCAL  DEFAULT    1 test_11
    605: 000061e4     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-   606: 00022042     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+   606: 000225a2     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
    607: 00006214     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-   608: 00022044     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+   608: 000225a4     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
    609: 00006248     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-   610: 00022040     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+   610: 000225a0     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
    611: 00006280     0 NOTYPE  LOCAL  DEFAULT    1 test_15
    612: 000062ac     0 NOTYPE  LOCAL  DEFAULT    1 test_16
    613: 000062dc     0 NOTYPE  LOCAL  DEFAULT    1 test_17
@@ -708,24 +708,24 @@ Symbol table '.symtab' contains 3920 entries:
    642: 00006720     0 NOTYPE  LOCAL  DEFAULT    1 $d
    643: 00006724     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    644: 00006730     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   645: 00022048     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+   645: 000225a8     0 NOTYPE  LOCAL  DEFAULT    2 tdat
    646: 000069fc     0 NOTYPE  LOCAL  DEFAULT    1 fail
    647: 00006754     0 NOTYPE  LOCAL  DEFAULT    1 test_3
    648: 00006778     0 NOTYPE  LOCAL  DEFAULT    1 test_4
    649: 0000679c     0 NOTYPE  LOCAL  DEFAULT    1 test_5
    650: 000067c0     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   651: 00022054     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+   651: 000225b4     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
    652: 000067e4     0 NOTYPE  LOCAL  DEFAULT    1 test_7
    653: 00006808     0 NOTYPE  LOCAL  DEFAULT    1 test_8
    654: 0000682c     0 NOTYPE  LOCAL  DEFAULT    1 test_9
    655: 00006850     0 NOTYPE  LOCAL  DEFAULT    1 test_10
    656: 00006870     0 NOTYPE  LOCAL  DEFAULT    1 test_11
    657: 00006890     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-   658: 0002204c     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+   658: 000225ac     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
    659: 000068c0     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-   660: 00022050     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+   660: 000225b0     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
    661: 000068f4     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-   662: 00022048     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+   662: 000225a8     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
    663: 0000692c     0 NOTYPE  LOCAL  DEFAULT    1 test_15
    664: 00006958     0 NOTYPE  LOCAL  DEFAULT    1 test_16
    665: 00006988     0 NOTYPE  LOCAL  DEFAULT    1 test_17
@@ -1034,20 +1034,20 @@ Symbol table '.symtab' contains 3920 entries:
    968: 00009534     0 NOTYPE  LOCAL  DEFAULT    1 $d
    969: 00009538     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
    970: 00009544     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-   971: 00022058     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+   971: 000225b8     0 NOTYPE  LOCAL  DEFAULT    2 tdat
    972: 000099b8     0 NOTYPE  LOCAL  DEFAULT    1 fail
    973: 00009574     0 NOTYPE  LOCAL  DEFAULT    1 test_3
    974: 000095a4     0 NOTYPE  LOCAL  DEFAULT    1 test_4
    975: 000095dc     0 NOTYPE  LOCAL  DEFAULT    1 test_5
    976: 0000960c     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-   977: 0002205f     0 NOTYPE  LOCAL  DEFAULT    2 tdat8
+   977: 000225bf     0 NOTYPE  LOCAL  DEFAULT    2 tdat8
    978: 0000963c     0 NOTYPE  LOCAL  DEFAULT    1 test_7
    979: 0000966c     0 NOTYPE  LOCAL  DEFAULT    1 test_8
    980: 0000969c     0 NOTYPE  LOCAL  DEFAULT    1 test_9
    981: 000096cc     0 NOTYPE  LOCAL  DEFAULT    1 test_10
-   982: 00022060     0 NOTYPE  LOCAL  DEFAULT    2 tdat9
+   982: 000225c0     0 NOTYPE  LOCAL  DEFAULT    2 tdat9
    983: 000096f4     0 NOTYPE  LOCAL  DEFAULT    1 test_11
-   984: 00022061     0 NOTYPE  LOCAL  DEFAULT    2 tdat10
+   984: 000225c1     0 NOTYPE  LOCAL  DEFAULT    2 tdat10
    985: 00009724     0 NOTYPE  LOCAL  DEFAULT    1 test_12
    986: 00009754     0 NOTYPE  LOCAL  DEFAULT    1 test_13
    987: 00009788     0 NOTYPE  LOCAL  DEFAULT    1 test_14
@@ -1061,13 +1061,13 @@ Symbol table '.symtab' contains 3920 entries:
    995: 00009934     0 NOTYPE  LOCAL  DEFAULT    1 test_22
    996: 0000996c     0 NOTYPE  LOCAL  DEFAULT    1 test_23
    997: 000099f0     0 NOTYPE  LOCAL  DEFAULT    1 pass
-   998: 00022058     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
-   999: 00022059     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
-  1000: 0002205a     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
-  1001: 0002205b     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
-  1002: 0002205c     0 NOTYPE  LOCAL  DEFAULT    2 tdat5
-  1003: 0002205d     0 NOTYPE  LOCAL  DEFAULT    2 tdat6
-  1004: 0002205e     0 NOTYPE  LOCAL  DEFAULT    2 tdat7
+   998: 000225b8     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+   999: 000225b9     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+  1000: 000225ba     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+  1001: 000225bb     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+  1002: 000225bc     0 NOTYPE  LOCAL  DEFAULT    2 tdat5
+  1003: 000225bd     0 NOTYPE  LOCAL  DEFAULT    2 tdat6
+  1004: 000225be     0 NOTYPE  LOCAL  DEFAULT    2 tdat7
   1005: 00000000     0 FILE    LOCAL  DEFAULT  ABS sh.o
   1006: 00009a18     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1007: 00009a58     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
@@ -1079,20 +1079,20 @@ Symbol table '.symtab' contains 3920 entries:
   1013: 00009b68     0 NOTYPE  LOCAL  DEFAULT    1 $d
   1014: 00009b6c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1015: 00009b78     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  1016: 00022064     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  1016: 000225c4     0 NOTYPE  LOCAL  DEFAULT    2 tdat
   1017: 0000a070     0 NOTYPE  LOCAL  DEFAULT    1 fail
   1018: 00009ba8     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   1019: 00009be0     0 NOTYPE  LOCAL  DEFAULT    1 test_4
   1020: 00009c18     0 NOTYPE  LOCAL  DEFAULT    1 test_5
   1021: 00009c50     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-  1022: 00022072     0 NOTYPE  LOCAL  DEFAULT    2 tdat8
+  1022: 000225d2     0 NOTYPE  LOCAL  DEFAULT    2 tdat8
   1023: 00009c80     0 NOTYPE  LOCAL  DEFAULT    1 test_7
   1024: 00009cb8     0 NOTYPE  LOCAL  DEFAULT    1 test_8
   1025: 00009cf0     0 NOTYPE  LOCAL  DEFAULT    1 test_9
   1026: 00009d28     0 NOTYPE  LOCAL  DEFAULT    1 test_10
-  1027: 00022074     0 NOTYPE  LOCAL  DEFAULT    2 tdat9
+  1027: 000225d4     0 NOTYPE  LOCAL  DEFAULT    2 tdat9
   1028: 00009d54     0 NOTYPE  LOCAL  DEFAULT    1 test_11
-  1029: 00022076     0 NOTYPE  LOCAL  DEFAULT    2 tdat10
+  1029: 000225d6     0 NOTYPE  LOCAL  DEFAULT    2 tdat10
   1030: 00009d88     0 NOTYPE  LOCAL  DEFAULT    1 test_12
   1031: 00009dc0     0 NOTYPE  LOCAL  DEFAULT    1 test_13
   1032: 00009dfc     0 NOTYPE  LOCAL  DEFAULT    1 test_14
@@ -1106,13 +1106,13 @@ Symbol table '.symtab' contains 3920 entries:
   1040: 00009fe0     0 NOTYPE  LOCAL  DEFAULT    1 test_22
   1041: 0000a018     0 NOTYPE  LOCAL  DEFAULT    1 test_23
   1042: 0000a0a8     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  1043: 00022064     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
-  1044: 00022066     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
-  1045: 00022068     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
-  1046: 0002206a     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
-  1047: 0002206c     0 NOTYPE  LOCAL  DEFAULT    2 tdat5
-  1048: 0002206e     0 NOTYPE  LOCAL  DEFAULT    2 tdat6
-  1049: 00022070     0 NOTYPE  LOCAL  DEFAULT    2 tdat7
+  1043: 000225c4     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+  1044: 000225c6     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+  1045: 000225c8     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+  1046: 000225ca     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+  1047: 000225cc     0 NOTYPE  LOCAL  DEFAULT    2 tdat5
+  1048: 000225ce     0 NOTYPE  LOCAL  DEFAULT    2 tdat6
+  1049: 000225d0     0 NOTYPE  LOCAL  DEFAULT    2 tdat7
   1050: 00000000     0 FILE    LOCAL  DEFAULT  ABS slli.o
   1051: 0000a0d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1052: 0000a110     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
@@ -1612,20 +1612,20 @@ Symbol table '.symtab' contains 3920 entries:
   1546: 0000e164     0 NOTYPE  LOCAL  DEFAULT    1 $d
   1547: 0000e168     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1548: 0000e174     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  1549: 00022078     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  1549: 000225d8     0 NOTYPE  LOCAL  DEFAULT    2 tdat
   1550: 0000e678     0 NOTYPE  LOCAL  DEFAULT    1 fail
   1551: 0000e1ac     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   1552: 0000e1e4     0 NOTYPE  LOCAL  DEFAULT    1 test_4
   1553: 0000e21c     0 NOTYPE  LOCAL  DEFAULT    1 test_5
   1554: 0000e254     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-  1555: 00022094     0 NOTYPE  LOCAL  DEFAULT    2 tdat8
+  1555: 000225f4     0 NOTYPE  LOCAL  DEFAULT    2 tdat8
   1556: 0000e28c     0 NOTYPE  LOCAL  DEFAULT    1 test_7
   1557: 0000e2c4     0 NOTYPE  LOCAL  DEFAULT    1 test_8
   1558: 0000e2fc     0 NOTYPE  LOCAL  DEFAULT    1 test_9
   1559: 0000e334     0 NOTYPE  LOCAL  DEFAULT    1 test_10
-  1560: 00022098     0 NOTYPE  LOCAL  DEFAULT    2 tdat9
+  1560: 000225f8     0 NOTYPE  LOCAL  DEFAULT    2 tdat9
   1561: 0000e360     0 NOTYPE  LOCAL  DEFAULT    1 test_11
-  1562: 0002209c     0 NOTYPE  LOCAL  DEFAULT    2 tdat10
+  1562: 000225fc     0 NOTYPE  LOCAL  DEFAULT    2 tdat10
   1563: 0000e394     0 NOTYPE  LOCAL  DEFAULT    1 test_12
   1564: 0000e3cc     0 NOTYPE  LOCAL  DEFAULT    1 test_13
   1565: 0000e408     0 NOTYPE  LOCAL  DEFAULT    1 test_14
@@ -1639,13 +1639,13 @@ Symbol table '.symtab' contains 3920 entries:
   1573: 0000e5f4     0 NOTYPE  LOCAL  DEFAULT    1 test_22
   1574: 0000e634     0 NOTYPE  LOCAL  DEFAULT    1 test_23
   1575: 0000e6b0     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  1576: 00022078     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
-  1577: 0002207c     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
-  1578: 00022080     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
-  1579: 00022084     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
-  1580: 00022088     0 NOTYPE  LOCAL  DEFAULT    2 tdat5
-  1581: 0002208c     0 NOTYPE  LOCAL  DEFAULT    2 tdat6
-  1582: 00022090     0 NOTYPE  LOCAL  DEFAULT    2 tdat7
+  1576: 000225d8     0 NOTYPE  LOCAL  DEFAULT    2 tdat1
+  1577: 000225dc     0 NOTYPE  LOCAL  DEFAULT    2 tdat2
+  1578: 000225e0     0 NOTYPE  LOCAL  DEFAULT    2 tdat3
+  1579: 000225e4     0 NOTYPE  LOCAL  DEFAULT    2 tdat4
+  1580: 000225e8     0 NOTYPE  LOCAL  DEFAULT    2 tdat5
+  1581: 000225ec     0 NOTYPE  LOCAL  DEFAULT    2 tdat6
+  1582: 000225f0     0 NOTYPE  LOCAL  DEFAULT    2 tdat7
   1583: 00000000     0 FILE    LOCAL  DEFAULT  ABS ld_st.o
   1584: 0000e6d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1585: 0000e718     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
@@ -1657,7 +1657,7 @@ Symbol table '.symtab' contains 3920 entries:
   1591: 0000e828     0 NOTYPE  LOCAL  DEFAULT    1 $d
   1592: 0000e830     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1593: 0000e83c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  1594: 000220a0     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  1594: 00022600     0 NOTYPE  LOCAL  DEFAULT    2 tdat
   1595: 0000f6a4     0 NOTYPE  LOCAL  DEFAULT    1 fail
   1596: 0000e884     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   1597: 0000e8cc     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -1718,7 +1718,7 @@ Symbol table '.symtab' contains 3920 entries:
   1652: 0000f854     0 NOTYPE  LOCAL  DEFAULT    1 $d
   1653: 0000f85c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   1654: 0000f868     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  1655: 000220f0     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  1655: 00022650     0 NOTYPE  LOCAL  DEFAULT    2 tdat
   1656: 0000ff50     0 NOTYPE  LOCAL  DEFAULT    1 fail
   1657: 0000f888     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   1658: 0000f8a8     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3243,7 +3243,7 @@ Symbol table '.symtab' contains 3920 entries:
   3177: 0001c5a4     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3178: 0001c5b0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3179: 0001c5bc     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3180: 00022688     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3180: 00022be8     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3181: 0001c618     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3182: 0001c5e0     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3183: 0001c5f0     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3260,7 +3260,7 @@ Symbol table '.symtab' contains 3920 entries:
   3194: 0001c7c8     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3195: 0001c7d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3196: 0001c7e0     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3197: 00022690     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3197: 00022bf0     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3198: 0001c844     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3199: 0001c804     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3200: 0001c818     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3277,7 +3277,7 @@ Symbol table '.symtab' contains 3920 entries:
   3211: 0001c9f4     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3212: 0001ca00     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3213: 0001ca0c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3214: 00022698     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3214: 00022bf8     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3215: 0001ca68     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3216: 0001ca30     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3217: 0001ca40     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3294,7 +3294,7 @@ Symbol table '.symtab' contains 3920 entries:
   3228: 0001cc18     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3229: 0001cc20     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3230: 0001cc2c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3231: 000226a0     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3231: 00022c00     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3232: 0001cc88     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3233: 0001cc50     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3234: 0001cc60     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3311,7 +3311,7 @@ Symbol table '.symtab' contains 3920 entries:
   3245: 0001ce38     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3246: 0001ce44     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3247: 0001ce50     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3248: 000226a8     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3248: 00022c08     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3249: 0001cebc     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3250: 0001ce74     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3251: 0001ce88     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3328,7 +3328,7 @@ Symbol table '.symtab' contains 3920 entries:
   3262: 0001d06c     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3263: 0001d078     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3264: 0001d084     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3265: 000226b0     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3265: 00022c10     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3266: 0001d118     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3267: 0001d0a8     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3268: 0001d0b8     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3347,7 +3347,7 @@ Symbol table '.symtab' contains 3920 entries:
   3281: 0001d2c8     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3282: 0001d2d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3283: 0001d2e0     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3284: 000226b8     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3284: 00022c18     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3285: 0001d374     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3286: 0001d304     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3287: 0001d314     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3366,7 +3366,7 @@ Symbol table '.symtab' contains 3920 entries:
   3300: 0001d524     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3301: 0001d530     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3302: 0001d53c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3303: 000226c0     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3303: 00022c20     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3304: 0001d5d0     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3305: 0001d560     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3306: 0001d570     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3385,7 +3385,7 @@ Symbol table '.symtab' contains 3920 entries:
   3319: 0001d780     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3320: 0001d78c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3321: 0001d798     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3322: 000226c8     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
+  3322: 00022c28     0 NOTYPE  LOCAL  DEFAULT    3 amo_operand
   3323: 0001d82c     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3324: 0001d7bc     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3325: 0001d7cc     0 NOTYPE  LOCAL  DEFAULT    1 test_4
@@ -3403,14 +3403,14 @@ Symbol table '.symtab' contains 3920 entries:
   3337: 0001d9e4     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
   3338: 0001d9dc     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3339: 0001d9e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3340: 00022140     0 NOTYPE  LOCAL  DEFAULT    2 coreid
+  3340: 000226a0     0 NOTYPE  LOCAL  DEFAULT    2 coreid
   3341: 0001da10     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3342: 00022148     0 NOTYPE  LOCAL  DEFAULT    2 foo
+  3342: 000226a8     0 NOTYPE  LOCAL  DEFAULT    2 foo
   3343: 0001db00     0 NOTYPE  LOCAL  DEFAULT    1 fail
   3344: 0001da30     0 NOTYPE  LOCAL  DEFAULT    1 test_3
   3345: 0001da44     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-  3346: 0002254c     0 NOTYPE  LOCAL  DEFAULT    2 fooTest3
-  3347: 00022144     0 NOTYPE  LOCAL  DEFAULT    2 barrier
+  3346: 00022aac     0 NOTYPE  LOCAL  DEFAULT    2 fooTest3
+  3347: 000226a4     0 NOTYPE  LOCAL  DEFAULT    2 barrier
   3348: 0001daac     0 NOTYPE  LOCAL  DEFAULT    1 test_5
   3349: 0001dad0     0 NOTYPE  LOCAL  DEFAULT    1 test_6
   3350: 0001db38     0 NOTYPE  LOCAL  DEFAULT    1 pass
@@ -3425,7 +3425,7 @@ Symbol table '.symtab' contains 3920 entries:
   3359: 0001dcb0     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3360: 0001dcb8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3361: 0001e220     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3362: 00022550     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  3362: 00022ab0     0 NOTYPE  LOCAL  DEFAULT    2 tdat
   3363: 0001e258     0 NOTYPE  LOCAL  DEFAULT    1 pass
   3364: 00000000     0 FILE    LOCAL  DEFAULT  ABS mcsr.o
   3365: 0001e280     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
@@ -3535,454 +3535,504 @@ Symbol table '.symtab' contains 3920 entries:
   3469: 0001f02c     0 NOTYPE  LOCAL  DEFAULT    1 test_20
   3470: 0001f04c     0 NOTYPE  LOCAL  DEFAULT    1 test_21
   3471: 0001f0a0     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3472: 00000000     0 FILE    LOCAL  DEFAULT  ABS msbreak.o
+  3472: 00000000     0 FILE    LOCAL  DEFAULT  ABS ucsr.o
   3473: 0001f0c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
   3474: 0001f108     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
   3475: 0001f0cc     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
   3476: 0001f100     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3477: 0001f2a8     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3477: 0001f5ec     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
   3478: 0001f224     0 NOTYPE  LOCAL  DEFAULT    1 test_name
   3479: 0001f210     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
   3480: 0001f22c     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
   3481: 0001f224     0 NOTYPE  LOCAL  DEFAULT    1 $d
   3482: 0001f22c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3483: 0001f23c     0 NOTYPE  LOCAL  DEFAULT    1 do_break
-  3484: 0001f248     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3485: 0001f280     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3486: 0001f2c0     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
-  3487: 00000000     0 FILE    LOCAL  DEFAULT  ABS ssbreak.o
-  3488: 0001f2d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3489: 0001f318     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3490: 0001f2dc     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3491: 0001f310     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3492: 0001f4c0     0 NOTYPE  LOCAL  DEFAULT    1 stvec_handler
-  3493: 0001f43c     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3494: 0001f428     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3495: 0001f444     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3496: 0001f43c     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3497: 0001f444     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3498: 0001f454     0 NOTYPE  LOCAL  DEFAULT    1 do_break
-  3499: 0001f460     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3500: 0001f498     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3501: 0001f4d8     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
-  3502: 00000000     0 FILE    LOCAL  DEFAULT  ABS mscall.o
-  3503: 0001f4f0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3504: 0001f530     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3505: 0001f4f4     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3506: 0001f528     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3507: 0001f71c     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3508: 0001f64c     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3509: 0001f638     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3510: 0001f654     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3511: 0001f64c     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3512: 0001f654     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3513: 0001f6b0     0 NOTYPE  LOCAL  DEFAULT    1 do_scall
-  3514: 0001f6bc     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3515: 0001f6f4     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3516: 0001f730     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
-  3517: 00000000     0 FILE    LOCAL  DEFAULT  ABS sscall.o
-  3518: 0001f754     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3519: 0001f794     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3520: 0001f758     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3521: 0001f78c     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3522: 0001f95c     0 NOTYPE  LOCAL  DEFAULT    1 stvec_handler
-  3523: 0001f8f0     0 NOTYPE  LOCAL  DEFAULT    1 __delegate_ecall_u
-  3524: 0001f8b8     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3525: 0001f8a4     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3526: 0001f8c0     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3527: 0001f8b8     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3528: 0001f8c0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3529: 0001f8f0     0 NOTYPE  LOCAL  DEFAULT    1 do_scall
-  3530: 0001f8fc     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3531: 0001f934     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3532: 0001f970     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
-  3533: 00000000     0 FILE    LOCAL  DEFAULT  ABS mfetch_misaligned.o
-  3534: 0001f988     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3535: 0001f9c8     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3536: 0001f98c     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3537: 0001f9c0     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3538: 0001fc9c     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3539: 0001fae4     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3540: 0001fad0     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3541: 0001faf8     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3542: 0001fae4     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3543: 0001faf8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3544: 0001fb18     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3545: 0001fb1c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3546: 0001fc3c     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3547: 0001fb4c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3548: 0001fb50     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3549: 0001fb68     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3550: 0001fb6c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3551: 0001fb84     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3552: 0001fb88     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3553: 0001fb98     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3554: 0001fb9c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3555: 0001fc74     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3556: 0001fbd8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3557: 0001fbdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3558: 0001fbf4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3559: 0001fbfc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3560: 00000000     0 FILE    LOCAL  DEFAULT  ABS sfetch_misaligned.o
-  3561: 0001fcf8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3562: 0001fd38     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3563: 0001fcfc     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3564: 0001fd30     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3565: 0001ff80     0 NOTYPE  LOCAL  DEFAULT    1 stvec_handler
-  3566: 0001fe5c     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3567: 0001fe48     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3568: 0001fe70     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3569: 0001fe5c     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3570: 0001fe70     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3571: 0001fe90     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3572: 0001fe94     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3573: 0001ff20     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3574: 0001fec4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3575: 0001fec8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3576: 0001fee0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3577: 0001fee4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3578: 0001fefc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3579: 0001ff00     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3580: 0001ff10     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3581: 0001ff14     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3582: 0001ff58     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3583: 00000000     0 FILE    LOCAL  DEFAULT  ABS ma_addr.o
-  3584: 0001ffdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3585: 0002001c     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3586: 0001ffe0     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3587: 00020014     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3588: 00020338     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3589: 00020138     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3590: 00020124     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3591: 00020140     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3592: 00020138     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3593: 00020140     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3594: 00022560     0 NOTYPE  LOCAL  DEFAULT    2 data
-  3595: 000202d8     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3596: 00020310     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3597: 00000000     0 FILE    LOCAL  DEFAULT  ABS lh_misaligned.o
-  3598: 00020364     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3599: 000203a4     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3600: 00020368     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3601: 0002039c     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3602: 00020578     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3603: 000204c0     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3604: 000204ac     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3605: 000204d0     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3606: 000204c0     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3607: 000204d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3608: 000204dc     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3609: 00022670     0 NOTYPE  LOCAL  DEFAULT    2 tdat
-  3610: 00020518     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3611: 000204f8     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-  3612: 00020550     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3613: 00000000     0 FILE    LOCAL  DEFAULT  ABS lw_misaligned.o
-  3614: 00020598     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3615: 000205d8     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3616: 0002059c     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3617: 000205d0     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3618: 00020804     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3619: 000206f4     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3620: 000206e0     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3621: 00020704     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3622: 000206f4     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3623: 00020704     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3624: 00020710     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3625: 00022674     0 NOTYPE  LOCAL  DEFAULT    2 tdat
-  3626: 000207a4     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3627: 00020734     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-  3628: 00020758     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-  3629: 0002077c     0 NOTYPE  LOCAL  DEFAULT    1 test_5
-  3630: 000207dc     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3631: 00000000     0 FILE    LOCAL  DEFAULT  ABS sh_misaligned.o
-  3632: 00020824     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3633: 00020864     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3634: 00020828     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3635: 0002085c     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3636: 00020a70     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3637: 00020980     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3638: 0002096c     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3639: 00020990     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3640: 00020980     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3641: 00020990     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3642: 0002099c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3643: 0002267c     0 NOTYPE  LOCAL  DEFAULT    2 tdat
-  3644: 00020a10     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3645: 000209d4     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-  3646: 00020a48     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3647: 00000000     0 FILE    LOCAL  DEFAULT  ABS sw_misaligned.o
-  3648: 00020a84     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3649: 00020ac4     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3650: 00020a88     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3651: 00020abc     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3652: 00020d40     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3653: 00020be0     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3654: 00020bcc     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3655: 00020bf0     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3656: 00020be0     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3657: 00020bf0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3658: 00020bfc     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3659: 00022680     0 NOTYPE  LOCAL  DEFAULT    2 tdat
-  3660: 00020ce0     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3661: 00020c34     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-  3662: 00020c6c     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-  3663: 00020ca4     0 NOTYPE  LOCAL  DEFAULT    1 test_5
-  3664: 00020d18     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3665: 00000000     0 FILE    LOCAL  DEFAULT  ABS zicntr.o
-  3666: 00020d54     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3667: 00020d94     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
-  3668: 00020d58     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
-  3669: 00020d8c     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
-  3670: 00021028     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
-  3671: 00020eb0     0 NOTYPE  LOCAL  DEFAULT    1 test_name
-  3672: 00020e9c     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
-  3673: 00020eb8     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
-  3674: 00020eb0     0 NOTYPE  LOCAL  DEFAULT    1 $d
-  3675: 00020eb8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
-  3676: 00020ec4     0 NOTYPE  LOCAL  DEFAULT    1 test_2
-  3677: 00020fc8     0 NOTYPE  LOCAL  DEFAULT    1 fail
-  3678: 00020ed4     0 NOTYPE  LOCAL  DEFAULT    1 test_3
-  3679: 00020ee4     0 NOTYPE  LOCAL  DEFAULT    1 test_4
-  3680: 00020ef4     0 NOTYPE  LOCAL  DEFAULT    1 test_5
-  3681: 00020f04     0 NOTYPE  LOCAL  DEFAULT    1 test_6
-  3682: 00020f14     0 NOTYPE  LOCAL  DEFAULT    1 test_7
-  3683: 00020f24     0 NOTYPE  LOCAL  DEFAULT    1 test_8
-  3684: 00020f34     0 NOTYPE  LOCAL  DEFAULT    1 test_9
-  3685: 00020f44     0 NOTYPE  LOCAL  DEFAULT    1 test_12
-  3686: 00020f54     0 NOTYPE  LOCAL  DEFAULT    1 test_13
-  3687: 00020f64     0 NOTYPE  LOCAL  DEFAULT    1 test_14
-  3688: 00020f74     0 NOTYPE  LOCAL  DEFAULT    1 test_15
-  3689: 00020f84     0 NOTYPE  LOCAL  DEFAULT    1 test_16
-  3690: 00020f94     0 NOTYPE  LOCAL  DEFAULT    1 test_17
-  3691: 00020fa4     0 NOTYPE  LOCAL  DEFAULT    1 test_18
-  3692: 00020fb4     0 NOTYPE  LOCAL  DEFAULT    1 test_19
-  3693: 00021000     0 NOTYPE  LOCAL  DEFAULT    1 pass
-  3694: 00016f40     0 NOTYPE  GLOBAL DEFAULT    1 sext_h
-  3695: 000010c8     0 NOTYPE  GLOBAL DEFAULT    1 sh1add_ret
-  3696: 00017be8     0 NOTYPE  GLOBAL DEFAULT    1 orc_b
-  3697: 000010a8     0 NOTYPE  GLOBAL DEFAULT    1 srli_ret
-  3698: 0000113c     0 NOTYPE  GLOBAL DEFAULT    1 bclri_ret
-  3699: 00008488     0 NOTYPE  GLOBAL DEFAULT    1 ori
-  3700: 000010bc     0 NOTYPE  GLOBAL DEFAULT    1 st_ld_ret
-  3701: 00001110     0 NOTYPE  GLOBAL DEFAULT    1 zext_h_ret
-  3702: 00002830     0 NOTYPE  GLOBAL DEFAULT    1 auipc
-  3703: 00001180     0 NOTYPE  GLOBAL DEFAULT    1 csrwrsel_ret
-  3704: 000038b0     0 NOTYPE  GLOBAL DEFAULT    1 blt
-  3705: 00001024     0 NOTYPE  GLOBAL DEFAULT    1 bgeu_ret
-  3706: 00001188     0 NOTYPE  GLOBAL DEFAULT    1 ssbreak_ret
-  3707: 00011720     0 NOTYPE  GLOBAL DEFAULT    1 sh3add
-  3708: 0000e6d8     0 NOTYPE  GLOBAL DEFAULT    1 ld_st
-  3709: 0000bb3c     0 NOTYPE  GLOBAL DEFAULT    1 sltu
-  3710: 00005088     0 NOTYPE  GLOBAL DEFAULT    1 j
-  3711: 00001094     0 NOTYPE  GLOBAL DEFAULT    1 sltiu_ret
-  3712: 000011a0     0 NOTYPE  GLOBAL DEFAULT    1 lh_misaligned_ret
-  3713: 000010e8     0 NOTYPE  GLOBAL DEFAULT    1 max_ret
-  3714: 00001184     0 NOTYPE  GLOBAL DEFAULT    1 msbreak_ret
-  3715: 0000104c     0 NOTYPE  GLOBAL DEFAULT    1 lbu_ret
-  3716: 00001010     0 NOTYPE  GLOBAL DEFAULT    1 andi_ret
-  3717: 00015a78     0 NOTYPE  GLOBAL DEFAULT    1 rori
-  3718: 00020a84     0 NOTYPE  GLOBAL DEFAULT    1 sw_misaligned
-  3719: 00001034     0 NOTYPE  GLOBAL DEFAULT    1 div_ret
-  3720: 000010d0     0 NOTYPE  GLOBAL DEFAULT    1 sh3add_ret
-  3721: 00005adc     0 NOTYPE  GLOBAL DEFAULT    1 lh
-  3722: 00001070     0 NOTYPE  GLOBAL DEFAULT    1 ori_ret
-  3723: 00001140     0 NOTYPE  GLOBAL DEFAULT    1 binvi_ret
-  3724: 00001064     0 NOTYPE  GLOBAL DEFAULT    1 mulhsu_ret
-  3725: 00001028     0 NOTYPE  GLOBAL DEFAULT    1 blt_ret
-  3726: 00001134     0 NOTYPE  GLOBAL DEFAULT    1 bext_ret
-  3727: 000070e8     0 NOTYPE  GLOBAL DEFAULT    1 mulhsu
-  3728: 00022688     0 NOTYPE  GLOBAL DEFAULT    2 __SDATA_BEGIN__
-  3729: 00001048     0 NOTYPE  GLOBAL DEFAULT    1 lb_ret
-  3730: 000010c4     0 NOTYPE  GLOBAL DEFAULT    1 xor_ret
-  3731: 0000119c     0 NOTYPE  GLOBAL DEFAULT    1 ma_addr_ret
-  3732: 00009a18     0 NOTYPE  GLOBAL DEFAULT    1 sh
-  3733: 0000112c     0 NOTYPE  GLOBAL DEFAULT    1 bclr_ret
-  3734: 00001164     0 NOTYPE  GLOBAL DEFAULT    1 amominu_w_ret
-  3735: 00001194     0 NOTYPE  GLOBAL DEFAULT    1 mfetch_misaligned_ret
-  3736: 0000109c     0 NOTYPE  GLOBAL DEFAULT    1 sltu_ret
-  3737: 0001f2d8     0 NOTYPE  GLOBAL DEFAULT    1 ssbreak
-  3738: 00018d40     0 NOTYPE  GLOBAL DEFAULT    1 clmulr
-  3739: 00001098     0 NOTYPE  GLOBAL DEFAULT    1 slt_ret
-  3740: 00001150     0 NOTYPE  GLOBAL DEFAULT    1 amoand_w_ret
-  3741: 0000105c     0 NOTYPE  GLOBAL DEFAULT    1 lw_ret
-  3742: 0000103c     0 NOTYPE  GLOBAL DEFAULT    1 jalr_ret
-  3743: 000010f4     0 NOTYPE  GLOBAL DEFAULT    1 ror_ret
-  3744: 0000100c     0 NOTYPE  GLOBAL DEFAULT    1 add_ret
-  3745: 000063b0     0 NOTYPE  GLOBAL DEFAULT    1 lui
-  3746: 000010f0     0 NOTYPE  GLOBAL DEFAULT    1 rol_ret
-  3747: 00019ba0     0 NOTYPE  GLOBAL DEFAULT    1 bclr
-  3748: 000010d4     0 NOTYPE  GLOBAL DEFAULT    1 andn_ret
-  3749: 000010c0     0 NOTYPE  GLOBAL DEFAULT    1 xori_ret
-  3750: 000010a0     0 NOTYPE  GLOBAL DEFAULT    1 srai_ret
-  3751: 0001e8ac     0 NOTYPE  GLOBAL DEFAULT    1 scsr
-  3752: 0001db60     0 NOTYPE  GLOBAL DEFAULT    1 x0fwd
-  3753: 00001078     0 NOTYPE  GLOBAL DEFAULT    1 rem_ret
-  3754: 00001154     0 NOTYPE  GLOBAL DEFAULT    1 amoor_w_ret
-  3755: 00001004     0 NOTYPE  GLOBAL DEFAULT    1 simple_ret
-  3756: 00001168     0 NOTYPE  GLOBAL DEFAULT    1 amomaxu_w_ret
-  3757: 00001144     0 NOTYPE  GLOBAL DEFAULT    1 bexti_ret
-  3758: 0000106c     0 NOTYPE  GLOBAL DEFAULT    1 mul_ret
-  3759: 0000a518     0 NOTYPE  GLOBAL DEFAULT    1 sll
-  3760: 00001090     0 NOTYPE  GLOBAL DEFAULT    1 slti_ret
-  3761: 000056b0     0 NOTYPE  GLOBAL DEFAULT    1 lbu
-  3762: 00014b80     0 NOTYPE  GLOBAL DEFAULT    1 rol
-  3763: 0001533c     0 NOTYPE  GLOBAL DEFAULT    1 ror
-  3764: 0000118c     0 NOTYPE  GLOBAL DEFAULT    1 mscall_ret
-  3765: 000010ec     0 NOTYPE  GLOBAL DEFAULT    1 maxu_ret
-  3766: 00004bac     0 NOTYPE  GLOBAL DEFAULT    1 jalr
-  3767: 00001138     0 NOTYPE  GLOBAL DEFAULT    1 bseti_ret
-  3768: 000137b4     0 NOTYPE  GLOBAL DEFAULT    1 minu
-  3769: 00001e30     0 NOTYPE  GLOBAL DEFAULT    1 andi
-  3770: 00016b20     0 NOTYPE  GLOBAL DEFAULT    1 sext_b
-  3771: 000010b8     0 NOTYPE  GLOBAL DEFAULT    1 ld_st_ret
-  3772: 0001bfec     0 NOTYPE  GLOBAL DEFAULT    1 bexti
-  3773: 00001088     0 NOTYPE  GLOBAL DEFAULT    1 slli_ret
-  3774: 00001054     0 NOTYPE  GLOBAL DEFAULT    1 lhu_ret
-  3775: 000193d0     0 NOTYPE  GLOBAL DEFAULT    1 bset
-  3776: 00004e70     0 NOTYPE  GLOBAL DEFAULT    1 jal
-  3777: 00020d54     0 NOTYPE  GLOBAL DEFAULT    1 zicntr
-  3778: 00001058     0 NOTYPE  GLOBAL DEFAULT    1 lui_ret
-  3779: 00001128     0 NOTYPE  GLOBAL DEFAULT    1 bset_ret
-  3780: 00001790     0 NOTYPE  GLOBAL DEFAULT    1 add
-  3781: 00020824     0 NOTYPE  GLOBAL DEFAULT    1 sh_misaligned
-  3782: 00012428     0 NOTYPE  GLOBAL DEFAULT    1 orn
-  3783: 000010f8     0 NOTYPE  GLOBAL DEFAULT    1 rori_ret
-  3784: 000041e8     0 NOTYPE  GLOBAL DEFAULT    1 bne
-  3785: 0001cf1c     0 NOTYPE  GLOBAL DEFAULT    1 amomin_w
-  3786: 000144e8     0 NOTYPE  GLOBAL DEFAULT    1 maxu
-  3787: 0001a370     0 NOTYPE  GLOBAL DEFAULT    1 binv
-  3788: 0001d630     0 NOTYPE  GLOBAL DEFAULT    1 amomaxu_w
-  3789: 00001100     0 NOTYPE  GLOBAL DEFAULT    1 ctz_ret
-  3790: 00010358     0 NOTYPE  GLOBAL DEFAULT    1 xor
-  3791: 0001c8a4     0 NOTYPE  GLOBAL DEFAULT    1 amoand_w
-  3792: 00001108     0 NOTYPE  GLOBAL DEFAULT    1 sext_b_ret
-  3793: 0000b4b4     0 NOTYPE  GLOBAL DEFAULT    1 slt
-  3794: 00009144     0 NOTYPE  GLOBAL DEFAULT    1 remu
-  3795: 000010b4     0 NOTYPE  GLOBAL DEFAULT    1 sw_ret
-  3796: 00001074     0 NOTYPE  GLOBAL DEFAULT    1 or_ret
-  3797: 00001000     0 FUNC    GLOBAL DEFAULT    1 _start
-  3798: 00008ea8     0 NOTYPE  GLOBAL DEFAULT    1 rem
-  3799: 00001170     0 NOTYPE  GLOBAL DEFAULT    1 x0fwd_ret
-  3800: 000010a4     0 NOTYPE  GLOBAL DEFAULT    1 sra_ret
-  3801: 00002eb8     0 NOTYPE  GLOBAL DEFAULT    1 bge
-  3802: 0000101c     0 NOTYPE  GLOBAL DEFAULT    1 beq_ret
-  3803: 000011b8     0 NOTYPE  GLOBAL DEFAULT    1 simple
-  3804: 0000115c     0 NOTYPE  GLOBAL DEFAULT    1 amomin_w_ret
-  3805: 000065d0     0 NOTYPE  GLOBAL DEFAULT    1 lw
-  3806: 00001118     0 NOTYPE  GLOBAL DEFAULT    1 orc_b_ret
-  3807: 00018020     0 NOTYPE  GLOBAL DEFAULT    1 clmul
-  3808: 00001174     0 NOTYPE  GLOBAL DEFAULT    1 mcsr_ret
-  3809: 00001190     0 NOTYPE  GLOBAL DEFAULT    1 sscall_ret
-  3810: 00013e4c     0 NOTYPE  GLOBAL DEFAULT    1 max
-  3811: 0001f4f0     0 NOTYPE  GLOBAL DEFAULT    1 mscall
-  3812: 0000107c     0 NOTYPE  GLOBAL DEFAULT    1 remu_ret
-  3813: 000010dc     0 NOTYPE  GLOBAL DEFAULT    1 xnor_ret
-  3814: 000011a4     0 NOTYPE  GLOBAL DEFAULT    1 lw_misaligned_ret
-  3815: 00001060     0 NOTYPE  GLOBAL DEFAULT    1 mulh_ret
-  3816: 00001344     0 NOTYPE  GLOBAL DEFAULT    1 addi
-  3817: 0001bb7c     0 NOTYPE  GLOBAL DEFAULT    1 binvi
-  3818: 0001e280     0 NOTYPE  GLOBAL DEFAULT    1 mcsr
-  3819: 000226d0     0 NOTYPE  GLOBAL DEFAULT    3 __BSS_END__
-  3820: 00001014     0 NOTYPE  GLOBAL DEFAULT    1 and_ret
-  3821: 000010e0     0 NOTYPE  GLOBAL DEFAULT    1 min_ret
-  3822: 000093e4     0 NOTYPE  GLOBAL DEFAULT    1 sb
-  3823: 000010cc     0 NOTYPE  GLOBAL DEFAULT    1 sh2add_ret
-  3824: 00001158     0 NOTYPE  GLOBAL DEFAULT    1 amoxor_w_ret
-  3825: 00007e00     0 NOTYPE  GLOBAL DEFAULT    1 mul
-  3826: 00005f38     0 NOTYPE  GLOBAL DEFAULT    1 lhu
-  3827: 0001cac8     0 NOTYPE  GLOBAL DEFAULT    1 amoor_w
-  3828: 00001068     0 NOTYPE  GLOBAL DEFAULT    1 mulhu_ret
-  3829: 0001f754     0 NOTYPE  GLOBAL DEFAULT    1 sscall
-  3830: 00022688     0 NOTYPE  GLOBAL DEFAULT    3 __bss_start
-  3831: 000162e4     0 NOTYPE  GLOBAL DEFAULT    1 ctz
-  3832: 0000cda0     0 NOTYPE  GLOBAL DEFAULT    1 srli
-  3833: 00001130     0 NOTYPE  GLOBAL DEFAULT    1 binv_ret
-  3834: 000010e4     0 NOTYPE  GLOBAL DEFAULT    1 minu_ret
-  3835: 0000114c     0 NOTYPE  GLOBAL DEFAULT    1 amoadd_w_ret
-  3836: 00001020     0 NOTYPE  GLOBAL DEFAULT    1 bge_ret
-  3837: 00002a38     0 NOTYPE  GLOBAL DEFAULT    1 beq
-  3838: 0000d218     0 NOTYPE  GLOBAL DEFAULT    1 srl
-  3839: 0001d178     0 NOTYPE  GLOBAL DEFAULT    1 amomax_w
-  3840: 00001148     0 NOTYPE  GLOBAL DEFAULT    1 amoswap_w_ret
-  3841: 000010b0     0 NOTYPE  GLOBAL DEFAULT    1 sub_ret
-  3842: 0000c644     0 NOTYPE  GLOBAL DEFAULT    1 sra
-  3843: 00020364     0 NOTYPE  GLOBAL DEFAULT    1 lh_misaligned
-  3844: 0001b21c     0 NOTYPE  GLOBAL DEFAULT    1 bseti
-  3845: 000010fc     0 NOTYPE  GLOBAL DEFAULT    1 clz_ret
-  3846: 00001018     0 NOTYPE  GLOBAL DEFAULT    1 auipc_ret
-  3847: 0000ac44     0 NOTYPE  GLOBAL DEFAULT    1 slti
-  3848: 00013128     0 NOTYPE  GLOBAL DEFAULT    1 min
-  3849: 000011b0     0 NOTYPE  GLOBAL DEFAULT    1 zicntr_ret
-  3850: 00001084     0 NOTYPE  GLOBAL DEFAULT    1 sh_ret
-  3851: 0000117c     0 NOTYPE  GLOBAL DEFAULT    1 scsr_ret
-  3852: 00004908     0 NOTYPE  GLOBAL DEFAULT    1 divu
-  3853: 0000108c     0 NOTYPE  GLOBAL DEFAULT    1 sll_ret
-  3854: 0001d88c     0 NOTYPE  GLOBAL DEFAULT    1 lrsc
-  3855: 0000ffb0     0 NOTYPE  GLOBAL DEFAULT    1 xori
-  3856: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND mtvec_handler
-  3857: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND __delegate_ecall_u
-  3858: 0000110c     0 NOTYPE  GLOBAL DEFAULT    1 sext_h_ret
-  3859: 00001178     0 NOTYPE  GLOBAL DEFAULT    1 machine_csr_ret
-  3860: 000109d8     0 NOTYPE  GLOBAL DEFAULT    1 sh1add
-  3861: 0001f988     0 NOTYPE  GLOBAL DEFAULT    1 mfetch_misaligned
-  3862: 0000f704     0 NOTYPE  GLOBAL DEFAULT    1 st_ld
-  3863: 00001114     0 NOTYPE  GLOBAL DEFAULT    1 rev8_ret
-  3864: 00001040     0 NOTYPE  GLOBAL DEFAULT    1 jal_ret
-  3865: 0000e014     0 NOTYPE  GLOBAL DEFAULT    1 sw
-  3866: 00008824     0 NOTYPE  GLOBAL DEFAULT    1 or
-  3867: 00012aa4     0 NOTYPE  GLOBAL DEFAULT    1 xnor
-  3868: 00016700     0 NOTYPE  GLOBAL DEFAULT    1 cpop
-  3869: 00001044     0 NOTYPE  GLOBAL DEFAULT    1 j_ret
-  3870: 00006a5c     0 NOTYPE  GLOBAL DEFAULT    1 mulh
-  3871: 00001124     0 NOTYPE  GLOBAL DEFAULT    1 clmulr_ret
-  3872: 0001107c     0 NOTYPE  GLOBAL DEFAULT    1 sh2add
-  3873: 0001d3d4     0 NOTYPE  GLOBAL DEFAULT    1 amominu_w
-  3874: 00001198     0 NOTYPE  GLOBAL DEFAULT    1 sfetch_misaligned_ret
-  3875: 00022030     0 NOTYPE  GLOBAL DEFAULT    2 __DATA_BEGIN__
-  3876: 000021b4     0 NOTYPE  GLOBAL DEFAULT    1 and
-  3877: 000011ac     0 NOTYPE  GLOBAL DEFAULT    1 sw_misaligned_ret
-  3878: 0001fcf8     0 NOTYPE  GLOBAL DEFAULT    1 sfetch_misaligned
-  3879: 00022688     0 NOTYPE  GLOBAL DEFAULT    2 _edata
-  3880: 000186b0     0 NOTYPE  GLOBAL DEFAULT    1 clmulh
-  3881: 00020598     0 NOTYPE  GLOBAL DEFAULT    1 lw_misaligned
-  3882: 000226d0     0 NOTYPE  GLOBAL DEFAULT    3 _end
-  3883: 00001120     0 NOTYPE  GLOBAL DEFAULT    1 clmulh_ret
-  3884: 00011dc4     0 NOTYPE  GLOBAL DEFAULT    1 andn
-  3885: 00001050     0 NOTYPE  GLOBAL DEFAULT    1 lh_ret
-  3886: 00015ec8     0 NOTYPE  GLOBAL DEFAULT    1 clz
-  3887: 0000116c     0 NOTYPE  GLOBAL DEFAULT    1 lrsc_ret
-  3888: 0001f0c8     0 NOTYPE  GLOBAL DEFAULT    1 msbreak
-  3889: 00007774     0 NOTYPE  GLOBAL DEFAULT    1 mulhu
-  3890: 00001030     0 NOTYPE  GLOBAL DEFAULT    1 bne_ret
-  3891: 000011a8     0 NOTYPE  GLOBAL DEFAULT    1 sh_misaligned_ret
-  3892: 0001ec68     0 NOTYPE  GLOBAL DEFAULT    1 csrwrsel
-  3893: 00001080     0 NOTYPE  GLOBAL DEFAULT    1 sb_ret
-  3894: 0001ffdc     0 NOTYPE  GLOBAL DEFAULT    1 ma_addr
-  3895: 00001038     0 NOTYPE  GLOBAL DEFAULT    1 divu_ret
-  3896: 0000102c     0 NOTYPE  GLOBAL DEFAULT    1 bltu_ret
-  3897: 0001c454     0 NOTYPE  GLOBAL DEFAULT    1 amoswap_w
-  3898: 0001736c     0 NOTYPE  GLOBAL DEFAULT    1 zext_h
-  3899: 0000a0d0     0 NOTYPE  GLOBAL DEFAULT    1 slli
-  3900: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND stvec_handler
-  3901: 000010ac     0 NOTYPE  GLOBAL DEFAULT    1 srl_ret
-  3902: 00001160     0 NOTYPE  GLOBAL DEFAULT    1 amomax_w_ret
-  3903: 00003398     0 NOTYPE  GLOBAL DEFAULT    1 bgeu
-  3904: 0000466c     0 NOTYPE  GLOBAL DEFAULT    1 div
-  3905: 00003d30     0 NOTYPE  GLOBAL DEFAULT    1 bltu
-  3906: 0001e698     0 NOTYPE  GLOBAL DEFAULT    1 machine_csr
-  3907: 000177a8     0 NOTYPE  GLOBAL DEFAULT    1 rev8
-  3908: 00005284     0 NOTYPE  GLOBAL DEFAULT    1 lb
-  3909: 0000d994     0 NOTYPE  GLOBAL DEFAULT    1 sub
-  3910: 0001aacc     0 NOTYPE  GLOBAL DEFAULT    1 bext
-  3911: 00001008     0 NOTYPE  GLOBAL DEFAULT    1 addi_ret
-  3912: 0000b07c     0 NOTYPE  GLOBAL DEFAULT    1 sltiu
-  3913: 0000c1c8     0 NOTYPE  GLOBAL DEFAULT    1 srai
-  3914: 0000111c     0 NOTYPE  GLOBAL DEFAULT    1 clmul_ret
-  3915: 0001c678     0 NOTYPE  GLOBAL DEFAULT    1 amoadd_w
-  3916: 000010d8     0 NOTYPE  GLOBAL DEFAULT    1 orn_ret
-  3917: 00001104     0 NOTYPE  GLOBAL DEFAULT    1 cpop_ret
-  3918: 0001cce8     0 NOTYPE  GLOBAL DEFAULT    1 amoxor_w
-  3919: 0001b6cc     0 NOTYPE  GLOBAL DEFAULT    1 bclri
+  3483: 0001f2c4     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+  3484: 0001f58c     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3485: 0001f2d4     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+  3486: 0001f2e4     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+  3487: 0001f2f4     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+  3488: 0001f304     0 NOTYPE  LOCAL  DEFAULT    1 test_6
+  3489: 0001f314     0 NOTYPE  LOCAL  DEFAULT    1 test_7
+  3490: 0001f324     0 NOTYPE  LOCAL  DEFAULT    1 test_8
+  3491: 0001f334     0 NOTYPE  LOCAL  DEFAULT    1 test_9
+  3492: 0001f344     0 NOTYPE  LOCAL  DEFAULT    1 test_10
+  3493: 0001f354     0 NOTYPE  LOCAL  DEFAULT    1 test_11
+  3494: 0001f368     0 NOTYPE  LOCAL  DEFAULT    1 test_12
+  3495: 0001f384     0 NOTYPE  LOCAL  DEFAULT    1 test_13
+  3496: 0001f39c     0 NOTYPE  LOCAL  DEFAULT    1 test_14
+  3497: 0001f3ac     0 NOTYPE  LOCAL  DEFAULT    1 test_15
+  3498: 0001f3bc     0 NOTYPE  LOCAL  DEFAULT    1 test_16
+  3499: 0001f3e4     0 NOTYPE  LOCAL  DEFAULT    1 test_17
+  3500: 0001f3fc     0 NOTYPE  LOCAL  DEFAULT    1 test_18
+  3501: 0001f414     0 NOTYPE  LOCAL  DEFAULT    1 test_20
+  3502: 0001f424     0 NOTYPE  LOCAL  DEFAULT    1 test_21
+  3503: 0001f434     0 NOTYPE  LOCAL  DEFAULT    1 test_22
+  3504: 0001f444     0 NOTYPE  LOCAL  DEFAULT    1 test_23
+  3505: 0001f454     0 NOTYPE  LOCAL  DEFAULT    1 test_30
+  3506: 0001f468     0 NOTYPE  LOCAL  DEFAULT    1 test_31
+  3507: 0001f47c     0 NOTYPE  LOCAL  DEFAULT    1 test_32
+  3508: 0001f490     0 NOTYPE  LOCAL  DEFAULT    1 test_33
+  3509: 0001f4a4     0 NOTYPE  LOCAL  DEFAULT    1 test_34
+  3510: 0001f4b8     0 NOTYPE  LOCAL  DEFAULT    1 test_35
+  3511: 0001f4cc     0 NOTYPE  LOCAL  DEFAULT    1 test_36
+  3512: 0001f4e0     0 NOTYPE  LOCAL  DEFAULT    1 test_37
+  3513: 0001f4f4     0 NOTYPE  LOCAL  DEFAULT    1 test_38
+  3514: 0001f50c     0 NOTYPE  LOCAL  DEFAULT    1 test_39
+  3515: 0001f530     0 NOTYPE  LOCAL  DEFAULT    1 check
+  3516: 0001f530     0 NOTYPE  LOCAL  DEFAULT    1 test_41
+  3517: 0001f540     0 NOTYPE  LOCAL  DEFAULT    1 test_42
+  3518: 0001f554     0 NOTYPE  LOCAL  DEFAULT    1 test_43
+  3519: 0001f5c4     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3520: 00000000     0 FILE    LOCAL  DEFAULT  ABS msbreak.o
+  3521: 0001f628     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3522: 0001f668     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3523: 0001f62c     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3524: 0001f660     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3525: 0001f808     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3526: 0001f784     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3527: 0001f770     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3528: 0001f78c     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3529: 0001f784     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3530: 0001f78c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3531: 0001f79c     0 NOTYPE  LOCAL  DEFAULT    1 do_break
+  3532: 0001f7a8     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3533: 0001f7e0     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3534: 0001f820     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
+  3535: 00000000     0 FILE    LOCAL  DEFAULT  ABS ssbreak.o
+  3536: 0001f838     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3537: 0001f878     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3538: 0001f83c     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3539: 0001f870     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3540: 0001fa20     0 NOTYPE  LOCAL  DEFAULT    1 stvec_handler
+  3541: 0001f99c     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3542: 0001f988     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3543: 0001f9a4     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3544: 0001f99c     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3545: 0001f9a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3546: 0001f9b4     0 NOTYPE  LOCAL  DEFAULT    1 do_break
+  3547: 0001f9c0     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3548: 0001f9f8     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3549: 0001fa38     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
+  3550: 00000000     0 FILE    LOCAL  DEFAULT  ABS mscall.o
+  3551: 0001fa50     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3552: 0001fa90     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3553: 0001fa54     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3554: 0001fa88     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3555: 0001fc7c     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3556: 0001fbac     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3557: 0001fb98     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3558: 0001fbb4     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3559: 0001fbac     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3560: 0001fbb4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3561: 0001fc10     0 NOTYPE  LOCAL  DEFAULT    1 do_scall
+  3562: 0001fc1c     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3563: 0001fc54     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3564: 0001fc90     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
+  3565: 00000000     0 FILE    LOCAL  DEFAULT  ABS sscall.o
+  3566: 0001fcb4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3567: 0001fcf4     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3568: 0001fcb8     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3569: 0001fcec     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3570: 0001febc     0 NOTYPE  LOCAL  DEFAULT    1 stvec_handler
+  3571: 0001fe50     0 NOTYPE  LOCAL  DEFAULT    1 __delegate_ecall_u
+  3572: 0001fe18     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3573: 0001fe04     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3574: 0001fe20     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3575: 0001fe18     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3576: 0001fe20     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3577: 0001fe50     0 NOTYPE  LOCAL  DEFAULT    1 do_scall
+  3578: 0001fe5c     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3579: 0001fe94     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3580: 0001fed0     0 NOTYPE  LOCAL  DEFAULT    1 skip_mask
+  3581: 00000000     0 FILE    LOCAL  DEFAULT  ABS mfetch_misaligned.o
+  3582: 0001fee8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3583: 0001ff28     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3584: 0001feec     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3585: 0001ff20     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3586: 000201fc     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3587: 00020044     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3588: 00020030     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3589: 00020058     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3590: 00020044     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3591: 00020058     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3592: 00020078     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3593: 0002007c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3594: 0002019c     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3595: 000200ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3596: 000200b0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3597: 000200c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3598: 000200cc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3599: 000200e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3600: 000200e8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3601: 000200f8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3602: 000200fc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3603: 000201d4     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3604: 00020138     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3605: 0002013c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3606: 00020154     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3607: 0002015c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3608: 00000000     0 FILE    LOCAL  DEFAULT  ABS sfetch_misaligned.o
+  3609: 00020258     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3610: 00020298     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3611: 0002025c     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3612: 00020290     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3613: 000204e0     0 NOTYPE  LOCAL  DEFAULT    1 stvec_handler
+  3614: 000203bc     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3615: 000203a8     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3616: 000203d0     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3617: 000203bc     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3618: 000203d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3619: 000203f0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3620: 000203f4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3621: 00020480     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3622: 00020424     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3623: 00020428     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3624: 00020440     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3625: 00020444     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3626: 0002045c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3627: 00020460     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3628: 00020470     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3629: 00020474     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3630: 000204b8     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3631: 00000000     0 FILE    LOCAL  DEFAULT  ABS ma_addr.o
+  3632: 0002053c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3633: 0002057c     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3634: 00020540     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3635: 00020574     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3636: 00020898     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3637: 00020698     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3638: 00020684     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3639: 000206a0     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3640: 00020698     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3641: 000206a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3642: 00022ac0     0 NOTYPE  LOCAL  DEFAULT    2 data
+  3643: 00020838     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3644: 00020870     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3645: 00000000     0 FILE    LOCAL  DEFAULT  ABS lh_misaligned.o
+  3646: 000208c4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3647: 00020904     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3648: 000208c8     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3649: 000208fc     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3650: 00020ad8     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3651: 00020a20     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3652: 00020a0c     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3653: 00020a30     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3654: 00020a20     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3655: 00020a30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3656: 00020a3c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+  3657: 00022bd0     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  3658: 00020a78     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3659: 00020a58     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+  3660: 00020ab0     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3661: 00000000     0 FILE    LOCAL  DEFAULT  ABS lw_misaligned.o
+  3662: 00020af8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3663: 00020b38     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3664: 00020afc     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3665: 00020b30     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3666: 00020d64     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3667: 00020c54     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3668: 00020c40     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3669: 00020c64     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3670: 00020c54     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3671: 00020c64     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3672: 00020c70     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+  3673: 00022bd4     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  3674: 00020d04     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3675: 00020c94     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+  3676: 00020cb8     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+  3677: 00020cdc     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+  3678: 00020d3c     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3679: 00000000     0 FILE    LOCAL  DEFAULT  ABS sh_misaligned.o
+  3680: 00020d84     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3681: 00020dc4     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3682: 00020d88     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3683: 00020dbc     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3684: 00020fd0     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3685: 00020ee0     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3686: 00020ecc     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3687: 00020ef0     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3688: 00020ee0     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3689: 00020ef0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3690: 00020efc     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+  3691: 00022bdc     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  3692: 00020f70     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3693: 00020f34     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+  3694: 00020fa8     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3695: 00000000     0 FILE    LOCAL  DEFAULT  ABS sw_misaligned.o
+  3696: 00020fe4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3697: 00021024     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3698: 00020fe8     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3699: 0002101c     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3700: 000212a0     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3701: 00021140     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3702: 0002112c     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3703: 00021150     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3704: 00021140     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3705: 00021150     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3706: 0002115c     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+  3707: 00022be0     0 NOTYPE  LOCAL  DEFAULT    2 tdat
+  3708: 00021240     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3709: 00021194     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+  3710: 000211cc     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+  3711: 00021204     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+  3712: 00021278     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3713: 00000000     0 FILE    LOCAL  DEFAULT  ABS zicntr.o
+  3714: 000212b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3715: 000212f4     0 NOTYPE  LOCAL  DEFAULT    1 reset_vector
+  3716: 000212b8     0 NOTYPE  LOCAL  DEFAULT    1 trap_vector
+  3717: 000212ec     0 NOTYPE  LOCAL  DEFAULT    1 ecall_handler
+  3718: 00021588     0 NOTYPE  LOCAL  DEFAULT    1 mtvec_handler
+  3719: 00021410     0 NOTYPE  LOCAL  DEFAULT    1 test_name
+  3720: 000213fc     0 NOTYPE  LOCAL  DEFAULT    1 prname_next
+  3721: 00021418     0 NOTYPE  LOCAL  DEFAULT    1 prname_done
+  3722: 00021410     0 NOTYPE  LOCAL  DEFAULT    1 $d
+  3723: 00021418     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+  3724: 00021424     0 NOTYPE  LOCAL  DEFAULT    1 test_2
+  3725: 00021528     0 NOTYPE  LOCAL  DEFAULT    1 fail
+  3726: 00021434     0 NOTYPE  LOCAL  DEFAULT    1 test_3
+  3727: 00021444     0 NOTYPE  LOCAL  DEFAULT    1 test_4
+  3728: 00021454     0 NOTYPE  LOCAL  DEFAULT    1 test_5
+  3729: 00021464     0 NOTYPE  LOCAL  DEFAULT    1 test_6
+  3730: 00021474     0 NOTYPE  LOCAL  DEFAULT    1 test_7
+  3731: 00021484     0 NOTYPE  LOCAL  DEFAULT    1 test_8
+  3732: 00021494     0 NOTYPE  LOCAL  DEFAULT    1 test_9
+  3733: 000214a4     0 NOTYPE  LOCAL  DEFAULT    1 test_12
+  3734: 000214b4     0 NOTYPE  LOCAL  DEFAULT    1 test_13
+  3735: 000214c4     0 NOTYPE  LOCAL  DEFAULT    1 test_14
+  3736: 000214d4     0 NOTYPE  LOCAL  DEFAULT    1 test_15
+  3737: 000214e4     0 NOTYPE  LOCAL  DEFAULT    1 test_16
+  3738: 000214f4     0 NOTYPE  LOCAL  DEFAULT    1 test_17
+  3739: 00021504     0 NOTYPE  LOCAL  DEFAULT    1 test_18
+  3740: 00021514     0 NOTYPE  LOCAL  DEFAULT    1 test_19
+  3741: 00021560     0 NOTYPE  LOCAL  DEFAULT    1 pass
+  3742: 00016f40     0 NOTYPE  GLOBAL DEFAULT    1 sext_h
+  3743: 000010c8     0 NOTYPE  GLOBAL DEFAULT    1 sh1add_ret
+  3744: 00017be8     0 NOTYPE  GLOBAL DEFAULT    1 orc_b
+  3745: 000010a8     0 NOTYPE  GLOBAL DEFAULT    1 srli_ret
+  3746: 0000113c     0 NOTYPE  GLOBAL DEFAULT    1 bclri_ret
+  3747: 00008488     0 NOTYPE  GLOBAL DEFAULT    1 ori
+  3748: 000010bc     0 NOTYPE  GLOBAL DEFAULT    1 st_ld_ret
+  3749: 00001110     0 NOTYPE  GLOBAL DEFAULT    1 zext_h_ret
+  3750: 00002830     0 NOTYPE  GLOBAL DEFAULT    1 auipc
+  3751: 00001180     0 NOTYPE  GLOBAL DEFAULT    1 csrwrsel_ret
+  3752: 000038b0     0 NOTYPE  GLOBAL DEFAULT    1 blt
+  3753: 00001024     0 NOTYPE  GLOBAL DEFAULT    1 bgeu_ret
+  3754: 0000118c     0 NOTYPE  GLOBAL DEFAULT    1 ssbreak_ret
+  3755: 00011720     0 NOTYPE  GLOBAL DEFAULT    1 sh3add
+  3756: 0000e6d8     0 NOTYPE  GLOBAL DEFAULT    1 ld_st
+  3757: 0000bb3c     0 NOTYPE  GLOBAL DEFAULT    1 sltu
+  3758: 00005088     0 NOTYPE  GLOBAL DEFAULT    1 j
+  3759: 00001094     0 NOTYPE  GLOBAL DEFAULT    1 sltiu_ret
+  3760: 000011a4     0 NOTYPE  GLOBAL DEFAULT    1 lh_misaligned_ret
+  3761: 000010e8     0 NOTYPE  GLOBAL DEFAULT    1 max_ret
+  3762: 00001188     0 NOTYPE  GLOBAL DEFAULT    1 msbreak_ret
+  3763: 0000104c     0 NOTYPE  GLOBAL DEFAULT    1 lbu_ret
+  3764: 00001010     0 NOTYPE  GLOBAL DEFAULT    1 andi_ret
+  3765: 00015a78     0 NOTYPE  GLOBAL DEFAULT    1 rori
+  3766: 00020fe4     0 NOTYPE  GLOBAL DEFAULT    1 sw_misaligned
+  3767: 00001034     0 NOTYPE  GLOBAL DEFAULT    1 div_ret
+  3768: 000010d0     0 NOTYPE  GLOBAL DEFAULT    1 sh3add_ret
+  3769: 00005adc     0 NOTYPE  GLOBAL DEFAULT    1 lh
+  3770: 00001070     0 NOTYPE  GLOBAL DEFAULT    1 ori_ret
+  3771: 00001140     0 NOTYPE  GLOBAL DEFAULT    1 binvi_ret
+  3772: 00001064     0 NOTYPE  GLOBAL DEFAULT    1 mulhsu_ret
+  3773: 00001028     0 NOTYPE  GLOBAL DEFAULT    1 blt_ret
+  3774: 00001134     0 NOTYPE  GLOBAL DEFAULT    1 bext_ret
+  3775: 000070e8     0 NOTYPE  GLOBAL DEFAULT    1 mulhsu
+  3776: 00022be8     0 NOTYPE  GLOBAL DEFAULT    2 __SDATA_BEGIN__
+  3777: 00001048     0 NOTYPE  GLOBAL DEFAULT    1 lb_ret
+  3778: 000010c4     0 NOTYPE  GLOBAL DEFAULT    1 xor_ret
+  3779: 000011a0     0 NOTYPE  GLOBAL DEFAULT    1 ma_addr_ret
+  3780: 00009a18     0 NOTYPE  GLOBAL DEFAULT    1 sh
+  3781: 0000112c     0 NOTYPE  GLOBAL DEFAULT    1 bclr_ret
+  3782: 00001164     0 NOTYPE  GLOBAL DEFAULT    1 amominu_w_ret
+  3783: 00001198     0 NOTYPE  GLOBAL DEFAULT    1 mfetch_misaligned_ret
+  3784: 0000109c     0 NOTYPE  GLOBAL DEFAULT    1 sltu_ret
+  3785: 0001f838     0 NOTYPE  GLOBAL DEFAULT    1 ssbreak
+  3786: 00018d40     0 NOTYPE  GLOBAL DEFAULT    1 clmulr
+  3787: 00001098     0 NOTYPE  GLOBAL DEFAULT    1 slt_ret
+  3788: 00001150     0 NOTYPE  GLOBAL DEFAULT    1 amoand_w_ret
+  3789: 0000105c     0 NOTYPE  GLOBAL DEFAULT    1 lw_ret
+  3790: 0000103c     0 NOTYPE  GLOBAL DEFAULT    1 jalr_ret
+  3791: 000010f4     0 NOTYPE  GLOBAL DEFAULT    1 ror_ret
+  3792: 0000100c     0 NOTYPE  GLOBAL DEFAULT    1 add_ret
+  3793: 000063b0     0 NOTYPE  GLOBAL DEFAULT    1 lui
+  3794: 000010f0     0 NOTYPE  GLOBAL DEFAULT    1 rol_ret
+  3795: 00019ba0     0 NOTYPE  GLOBAL DEFAULT    1 bclr
+  3796: 000010d4     0 NOTYPE  GLOBAL DEFAULT    1 andn_ret
+  3797: 000010c0     0 NOTYPE  GLOBAL DEFAULT    1 xori_ret
+  3798: 000010a0     0 NOTYPE  GLOBAL DEFAULT    1 srai_ret
+  3799: 0001e8ac     0 NOTYPE  GLOBAL DEFAULT    1 scsr
+  3800: 0001db60     0 NOTYPE  GLOBAL DEFAULT    1 x0fwd
+  3801: 00001078     0 NOTYPE  GLOBAL DEFAULT    1 rem_ret
+  3802: 00001154     0 NOTYPE  GLOBAL DEFAULT    1 amoor_w_ret
+  3803: 00001004     0 NOTYPE  GLOBAL DEFAULT    1 simple_ret
+  3804: 00001168     0 NOTYPE  GLOBAL DEFAULT    1 amomaxu_w_ret
+  3805: 00001144     0 NOTYPE  GLOBAL DEFAULT    1 bexti_ret
+  3806: 0000106c     0 NOTYPE  GLOBAL DEFAULT    1 mul_ret
+  3807: 0000a518     0 NOTYPE  GLOBAL DEFAULT    1 sll
+  3808: 00001090     0 NOTYPE  GLOBAL DEFAULT    1 slti_ret
+  3809: 000056b0     0 NOTYPE  GLOBAL DEFAULT    1 lbu
+  3810: 00014b80     0 NOTYPE  GLOBAL DEFAULT    1 rol
+  3811: 0001533c     0 NOTYPE  GLOBAL DEFAULT    1 ror
+  3812: 00001190     0 NOTYPE  GLOBAL DEFAULT    1 mscall_ret
+  3813: 000010ec     0 NOTYPE  GLOBAL DEFAULT    1 maxu_ret
+  3814: 00004bac     0 NOTYPE  GLOBAL DEFAULT    1 jalr
+  3815: 00001138     0 NOTYPE  GLOBAL DEFAULT    1 bseti_ret
+  3816: 000137b4     0 NOTYPE  GLOBAL DEFAULT    1 minu
+  3817: 00001e34     0 NOTYPE  GLOBAL DEFAULT    1 andi
+  3818: 00016b20     0 NOTYPE  GLOBAL DEFAULT    1 sext_b
+  3819: 000010b8     0 NOTYPE  GLOBAL DEFAULT    1 ld_st_ret
+  3820: 0001bfec     0 NOTYPE  GLOBAL DEFAULT    1 bexti
+  3821: 00001088     0 NOTYPE  GLOBAL DEFAULT    1 slli_ret
+  3822: 00001054     0 NOTYPE  GLOBAL DEFAULT    1 lhu_ret
+  3823: 000193d0     0 NOTYPE  GLOBAL DEFAULT    1 bset
+  3824: 00004e70     0 NOTYPE  GLOBAL DEFAULT    1 jal
+  3825: 000212b4     0 NOTYPE  GLOBAL DEFAULT    1 zicntr
+  3826: 00001058     0 NOTYPE  GLOBAL DEFAULT    1 lui_ret
+  3827: 00001128     0 NOTYPE  GLOBAL DEFAULT    1 bset_ret
+  3828: 00001794     0 NOTYPE  GLOBAL DEFAULT    1 add
+  3829: 00020d84     0 NOTYPE  GLOBAL DEFAULT    1 sh_misaligned
+  3830: 00012428     0 NOTYPE  GLOBAL DEFAULT    1 orn
+  3831: 000010f8     0 NOTYPE  GLOBAL DEFAULT    1 rori_ret
+  3832: 000041e8     0 NOTYPE  GLOBAL DEFAULT    1 bne
+  3833: 0001cf1c     0 NOTYPE  GLOBAL DEFAULT    1 amomin_w
+  3834: 000144e8     0 NOTYPE  GLOBAL DEFAULT    1 maxu
+  3835: 0001a370     0 NOTYPE  GLOBAL DEFAULT    1 binv
+  3836: 0001d630     0 NOTYPE  GLOBAL DEFAULT    1 amomaxu_w
+  3837: 00001100     0 NOTYPE  GLOBAL DEFAULT    1 ctz_ret
+  3838: 00010358     0 NOTYPE  GLOBAL DEFAULT    1 xor
+  3839: 0001c8a4     0 NOTYPE  GLOBAL DEFAULT    1 amoand_w
+  3840: 00001108     0 NOTYPE  GLOBAL DEFAULT    1 sext_b_ret
+  3841: 0000b4b4     0 NOTYPE  GLOBAL DEFAULT    1 slt
+  3842: 00009144     0 NOTYPE  GLOBAL DEFAULT    1 remu
+  3843: 000010b4     0 NOTYPE  GLOBAL DEFAULT    1 sw_ret
+  3844: 00001074     0 NOTYPE  GLOBAL DEFAULT    1 or_ret
+  3845: 00001000     0 FUNC    GLOBAL DEFAULT    1 _start
+  3846: 00008ea8     0 NOTYPE  GLOBAL DEFAULT    1 rem
+  3847: 00001170     0 NOTYPE  GLOBAL DEFAULT    1 x0fwd_ret
+  3848: 000010a4     0 NOTYPE  GLOBAL DEFAULT    1 sra_ret
+  3849: 00002eb8     0 NOTYPE  GLOBAL DEFAULT    1 bge
+  3850: 0000101c     0 NOTYPE  GLOBAL DEFAULT    1 beq_ret
+  3851: 000011bc     0 NOTYPE  GLOBAL DEFAULT    1 simple
+  3852: 0000115c     0 NOTYPE  GLOBAL DEFAULT    1 amomin_w_ret
+  3853: 000065d0     0 NOTYPE  GLOBAL DEFAULT    1 lw
+  3854: 00001118     0 NOTYPE  GLOBAL DEFAULT    1 orc_b_ret
+  3855: 00018020     0 NOTYPE  GLOBAL DEFAULT    1 clmul
+  3856: 00001174     0 NOTYPE  GLOBAL DEFAULT    1 mcsr_ret
+  3857: 00001194     0 NOTYPE  GLOBAL DEFAULT    1 sscall_ret
+  3858: 00013e4c     0 NOTYPE  GLOBAL DEFAULT    1 max
+  3859: 0001fa50     0 NOTYPE  GLOBAL DEFAULT    1 mscall
+  3860: 0000107c     0 NOTYPE  GLOBAL DEFAULT    1 remu_ret
+  3861: 000010dc     0 NOTYPE  GLOBAL DEFAULT    1 xnor_ret
+  3862: 000011a8     0 NOTYPE  GLOBAL DEFAULT    1 lw_misaligned_ret
+  3863: 00001060     0 NOTYPE  GLOBAL DEFAULT    1 mulh_ret
+  3864: 00001348     0 NOTYPE  GLOBAL DEFAULT    1 addi
+  3865: 0001bb7c     0 NOTYPE  GLOBAL DEFAULT    1 binvi
+  3866: 0001e280     0 NOTYPE  GLOBAL DEFAULT    1 mcsr
+  3867: 00022c30     0 NOTYPE  GLOBAL DEFAULT    3 __BSS_END__
+  3868: 00001014     0 NOTYPE  GLOBAL DEFAULT    1 and_ret
+  3869: 000010e0     0 NOTYPE  GLOBAL DEFAULT    1 min_ret
+  3870: 000093e4     0 NOTYPE  GLOBAL DEFAULT    1 sb
+  3871: 000010cc     0 NOTYPE  GLOBAL DEFAULT    1 sh2add_ret
+  3872: 00001158     0 NOTYPE  GLOBAL DEFAULT    1 amoxor_w_ret
+  3873: 00007e00     0 NOTYPE  GLOBAL DEFAULT    1 mul
+  3874: 00005f38     0 NOTYPE  GLOBAL DEFAULT    1 lhu
+  3875: 0001cac8     0 NOTYPE  GLOBAL DEFAULT    1 amoor_w
+  3876: 00001068     0 NOTYPE  GLOBAL DEFAULT    1 mulhu_ret
+  3877: 0001fcb4     0 NOTYPE  GLOBAL DEFAULT    1 sscall
+  3878: 00022be8     0 NOTYPE  GLOBAL DEFAULT    3 __bss_start
+  3879: 000162e4     0 NOTYPE  GLOBAL DEFAULT    1 ctz
+  3880: 0000cda0     0 NOTYPE  GLOBAL DEFAULT    1 srli
+  3881: 00001130     0 NOTYPE  GLOBAL DEFAULT    1 binv_ret
+  3882: 000010e4     0 NOTYPE  GLOBAL DEFAULT    1 minu_ret
+  3883: 0000114c     0 NOTYPE  GLOBAL DEFAULT    1 amoadd_w_ret
+  3884: 00001020     0 NOTYPE  GLOBAL DEFAULT    1 bge_ret
+  3885: 00002a38     0 NOTYPE  GLOBAL DEFAULT    1 beq
+  3886: 0000d218     0 NOTYPE  GLOBAL DEFAULT    1 srl
+  3887: 0001d178     0 NOTYPE  GLOBAL DEFAULT    1 amomax_w
+  3888: 00001148     0 NOTYPE  GLOBAL DEFAULT    1 amoswap_w_ret
+  3889: 000010b0     0 NOTYPE  GLOBAL DEFAULT    1 sub_ret
+  3890: 0000c644     0 NOTYPE  GLOBAL DEFAULT    1 sra
+  3891: 000208c4     0 NOTYPE  GLOBAL DEFAULT    1 lh_misaligned
+  3892: 0001b21c     0 NOTYPE  GLOBAL DEFAULT    1 bseti
+  3893: 000010fc     0 NOTYPE  GLOBAL DEFAULT    1 clz_ret
+  3894: 00001018     0 NOTYPE  GLOBAL DEFAULT    1 auipc_ret
+  3895: 0000ac44     0 NOTYPE  GLOBAL DEFAULT    1 slti
+  3896: 00013128     0 NOTYPE  GLOBAL DEFAULT    1 min
+  3897: 000011b4     0 NOTYPE  GLOBAL DEFAULT    1 zicntr_ret
+  3898: 00001084     0 NOTYPE  GLOBAL DEFAULT    1 sh_ret
+  3899: 0001f0c8     0 NOTYPE  GLOBAL DEFAULT    1 ucsr
+  3900: 0000117c     0 NOTYPE  GLOBAL DEFAULT    1 scsr_ret
+  3901: 00004908     0 NOTYPE  GLOBAL DEFAULT    1 divu
+  3902: 0000108c     0 NOTYPE  GLOBAL DEFAULT    1 sll_ret
+  3903: 0001d88c     0 NOTYPE  GLOBAL DEFAULT    1 lrsc
+  3904: 0000ffb0     0 NOTYPE  GLOBAL DEFAULT    1 xori
+  3905: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND mtvec_handler
+  3906: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND __delegate_ecall_u
+  3907: 0000110c     0 NOTYPE  GLOBAL DEFAULT    1 sext_h_ret
+  3908: 00001178     0 NOTYPE  GLOBAL DEFAULT    1 machine_csr_ret
+  3909: 000109d8     0 NOTYPE  GLOBAL DEFAULT    1 sh1add
+  3910: 0001fee8     0 NOTYPE  GLOBAL DEFAULT    1 mfetch_misaligned
+  3911: 0000f704     0 NOTYPE  GLOBAL DEFAULT    1 st_ld
+  3912: 00001114     0 NOTYPE  GLOBAL DEFAULT    1 rev8_ret
+  3913: 00001040     0 NOTYPE  GLOBAL DEFAULT    1 jal_ret
+  3914: 0000e014     0 NOTYPE  GLOBAL DEFAULT    1 sw
+  3915: 00008824     0 NOTYPE  GLOBAL DEFAULT    1 or
+  3916: 00012aa4     0 NOTYPE  GLOBAL DEFAULT    1 xnor
+  3917: 00016700     0 NOTYPE  GLOBAL DEFAULT    1 cpop
+  3918: 00001044     0 NOTYPE  GLOBAL DEFAULT    1 j_ret
+  3919: 00006a5c     0 NOTYPE  GLOBAL DEFAULT    1 mulh
+  3920: 00001124     0 NOTYPE  GLOBAL DEFAULT    1 clmulr_ret
+  3921: 0001107c     0 NOTYPE  GLOBAL DEFAULT    1 sh2add
+  3922: 0001d3d4     0 NOTYPE  GLOBAL DEFAULT    1 amominu_w
+  3923: 0000119c     0 NOTYPE  GLOBAL DEFAULT    1 sfetch_misaligned_ret
+  3924: 00022590     0 NOTYPE  GLOBAL DEFAULT    2 __DATA_BEGIN__
+  3925: 000021b8     0 NOTYPE  GLOBAL DEFAULT    1 and
+  3926: 000011b0     0 NOTYPE  GLOBAL DEFAULT    1 sw_misaligned_ret
+  3927: 00020258     0 NOTYPE  GLOBAL DEFAULT    1 sfetch_misaligned
+  3928: 00022be8     0 NOTYPE  GLOBAL DEFAULT    2 _edata
+  3929: 000186b0     0 NOTYPE  GLOBAL DEFAULT    1 clmulh
+  3930: 00020af8     0 NOTYPE  GLOBAL DEFAULT    1 lw_misaligned
+  3931: 00022c30     0 NOTYPE  GLOBAL DEFAULT    3 _end
+  3932: 00001120     0 NOTYPE  GLOBAL DEFAULT    1 clmulh_ret
+  3933: 00011dc4     0 NOTYPE  GLOBAL DEFAULT    1 andn
+  3934: 00001050     0 NOTYPE  GLOBAL DEFAULT    1 lh_ret
+  3935: 00015ec8     0 NOTYPE  GLOBAL DEFAULT    1 clz
+  3936: 0000116c     0 NOTYPE  GLOBAL DEFAULT    1 lrsc_ret
+  3937: 0001f628     0 NOTYPE  GLOBAL DEFAULT    1 msbreak
+  3938: 00007774     0 NOTYPE  GLOBAL DEFAULT    1 mulhu
+  3939: 00001030     0 NOTYPE  GLOBAL DEFAULT    1 bne_ret
+  3940: 000011ac     0 NOTYPE  GLOBAL DEFAULT    1 sh_misaligned_ret
+  3941: 0001ec68     0 NOTYPE  GLOBAL DEFAULT    1 csrwrsel
+  3942: 00001080     0 NOTYPE  GLOBAL DEFAULT    1 sb_ret
+  3943: 0002053c     0 NOTYPE  GLOBAL DEFAULT    1 ma_addr
+  3944: 00001038     0 NOTYPE  GLOBAL DEFAULT    1 divu_ret
+  3945: 0000102c     0 NOTYPE  GLOBAL DEFAULT    1 bltu_ret
+  3946: 0001c454     0 NOTYPE  GLOBAL DEFAULT    1 amoswap_w
+  3947: 0001736c     0 NOTYPE  GLOBAL DEFAULT    1 zext_h
+  3948: 0000a0d0     0 NOTYPE  GLOBAL DEFAULT    1 slli
+  3949: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND stvec_handler
+  3950: 000010ac     0 NOTYPE  GLOBAL DEFAULT    1 srl_ret
+  3951: 00001160     0 NOTYPE  GLOBAL DEFAULT    1 amomax_w_ret
+  3952: 00003398     0 NOTYPE  GLOBAL DEFAULT    1 bgeu
+  3953: 0000466c     0 NOTYPE  GLOBAL DEFAULT    1 div
+  3954: 00003d30     0 NOTYPE  GLOBAL DEFAULT    1 bltu
+  3955: 0001e698     0 NOTYPE  GLOBAL DEFAULT    1 machine_csr
+  3956: 000177a8     0 NOTYPE  GLOBAL DEFAULT    1 rev8
+  3957: 00005284     0 NOTYPE  GLOBAL DEFAULT    1 lb
+  3958: 0000d994     0 NOTYPE  GLOBAL DEFAULT    1 sub
+  3959: 0001aacc     0 NOTYPE  GLOBAL DEFAULT    1 bext
+  3960: 00001008     0 NOTYPE  GLOBAL DEFAULT    1 addi_ret
+  3961: 0000b07c     0 NOTYPE  GLOBAL DEFAULT    1 sltiu
+  3962: 00001184     0 NOTYPE  GLOBAL DEFAULT    1 ucsr_ret
+  3963: 0000c1c8     0 NOTYPE  GLOBAL DEFAULT    1 srai
+  3964: 0000111c     0 NOTYPE  GLOBAL DEFAULT    1 clmul_ret
+  3965: 0001c678     0 NOTYPE  GLOBAL DEFAULT    1 amoadd_w
+  3966: 000010d8     0 NOTYPE  GLOBAL DEFAULT    1 orn_ret
+  3967: 00001104     0 NOTYPE  GLOBAL DEFAULT    1 cpop_ret
+  3968: 0001cce8     0 NOTYPE  GLOBAL DEFAULT    1 amoxor_w
+  3969: 0001b6cc     0 NOTYPE  GLOBAL DEFAULT    1 bclri
 
 No version information found in this file.
 
