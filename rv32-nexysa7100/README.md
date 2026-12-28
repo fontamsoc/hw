@@ -610,11 +610,10 @@ Selected in the header of `nexysa7100.sv`:
 | `PUPREDICTJAL` | on | JAL prediction |
 | `PUPREDICTBRANCH` | on | Branch prediction, BHT 4096 entries |
 | `PUPREDICTRET` | on | Return prediction, RAS 8 entries |
-| `PUEARLYREDIRECTFETCH` | off | Carried commented out — would fetch a mispredicted branch target one cycle earlier (one lost slot instead of two) |
-| `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four) |
+| `PUEARLYREDIRECTFETCH` | on | Fetches a mispredicted branch target one cycle earlier (one lost slot instead of two) |
+| `PUICACHEFILLBYPASS` | on | Hands the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four) |
 | `PUICACHERWCHECK` | on | I-cache block RAMs keep their read-during-write behaviour (READ_FIRST write port): a read colliding with a refill write returns the old tag and word, and is not made again |
 | `PUFWDREG` | on | Operands forwarded from registers alone: a slow result locks its gpr as it leaves decode, the D-cache response is registered, and a load that hits retires in its own write-back slot, so a load-use costs one cycle |
-| `PUAMOREGWB` | off | AMO write-back computed from the live D-cache response |
 | `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
 | `PUCLMUL1` | on | Pre-selects the single-cycle EX-stage `clmul` over the 2-cycle unit for a Zbc build; inert while `PURV32ZBC` is off |
 | `PURV32ZFINX` | off | No FPU — software floating point |
