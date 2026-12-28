@@ -124,9 +124,6 @@ fourth stay there.
   to that byte (`cpu/README.md`). This is why the tick is periodic (`HZ_PERIODIC`):
   `NO_HZ_IDLE` hands the update of jiffies from hart to hart through plain stores of each
   to one variable.
-- **No `rdtime` or `rdcycle` in user space.** The ftpu traps every CSR access made in
-  user mode, and the program gets `SIGILL`; time comes from the kernel, ie:
-  `clock_gettime()`.
 - **The SRAM stays bootldr's.** Linux gets the 128 MiB of the DDR2 SDRAM only, from
   `0x41000`.
 - **A reboot is a warm boot of bootldr**, which loads the kernel again from the SD card.
