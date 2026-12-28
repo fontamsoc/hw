@@ -106,6 +106,15 @@ Entries hold only `[WORDBITSZ-1:2]`, hence a return prediction is aligned by con
 - There is support for Second Trap Value Register CSRs csrMtval2 csrStval2.
 - csrMtimecmp csrMtimecmph are not memory mapped and use 12'h34d 12'h35d CSRs.
 - csrTime and csrCycle get their value from the same register, which is compared against csrMtimecmp for timer interrupt.
+- In User Privilege, a CSR instruction raises an illegal instruction exception only as it does in
+	the other privileges, ie: when the privilege field of its address is above User, or when it
+	writes a read-only CSR. Hence cycle time instret, their high halves, and the clock frequency
+	at 12'hcc0 are always readable, MCOUNTEREN and SCOUNTEREN not being implemented (they read
+	null and ignore writes), and fflags frm fcsr (PURV32ZFINX) and vxsat (PURV32P) are
+	accessible. MSTATUS MIE MIP are decoded without the privilege field of the address, hence
+	User Privilege reaches them through 12'h000 12'h004 12'h044, whose writes modify none of
+	their bits. Every other SYSTEM instruction but ecall and ebreak, ie: mret sret wfi
+	sfence.vma, raises an illegal instruction exception in User Privilege.
 - MEI MTI trigger only if their corresponding bit in MIDELEG is 0.
 - SEI STI trigger only if MEI MTI corresponding bit in MIDELEG is 1.
 - SEI STI are never delivered to Machine Privilege, hence MCAUSE only report Machine interrupts and exceptions.
