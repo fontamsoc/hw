@@ -853,10 +853,9 @@ Selected in the header of `tangnano20k.sv`:
 | `PUPREDICTJAL` | on | JAL prediction |
 | `PUPREDICTBRANCH` | on | Branch prediction, BHT 4096 entries |
 | `PUPREDICTRET` | on | Return prediction, RAS 8 entries |
-| `PUEARLYREDIRECTFETCH` | off | Carried commented out — would fetch a mispredicted branch target one cycle earlier (one lost slot instead of two) |
-| `PUICACHEFILLBYPASS` | off | Carried commented out — would hand the fetch stage the refilled word directly, one slot fewer of the four an I-cache miss costs here (see [Clocking](#clocking)) |
+| `PUEARLYREDIRECTFETCH` | on | Fetches a mispredicted branch target one cycle earlier (one lost slot instead of two) |
+| `PUICACHEFILLBYPASS` | on | Hands the fetch stage the refilled word directly (an I-cache miss costs three slots instead of four, see [Clocking](#clocking)) |
 | `PUFWDREG` | on | Operands forwarded from registers alone: a slow result locks its gpr as it leaves decode, the D-cache response is registered, and a load that hits retires in its own write-back slot, so a load-use costs one cycle |
-| `PUAMOREGWB` | off | Not carried — AMO write-back computed from the live memory response |
 | `PURV32ZBA/ZBB/ZBC/ZBS` | off | Bit-manipulation extensions disabled |
 | `PUCLMUL1` | on | Pre-selects the single-cycle EX-stage `clmul` over the 2-cycle unit for a Zbc build; inert while `PURV32ZBC` is off |
 | `PURV32ZFINX` | off | No FPU — software floating point |
@@ -899,7 +898,7 @@ samples, `lib/fifo_async.sv`; `tangnano20k.sdc` carries, commented out, a
 
 `USEMEMCLKDOM` evaluates to 0 here (it is `!DCACHESZ || CPU_COUNT > 1`, and there is a
 D-cache and a single hart), so `cpu/ccx.sv` connects the core to the bus without
-`lib/wb_cdc.sv`: an I-cache miss served by the on-chip RAM costs four lost fetch slots,
+`lib/wb_cdc.sv`: an I-cache miss served by the on-chip RAM costs three lost fetch slots,
 and a load returns two cycles after issue when it hits the D-cache, and five at best when
 it misses it and the on-chip RAM serves it.
 
