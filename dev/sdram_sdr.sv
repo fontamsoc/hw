@@ -52,6 +52,12 @@
 // 	CAS latency programmed in the SDRAM chip mode register;
 // 	only the value 2 has been validated in simulation.
 //
+// SDRAM_READ_DELAY
+// 	Clockcycles by which the sampling of the read data is delayed beyond
+// 	the SDRAM_CAS_LATENCY ones which follow the clockedge launching a
+// 	READ command; the delays of the pads, and a clk_sdram_i which a PLL
+// 	shifts, can bring the beats into later clockcycles; it defaults to 0.
+//
 // SDRAM_TARGET
 // 	"XILINX" uses the ODDR/IOBUF primitives of the 7-series for the pads,
 // 	"ALTERA" uses an altddio_out primitive for the clock pad
@@ -143,6 +149,7 @@ parameter SDRAM_REFRESH_CNT   = (2 ** SDRAM_ROW_W);
 parameter SDRAM_START_US      = 100;
 parameter SDRAM_RESTART_US    = SDRAM_START_US;
 parameter SDRAM_CAS_LATENCY   = 2;
+parameter SDRAM_READ_DELAY    = 0;
 parameter SDRAM_TARGET        = "XILINX";
 parameter SDRAM_ALTERA_FAMILY = "Cyclone IV E";
 
@@ -748,15 +755,19 @@ end else begin
     endcase
 end
 
-reg [SDRAM_CAS_LATENCY+1:0] rd_q;
+// Clockcycles from the clockedge launching a READ command
+// to the clockedge sampling its first beat.
+localparam RD_LATENCY = (SDRAM_CAS_LATENCY + SDRAM_READ_DELAY);
+
+reg [RD_LATENCY+1:0] rd_q;
 
 assign rd_inflight_w = (|rd_q);
 // Record read events.
 always_ff @(posedge clk_i)
 if (rst_i)
-    rd_q <= {(SDRAM_CAS_LATENCY+2){1'b0}};
+    rd_q <= {(RD_LATENCY+2){1'b0}};
 else
-    rd_q <= {rd_q[SDRAM_CAS_LATENCY:0], rd_issue_w};
+    rd_q <= {rd_q[RD_LATENCY:0], rd_issue_w};
 
 // Buffer the last beat of write data so write command can be accepted
 // in WRITE0. Also buffer the first beat of read data.
@@ -765,7 +776,7 @@ if (rst_i)
     data_buffer_q <= {SDRAM_DATA_W{1'b0}};
 else if (wr_issue_w)
     data_buffer_q <= wb_dat_i[WORDBITSZ-1 -: SDRAM_DATA_W];
-else if (rd_q[SDRAM_CAS_LATENCY+1])
+else if (rd_q[RD_LATENCY+1])
     data_buffer_q <= sample_data_q;
 
 // Read data output.
@@ -783,7 +794,7 @@ if (rst_i)
 else begin
     if (state_q == STATE_WRITE1)
         wb_ack_o <= 1'b1;
-    else if (rd_q[SDRAM_CAS_LATENCY+1])
+    else if (rd_q[RD_LATENCY+1])
         wb_ack_o <= 1'b1;
     else
         wb_ack_o <= 1'b0;
