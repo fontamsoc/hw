@@ -41,7 +41,7 @@
 // 	only the value 2 has been validated in simulation.
 //
 // SDRAM_TARGET
-// 	"XILINX" uses ODDR2/IOBUF primitives for the pads,
+// 	"XILINX" uses the ODDR/IOBUF primitives of the 7-series for the pads,
 // 	"ALTERA" uses an altddio_out primitive for the clock pad
 // 	and lets the tool infer the data pad tristates,
 // 	"GOWIN" uses an ODDR primitive for the clock pad
@@ -755,20 +755,20 @@ assign wb_bsy_o = ~(rd_rqst_w || wr_rqst_w);
 genvar i;
 // SDRAM I/O.
 generate if (SDRAM_TARGET == "XILINX") begin :gen_pads_xilinx
-    // 180 degree phase delayed sdram clock output.
-    ODDR2 #(
-        .DDR_ALIGNMENT("NONE"),
+    // 180 degree phase delayed sdram clock output, launched from the
+    // ologic ddr output register: Q takes D1 at the rising edge of C.
+    ODDR #(
+        .DDR_CLK_EDGE("OPPOSITE_EDGE"),
         .INIT(1'b0),
         .SRTYPE("SYNC")
     ) u_clock_delay (
         .Q(sdram_clk_o),
-        .C0(clk_i),
-        .C1(~clk_i),
+        .C(clk_i),
         .CE(1'b1),
         .R(1'b0),
         .S(1'b0),
-        .D0(1'b0),
-        .D1(1'b1));
+        .D1(1'b0),
+        .D2(1'b1));
 
     for (i = 0; i < SDRAM_DATA_W; i = i + 1) begin :gen_data_buf
       IOBUF u_data_buf (
@@ -779,7 +779,7 @@ generate if (SDRAM_TARGET == "XILINX") begin :gen_pads_xilinx
     end
 end else if (SDRAM_TARGET == "ALTERA") begin :gen_pads_altera
     // 180 degree phase delayed sdram clock output, launched from the ioe
-    // ddr output register; mirror of the XILINX arm's ODDR2. Every
+    // ddr output register; mirror of the XILINX arm's ODDR. Every
     // parameter the megawizard emits is stated and every optional input
     // is tied off rather than left dangling; the sim-model-only hrbypass
     // port is deliberately not connected, insuring portability across
@@ -819,7 +819,7 @@ end else if (SDRAM_TARGET == "ALTERA") begin :gen_pads_altera
     assign sdram_data_in_w = sdram_data_io;
 end else if (SDRAM_TARGET == "GOWIN") begin :gen_pads_gowin
     // 180 degree phase delayed sdram clock output, launched from the
-    // iologic ddr output register; mirror of the XILINX arm's ODDR2: Q0
+    // iologic ddr output register; mirror of the XILINX arm's ODDR: Q0
     // drives D0 while clk_i is high and D1 while it is low. Every port is
     // named; Q1, the registered tristate control that an IOBUF would take,
     // is left open, the clock pad being an output only, hence TX tied low.
