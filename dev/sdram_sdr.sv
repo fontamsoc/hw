@@ -64,6 +64,12 @@
 // clk_i
 // 	Clock signal.
 //
+// clk_sdram_i
+// 	Clock signal which is forwarded, inverted, as the clock of the SDRAM
+// 	chip: either clk_i, from which the chip clock lags by half a period,
+// 	or a copy of clk_i which a PLL shifts by a phase, from which the chip
+// 	clock lags by that phase more; it is a port of every SDRAM_TARGET.
+//
 // wb_stb_i
 // wb_we_i
 // wb_addr_i
@@ -91,6 +97,7 @@ module sdram_sdr (
 	 rst_i
 
 	,clk_i
+	,clk_sdram_i
 
 	,wb_stb_i
 	,wb_we_i
@@ -188,6 +195,7 @@ localparam MSBSZIGN = (WORDBITSZ-clog2(MAPSZ));
 input wire rst_i;
 
 input wire clk_i;
+input wire clk_sdram_i;
 
 input  wire                               wb_stb_i;
 input  wire                               wb_we_i;
@@ -755,15 +763,15 @@ assign wb_bsy_o = ~(rd_rqst_w || wr_rqst_w);
 genvar i;
 // SDRAM I/O.
 generate if (SDRAM_TARGET == "XILINX") begin :gen_pads_xilinx
-    // 180 degree phase delayed sdram clock output, launched from the
-    // ologic ddr output register: Q takes D1 at the rising edge of C.
+    // sdram clock output, clk_sdram_i 180 degree phase delayed, launched
+    // from the ologic ddr output register: Q takes D1 at the rising edge of C.
     ODDR #(
         .DDR_CLK_EDGE("OPPOSITE_EDGE"),
         .INIT(1'b0),
         .SRTYPE("SYNC")
     ) u_clock_delay (
         .Q(sdram_clk_o),
-        .C(clk_i),
+        .C(clk_sdram_i),
         .CE(1'b1),
         .R(1'b0),
         .S(1'b0),
@@ -778,7 +786,7 @@ generate if (SDRAM_TARGET == "XILINX") begin :gen_pads_xilinx
         .T(data_rd_en_q));
     end
 end else if (SDRAM_TARGET == "ALTERA") begin :gen_pads_altera
-    // 180 degree phase delayed sdram clock output, launched from the ioe
+    // sdram clock output, clk_sdram_i 180 degree phase delayed, from the ioe
     // ddr output register; mirror of the XILINX arm's ODDR. Every
     // parameter the megawizard emits is stated and every optional input
     // is tied off rather than left dangling; the sim-model-only hrbypass
@@ -803,7 +811,7 @@ end else if (SDRAM_TARGET == "ALTERA") begin :gen_pads_altera
     ) u_clock_delay (
         .datain_h(1'b0),
         .datain_l(1'b1),
-        .outclock(clk_i),
+        .outclock(clk_sdram_i),
         .outclocken(1'b1),
         .aclr(1'b0),
         .aset(1'b0),
@@ -818,9 +826,9 @@ end else if (SDRAM_TARGET == "ALTERA") begin :gen_pads_altera
     assign sdram_data_io   = data_rd_en_q ? {SDRAM_DATA_W{1'bz}} : data_q;
     assign sdram_data_in_w = sdram_data_io;
 end else if (SDRAM_TARGET == "GOWIN") begin :gen_pads_gowin
-    // 180 degree phase delayed sdram clock output, launched from the
+    // sdram clock output, clk_sdram_i 180 degree phase delayed, from the
     // iologic ddr output register; mirror of the XILINX arm's ODDR: Q0
-    // drives D0 while clk_i is high and D1 while it is low. Every port is
+    // drives D0 while clk_sdram_i is high and D1 while low. Every port is
     // named; Q1, the registered tristate control that an IOBUF would take,
     // is left open, the clock pad being an output only, hence TX tied low.
     ODDR #(
@@ -830,7 +838,7 @@ end else if (SDRAM_TARGET == "GOWIN") begin :gen_pads_gowin
         .D0(1'b0),
         .D1(1'b1),
         .TX(1'b0),
-        .CLK(clk_i),
+        .CLK(clk_sdram_i),
         .Q0(sdram_clk_o),
         .Q1());
 
@@ -839,7 +847,7 @@ end else if (SDRAM_TARGET == "GOWIN") begin :gen_pads_gowin
     assign sdram_data_io   = data_rd_en_q ? {SDRAM_DATA_W{1'bz}} : data_q;
     assign sdram_data_in_w = sdram_data_io;
 end else begin :gen_pads
-    assign sdram_clk_o     = ~clk_i;
+    assign sdram_clk_o     = ~clk_sdram_i;
     assign sdram_data_io   = data_rd_en_q ? {SDRAM_DATA_W{1'bz}} : data_q;
     assign sdram_data_in_w = sdram_data_io;
 end

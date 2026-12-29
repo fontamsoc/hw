@@ -663,7 +663,8 @@ sdram_sdr #(
 
 	 .rst_i (wbpi_rst_w)
 
-	,.clk_i (wbpi_clk_w)
+	,.clk_i       (wbpi_clk_w)
+	,.clk_sdram_i (wbpi_clk_w)
 
 	,.wb_stb_i  (sdram_stb_w)
 	,.wb_we_i   (sdram_we_w)
