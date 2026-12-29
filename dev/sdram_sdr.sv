@@ -274,11 +274,15 @@ end
 //synthesis attribute IOB of cke_q is "TRUE"
 //synthesis attribute IOB of bank_q is "TRUE"
 //synthesis attribute IOB of data_q is "TRUE"
+//synthesis attribute IOB of data_rd_en_q is "TRUE"
 
 reg [CMD_W-1:0]        command_q;
 reg [SDRAM_ROW_W-1:0]  addr_q;
 reg [SDRAM_DATA_W-1:0] data_q;
-reg                    data_rd_en_q;
+// The tristate sense of the data pads, one bit per pad so that each pad
+// has its own register, as the XILINX arm requires to pack them in the
+// I/O tiles; the other arms use bit 0.
+reg [SDRAM_DATA_W-1:0] data_rd_en_q;
 reg [SDRAM_DQM_W-1:0]  dqm_q;
 reg                    cke_q;
 reg [SDRAM_BANK_W-1:0] bank_q;
@@ -603,7 +607,7 @@ if (rst_i) begin
     bank_q          <= {SDRAM_BANK_W{1'b0}};
     cke_q           <= 1'b0;
     dqm_q           <= {SDRAM_DQM_W{1'b0}};
-    data_rd_en_q    <= 1'b1;
+    data_rd_en_q    <= {SDRAM_DATA_W{1'b1}};
     dqm_buffer_q    <= {SDRAM_DQM_W{1'b0}};
 
     for (idx=0;idx<SDRAM_BANKS;idx=idx+1)
@@ -618,7 +622,7 @@ end else begin
         command_q    <= CMD_NOP;
         addr_q       <= {SDRAM_ROW_W{1'b0}};
         bank_q       <= {SDRAM_BANK_W{1'b0}};
-        data_rd_en_q <= 1'b1;
+        data_rd_en_q <= {SDRAM_DATA_W{1'b1}};
     end
     STATE_INIT:
     begin
@@ -702,7 +706,7 @@ end else begin
             command_q    <= CMD_NOP;
             addr_q       <= {SDRAM_ROW_W{1'b0}};
             bank_q       <= {SDRAM_BANK_W{1'b0}};
-            data_rd_en_q <= 1'b1;
+            data_rd_en_q <= {SDRAM_DATA_W{1'b1}};
         end
     end
     STATE_WRITE0: begin
@@ -720,12 +724,12 @@ end else begin
             dqm_q        <= ~wb_sel_i[SDRAM_DQM_W-1:0];
             dqm_buffer_q <= ~wb_sel_i[(WORDBITSZ/8)-1 -: SDRAM_DQM_W];
 
-            data_rd_en_q <= 1'b0;
+            data_rd_en_q <= {SDRAM_DATA_W{1'b0}};
         end else begin
             command_q    <= CMD_NOP;
             addr_q       <= {SDRAM_ROW_W{1'b0}};
             bank_q       <= {SDRAM_BANK_W{1'b0}};
-            data_rd_en_q <= 1'b1;
+            data_rd_en_q <= {SDRAM_DATA_W{1'b1}};
         end
     end
     STATE_WRITE1: begin
@@ -814,7 +818,7 @@ generate if (SDRAM_TARGET == "XILINX") begin :gen_pads_xilinx
         .O(sdram_data_in_w[i]),
         .IO(sdram_data_io[i]),
         .I(data_q[i]),
-        .T(data_rd_en_q));
+        .T(data_rd_en_q[i]));
     end
 end else if (SDRAM_TARGET == "ALTERA") begin :gen_pads_altera
     // sdram clock output, clk_sdram_i 180 degree phase delayed, from the ioe
@@ -854,7 +858,7 @@ end else if (SDRAM_TARGET == "ALTERA") begin :gen_pads_altera
 
     // Same data pad tristates as the portable arm below; quartus infers
     // the ioe tristate cell from them, ie: no primitive needed for dq.
-    assign sdram_data_io   = data_rd_en_q ? {SDRAM_DATA_W{1'bz}} : data_q;
+    assign sdram_data_io   = data_rd_en_q[0] ? {SDRAM_DATA_W{1'bz}} : data_q;
     assign sdram_data_in_w = sdram_data_io;
 end else if (SDRAM_TARGET == "GOWIN") begin :gen_pads_gowin
     // sdram clock output, clk_sdram_i 180 degree phase delayed, from the
@@ -875,11 +879,11 @@ end else if (SDRAM_TARGET == "GOWIN") begin :gen_pads_gowin
 
     // Same data pad tristates as the portable arm below; the tool infers
     // the iob tristate buffer from them, ie: no primitive needed for dq.
-    assign sdram_data_io   = data_rd_en_q ? {SDRAM_DATA_W{1'bz}} : data_q;
+    assign sdram_data_io   = data_rd_en_q[0] ? {SDRAM_DATA_W{1'bz}} : data_q;
     assign sdram_data_in_w = sdram_data_io;
 end else begin :gen_pads
     assign sdram_clk_o     = ~clk_sdram_i;
-    assign sdram_data_io   = data_rd_en_q ? {SDRAM_DATA_W{1'bz}} : data_q;
+    assign sdram_data_io   = data_rd_en_q[0] ? {SDRAM_DATA_W{1'bz}} : data_q;
     assign sdram_data_in_w = sdram_data_io;
 end
 endgenerate
