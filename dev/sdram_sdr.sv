@@ -36,6 +36,18 @@
 // 	it defaults to the row count, while some chips require more,
 // 	ie: 4096 for a chip of 2048 rows.
 //
+// SDRAM_START_US
+// 	Microseconds which the initialization waits before raising CKE,
+// 	after the first reset which follows the configuration of the FPGA:
+// 	the power-up wait which the SDRAM chip requires with its clock
+// 	running, ie: 100 or 200.
+//
+// SDRAM_RESTART_US
+// 	Microseconds which the initialization waits after any later reset;
+// 	it defaults to SDRAM_START_US. A row which a reset finds open stays
+// 	open until the initialization precharges all banks, hence the wait
+// 	must remain below the tRAS(max) of the chip, ie: 1 against 120.
+//
 // SDRAM_CAS_LATENCY
 // 	CAS latency programmed in the SDRAM chip mode register;
 // 	only the value 2 has been validated in simulation.
@@ -128,6 +140,8 @@ parameter SDRAM_COL_W         = 9;
 parameter SDRAM_BANK_W        = 2;
 parameter SDRAM_DATA_W        = 16;
 parameter SDRAM_REFRESH_CNT   = (2 ** SDRAM_ROW_W);
+parameter SDRAM_START_US      = 100;
+parameter SDRAM_RESTART_US    = SDRAM_START_US;
 parameter SDRAM_CAS_LATENCY   = 2;
 parameter SDRAM_TARGET        = "XILINX";
 parameter SDRAM_ALTERA_FAMILY = "Cyclone IV E";
@@ -137,7 +151,8 @@ localparam SDRAM_DQM_W = (SDRAM_DATA_W / 8);
 
 localparam SDRAM_ADDR_W         = (SDRAM_ROW_W + SDRAM_COL_W + SDRAM_BANK_W);
 localparam SDRAM_BANKS          = (2 ** SDRAM_BANK_W);
-localparam SDRAM_START_DELAY    = (100000 / (1000 / SDRAM_MHZ)); // 100uS
+localparam SDRAM_START_DELAY    = ((SDRAM_START_US * 1000) / (1000 / SDRAM_MHZ));
+localparam SDRAM_RESTART_DELAY  = ((SDRAM_RESTART_US * 1000) / (1000 / SDRAM_MHZ));
 // tREFI: maximum interval between AUTO REFRESH commands, insuring that
 // SDRAM_REFRESH_CNT of them are issued every 64ms.
 localparam SDRAM_TREFI_CYCLES   = ((64000 * SDRAM_MHZ) / SDRAM_REFRESH_CNT);
@@ -513,11 +528,27 @@ else
     delay_q <= delay_r;
 
 localparam REFRESH_CNT_W = 17;
+
+// The wait of the initialization: SDRAM_START_DELAY until the first
+// initialization after the configuration of the FPGA has raised CKE, which
+// started_q records and only that configuration clears, then
+// SDRAM_RESTART_DELAY.
+wire [REFRESH_CNT_W-1:0] start_delay_w;
+generate if (SDRAM_RESTART_DELAY != SDRAM_START_DELAY) begin :gen_restart
+    reg started_q = 1'b0;
+    always_ff @(posedge clk_i)
+    if (cke_q)
+        started_q <= 1'b1;
+    assign start_delay_w = (started_q ? SDRAM_RESTART_DELAY : SDRAM_START_DELAY);
+end else begin :gen_start
+    assign start_delay_w = SDRAM_START_DELAY;
+end endgenerate
+
 // Refresh counter.
 reg [REFRESH_CNT_W-1:0] refresh_timer_q;
 always_ff @(posedge clk_i)
 if (rst_i)
-    refresh_timer_q <= SDRAM_START_DELAY + 100;
+    refresh_timer_q <= start_delay_w + 100;
 else if (refresh_timer_q == {REFRESH_CNT_W{1'b0}})
     refresh_timer_q <= (SDRAM_TREFI_CYCLES - 1);
 else
@@ -596,7 +627,7 @@ end else begin
         // SDRAM_TRFC_CYCLES under SIMULATION_MONITOR.
         // Assert CKE.
         if (refresh_timer_q == 50) begin
-            // Assert CKE after 100uS.
+            // Assert CKE after the wait of the initialization.
             cke_q <= 1'b1;
         end
         // PRECHARGE.
