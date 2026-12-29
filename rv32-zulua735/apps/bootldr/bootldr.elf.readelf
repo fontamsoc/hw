@@ -1,0 +1,538 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x1000
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          263776 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         6
+  Size of section headers:           40 (bytes)
+  Number of section headers:         26
+  Section header string table index: 25
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        00001000 0000f4 005fe4 00  AX  0   0  4
+  [ 2] .rodata           PROGBITS        00006fe4 0060d8 0005fc 00   A  0   0  4
+  [ 3] .eh_frame         PROGBITS        000075e0 0066d4 000040 00   A  0   0  4
+  [ 4] .tdata            PROGBITS        00007620 006718 00005c 00 WAT  0   0  4
+  [ 5] .tbss             NOBITS          0000767c 006774 000008 00 WAT  0   0  4
+  [ 6] .init_array       INIT_ARRAY      0000767c 006774 000008 04  WA  0   0  4
+  [ 7] .fini_array       FINI_ARRAY      00007684 00677c 000004 04  WA  0   0  4
+  [ 8] .data             PROGBITS        00007688 006780 0000b0 00  WA  0   0  4
+  [ 9] .persistent       PROGBITS        00007738 006830 000000 00  WA  0   0  4
+  [10] .bss              NOBITS          00007738 006830 000ef4 00  WA  0   0  8
+  [11] .noinit           NOBITS          00008630 006830 002000 00  WA  0   0 16
+  [12] .comment          PROGBITS        00000000 006830 00001b 01  MS  0   0  1
+  [13] .riscv.attributes RISCV_ATTRIBUTE 00000000 00684b 00005b 00      0   0  1
+  [14] .debug_aranges    PROGBITS        00000000 0068a8 000aa0 00      0   0  8
+  [15] .debug_info       PROGBITS        00000000 007348 0138d6 00      0   0  1
+  [16] .debug_abbrev     PROGBITS        00000000 01ac1e 00558a 00      0   0  1
+  [17] .debug_line       PROGBITS        00000000 0201a8 00ec29 00      0   0  1
+  [18] .debug_frame      PROGBITS        00000000 02edd4 001848 00      0   0  4
+  [19] .debug_str        PROGBITS        00000000 03061c 001e90 01  MS  0   0  1
+  [20] .debug_line_str   PROGBITS        00000000 0324ac 0017e6 01  MS  0   0  1
+  [21] .debug_loclists   PROGBITS        00000000 033c92 008ece 00      0   0  1
+  [22] .debug_rnglists   PROGBITS        00000000 03cb60 000fbf 00      0   0  1
+  [23] .symtab           SYMTAB          00000000 03db20 001bd0 10     24 289  4
+  [24] .strtab           STRTAB          00000000 03f6f0 000e60 00      0   0  1
+  [25] .shstrtab         STRTAB          00000000 040550 00010f 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+There are no section groups in this file.
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  RISCV_ATTRIBUT 0x00684b 0x00000000 0x00000000 0x0005b 0x00000 R   0x1
+  LOAD           0x000000 0x00000f0c 0x00000f0c 0x06714 0x06714 R E 0x4
+  LOAD           0x006718 0x00007620 0x00007620 0x00118 0x0100c RW  0x8
+  LOAD           0x000010 0x00008630 0x00008630 0x00000 0x02000 RW  0x10
+  TLS            0x006718 0x00007620 0x00007620 0x0005c 0x00064 R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes 
+   01     .text .rodata .eh_frame 
+   02     .tdata .init_array .fini_array .data .bss 
+   03     .noinit 
+   04     .tdata .tbss 
+   05     
+
+There is no dynamic section in this file.
+
+There are no relocations in this file.
+
+The decoding of unwind sections for machine type RISC-V is not currently supported.
+
+Symbol table '.symtab' contains 445 entries:
+   Num:    Value  Size Type    Bind   Vis      Ndx Name
+     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 00001000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 00006fe4     0 SECTION LOCAL  DEFAULT    2 .rodata
+     3: 000075e0     0 SECTION LOCAL  DEFAULT    3 .eh_frame
+     4: 00007620     0 SECTION LOCAL  DEFAULT    4 .tdata
+     5: 0000767c     0 SECTION LOCAL  DEFAULT    5 .tbss
+     6: 0000767c     0 SECTION LOCAL  DEFAULT    6 .init_array
+     7: 00007684     0 SECTION LOCAL  DEFAULT    7 .fini_array
+     8: 00007688     0 SECTION LOCAL  DEFAULT    8 .data
+     9: 00007738     0 SECTION LOCAL  DEFAULT    9 .persistent
+    10: 00007738     0 SECTION LOCAL  DEFAULT   10 .bss
+    11: 00008630     0 SECTION LOCAL  DEFAULT   11 .noinit
+    12: 00000000     0 SECTION LOCAL  DEFAULT   12 .comment
+    13: 00000000     0 SECTION LOCAL  DEFAULT   13 .riscv.attributes
+    14: 00000000     0 SECTION LOCAL  DEFAULT   14 .debug_aranges
+    15: 00000000     0 SECTION LOCAL  DEFAULT   15 .debug_info
+    16: 00000000     0 SECTION LOCAL  DEFAULT   16 .debug_abbrev
+    17: 00000000     0 SECTION LOCAL  DEFAULT   17 .debug_line
+    18: 00000000     0 SECTION LOCAL  DEFAULT   18 .debug_frame
+    19: 00000000     0 SECTION LOCAL  DEFAULT   19 .debug_str
+    20: 00000000     0 SECTION LOCAL  DEFAULT   20 .debug_line_str
+    21: 00000000     0 SECTION LOCAL  DEFAULT   21 .debug_loclists
+    22: 00000000     0 SECTION LOCAL  DEFAULT   22 .debug_rnglists
+    23: 00000000     0 FILE    LOCAL  DEFAULT  ABS crt0.o
+    24: 00001000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    25: 00001e60     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    26: 00001f60     0 NOTYPE  LOCAL  DEFAULT    1 __trap_ret
+    27: 00000000     0 FILE    LOCAL  DEFAULT  ABS exit.c
+    28: 00001258     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    29: 00000000     0 FILE    LOCAL  DEFAULT  ABS bootldr.c
+    30: 0000220c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    31: 0000228c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    32: 0000228c   168 FUNC    LOCAL  DEFAULT    1 hwdrvchar_init
+    33: 00002334     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    34: 00002334   196 FUNC    LOCAL  DEFAULT    1 hrstr
+    35: 00007478     7 OBJECT  LOCAL  DEFAULT    2 units.0
+    36: 000023f8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    37: 000023f8   148 FUNC    LOCAL  DEFAULT    1 __hwdrvspiflash_take
+    38: 0000248c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    39: 0000248c   180 FUNC    LOCAL  DEFAULT    1 __hwdrvspiflash_[...]
+    40: 00002540     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    41: 00002540   164 FUNC    LOCAL  DEFAULT    1 __hwdrvspiflash_open
+    42: 000025e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    43: 000025e4   168 FUNC    LOCAL  DEFAULT    1 __hwdrvspiflash_drain
+    44: 0000268c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    45: 0000268c   152 FUNC    LOCAL  DEFAULT    1 __hwdrvspiflash_put
+    46: 00002724     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    47: 00002724   108 FUNC    LOCAL  DEFAULT    1 failed.constprop.0
+    48: 00007698    20 OBJECT  LOCAL  DEFAULT    8 dev
+    49: 00002790     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    50: 00002790   144 FUNC    LOCAL  DEFAULT    1 __hwdrvspiflash_cmd1
+    51: 00002820     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    52: 00002820   164 FUNC    LOCAL  DEFAULT    1 __hwdrvspiflash_[...]
+    53: 000028c4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    54: 000028c4   664 FUNC    LOCAL  DEFAULT    1 hwdrvspiflash_re[...]
+    55: 000076b8    64 OBJECT  LOCAL  DEFAULT    8 __hwdrvspiflash_ff
+    56: 00001284     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    57: 00007b54  1024 OBJECT  LOCAL  DEFAULT   10 scr
+    58: 00007754  1024 OBJECT  LOCAL  DEFAULT   10 crc32tab
+    59: 000076ac    12 OBJECT  LOCAL  DEFAULT    8 devc
+    60: 00000000     0 FILE    LOCAL  DEFAULT  ABS __call_atexit.c
+    61: 00001e48     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    62: 00001e48    24 FUNC    LOCAL  DEFAULT    1 register_fini
+    63: 00004100     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    64: 00000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    65: 000075e0     0 OBJECT  LOCAL  DEFAULT    3 __EH_FRAME_BEGIN__
+    66: 000021a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    67: 000021a0     0 FUNC    LOCAL  DEFAULT    1 __do_global_dtors_aux
+    68: 00007738     1 OBJECT  LOCAL  DEFAULT   10 completed.1
+    69: 00007684     0 OBJECT  LOCAL  DEFAULT    7 __do_global_dtor[...]
+    70: 000021e8     0 FUNC    LOCAL  DEFAULT    1 frame_dummy
+    71: 0000773c    24 OBJECT  LOCAL  DEFAULT   10 object.0
+    72: 00007680     0 OBJECT  LOCAL  DEFAULT    6 __frame_dummy_in[...]
+    73: 00000000     0 FILE    LOCAL  DEFAULT  ABS bootldr_init_array.c
+    74: 00002b5c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    75: 00002b5c    16 FUNC    LOCAL  DEFAULT    1 sdramend
+    76: 00000000     0 FILE    LOCAL  DEFAULT  ABS libgcc2.c
+    77: 00002b6c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    78: 00000000     0 FILE    LOCAL  DEFAULT  ABS libgcc2.c
+    79: 00002f30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    80: 00000000     0 FILE    LOCAL  DEFAULT  ABS atexit.c
+    81: 0000334c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    82: 00000000     0 FILE    LOCAL  DEFAULT  ABS fflush.c
+    83: 00003360     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    84: 0000354c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    85: 000035e8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    86: 00000000     0 FILE    LOCAL  DEFAULT  ABS findfp.c
+    87: 0000360c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    88: 0000360c   196 FUNC    LOCAL  DEFAULT    1 std
+    89: 000036d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    90: 000036d0    24 FUNC    LOCAL  DEFAULT    1 stdio_exit_handler
+    91: 000036e8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    92: 000036e8   100 FUNC    LOCAL  DEFAULT    1 cleanup_stdio
+    93: 0000374c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    94: 0000374c    76 FUNC    LOCAL  DEFAULT    1 global_stdio_ini[...]
+    95: 00003798     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    96: 000037a0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    97: 000037a8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+    98: 00000000     0 FILE    LOCAL  DEFAULT  ABS fwalk.c
+    99: 000037e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   100: 00000000     0 FILE    LOCAL  DEFAULT  ABS printf.c
+   101: 0000388c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   102: 00000000     0 FILE    LOCAL  DEFAULT  ABS puts.c
+   103: 000038d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   104: 00003a30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   105: 00000000     0 FILE    LOCAL  DEFAULT  ABS sprintf.c
+   106: 00003a3c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   107: 00000000     0 FILE    LOCAL  DEFAULT  ABS stdio.c
+   108: 00003ab0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   109: 00003b00     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   110: 00003b84     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   111: 00003bdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   112: 00000000     0 FILE    LOCAL  DEFAULT  ABS wbuf.c
+   113: 00003be4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   114: 00000000     0 FILE    LOCAL  DEFAULT  ABS wsetup.c
+   115: 00003cdc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   116: 00000000     0 FILE    LOCAL  DEFAULT  ABS closer.c
+   117: 00003df4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   118: 00000000     0 FILE    LOCAL  DEFAULT  ABS lseekr.c
+   119: 00003e30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   120: 00000000     0 FILE    LOCAL  DEFAULT  ABS readr.c
+   121: 00003e74     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   122: 00000000     0 FILE    LOCAL  DEFAULT  ABS writer.c
+   123: 00003eb8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   124: 00000000     0 FILE    LOCAL  DEFAULT  ABS init.c
+   125: 00003efc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   126: 00000000     0 FILE    LOCAL  DEFAULT  ABS fini.c
+   127: 00003f90     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   128: 00000000     0 FILE    LOCAL  DEFAULT  ABS syssbrk.c
+   129: 00003fe8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   130: 00000000     0 FILE    LOCAL  DEFAULT  ABS libc_a-memset.o
+   131: 00003ff4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   132: 00000000     0 FILE    LOCAL  DEFAULT  ABS libc_a-memcpy-asm.o
+   133: 00004010     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   134: 00000000     0 FILE    LOCAL  DEFAULT  ABS __atexit.c
+   135: 00004034     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   136: 00000000     0 FILE    LOCAL  DEFAULT  ABS freer.c
+   137: 0000424c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   138: 00000000     0 FILE    LOCAL  DEFAULT  ABS mallocr.c
+   139: 00004344     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   140: 00004344   132 FUNC    LOCAL  DEFAULT    1 sbrk_aligned
+   141: 000043c8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   142: 00000000     0 FILE    LOCAL  DEFAULT  ABS nano-svfprintf.c
+   143: 00004590     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   144: 00004700     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   145: 00000000     0 FILE    LOCAL  DEFAULT  ABS nano-vfprintf.c
+   146: 00004a7c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   147: 00004a7c    60 FUNC    LOCAL  DEFAULT    1 __sfputc_r
+   148: 00004ab8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   149: 00004b2c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   150: 00000000     0 FILE    LOCAL  DEFAULT  ABS nano-vfprintf_i.c
+   151: 00004f08     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   152: 000050b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   153: 00000000     0 FILE    LOCAL  DEFAULT  ABS fclose.c
+   154: 00005440     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   155: 00000000     0 FILE    LOCAL  DEFAULT  ABS makebuf.c
+   156: 00005570     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   157: 000055f8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   158: 00000000     0 FILE    LOCAL  DEFAULT  ABS fstatr.c
+   159: 000056c4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   160: 00000000     0 FILE    LOCAL  DEFAULT  ABS isattyr.c
+   161: 00005704     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   162: 00000000     0 FILE    LOCAL  DEFAULT  ABS sbrkr.c
+   163: 00005740     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   164: 00000000     0 FILE    LOCAL  DEFAULT  ABS libc_a-memmove-asm.o
+   165: 0000577c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   166: 00000000     0 FILE    LOCAL  DEFAULT  ABS memchr.c
+   167: 000057b4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   168: 00000000     0 FILE    LOCAL  DEFAULT  ABS reallocr.c
+   169: 000057d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   170: 00000000     0 FILE    LOCAL  DEFAULT  ABS msizer.c
+   171: 00005890     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   172: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_close.c
+   173: 000058ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   174: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_exit.c
+   175: 000058bc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   176: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_fstat.c
+   177: 000058d8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   178: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_isatty.c
+   179: 000058e8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   180: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_lseek.c
+   181: 00005920     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   182: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_read.c
+   183: 00005930     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   184: 00005930    56 FUNC    LOCAL  DEFAULT    1 __read_stdin
+   185: 00005968     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   186: 00007710     4 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
+   187: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_sbrk.c
+   188: 000059a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   189: 00000000     0 FILE    LOCAL  DEFAULT  ABS sys_write.c
+   190: 000059e4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   191: 000059e4    40 FUNC    LOCAL  DEFAULT    1 __write_stdout
+   192: 00005a0c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   193: 0000771c    12 OBJECT  LOCAL  DEFAULT    8 __compound_literal.0
+   194: 00000000     0 FILE    LOCAL  DEFAULT  ABS mlock.c
+   195: 00005a48     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   196: 00005a64     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   197: 00000000     0 FILE    LOCAL  DEFAULT  ABS lock.c
+   198: 00005a80     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   199: 00005ad4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   200: 00005ad8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   201: 00005adc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   202: 00005b10     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   203: 00000000     0 FILE    LOCAL  DEFAULT  ABS _os.c
+   204: 00005b14     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   205: 00005b14    72 FUNC    LOCAL  DEFAULT    1 __printdec
+   206: 00005b5c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   207: 00005b5c    32 FUNC    LOCAL  DEFAULT    1 __printstr
+   208: 00005b7c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   209: 00005b7c    28 FUNC    LOCAL  DEFAULT    1 __halt
+   210: 00005b98     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   211: 00005b98    72 FUNC    LOCAL  DEFAULT    1 __irq_ipi
+   212: 000085e0     4 OBJECT  LOCAL  DEFAULT   10 irqctrl_lock
+   213: 00005be0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   214: 00005be0    80 FUNC    LOCAL  DEFAULT    1 __thread_removefromwq
+   215: 00005c30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   216: 00005c30    28 FUNC    LOCAL  DEFAULT    1 ___switchctx.3
+   217: 00005c4c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   218: 00005c4c    68 FUNC    LOCAL  DEFAULT    1 __irq_ack.constprop.0
+   219: 00005c90     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   220: 00005d30     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   221: 00005d50     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   222: 00005d80     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   223: 00005d94     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   224: 000085ec    64 OBJECT  LOCAL  DEFAULT   10 __timer_list
+   225: 00005eac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   226: 00005f58     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   227: 00005f58   372 FUNC    LOCAL  DEFAULT    1 __thread_cur_preempt
+   228: 000082d8   768 OBJECT  LOCAL  DEFAULT   10 __runq
+   229: 000082d4     4 OBJECT  LOCAL  DEFAULT   10 schedlrhz
+   230: 000060cc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   231: 000060cc     8 FUNC    LOCAL  DEFAULT    1 __timeslice_preempt
+   232: 000060d4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   233: 000060dc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   234: 000060dc   536 FUNC    LOCAL  DEFAULT    1 __thread_wakeup
+   235: 000062f4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   236: 000085e4     8 OBJECT  LOCAL  DEFAULT   10 __irqs
+   237: 00006374     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   238: 00006438     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   239: 00006438     8 FUNC    LOCAL  DEFAULT    1 __dfltdev_irq
+   240: 00006440     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   241: 000065a4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   242: 000065d0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   243: 00007728    16 OBJECT  LOCAL  DEFAULT    8 __dfltdev
+   244: 000067ac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   245: 000067b0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   246: 00006988     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   247: 000082c0     4 OBJECT  LOCAL  DEFAULT   10 lock.5
+   248: 00008280    64 OBJECT  LOCAL  DEFAULT   10 pnd.4
+   249: 00006ac4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   250: 00006d1c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   251: 00006eb0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   252: 00006edc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   253: 00006f18     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   254: 00006f64     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   255: 00006f90     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   256: 00006f94     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   257: 00006f98     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   258: 00006f9c     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   259: 00006fa0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   260: 00006fa4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   261: 00006fa8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   262: 00006fac     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   263: 00006fb0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   264: 00006fb4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   265: 00006fb8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   266: 00006fbc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   267: 00006fc0     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   268: 00006fc4     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   269: 00006fc8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   270: 00000000     0 FILE    LOCAL  DEFAULT  ABS malloc.c
+   271: 00006fcc     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   272: 00006fd8     0 NOTYPE  LOCAL  DEFAULT    1 $xrv32i2p1_m2p0_[...]
+   273: 00000000     0 FILE    LOCAL  DEFAULT  ABS libgcc2.c
+   274: 00000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+   275: 0000761c     0 OBJECT  LOCAL  DEFAULT    3 __FRAME_END__
+   276: 00000000     0 FILE    LOCAL  DEFAULT  ABS reent.c
+   277: 00000000     0 FILE    LOCAL  DEFAULT  ABS errno.c
+   278: 00000000     0 FILE    LOCAL  DEFAULT  ABS 
+   279: 00007688     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_end
+   280: 0000767c     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_start
+   281: 00007684     0 NOTYPE  LOCAL  DEFAULT    7 __fini_array_start
+   282: 00007670     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_start
+   283: 0000767c     0 NOTYPE  LOCAL  DEFAULT    4 __tdata_end
+   284: 00007684     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_end
+   285: 0000767c     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_end
+   286: 00007684     0 NOTYPE  LOCAL  DEFAULT    5 __tbss_end
+   287: 0000767c     0 NOTYPE  LOCAL  DEFAULT    6 __init_array_start
+   288: 0000767c     0 NOTYPE  LOCAL  DEFAULT    5 __preinit_array_start
+   289: 00005d50    48 FUNC    GLOBAL DEFAULT    1 _preempt_enable
+   290: 00005890    28 FUNC    GLOBAL DEFAULT    1 _malloc_usable_size_r
+   291: 00006edc    60 FUNC    GLOBAL DEFAULT    1 _thread_schedone
+   292: 00005704    60 FUNC    GLOBAL DEFAULT    1 _isatty_r
+   293: 000038d4   348 FUNC    GLOBAL DEFAULT    1 _puts_r
+   294: 00003e30    68 FUNC    GLOBAL DEFAULT    1 _lseek_r
+   295: 00006fb4     4 FUNC    WEAK   DEFAULT    1 __trap_exc_ecall_s
+   296: 000065d0   476 FUNC    GLOBAL DEFAULT    1 __init_multithreading
+   297: 00000050     4 TLS     GLOBAL DEFAULT    4 _tls_stderr
+   298: 00006988   316 FUNC    GLOBAL DEFAULT    1 _thread_sched
+   299: 0000388c    72 FUNC    GLOBAL DEFAULT    1 printf
+   300: 00007f38     0 NOTYPE  GLOBAL DEFAULT  ABS __global_pointer$
+   301: 00008250    24 OBJECT  GLOBAL DEFAULT   10 __lock___atexit_[...]
+   302: 00003b84    88 FUNC    GLOBAL DEFAULT    1 __sseek
+   303: 000037a8    60 FUNC    GLOBAL DEFAULT    1 __sinit
+   304: 00006fb0     4 FUNC    WEAK   DEFAULT    1 __trap_exc_ecall_u
+   305: 00003be4   248 FUNC    GLOBAL DEFAULT    1 __swbuf_r
+   306: 00006440   356 FUNC    GLOBAL DEFAULT    1 __trap_irq
+   307: 00005a64    28 FUNC    GLOBAL DEFAULT    1 __malloc_unlock
+   308: 00006d1c   404 FUNC    GLOBAL DEFAULT    1 _mutex_lock
+   309: 000065a4    44 FUNC    GLOBAL DEFAULT    1 _sysreset
+   310: 0000577c    56 FUNC    GLOBAL DEFAULT    1 memmove
+   311: 00007704     4 OBJECT  GLOBAL DEFAULT    8 __atexit_recursi[...]
+   312: 00006fb8     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
+   313: 00008234     4 OBJECT  WEAK   DEFAULT   10 _stdin_echo
+   314: 00008090     4 OBJECT  GLOBAL DEFAULT   10 __stdio_exit_handler
+   315: 000056c4    64 FUNC    GLOBAL DEFAULT    1 _fstat_r
+   316: 00008094     4 OBJECT  GLOBAL DEFAULT   10 errno
+   317: 0000768c     4 NOTYPE  GLOBAL DEFAULT    8 __rst_sp
+   318: 00006f94     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
+   319: 00008630  8192 OBJECT  GLOBAL DEFAULT   11 __trap_stacks
+   320: 00007738     0 NOTYPE  GLOBAL DEFAULT    8 __SDATA_BEGIN__
+   321: 00005d94   280 FUNC    GLOBAL DEFAULT    1 _timer_arm
+   322: 000085dc     4 OBJECT  GLOBAL DEFAULT   10 __ncpu
+   323: 000011f4    12 FUNC    GLOBAL DEFAULT    1 __oops_ram
+   324: 00004010    36 FUNC    GLOBAL DEFAULT    1 memcpy
+   325: 00004700   892 FUNC    GLOBAL DEFAULT    1 _svfprintf_r
+   326: 00006f9c     4 FUNC    WEAK   DEFAULT    1 __trap_exc_break
+   327: 00003a30    12 FUNC    GLOBAL DEFAULT    1 puts
+   328: 00005eac   172 FUNC    GLOBAL DEFAULT    1 _timer_disarm
+   329: 00006fcc    12 FUNC    GLOBAL DEFAULT    1 malloc
+   330: 000058d8    16 FUNC    WEAK   DEFAULT    1 _fstat
+   331: 000067ac     4 FUNC    GLOBAL DEFAULT    1 __init_secondary_cpu
+   332: 00005740    60 FUNC    GLOBAL DEFAULT    1 _sbrk_r
+   333: 00003e74    68 FUNC    GLOBAL DEFAULT    1 _read_r
+   334: 00005440   304 FUNC    GLOBAL DEFAULT    1 _fclose_r
+   335: 000035e8    36 FUNC    GLOBAL DEFAULT    1 fflush
+   336: 00002f30  1052 FUNC    GLOBAL HIDDEN     1 __umoddi3
+   337: 000058e8    56 FUNC    GLOBAL DEFAULT    1 _isatty
+   338: 000057d8   184 FUNC    GLOBAL DEFAULT    1 _realloc_r
+   339: 00003efc   148 FUNC    GLOBAL DEFAULT    1 __libc_init_array
+   340: 0000862c     0 NOTYPE  GLOBAL DEFAULT   10 __bss_end
+   341: 00002b6c   964 FUNC    GLOBAL HIDDEN     1 __udivdi3
+   342: 000059a4    64 FUNC    WEAK   DEFAULT    1 _sbrk
+   343: 00000060     4 TLS     GLOBAL DEFAULT    5 _tls_errno
+   344: 00007480     8 OBJECT  GLOBAL DEFAULT    2 __bootldr_init_array
+   345: 00003f90    88 FUNC    GLOBAL DEFAULT    1 __libc_fini_array
+   346: 00006fc0     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
+   347: 00008238    24 OBJECT  GLOBAL DEFAULT   10 __lock___malloc_[...]
+   348: 00007f58   312 OBJECT  GLOBAL DEFAULT   10 __sf
+   349: 000062f4   128 FUNC    GLOBAL DEFAULT    1 _irq_register
+   350: 00005c90   160 FUNC    GLOBAL DEFAULT    1 __trap_exc_ecall_m
+   351: 00000054     4 TLS     GLOBAL DEFAULT    4 _tls_stdout
+   352: 00007f54     4 OBJECT  GLOBAL DEFAULT   10 __bootldr_ram_end
+   353: 00005b10     4 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
+   354: 00004590   368 FUNC    GLOBAL DEFAULT    1 __ssputs_r
+   355: 00004ab8   116 FUNC    GLOBAL DEFAULT    1 __sfputs_r
+   356: 00003798     8 FUNC    GLOBAL DEFAULT    1 __sfp_lock_acquire
+   357: 000057b4    36 FUNC    GLOBAL DEFAULT    1 memchr
+   358: 00005d80    20 FUNC    GLOBAL DEFAULT    1 _clkcycles
+   359: 0000424c   248 FUNC    GLOBAL DEFAULT    1 _free_r
+   360: 00004100   332 FUNC    GLOBAL DEFAULT    1 __call_exitprocs
+   361: 00008098   400 OBJECT  GLOBAL DEFAULT   10 __atexit0
+   362: 00001000   500 FUNC    GLOBAL DEFAULT    1 _start
+   363: 00005920    16 FUNC    WEAK   DEFAULT    1 _lseek
+   364: 00004034   204 FUNC    GLOBAL DEFAULT    1 __register_exitproc
+   365: 00006eb0    44 FUNC    GLOBAL DEFAULT    1 _mutex_lock_recursive
+   366: 00006f64    44 FUNC    GLOBAL DEFAULT    1 _mutex_unlock_re[...]
+   367: 00006fa8     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
+   368: 00003df4    60 FUNC    GLOBAL DEFAULT    1 _close_r
+   369: 00000058     4 TLS     GLOBAL DEFAULT    4 _tls_stdin
+   370: 00005ad8     4 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
+   371: 00003cdc   280 FUNC    GLOBAL DEFAULT    1 __swsetup_r
+   372: 0000a630     0 NOTYPE  GLOBAL DEFAULT   11 __BSS_END__
+   373: 00008228     4 OBJECT  GLOBAL DEFAULT   10 __atexit
+   374: 00006fc8     4 FUNC    WEAK   DEFAULT    1 __gdbstub_boot
+   375: 00003ab0    80 FUNC    GLOBAL DEFAULT    1 __sread
+   376: 00000000    80 TLS     GLOBAL DEFAULT    4 __thread_cur
+   377: 00005a48    28 FUNC    GLOBAL DEFAULT    1 __malloc_lock
+   378: 00003fe8    12 FUNC    GLOBAL DEFAULT    1 sbrk
+   379: 0000354c   156 FUNC    GLOBAL DEFAULT    1 _fflush_r
+   380: 00007690     4 NOTYPE  GLOBAL DEFAULT    8 __heap_ptr
+   381: 00005adc    52 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
+   382: 00007738     0 NOTYPE  GLOBAL DEFAULT   10 __bss_start
+   383: 00003ff4    28 FUNC    GLOBAL DEFAULT    1 memset
+   384: 00001284  3012 FUNC    GLOBAL DEFAULT    1 main
+   385: 00005ad4     4 FUNC    GLOBAL DEFAULT    1 __retarget_lock_[...]
+   386: 000067b0   472 FUNC    GLOBAL DEFAULT    1 _thread_schedoncpu
+   387: 00003bdc     8 FUNC    GLOBAL DEFAULT    1 __sclose
+   388: 000043c8   456 FUNC    GLOBAL DEFAULT    1 _malloc_r
+   389: 00007688     4 NOTYPE  GLOBAL DEFAULT    8 __rst_flg
+   390: 00006fa4     4 FUNC    WEAK   DEFAULT    1 __trap_exc_load_[...]
+   391: 00007694     4 NOTYPE  GLOBAL DEFAULT    8 __heap_end
+   392: 00005a80    84 FUNC    GLOBAL DEFAULT    1 __retarget_lock_init
+   393: 0000005c     4 TLS     GLOBAL DEFAULT    5 _tls_cleanup
+   394: 0000770c     4 OBJECT  WEAK   DEFAULT    8 _read_fdtbl
+   395: 00007714     4 OBJECT  WEAK   DEFAULT    8 _write_fdtblcnt
+   396: 0000388c    72 FUNC    GLOBAL DEFAULT    1 iprintf
+   397: 00003a3c   116 FUNC    GLOBAL DEFAULT    1 sprintf
+   398: 00007488   256 OBJECT  GLOBAL HIDDEN     2 __clz_tab
+   399: 000060d4     8 FUNC    GLOBAL DEFAULT    1 __ipi_preempt
+   400: 0000334c    20 FUNC    GLOBAL DEFAULT    1 atexit
+   401: 00003eb8    68 FUNC    GLOBAL DEFAULT    1 _write_r
+   402: 00006fbc     4 FUNC    WEAK   DEFAULT    1 __trap_exc_load_[...]
+   403: 0000220c     0 NOTYPE  GLOBAL DEFAULT    1 __bootldr_handoff
+   404: 00004f08   428 FUNC    GLOBAL DEFAULT    1 _printf_common
+   405: 00006ac4   600 FUNC    GLOBAL DEFAULT    1 _thread_sleeponw[...]
+   406: 00003360   492 FUNC    GLOBAL DEFAULT    1 __sflush_r
+   407: 000037e4   168 FUNC    GLOBAL DEFAULT    1 _fwalk_sglue
+   408: 00004700   892 FUNC    GLOBAL DEFAULT    1 _svfiprintf_r
+   409: 00007718     4 OBJECT  WEAK   DEFAULT    8 _write_fdtbl
+   410: 00001200    88 FUNC    GLOBAL DEFAULT    1 __oops
+   411: 00007708     4 OBJECT  WEAK   DEFAULT    8 _read_fdtblcnt
+   412: 00006f18    76 FUNC    GLOBAL DEFAULT    1 _mutex_unlock
+   413: 00005570   136 FUNC    GLOBAL DEFAULT    1 __swhatbuf_r
+   414: 00007688     0 NOTYPE  GLOBAL DEFAULT    8 __DATA_BEGIN__
+   415: 000076f8    12 OBJECT  GLOBAL DEFAULT    8 __sglue
+   416: 00006f98     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
+   417: 00005a0c    60 FUNC    WEAK   DEFAULT    1 _write
+   418: 00007738     0 NOTYPE  GLOBAL DEFAULT    8 _edata
+   419: 0000a630     0 NOTYPE  GLOBAL DEFAULT   11 _end
+   420: 00005d30    32 FUNC    GLOBAL DEFAULT    1 _preempt_disable
+   421: 00003b00   132 FUNC    GLOBAL DEFAULT    1 __swrite
+   422: 00001258    44 FUNC    GLOBAL DEFAULT    1 exit
+   423: 00004b2c   988 FUNC    GLOBAL DEFAULT    1 _vfiprintf_r
+   424: 00006f90     4 FUNC    WEAK   DEFAULT    1 __trap_exc_insn_[...]
+   425: 000037a0     8 FUNC    GLOBAL DEFAULT    1 __sfp_lock_release
+   426: 00003a3c   116 FUNC    GLOBAL DEFAULT    1 siprintf
+   427: 00005968    60 FUNC    WEAK   DEFAULT    1 _read
+   428: 000058bc    28 FUNC    WEAK   DEFAULT    1 _exit
+   429: 000085d8     4 OBJECT  GLOBAL DEFAULT   10 __ncpu_rendezvous
+   430: 000055f8   204 FUNC    GLOBAL DEFAULT    1 __smakebuf_r
+   431: 000050b4   908 FUNC    GLOBAL DEFAULT    1 _printf_i
+   432: 0000822c     4 OBJECT  GLOBAL DEFAULT   10 __malloc_sbrk_start
+   433: 00006374   196 FUNC    WEAK   DEFAULT    1 __irq_dfltdev
+   434: 00008230     4 OBJECT  GLOBAL DEFAULT   10 __malloc_free_list
+   435: 000082c4    16 OBJECT  GLOBAL DEFAULT   10 __ipi
+   436: 00006fac     4 FUNC    WEAK   DEFAULT    1 __trap_exc_store[...]
+   437: 00002060   320 FUNC    GLOBAL DEFAULT    1 __switchctx
+   438: 00006fa0     4 FUNC    WEAK   DEFAULT    1 __trap_exc_load_[...]
+   439: 00004b2c   988 FUNC    GLOBAL DEFAULT    1 _vfprintf_r
+   440: 00001e60   512 FUNC    GLOBAL DEFAULT    1 __trap
+   441: 00006fc4     4 FUNC    WEAK   DEFAULT    1 __trap_exc_inv
+   442: 00008268    24 OBJECT  GLOBAL DEFAULT   10 __lock___sfp_rec[...]
+   443: 000058ac    16 FUNC    WEAK   DEFAULT    1 _close
+   444: 00006fd8    12 FUNC    GLOBAL DEFAULT    1 free
+
+No version information found in this file.
+
+There is no GOT section in this file.
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_stack_align: 16-bytes
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0"
+  Tag_RISCV_priv_spec: 1
+  Tag_RISCV_priv_spec_minor: 11
