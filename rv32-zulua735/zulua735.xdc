@@ -136,8 +136,9 @@ set_property -dict { PACKAGE_PIN A15   IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW } [
 ## The device drives each pin from a register, and samples each input into a
 ## register, with no logic between that register and the pad: pack those
 ## registers in the I/O tiles, for short pad delays which placement does not
-## change. The clock of the chip comes from the ddr register of its pad.
-set_property IOB TRUE [get_ports { sdram_cke_o sdram_cs_o sdram_ras_o sdram_cas_o sdram_we_o sdram_dqm_o[*] sdram_ba_o[*] sdram_addr_o[*] sdram_data_io[*] }];
+## change. The clock of the chip comes from the ddr register of its pad, and CS#
+## is low for every command, a constant which no register drives.
+set_property IOB TRUE [get_ports { sdram_cke_o sdram_ras_o sdram_cas_o sdram_we_o sdram_dqm_o[*] sdram_ba_o[*] sdram_addr_o[*] sdram_data_io[*] }];
 
 ## Timing of the pads of the sdram chip at 96 MHz. The device launches its pins
 ## on the rising edge of the clock of the soc, and forwards the clock of the
@@ -148,7 +149,9 @@ set_property IOB TRUE [get_ports { sdram_cke_o sdram_cs_o sdram_ras_o sdram_cas_
 ## SDRAM_READ_DELAY 1 clockcycles after the launch of the READ command: the
 ## chip launches beat 0 at the chip edge which follows the one latching the
 ## command, hence the multicycle of 2, whose default hold check is that of the
-## sampling edge of the beat against the beat which follows it.
+## sampling edge of the beat against the beat which follows it; a -hold option
+## would move that check a period back, hence Vivado's warning XDCH-1 of its
+## absence is expected.
 ## The values are those of the -7 grade (Table 16 of the datasheet, Rev 1.2),
 ## referenced to the clock at the pin of the chip, plus the board: the copper
 ## of the 39 nets is 0.060 to 0.193 ns long, by the exploratory constraints of
@@ -171,6 +174,12 @@ set_output_delay -clock sdram_clk -min [expr {-$sdram_tih - $sdram_reserve + $sd
 set_input_delay -clock sdram_clk -max [expr {$sdram_tac + $sdram_reserve + 2*$sdram_brd_max}] [get_ports { sdram_data_io[*] }];
 set_input_delay -clock sdram_clk -min [expr {$sdram_toh + 2*$sdram_brd_min}] [get_ports { sdram_data_io[*] }];
 set_multicycle_path -setup 2 -from [get_clocks sdram_clk] -to [get_clocks -of_objects [get_pins pll/mmcme2_adv_inst/CLKOUT0]];
+## The tristate controls of the data pads have no hold to keep: the pads start
+## driving after an edge at which the chip latches no data, and stop driving
+## after the edge which latches the last beat of a write, leaving the bus, which
+## nothing pulls, at the level of that beat for far longer than tIH; the chip
+## drives the bus only clockcycles later, which the device insures.
+set_false_path -hold -through [get_pins -filter {REF_PIN_NAME == T} -of_objects [get_cells -hierarchical -filter {REF_NAME == OBUFT}]];
 
 set_property CFGBVS VCCO [current_design]
 set_property CONFIG_VOLTAGE 3.3 [current_design]

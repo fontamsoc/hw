@@ -160,16 +160,18 @@ output wire [13 -1 : 0] sdram_addr_o;
 output wire [2 -1 : 0]  sdram_ba_o;
 inout  wire [16 -1 : 0] sdram_data_io;
 
-// clk96mhzph_w is clk96mhz_w lagging by 61.875 degrees, a multiple of the
+// clk96mhzph_w is clk96mhz_w lagging by 73.125 degrees, a multiple of the
 // 5.625 degree step of the PLL: the sdram device forwards it inverted as the
-// clock of the sdram chip, which therefore lags clk96mhz_w by 241.875
-// degrees, ie: 7 ns; rv32-zulua735/README.md tells how this phase centers
-// the windows of the pads of the sdram chip.
+// clock of the sdram chip, which therefore lags clk96mhz_w by 253.125
+// degrees, ie: 7.32 ns. It is the step nearest the center of the phases of
+// the PLL at which the read data meets the timing of zulua735.xdc, about 62
+// to 80 degrees, the windows of the other pads of the sdram chip being wider;
+// rv32-zulua735/README.md tells how they were found.
 localparam CLKFREQ96MHZ  = 96000000;
 localparam CLKFREQ192MHZ = 192000000;
 wire pll_locked, clk96mhz_w, clk96mhzph_w, clk192mhz_w;
 xc7pll_12_to_96_96_192 #(
-	 .CLKOUT1_PHASE (61.875)
+	 .CLKOUT1_PHASE (73.125)
 ) pll (
 	 .locked       (pll_locked)
 	,.clk12mhz_i   (clk12mhz_i)
