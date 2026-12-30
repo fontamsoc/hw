@@ -15,7 +15,7 @@ set_property -dict { PACKAGE_PIN N17   IOSTANDARD LVCMOS33 } [get_ports { led_bl
 ## Button
 ## The pad of BTN can float on the original board, as the Zulu A7's README says: it is
 ## pulled down, so that it reads low while BTN is not pressed.
-set_property -dict { PACKAGE_PIN N19   IOSTANDARD LVCMOS33 PULLDOWN TRUE } [get_ports { rst_i }]; #IO_L9N_T1_DQS_D13_14 Sch=btn
+#set_property -dict { PACKAGE_PIN N19   IOSTANDARD LVCMOS33 PULLDOWN TRUE } [get_ports { rst_i }]; #IO_L9N_T1_DQS_D13_14 Sch=btn
 
 ## UART
 ## The nets are named from the FT2232H: UART_FT_RXD is the input of channel B, which uart_tx drives.
@@ -67,7 +67,7 @@ set_property IOB TRUE [get_ports { spiflash_cs_o spiflash_mosi_o spiflash_miso_i
 #set_property -dict { PACKAGE_PIN J19   IOSTANDARD LVCMOS33 } [get_ports { channel[10] }]; #IO_L6N_T0_D08_VREF_14 Sch=channel[10]
 #set_property -dict { PACKAGE_PIN K18   IOSTANDARD LVCMOS33 } [get_ports { channel[11] }]; #IO_L8N_T1_D12_14 Sch=channel[11]
 #set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports { channel[12] }]; #IO_L3N_T0_DQS_EMCCLK_14 Sch=channel[12]
-#set_property -dict { PACKAGE_PIN H19   IOSTANDARD LVCMOS33 } [get_ports { channel[13] }]; #IO_L4P_T0_D04_14 Sch=channel[13]
+set_property -dict { PACKAGE_PIN H19   IOSTANDARD LVCMOS33 PULLDOWN TRUE } [get_ports { rst_i }]; #IO_L4P_T0_D04_14 Sch=channel[13]
 #set_property -dict { PACKAGE_PIN W17   IOSTANDARD LVCMOS33 } [get_ports { channel[14] }]; #IO_L20N_T3_A07_D23_14 Sch=channel[14]
 #set_property -dict { PACKAGE_PIN V17   IOSTANDARD LVCMOS33 } [get_ports { channel[15] }]; #IO_L19N_T3_A09_D25_VREF_14 Sch=channel[15]
 #set_property -dict { PACKAGE_PIN W16   IOSTANDARD LVCMOS33 } [get_ports { channel[16] }]; #IO_L20P_T3_A08_D24_14 Sch=channel[16]
