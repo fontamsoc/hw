@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// 20261229 (c) William Fonkou Tambe
+
+// rv32-zulua735, which has a single hart: zulua735.sv at its default CPU_COUNT 1.
+
+/dts-v1/;
+
+#include "zulua735.dtsi"
+
+/ {
+	cpus {
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			reg = <0>;
+			compatible = "fontamsoc,ftpu", "riscv";
+			riscv,isa = "rv32ima";
+			riscv,isa-base = "rv32i";
+			riscv,isa-extensions = "i", "m", "a", "zicsr", "zifencei";
+			mmu-type = "riscv,none";
+			d-cache-size = <16384>;
+			d-cache-sets = <4096>;
+			d-cache-block-size = <4>;
+
+			cpu0_intc: interrupt-controller {
+				#interrupt-cells = <1>;
+				interrupt-controller;
+				compatible = "riscv,cpu-intc";
+			};
+		};
+	};
+};
+
+&irqctrl {
+	interrupts-extended = <&cpu0_intc 11>;
+};
+
+&timer {
+	interrupts-extended = <&cpu0_intc 7>;
+};

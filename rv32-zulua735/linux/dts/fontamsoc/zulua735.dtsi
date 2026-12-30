@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// 20261229 (c) William Fonkou Tambe
+
+// FonTamSOC ftpu on the Zulu A7, as rv32-zulua735/zulua735.sv builds it: what
+// does not depend on CPU_COUNT. The .dts including it adds the cpu node, and its
+// interrupt controller to irqctrl and to the timer.
+//
+// No node has a clock frequency: the kernel reads the timebase from the CSR
+// 0xcc0 of the CPU, and each driver reads the clock of its device from the device
+// itself; the only frequency is the limit of the SPI flash.
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	model = "FonTamSOC ftpu, Zulu A7";
+	compatible = "fontamsoc,zulua735";
+
+	chosen {
+		bootargs = "console=ttyS0,115200 earlycon root=/dev/sd0p4 rootfstype=ext2 rootwait ro";
+		stdout-path = &serial;
+	};
+
+	aliases {
+		serial0 = &serial;
+	};
+
+	// SDRAM only: the SRAM from 0x1000 to 0x21000 stays apps/bootldr's, which
+	// is resident and is warm-booted by any reset.
+	memory@21000 {
+		device_type = "memory";
+		reg = <0x21000 0x4000000>;
+	};
+
+	// No timebase-frequency: the kernel reads it from the CSR 0xcc0.
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	timer: timer {
+		compatible = "fontamsoc,ftpu-timer";
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "simple-bus";
+		interrupt-parent = <&irqctrl>;
+		ranges;
+
+		sdspi@e00 {
+			compatible = "fontamsoc,sdspi";
+			reg = <0xe00 0x8>;
+			interrupts = <2>;
+		};
+
+		// The flash, a W25Q128JV, at 48 Mbps at most, half the clock of
+		// the SPI master, within the 50 MHz of its read command 03h,
+		// holds the bitstream in its first 4 MiB, then the data of
+		// apps/bootldr.
+		spi@e40 {
+			compatible = "fontamsoc,spi";
+			reg = <0xe40 0x8>;
+			interrupts = <3>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			flash@0 {
+				compatible = "jedec,spi-nor";
+				reg = <0>;
+				spi-max-frequency = <48000000>;
+
+				partitions {
+					compatible = "fixed-partitions";
+					#address-cells = <1>;
+					#size-cells = <1>;
+
+					partition@0 {
+						label = "bitstream";
+						reg = <0x0 0x400000>;
+						read-only;
+					};
+
+					partition@400000 {
+						label = "bldr";
+						reg = <0x400000 0xc00000>;
+					};
+				};
+			};
+		};
+
+		irqctrl: interrupt-controller@f00 {
+			compatible = "fontamsoc,irqctrl";
+			reg = <0xf00 0x4>;
+			interrupt-controller;
+			#interrupt-cells = <1>;
+			fontamsoc,nsources = <4>;
+		};
+
+		serial: serial@f80 {
+			compatible = "fontamsoc,serial-uart";
+			reg = <0xf80 0x8>;
+			interrupts = <1>;
+		};
+
+		dfltdev@fffffffc {
+			compatible = "fontamsoc,dfltdev";
+			reg = <0xfffffffc 0x4>;
+			interrupts = <0>;
+		};
+	};
+};
