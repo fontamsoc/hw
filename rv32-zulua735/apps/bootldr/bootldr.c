@@ -144,7 +144,7 @@
 // The defaults of the board, the Zulu A7: its flash, a W25Q128JV of 16 MiB,
 // holds the bitstream in its first 4 MiB; the data is at the 4 MiB which follow.
 // Of the 128 KiB of SRAM, the payload gets at most about 84 KiB, or with the
-// larger driver of the card, about 75 KiB in SPI mode. The makefile of the
+// larger driver of the card, about 74 KiB in SPI mode. The makefile of the
 // Zulu A7 compiles bootldr_init_array.c, whose sdramend() raises the end of
 // memory to 0x4021000, the end of its SDRAM, where the buffer then lies: the
 // payload is then bounded by its medium, ie: by the 12 MiB of the flash which
