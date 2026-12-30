@@ -9,6 +9,7 @@
 - [`rv32-cmoda735/`](rv32-cmoda735): RV32 SoC implementation on Cmod A7-35T.
 - [`rv32-orangecrab0285/`](rv32-orangecrab0285): RV32 SoC implementation on OrangeCrab r0.2 85F.
 - [`rv32-tangnano20k/`](rv32-tangnano20k): RV32 SoC implementation on Tang Nano 20K.
+- [`rv32-zulua735/`](rv32-zulua735): RV32 SoC implementation on Zulu A7.
 - [`tools/`](tools): Host-side utilities.
 
 # Examples
