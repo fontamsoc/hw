@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# 20261229 (c) William Fonkou Tambe
+
+# No package of its own: the kernel is the single-hart one of the package linux.

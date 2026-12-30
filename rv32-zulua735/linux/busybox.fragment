@@ -1,0 +1,6 @@
+# Applets added to Buildroot's configuration of BusyBox: hexdump, to read the
+# SPI flash, ie: /dev/mtd1; taskset, as for the boards which have several
+# harts, whose configuration of BusyBox an output of Buildroot then shares.
+CONFIG_HEXDUMP=y
+CONFIG_TASKSET=y
+CONFIG_FEATURE_TASKSET_FANCY=y
